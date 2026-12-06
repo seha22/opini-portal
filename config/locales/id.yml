@@ -35,6 +35,7 @@ id:
       body_earned: "Anda tidak punya permata lagi untuk diberikan. Setiap kali tulisan atau komentar Anda dipilih sebagai permata, Anda mendapat satu permata lagi untuk diteruskan."
       close: Mengerti
   core:
+    comment_conduct_html: 'Saya telah membaca <a href="/code-of-conduct">Pedoman Komunitas</a>.'
     add_comment: Tambah komentar
     beta: beta
     comment: Komentar

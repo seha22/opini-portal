@@ -65,13 +65,18 @@ function activateModalUnpublishBtn(id, username, slug) {
  */
 export function toggleUnpublishPostModal(event) {
   event.preventDefault;
-  const { articleId, authorUsername, articleSlug, modalContentSelector } =
-    event.target.dataset;
+  const {
+    articleId,
+    authorUsername,
+    articleSlug,
+    modalContentSelector,
+    modalTitle,
+  } = event.target.dataset;
 
   showWindowModal({
     document: window.parent.document,
     modalContent: getModalContents(modalContentSelector),
-    title: 'Unpublish post',
+    title: modalTitle,
     size: 'small',
     onOpen: () => {
       activateModalUnpublishBtn(articleId, authorUsername, articleSlug);

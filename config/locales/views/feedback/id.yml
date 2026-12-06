@@ -6,11 +6,14 @@ id:
         title: Masukan
       heading: Terima kasih atas laporan Anda.
       home: Kembali ke beranda
+      community_guidelines: "Pedoman Komunitas & Komentar"
+      terms_of_use: "Ketentuan Penggunaan"
+      report_intro_html: "Terima kasih telah melaporkan konten atau perilaku yang melanggar %{community} atau %{terms}. Pilih alasan, sertakan tautan tulisan atau komentar, dan jelaskan singkat masalahnya."
       form:
         rude_or_vulgar: Kasar atau vulgar
         harassment: Pelecehan atau ujaran kebencian
         spam: Spam atau pelanggaran hak cipta
-        listings: Pesan/kategori listing tidak pantas
+        listings: Iklan atau listing yang melanggar
         other: Lainnya
         url: URL yang dilaporkan
         message:

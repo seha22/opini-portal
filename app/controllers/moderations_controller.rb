@@ -40,6 +40,7 @@ class ModerationsController < ApplicationController
   end
 
   def article
+    no_store
     load_article
     render template: "moderations/mod"
   end
@@ -53,6 +54,7 @@ class ModerationsController < ApplicationController
   end
 
   def actions_panel
+    no_store
     load_article
     @author_flagged ||= Reaction.user_vomits.valid_or_confirmed.where(
       user_id: session_current_user_id,

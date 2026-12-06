@@ -1,0 +1,9 @@
+<%# Catatan hanya-baca pada halaman moderasi per-pengguna. Izin: Opini::Moderation (local `viewer` dikirim pemanggil). %>
+<% curator_note = Opini::Moderation.curator_note_for(article, viewer) %>
+<% if curator_note.present? %>
+  <aside class="crayons-notice crayons-notice--info mb-4 align-left" aria-labelledby="opini-curator-note-title">
+    <h2 id="opini-curator-note-title" class="crayons-subtitle-3"><%= t("views.opini.moderation.curator_note.title") %></h2>
+    <p class="mt-1" style="white-space: pre-line;"><%= curator_note %></p>
+    <p class="fs-s color-base-60 mt-2"><%= t("views.opini.moderation.curator_note.private") %></p>
+  </aside>
+<% end %>

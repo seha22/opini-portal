@@ -35,6 +35,7 @@ en:
       body_earned: "You have no gems left to give. Each time one of your posts or comments is picked as a gem, you get another one to pass on."
       close: Got it
   core:
+    comment_conduct_html: 'I have read the <a href="/code-of-conduct">Code of Conduct</a>.'
     add_comment: Add comment
     beta: beta
     comment: Comment

@@ -276,4 +276,36 @@ RSpec.describe Opini::Setup do
       expect(keys.select { |key| store.exist?(key) }).to be_empty
     end
   end
+
+  describe "governance report (F5)" do
+    it "adds a footer link for reports once" do
+      io = StringIO.new
+      described_class.call(io: io)
+      run_setup
+      expect(NavigationLink.other_section.where(url: "/report-abuse").pluck(:name)).to eq(["Laporkan Pelanggaran"])
+      expect(io.string).to include("tata kelola: tautan /report-abuse ditambahkan")
+    end
+
+    it "preserves an existing report link configured by an admin" do
+      link = create(:navigation_link, name: "Ajukan pengaduan", url: "/report-abuse", position: 4)
+      expect { run_setup }.not_to change { link.reload.attributes }
+      expect(NavigationLink.where(url: "/report-abuse").count).to eq(1)
+    end
+
+    it "reports moderation settings without changing them" do
+      Settings::Authentication.new_user_status = "limited"
+      Settings::RateLimit.comment_antispam_creation = 3
+      io = StringIO.new
+      described_class.call(io: io)
+      expect(Settings::Authentication.new_user_status).to eq("limited")
+      expect(Settings::RateLimit.comment_antispam_creation).to eq(3)
+      expect(io.string).to include("tata kelola: new_user_status=limited")
+      expect(io.string).to include("tata kelola: 5 halaman tersedia")
+    end
+
+    it "keeps the default moderation settings untouched" do
+      watched = -> { [Settings::Authentication.new_user_status, Settings::RateLimit.spam_trigger_terms] }
+      expect { run_setup }.not_to(change(&watched))
+    end
+  end
 end

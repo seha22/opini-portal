@@ -115,7 +115,40 @@ fr:
       admin:
         curator_note:
           title: "Note de l’auteur pour les curateurs"
-          private: "Visible uniquement par les administrateurs ; jamais affichée publiquement."
+          private: "Visible uniquement par les administrateurs et les modérateurs autorisés ; jamais affichée publiquement."
+      moderation:
+        curator_note:
+          title: "Note de l’auteur pour les curateurs"
+          private: "Lecture seule. Visible uniquement par les administrateurs, super modérateurs et modérateurs de cette rubrique ; jamais affichée publiquement."
+        panel:
+          flag_required: "Sélectionnez une option pour continuer."
+          reason_required: "Indiquez le motif de cette action."
+          flag_success: "Les publications de cet auteur seront moins visibles."
+          unflag_success: "Le signalement de cet auteur a été levé."
+          action_error: "L’action de modération a échoué."
+          flag_icon: "Signaler"
+          tag_locked: "Vous n’êtes pas autorisé à ajuster ce tag"
+          flag_title: "Signaler %{username}"
+          unflag_title: "Retirer le signalement de %{username}"
+          note: "Note :"
+          suspend_placeholder: "Motif de la suspension"
+          unsuspend_placeholder: "Motif de la levée de suspension"
+          confirm_flag: "Confirmer le signalement"
+          confirm_unflag: "Confirmer le retrait du signalement"
+          flag_intro: "Merci de contribuer à la sécurité de %{community}. Voici ce que vous pouvez faire pour signaler %{username} :"
+          flag_option: "Rendre moins visibles toutes les publications de %{username}"
+          flag_option_desc: "%{username} publie régulièrement des contenus qui enfreignent le code de conduite de %{community} (harcèlement, propos choquants ou spam)."
+          report_other: "Signaler un autre comportement inapproprié"
+          unflag_text: "Retirer le signalement de %{username} rétablira la visibilité normale de ses publications."
+          inbox_nav_aria: "Navigation de la boîte de réception du centre de modération"
+          resources_nav_aria: "Navigation des ressources du centre de modération"
+      comment_guidelines:
+        title: "Règles des commentaires"
+        item_idea: "Critiquez les idées, pas les personnes."
+        item_topic: "Restez dans le sujet et n’inondez pas la discussion."
+        item_respect: "Pas de discours haineux, de doxxing ni de spam."
+        item_report: "Un commentaire problématique ? Utilisez le bouton de signalement."
+        read_more: "Lire les règles complètes de la communauté et des commentaires"
       editor:
         page_title: "Écrire un article"
         loading_preview: "Chargement de l’aperçu"

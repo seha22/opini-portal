@@ -9,7 +9,8 @@ Terakhir diperbarui 6 Des 2026 (WIB).
 - **F2 selesai** (6 Des 2026) dan sudah ikut ter-deploy ke staging bersama F3 (6 Des 2026, malam).
 - **F4 selesai dan sudah di-deploy ke staging** (6 Des 2026, malam WIB): profil, editor Opini, paksa v2, migrasi caption/catatan kurator. Flag `opini_editor` dan `opini_profile` dinyalakan lewat `opini:setup`.
 - **F3 selesai dan sudah di-deploy ke staging** (6 Des 2026, malam WIB): kartu bergaya berita + halaman baca (flag `opini_article` dinyalakan lewat `opini:setup`). Revisi keputusan user (hero `large`, share di header) ikut ter-deploy (commit `b82f309a7`).
-- **F5 dan F7** belum dimulai (lihat `docs/rencana.md`).
+- **F5** implementasi lokal di `staging`, verifikasi RSpec berbasis database masih tertahan. Lihat [Panduan Moderasi](panduan-moderasi.md).
+- **F7** menunggu desain alur pra-terbit dan Perlu Revisi.
 
 ## Lingkungan dev (box Linux Debian 13, user non-root dengan sudo)
 | Komponen | Versi | Catatan |
@@ -53,6 +54,17 @@ Perubahan F2 terhadap `c8e4c70ec` dan dampaknya saat merge upstream:
 - `app/assets/stylesheets/views.scss` menambah satu import `opini/home` ke build CSS. Pertahankan import jika upstream menata ulang daftar stylesheet.
 - `config/locales/views/main/id.yml` mengubah `create_post` dari “Buat Tulisan” menjadi “Tulis”. Label ini juga dipakai di menu pengguna. Saat merge, cek apakah upstream memindahkan kunci atau mengubah pemakainya.
 - `docker-compose.coolify-staging.yml` meneruskan `OPINI_COMMUNITY_NAME` dengan default kosong dan memakai ENV branding sebagai *seed* untuk nilai kosong, bawaan Forem, atau placeholder fork. `OPINI_FORCE_BRANDING` (default `false`) mengizinkan penimpaan setelan admin saat `true`. `OPINI_HOME_ENABLED` (default `true`) mengatur inisialisasi flag oleh setup. Compose ini khusus fork. Pertahankan pemetaan ENV jika konfigurasi deploy diselaraskan dengan upstream.
+
+Perubahan F5 terhadap `4a89c58ee` dan dampaknya saat merge upstream:
+
+- `app/controllers/moderations_controller.rb` menandai respons artikel dan panel moderator `no-store`. Pertahankan header ini jika aksi dipindahkan saat merge.
+- Partial `opini/moderation/_curator_note` menerima `viewer: current_user` dari pemanggil (view `opini/**` dilarang memakai `current_user` oleh spec home).
+- `app/views/moderations/actions_panel.html.erb` dan `app/views/moderations/mod.html.erb` merender catatan kurator di luar cache fragmen CSS. Panel meneruskan label lokal sebagai atribut data. Pertahankan lokasi render pada HTML khusus moderator dan cocokkan atribut data dengan pack JS.
+- `app/views/moderations/_mod_sidebar_left.html.erb` menerjemahkan label aksesibilitas navigasi. `app/views/moderations/modals/{_flag_user_modal,_unflag_user_modal,_suspend_user_modal,_unsuspend_user_modal}.html.erb` menerjemahkan isi modal dan memasok pesan validasi. Periksa baris markup yang sama bila upstream mengubah modal.
+- `app/javascript/packs/{toggleUserFlagModal.js,toggleUserSuspensionModal.js,unpublishPostModal.jsx}` membaca label, judul, dan pesan lokal dari HTML panel/modal. Pertahankan kontrak dengan ERB dan jalankan `yarn build` saat merge.
+- `app/javascript/packs/commentsPage.js` memakai i18n JS untuk persetujuan Pedoman Komunitas pada form utama. Teks persetujuan ada di `config/locales/{en,id,fr,pt}.yml`. Saat merge, periksa label form dan jalankan build aset.
+- `app/views/pages/report_abuse.{fr,pt}.html.erb` memakai pengantar lokal yang juga dipakai templat baru `id`. Pertahankan partial formulir `feedback_messages/form` jika upstream mengubah laporan.
+- `config/locales/views/feedback/{en,id,fr,pt}.yml` memasok pengantar laporan dan melengkapi formulir `fr` dan `pt`. `config/locales/views/moderations/id.yml` menyelaraskan label tindakan dengan istilah Pilihan. Periksa kunci UI jika upstream memindahkan terjemahan. Kategori yang disimpan Forem tetap sama.
 
 ## Catatan & jebakan
 - `bin/setup` menjalankan `bundle config cache_all true` + `bundle install` sehingga mengubah `vendor/cache`; perubahan itu sudah dibatalkan (`git checkout -- vendor/cache`). Jangan commit.
@@ -183,11 +195,23 @@ Catatan/risiko F4:
 - Profil opini masih menjalankan query stories/komentar bawaan sebelum cabang render (dibuang); cukup murah karena edge cache.
 - Teks bawaan Inggris di editor yang belum dilokalkan (hanya saat flag aktif): isi modal Opsi Lanjutan (jadwal, seri, canonical), modal AI, "Top tags", modal "unsaved changes".
 
+## F5 — Kurasi dan moderasi
+
+- [Panduan Moderasi](panduan-moderasi.md) memetakan spesifikasi bagian 3 ke izin dan alur Forem serta mencatat kesenjangan beta. Isi lima halaman tata kelola masih DRAFT F1.
+- `opini:setup` menambahkan tautan footer `/report-abuse` saat belum tersedia. Tautan Pedoman Komunitas dan Kontak Pengaduan berasal dari F1. Setup melaporkan status pengaturan undangan, status akun baru, batas komentar, kata pemicu, konfigurasi kontak, dan halaman tata kelola. Admin menetapkan kebijakan keamanan.
+- `Opini::Moderation` memakai `ArticlePolicy#moderate?` dan `#elevated_user?`, bersama peran tag bawaan yang diperiksa langsung untuk kanal artikel. Catatan tampil sebagai teks biasa pada panel/halaman moderator di luar cache bersama. Content Manager memakai tampilan F4.
+- `Opini::Moderators` memakai layanan penugasan tag bawaan. Task `opini:moderators[username,kanal]` atau `opini:moderators[username,kanal,hapus]` memeriksa pengguna dan kanal, mengunci perubahan per pengguna, dan dapat diulang.
+- Partial `app/views/opini/articles/_comment_guidelines.html.erb` tampil di atas area komentar ketika komentar tersedia dan `opini_article` aktif. Gaya memakai token warna dan ukuran halaman baca. F5 tidak menambah flag, ENV, atau migrasi.
+- Audit i18n mencakup formulir laporan, menu server artikel/komentar, panel dan Pusat Moderasi, banner diskusi terkunci, serta pemberitahuan penangguhan pada dasbor. Status artikel batal terbit dan komentar tersembunyi sudah memiliki teks Indonesia. Aksi tersebut tidak mengirim pemberitahuan otomatis kepada penulis di alur yang ditinjau. Sisa bahasa Inggris pada markup komentar dinamis, judul iframe, dan pesan tepi di pack moderasi dicatat untuk tindak lanjut.
+- F7 mencakup antrean pra-terbit dan Perlu Revisi. Batas lain untuk beta meliputi antrean prioritas komentar, aksi komentar menurut peran, dan status akun tanpa penjadwalan pemulihan. Pencarian artikel moderasi bawaan masih berdasarkan slug, yang dapat bertabrakan antar penulis. Catatan mengikuti izin artikel yang dimuat.
+- RSpec berbasis database tertahan saat memuat suite karena `PG::ConnectionBad`. Sandbox sesi menolak pembuatan atau pengikatan socket untuk layanan lokal. Verifikasi tampilan pada server dev juga tertahan.
+- Verifikasi lokal F5 yang lulus meliputi Jest (39 tes dalam 5 suite), RSpec i18n (4 contoh), RuboCop (10 berkas), ERB Lint (14 berkas), dan `yarn build`. Suite gabungan RSpec berhenti dengan 23 galat pemuatan dan 0 contoh dijalankan. `yarn lint:frontend` berhenti saat memuat konfigurasi `eslint-config-preact` karena properti `__esModule`. Pemeriksaan JS terarah tanpa konfigurasi itu lulus.
+
 ## Langkah berikutnya
 1. F4 sudah di-deploy ke staging (6 Des 2026 malam WIB). Branding DikabarinAja utuh; flag `opini_editor` dan `opini_profile` sudah menyala; migrasi `main_image_caption` dan `curator_note` sudah diterapkan saat boot. Beranda `<title>` kini "DikabarinAja". Profil `/seha` merender markup opini.
-2. Lanjut ke F5 (kurasi & moderasi bawaan) setelah user setuju. Catatan kurator masih hanya terbaca admin sampai F5.
+2. Jalankan kembali suite RSpec F5 dan tinjau tampilan desktop serta mobile di lingkungan lokal dengan PostgreSQL, Redis, dan server dev aktif.
 3. Review/merge `staging` → `main` lewat PR bila diperlukan.
-4. Hal menunggu user: nama final/domain, review isi 5 halaman DRAFT (termasuk alamat surel pengaduan), kebijakan sanksi bertahap, review bahasa locale `id`, logo. Pilihan URL publik R2 untuk produksi.
+4. Keputusan pemilik portal mencakup nama final/domain, isi lima halaman DRAFT dan surel pengaduan, kebijakan sanksi, serta kebutuhan antrean komentar atau notifikasi penindakan. Pilihan URL publik R2 untuk produksi masih terbuka.
 
 Deploy staging F4 (6 Des 2026, disetujui user): aplikasi `opini-portal-staging` (deployment `fop349czdsitrfkqegsy1jmm`, commit `b8456080a`) finished, web/postgres/redis/sidekiq healthy, durasi sekitar 6 menit 59 detik (21:21–21:28 WIB). Task `opini-setup` sukses: branding admin (DikabarinAja + logo) tidak ditimpa; flag `opini_home` dan `opini_article` sudah ada tidak diubah; flag `opini_editor` dan `opini_profile` dinyalakan. Migrasi saat boot: `AddMainImageCaptionToArticles` (0.02s) dan `AddCuratorNoteToArticles` (0.002s) sukses (log web; ada peringatan strong_migrations "No lock timeout set", kolom nullable tanpa default, cepat). Verifikasi `curl -H "Host: opini-staging.168.110.210.173.sslip.io" http://168.110.210.173/`: beranda HTTP 200, `<title>DikabarinAja</title>`, markup opini-home; `/enter` 200; `/seha` 200 dengan markup `opini-profile` (tab Terbit/Pilihan/Tentang), judul "Seha - DikabarinAja".
 

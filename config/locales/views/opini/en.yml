@@ -115,7 +115,40 @@ en:
       admin:
         curator_note:
           title: "Author's note for curators"
-          private: "Visible to admins only; never shown on public pages."
+          private: "Visible only to admins and authorized moderators; never shown on public pages."
+      moderation:
+        curator_note:
+          title: "Author's note for curators"
+          private: "Read-only. Visible only to admins, super moderators, and moderators of this channel; never shown on public pages."
+        panel:
+          flag_required: "Select an option to continue."
+          reason_required: "Enter a reason for this action."
+          flag_success: "Posts by this author will be less visible."
+          unflag_success: "The flag on this author was removed."
+          action_error: "The moderation action failed."
+          flag_icon: "Flag"
+          tag_locked: "Not allowed to adjust this tag"
+          flag_title: "Flag %{username}"
+          unflag_title: "Unflag %{username}"
+          note: "Note:"
+          suspend_placeholder: "Reason for suspension"
+          unsuspend_placeholder: "Reason for unsuspension"
+          confirm_flag: "Confirm Flag"
+          confirm_unflag: "Confirm Unflag"
+          flag_intro: "Thanks for keeping %{community} safe. Here is what you can do to flag %{username}:"
+          flag_option: "Make all posts by %{username} less visible"
+          flag_option_desc: "%{username} consistently posts content that violates %{community}'s code of conduct because it is harassing, offensive or spammy."
+          report_other: "Report other inappropriate conduct"
+          unflag_text: "Unflagging %{username} will restore default visibility to their posts."
+          inbox_nav_aria: "Mod center inbox navigation"
+          resources_nav_aria: "Mod center resources navigation"
+      comment_guidelines:
+        title: "Comment Guidelines"
+        item_idea: "Critique ideas, not people."
+        item_topic: "Stay on topic and do not flood the discussion."
+        item_respect: "No hate speech, doxing, or spam."
+        item_report: "Spotted a problematic comment? Use the report button."
+        read_more: "Read the full Community & Comment Guidelines"
       editor:
         page_title: "Write an article"
         loading_preview: "Loading preview"

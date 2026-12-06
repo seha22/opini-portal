@@ -20,6 +20,8 @@
     </button>
   </header>
 
+  <%= render "opini/moderation/curator_note", article: @moderatable, viewer: current_user %><%# Fork Opini Portal (F5) %>
+
   <div class="reactions-container">
     <div class="thumb-reactions-container">
       <button class="reaction-button <%= Reaction.cached_any_reactions_for?(@moderatable, current_user, "thumbsup") ? "reacted" : "" %>"
@@ -47,7 +49,7 @@
             data-reactable-id="<%= @moderatable.id %>"
             data-category="vomit"
             data-reactable-type="<%= @moderatable.class.name %>">
-      <%= crayons_icon_tag("twemoji/flag", native: true, class: "mr-1", title: "Flag") %>
+      <%= crayons_icon_tag("twemoji/flag", native: true, class: "mr-1", title: t("views.opini.moderation.panel.flag_icon")) %>
       <span></span>
       <%= crayons_icon_tag(:checkmark, class: "vomit-checkmark", title: t("views.moderations.actions.checkmark")) %>
     </button>
@@ -58,6 +60,7 @@
         data-article-id="<%= @moderatable.id %>"
         data-author-username="<%= author_username %>"
         data-article-slug="<%= @moderatable.slug %>"
+        data-modal-title="<%= t("views.moderations.actions.unpublish") %>"
         data-modal-content-selector="#unpublish-post-modal">
         <%= t("views.moderations.actions.unpublish") %>
       </button>
@@ -141,7 +144,7 @@
             data-adjustment-type="subtract"
             data-tag-name="<%= tag.name %>"
             data-article-id="<%= @moderatable.id %>"
-            title="<%= moderatable_tag ? "" : "Not allowed to adjust this tag" %>">
+            title="<%= moderatable_tag ? "" : t("views.opini.moderation.panel.tag_locked") %>">
             <span class="num-sign">#</span><%= tag.name %>
             <% if moderatable_tag %>
               <div id="remove-tag-icon-<%= tag.name %>" class="circle centered-icon remove-icon hidden">
@@ -346,7 +349,12 @@
         type="button"
         id="toggle-flag-user-modal"
         class="c-btn <%= @author_flagged ? "" : "c-btn--destructive" %> align-center fs-s"
-        data-modal-title="<%= @author_flagged ? "Unflag" : "Flag" %> <%= author_username %>"
+        data-modal-title="<%= t(@author_flagged ? "views.opini.moderation.panel.unflag_title" : "views.opini.moderation.panel.flag_title", username: author_username) %>"
+        data-flag-title="<%= t("views.opini.moderation.panel.flag_title", username: author_username) %>"
+        data-unflag-title="<%= t("views.opini.moderation.panel.unflag_title", username: author_username) %>"
+        data-flag-success="<%= t("views.opini.moderation.panel.flag_success") %>"
+        data-unflag-success="<%= t("views.opini.moderation.panel.unflag_success") %>"
+        data-action-error="<%= t("views.opini.moderation.panel.action_error") %>"
         data-modal-size="small"
         data-modal-content-selector="#<%= @author_flagged ? "unflag" : "flag" %>-user-modal-content">
         <% if @author_flagged %>
@@ -361,6 +369,10 @@
           id="<%= author_suspended ? "unsuspend" : "suspend" %>-user-btn"
           class="js-suspend-unsuspend-flow-btn c-btn <%= author_suspended ? "" : "c-btn--destructive" %> align-center fs-s"
           data-modal-title="<%= t("views.moderations.actions.suspend.#{author_suspended ? 'unsuspend' : 'suspend'}_title", username: author_username) %>"
+          data-suspend-title="<%= t("views.moderations.actions.suspend.suspend_title", username: author_username) %>"
+          data-unsuspend-title="<%= t("views.moderations.actions.suspend.unsuspend_title", username: author_username) %>"
+          data-suspend-label="<%= t("views.moderations.actions.suspend.suspend_user", username: author_username) %>"
+          data-unsuspend-label="<%= t("views.moderations.actions.suspend.unsuspend_user", username: author_username) %>"
           data-modal-size="small" data-modal-content-selector="#<%= author_suspended ? "unsuspend" : "suspend" %>-modal-content" data-username="<%= author_username %>">
             <%= t("views.moderations.actions.suspend.#{author_suspended ? 'unsuspend' : 'suspend'}_user", username: author_username) %>
         </button>

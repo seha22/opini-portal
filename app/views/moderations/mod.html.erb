@@ -17,6 +17,7 @@
 <div class="container mod-container" style="text-align: center">
   <h2><a href="<%= @moderatable.path %>" rel="nofollow"><%= @moderatable.title %></a></h2>
   <h3><a href="<%= @moderatable.user.path %>">@<%= @moderatable.user.username %></a></h3>
+  <%= render "opini/moderation/curator_note", article: @moderatable, viewer: current_user if @moderatable.is_a?(Article) %><%# Fork Opini Portal (F5) %>
   <% if @moderatable.class.name == "Article" &&
        Tag.where(requires_approval: true, name: @moderatable.decorate.cached_tag_list_array).exists? &&
        (current_user.any_admin? || @tag_moderator_tags.any? { |tag| @moderatable.tag_list.include?(tag.name) }) %>

@@ -4,7 +4,7 @@
 <% community_name = Settings::Community.community_name %>
 <div id="flag-user-modal-content" class="hidden">
   <p>
-    Thanks for keeping <%= community_name %> safe. Here is what you can do to flag <%= author_username %>:
+    <%= t("views.opini.moderation.panel.flag_intro", community: community_name, username: author_username) %>
   </p>
 
   <div class="crayons-field crayons-field--radio mt-4">
@@ -17,10 +17,9 @@
       data-category="vomit"
       data-reactable-type="User" />
     <label for="flag-user-radio-input" class="crayons-field__label">
-      Make all posts by <%= author_username %> less visible
+      <%= t("views.opini.moderation.panel.flag_option", username: author_username) %>
       <p class="crayons-field__description">
-        <%= author_username %> consistently posts content that violates <%= community_name %>'s
-        code of conduct because it is harassing, offensive or spammy.
+        <%= t("views.opini.moderation.panel.flag_option_desc", community: community_name, username: author_username) %>
       </p>
     </label>
   </div>
@@ -30,14 +29,14 @@
       href="javascript:void(0);"
       id="report-inappropriate-content"
       data-report-abuse-link="/report-abuse?url=<%= article_url %>">
-      Report other inappropriate conduct
+      <%= t("views.opini.moderation.panel.report_other") %>
     </a>
   </div>
 
   <div class="mt-6">
     <p
-      id="unselected-radio-error"
-      data-testid="unselected-radio-error"
+      id="unselected-radio-error" data-required-message="<%= t("views.opini.moderation.panel.flag_required") %>"
+      data-testid="unselected-radio-error" data-required-message="<%= t("views.opini.moderation.panel.flag_required") %>"
       class="crayons-field__description mb-4"
       style="color: red;"
       aria-live="assertive">
@@ -49,7 +48,7 @@
       data-reactable-type="User"
       data-user-id="<%= user_id %>"
       data-username="<%= author_username %>">
-      Confirm Flag
+      <%= t("views.opini.moderation.panel.confirm_flag") %>
     </button>
   </div>
 </div>

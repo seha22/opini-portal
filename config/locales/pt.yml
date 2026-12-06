@@ -35,6 +35,7 @@ pt:
       body_earned: "Você não tem mais joias para dar. Cada vez que um dos seus posts ou comentários é escolhido como joia, você ganha outra para passar adiante."
       close: Entendi
   core:
+    comment_conduct_html: 'Li as <a href="/code-of-conduct">diretrizes da comunidade</a>.'
     add_comment: Adicionar comentário
     beta: beta
     comment: Comentário

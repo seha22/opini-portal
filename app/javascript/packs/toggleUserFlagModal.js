@@ -5,7 +5,7 @@ import {
 } from '@utilities/showModal';
 import { request } from '@utilities/http';
 
-async function flagUser({ reactableType, category, reactableId, username }) {
+async function flagUser({ reactableType, category, reactableId, button }) {
   const body = JSON.stringify({
     category,
     reactable_type: reactableType,
@@ -21,26 +21,24 @@ async function flagUser({ reactableType, category, reactableId, username }) {
 
     const outcome = await response.json();
 
-    if (outcome.result === 'create') {
+    if (outcome.result === 'create' || outcome.result === 'destroy') {
+      const flagged = outcome.result === 'create';
       top.addSnackbarItem({
-        message: 'All posts by this author will be less visible.',
+        message: flagged
+          ? button.dataset.flagSuccess
+          : button.dataset.unflagSuccess,
         addCloseButton: true,
       });
-    } else if (outcome.result === 'destroy') {
-      top.addSnackbarItem({
-        message: 'You have unflagged this author successfully.',
-        addCloseButton: true,
-      });
+      toggleFlagBtnContent(button, flagged);
     } else {
       top.addSnackbarItem({
-        message: `Response from server: ${JSON.stringify(outcome)}`,
+        message: button.dataset.actionError,
         addCloseButton: true,
       });
     }
-    toggleFlagBtnContent(outcome.result, username);
-  } catch (error) {
+  } catch {
     top.addSnackbarItem({
-      message: error,
+      message: button.dataset.actionError,
       addCloseButton: true,
     });
   }
@@ -52,32 +50,16 @@ function closeModal() {
   closeWindowModal(window.parent.document);
 }
 
-function toggleFlagBtnContent(result, username) {
-  const actionsPanel =
-    window.parent.document.getElementById('mod-container').contentWindow
-      .document;
-  const flagUserBtn = actionsPanel.getElementById('toggle-flag-user-modal');
-
-  if (result == 'create') {
-    flagUserBtn.setAttribute('data-modal-title', `Unflag ${username}`);
-    flagUserBtn.setAttribute(
-      'data-modal-content-selector',
-      '#unflag-user-modal-content',
-    );
-    flagUserBtn.classList.remove('c-btn--destructive');
-    flagUserBtn.innerText = `Unflag ${username}`;
-  } else if (result == 'destroy') {
-    flagUserBtn.setAttribute('data-modal-title', `Flag ${username}`);
-    flagUserBtn.setAttribute(
-      'data-modal-content-selector',
-      '#flag-user-modal-content',
-    );
-    flagUserBtn.classList.add('c-btn--destructive');
-    flagUserBtn.innerText = `Flag ${username}`;
-  }
+function toggleFlagBtnContent(button, flagged) {
+  const action = flagged ? 'unflag' : 'flag';
+  const title = button.dataset[`${action}Title`];
+  button.dataset.modalTitle = title;
+  button.dataset.modalContentSelector = `#${action}-user-modal-content`;
+  button.classList.toggle('c-btn--destructive', !flagged);
+  button.textContent = title;
 }
 
-function addModalListeners() {
+function addModalListeners(button) {
   const modalWindow = window.parent.document;
   const modal = modalWindow.getElementById(WINDOW_MODAL_ID);
   const confirmFlagUserRadio = modalWindow.getElementById(
@@ -93,18 +75,17 @@ function addModalListeners() {
   const errorMsg = modal.querySelector('#unselected-radio-error');
 
   confirmFlagUserBtn?.addEventListener('click', () => {
-    const { category, reactableType, userId, username } =
-      confirmFlagUserBtn.dataset;
+    const { category, reactableType, userId } = confirmFlagUserBtn.dataset;
     if (confirmFlagUserRadio.checked) {
       errorMsg.innerText = '';
       flagUser({
         category,
         reactableType,
         reactableId: userId,
-        username,
+        button,
       });
     } else {
-      errorMsg.innerText = 'You must check the radio button first.';
+      errorMsg.textContent = errorMsg.dataset.requiredMessage;
     }
   });
 
@@ -113,13 +94,12 @@ function addModalListeners() {
   });
 
   confirmUnflagUserBtn?.addEventListener('click', () => {
-    const { category, reactableType, userId, username } =
-      confirmUnflagUserBtn.dataset;
+    const { category, reactableType, userId } = confirmUnflagUserBtn.dataset;
     flagUser({
       category,
       reactableType,
       reactableId: userId,
-      username,
+      button,
     });
   });
 }
@@ -138,10 +118,13 @@ const getModalContents = (modalContentSelector) => {
     const articleInIframe = documentModal.querySelector('.article-iframe');
 
     if (articleInIframe) {
-      documentModal = articleInIframe.contentDocument || articleInIframe.contentWindow.document 
+      documentModal =
+        articleInIframe.contentDocument ||
+        articleInIframe.contentWindow.document;
     }
-    
-    const modalContentElement = documentModal.querySelector(modalContentSelector);
+
+    const modalContentElement =
+      documentModal.querySelector(modalContentSelector);
     const modalContent = modalContentElement.innerHTML;
 
     modalContentElement.remove();
@@ -153,12 +136,13 @@ const getModalContents = (modalContentSelector) => {
 
 export function toggleFlagUserModal(event) {
   event.preventDefault;
-  const { modalTitle, modalSize, modalContentSelector } = event.target.dataset;
+  const button = event.target;
+  const { modalTitle, modalSize, modalContentSelector } = button.dataset;
   showWindowModal({
     document: window.parent.document,
     modalContent: getModalContents(modalContentSelector),
     title: modalTitle,
     size: modalSize,
-    onOpen: addModalListeners,
+    onOpen: () => addModalListeners(button),
   });
 }

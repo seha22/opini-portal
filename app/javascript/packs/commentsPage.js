@@ -4,19 +4,12 @@
   addLocalizedDateTimeToElementsTitles
 */
 
+import { locale } from '@utilities/locale';
+
 function buildCommentFormHTML(commentableId, commentableType, parentId) {
   var authToken = document
     .querySelector("meta[name='csrf-token']")
     .getAttribute('content');
-  var user = userData();
-  var codeOfConductHTML = '';
-  if (user && !user.codeOfConduct && user.commentCount < 1) {
-    codeOfConductHTML =
-      '<div class="code-of-conduct sub-comment-code-of-conduct" style="display:block" id="toggle-code-of-conduct-checkbox">\
-                            <input class="checkbox" type="checkbox" name="checked_code_of_conduct" required />\
-                            <label for="checked_code_of_conduct">I\'ve read the <a href="/code-of-conduct">code of conduct</a></label>\
-                          </div>';
-  }
   var randomIdNumber = Math.floor(Math.random() * 1991); // eslint-disable-line no-unused-vars
 
   return `<form class="comment-form pt-4" onsubmit="handleCommentSubmit.bind(this)(event)" id="new-comment-${parentId}" action="/comments" accept-charset="UTF-8" method="post" data-comment-id="${parentId}">
@@ -224,9 +217,7 @@ function buildCommentHTML(comment) {
   }'s comment settings">Settings</a></li>
           <li><a href="/report-abuse?url=${
             comment.url
-          }" class="crayons-link crayons-link--block" aria-label="Report ${
-    comment.user.name
-  }'s comment as abusive or violating our code of conduct and/or terms and conditions">${I18n.t(
+          }" class="crayons-link crayons-link--block">${I18n.t(
     'core.report_abuse',
   )}</a></li>
           <li class="${comment.newly_created ? '' : 'hidden'}"><a href="${
@@ -538,9 +529,8 @@ function toggleCodeOfConduct() {
     'toggle-code-of-conduct-checkbox',
   );
   if (checkboxWrapper && !codeOfConduct) {
-    checkboxWrapper.innerHTML =
-      '<input type="checkbox" name="checked_code_of_conduct" class="checkbox" required/>\
-                                  <label for="checked_code_of_conduct">I\'ve read the <a href="/code-of-conduct">code of conduct</a></label>';
+    checkboxWrapper.innerHTML = `<input type="checkbox" name="checked_code_of_conduct" id="checked_code_of_conduct" class="checkbox" required/>
+      <label for="checked_code_of_conduct">${locale('core.comment_conduct_html')}</label>`;
   }
 }
 

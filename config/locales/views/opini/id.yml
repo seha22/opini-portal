@@ -115,7 +115,40 @@ id:
       admin:
         curator_note:
           title: "Catatan penulis untuk kurator"
-          private: "Hanya terlihat oleh admin; tidak tampil di halaman publik."
+          private: "Hanya terlihat oleh admin dan moderator yang berwenang; tidak tampil di halaman publik."
+      moderation:
+        curator_note:
+          title: "Catatan penulis untuk kurator"
+          private: "Hanya-baca. Hanya terlihat oleh admin, super moderator, dan moderator kanal ini; tidak tampil di halaman publik."
+        panel:
+          flag_required: "Pilih opsi untuk melanjutkan."
+          reason_required: "Masukkan alasan tindakan ini."
+          flag_success: "Tulisan penulis ini akan lebih jarang ditampilkan."
+          unflag_success: "Tanda pada penulis ini telah dicabut."
+          action_error: "Tindakan moderasi gagal."
+          flag_icon: "Tandai"
+          tag_locked: "Tidak diizinkan menyesuaikan tag ini"
+          flag_title: "Tandai %{username}"
+          unflag_title: "Batal tandai %{username}"
+          note: "Catatan:"
+          suspend_placeholder: "Alasan penangguhan"
+          unsuspend_placeholder: "Alasan pemulihan"
+          confirm_flag: "Konfirmasi tandai"
+          confirm_unflag: "Konfirmasi batal tandai"
+          flag_intro: "Terima kasih telah menjaga %{community} tetap aman. Berikut yang dapat Anda lakukan untuk menandai %{username}:"
+          flag_option: "Kurangi visibilitas semua tulisan %{username}"
+          flag_option_desc: "%{username} berulang kali memposting konten yang melanggar pedoman komunitas %{community} karena bersifat melecehkan, menyinggung, atau spam."
+          report_other: "Laporkan perilaku tidak pantas lainnya"
+          unflag_text: "Membatalkan tanda pada %{username} akan memulihkan visibilitas normal tulisan mereka."
+          inbox_nav_aria: "Navigasi kotak masuk Pusat Moderasi"
+          resources_nav_aria: "Navigasi sumber daya Pusat Moderasi"
+      comment_guidelines:
+        title: "Pedoman Komentar"
+        item_idea: "Kritik gagasan, bukan pribadi."
+        item_topic: "Tetap pada topik dan jangan membanjiri diskusi."
+        item_respect: "Hindari ujaran kebencian, penyebaran data pribadi, dan spam."
+        item_report: "Temukan komentar bermasalah? Gunakan tombol laporkan."
+        read_more: "Baca Pedoman Komunitas & Komentar selengkapnya"
       editor:
         page_title: "Tulis Artikel"
         loading_preview: "Memuat pratinjau"

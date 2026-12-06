@@ -122,8 +122,8 @@ id:
         thumb_down: Jempol turun
         thumb_up: Jempol naik
         toggle: Buka/tutup bagian
-        feature: Jadikan Tulisan Unggulan
-        unfeature: Cabut Status Unggulan Tulisan
+        feature: Jadikan Pilihan
+        unfeature: Cabut Status Pilihan
         unpublish: Batalkan Terbit Tulisan
         unpublish_all:
           title: Batalkan terbit semua tulisan

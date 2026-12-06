@@ -6,6 +6,9 @@ en:
         title: Feedback
       heading: Thank you for your report.
       home: Return to home page
+      community_guidelines: "Community & Comment Guidelines"
+      terms_of_use: "Terms of Use"
+      report_intro_html: "Thank you for reporting content or conduct that violates our %{community} or %{terms}. Choose a reason, include the link to the post or comment, and briefly explain the problem."
       form:
         rude_or_vulgar: Rude or vulgar
         harassment: Harassment or hate speech

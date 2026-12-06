@@ -9,19 +9,20 @@
     <label
       for="unsuspend-reason-userid-<%= user_id %>"
       class="crayons-field__label">
-      Note:
+      <%= t("views.opini.moderation.panel.note") %>
     </label>
     <textarea
       id="unsuspend-reason-userid-<%= user_id %>"
       rows="4"
       cols="70"
-      placeholder="Reason for unsuspension"
+      placeholder="<%= t("views.opini.moderation.panel.unsuspend_placeholder") %>"
       class="crayons-textfield"
       aria-describedby="unsuspension-reason-error"
       required></textarea>
     <p
       id="unsuspension-reason-error"
       data-testid="unsuspension-reason-error"
+      data-required-message="<%= t("views.opini.moderation.panel.reason_required") %>"
       class="unsuspend-reason-error crayons-field__description"
       style="color: red;"
       aria-live="assertive">
@@ -34,7 +35,7 @@
       data-btn-action="unsuspend"
       data-reason-selector="#unsuspend-reason-userid-<%= user_id %>"
       data-user-id="<%= user_id %>"
-      data-username="<%= author_username %>">
+      data-error-message="<%= t("views.opini.moderation.panel.action_error") %>">
       <%= t("views.moderations.actions.suspend.unsuspend_modal_button", username: author_username) %>
     </button>
   </div>

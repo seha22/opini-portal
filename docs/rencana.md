@@ -17,8 +17,9 @@ Dicatat 6 Des 2026 (keputusan user):
 | F2 Beranda editorial | **Selesai** ✅ (6 Des 2026; belum di-deploy ke staging) |
 | F3 Kartu & halaman baca | **Selesai** ✅ (6 Des 2026; sudah di-deploy ke staging) |
 | F4 Profil penulis & form tulis | **Selesai** ✅ (6 Des 2026; sudah di-deploy ke staging) |
-| F5 dan F7 | Belum dimulai |
+| F5 Kurasi & moderasi | Implementasi lokal di `staging`, verifikasi RSpec berbasis database tertahan |
 | F6 Deploy staging | Sebagian selesai (lihat `docs/HANDOFF.md`) |
+| F7 Moderasi lanjutan | Menunggu desain |
 
 ## F0 — Setup repo & dev env (selesai)
 Fork `seha22/opini-portal`, branch `staging`, lingkungan dev (Ruby 3.3.14, Node 22.23.4, PostgreSQL 17 + pgvector, Redis), `db:prepare` + seed, smoke test RSpec, `AGENTS.md`/`CLAUDE.md`, dokumen proyek.
@@ -57,7 +58,8 @@ Spec bag. 4.
 
 ## F5 — Kurasi & moderasi (pakai bawaan Forem)
 Spec bag. 3 (kecuali butir yang dipindah ke F7).
-- Flag Pilihan (featured bawaan), report komentar/artikel (bawaan), pedoman komentar dekat form komentar, antrean komentar akun baru/tautan, kunci diskusi, sanksi bertahap (peringatan → pembatasan → penangguhan).
+- Pilihan (`featured` bawaan), laporan, penyaringan spam bawaan, kunci diskusi, dan sanksi bertahap memakai izin Forem. F5 menambahkan panduan, lokalisasi, catatan kurator di halaman moderasi, ringkasan pedoman di area komentar, dan task opsional moderator kanal. Rincian di [Panduan Moderasi](panduan-moderasi.md).
+- Antrean prioritas khusus untuk komentar akun baru, tautan, atau banyak laporan masih memerlukan keputusan produk. Forem menyediakan filter spam dan batas laju.
 - Acceptance (bag. 3.5): moderator/admin dapat meninjau laporan, menandai artikel pilihan, menyembunyikan konten/komentar, hak akses sesuai peran; pembaca dapat melapor dan membaca pedoman.
 - ~~Antrean tinjauan pra-terbit + status Perlu Revisi~~ → dipindah ke **F7** (keputusan user).
 

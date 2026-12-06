@@ -9,7 +9,7 @@ const suspendOrUnsuspendUser = async ({
   event,
   btnAction,
   userId,
-  username,
+  errorMessage,
   actionReason,
 }) => {
   event.preventDefault();
@@ -39,33 +39,29 @@ const suspendOrUnsuspendUser = async ({
         addCloseButton: true,
       });
 
-      updateBtnFlow(btnAction, username);
+      updateBtnFlow(btnAction);
     } else {
       top.addSnackbarItem({
-        message: 'Error: something went wrong.',
+        message: errorMessage,
         addCloseButton: true,
       });
     }
-  } catch (error) {
+  } catch {
     top.addSnackbarItem({
-      message: `Error: ${error}`,
+      message: errorMessage,
       addCloseButton: true,
     });
   }
 };
 
-function capitalizeFirst(string) {
-  return string.charAt(0).toUpperCase() + string.slice(1);
-}
-
-function updateBtnFlow(btnAction, username) {
+function updateBtnFlow(btnAction) {
   const btn = window.parent.document
     .getElementById('mod-container')
     .contentDocument.querySelector(`#${btnAction}-user-btn`);
   const oppositeAction = btnAction == 'suspend' ? 'unsuspend' : 'suspend';
 
-  btn.textContent = `${capitalizeFirst(oppositeAction)} ${username}`;
-  btn.dataset.modalTitle = `${capitalizeFirst(oppositeAction)} ${username}`;
+  btn.textContent = btn.dataset[`${oppositeAction}Label`];
+  btn.dataset.modalTitle = btn.dataset[`${oppositeAction}Title`];
   btn.id = `${oppositeAction}-user-btn`;
   btn.dataset.modalContentSelector = `#${oppositeAction}-modal-content`;
 
@@ -100,19 +96,20 @@ const getModalContents = (modalContentSelector) => {
 };
 
 function checkReason(event) {
-  const { btnAction, reasonSelector, userId, username } = event.target.dataset;
+  const { btnAction, reasonSelector, userId, errorMessage } =
+    event.target.dataset;
   const modal = window.parent.document.getElementById(WINDOW_MODAL_ID);
   const actionReason = modal.querySelector(reasonSelector).value;
 
   if (!actionReason) {
-    modal.querySelector(`.${btnAction}-reason-error`).innerText =
-      'You must give a reason for this action.';
+    const error = modal.querySelector(`.${btnAction}-reason-error`);
+    error.textContent = error.dataset.requiredMessage;
   } else {
     suspendOrUnsuspendUser({
       event,
       btnAction,
       userId,
-      username,
+      errorMessage,
       actionReason,
     });
   }

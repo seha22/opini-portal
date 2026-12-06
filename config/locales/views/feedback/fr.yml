@@ -3,18 +3,21 @@ fr:
   views:
     feedback:
       meta:
-        title: Feedback
-      heading: Thank you for your report.
-      home: Return to home page
+        title: Signalement
+      heading: Merci pour votre signalement.
+      home: Revenir à l’accueil
+      community_guidelines: "Règles de la communauté et des commentaires"
+      terms_of_use: "Conditions d’utilisation"
+      report_intro_html: "Merci de signaler les contenus ou comportements qui enfreignent les %{community} ou les %{terms}. Choisissez un motif, ajoutez le lien de la publication ou du commentaire et décrivez brièvement le problème."
       form:
-        rude_or_vulgar: Rude or vulgar
-        harassment: Harassment or hate speech
-        spam: Spam or copyright issue
-        listings: Inappropriate listings message/category
-        other: Other
-        url: Reported URL
+        rude_or_vulgar: Propos grossiers ou vulgaires
+        harassment: Harcèlement ou discours haineux
+        spam: Spam ou atteinte au droit d’auteur
+        listings: Annonce ou catégorie inappropriée
+        other: Autre
+        url: URL signalée
         message:
           subtitle: Message
-          description: Please provide any additional information or context that will help us understand and handle the situation.
+          description: Ajoutez tout contexte qui nous aidera à comprendre et à traiter la situation.
           placeholder: "..."
-        submit: Send Feedback
+        submit: Envoyer le signalement

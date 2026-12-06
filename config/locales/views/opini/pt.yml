@@ -115,7 +115,40 @@ pt:
       admin:
         curator_note:
           title: "Nota do autor para os curadores"
-          private: "Visível apenas para administradores; nunca exibida publicamente."
+          private: "Visível apenas para administradores e moderadores autorizados; nunca exibida publicamente."
+      moderation:
+        curator_note:
+          title: "Nota do autor para os curadores"
+          private: "Somente leitura. Visível apenas para administradores, super moderadores e moderadores deste canal; nunca exibida publicamente."
+        panel:
+          flag_required: "Selecione uma opção para continuar."
+          reason_required: "Informe o motivo desta ação."
+          flag_success: "As publicações deste autor ficarão menos visíveis."
+          unflag_success: "A sinalização deste autor foi removida."
+          action_error: "A ação de moderação falhou."
+          flag_icon: "Sinalizar"
+          tag_locked: "Você não tem permissão para ajustar esta tag"
+          flag_title: "Sinalizar %{username}"
+          unflag_title: "Remover sinalização de %{username}"
+          note: "Nota:"
+          suspend_placeholder: "Motivo da suspensão"
+          unsuspend_placeholder: "Motivo da remoção da suspensão"
+          confirm_flag: "Confirmar sinalização"
+          confirm_unflag: "Confirmar remoção da sinalização"
+          flag_intro: "Obrigado por manter %{community} seguro. Veja o que você pode fazer para sinalizar %{username}:"
+          flag_option: "Tornar menos visíveis todas as publicações de %{username}"
+          flag_option_desc: "%{username} publica repetidamente conteúdo que viola o código de conduta de %{community} por ser abusivo, ofensivo ou spam."
+          report_other: "Denunciar outra conduta inadequada"
+          unflag_text: "Remover a sinalização de %{username} restaurará a visibilidade normal das publicações."
+          inbox_nav_aria: "Navegação da caixa de entrada do centro de moderação"
+          resources_nav_aria: "Navegação de recursos do centro de moderação"
+      comment_guidelines:
+        title: "Diretrizes de comentários"
+        item_idea: "Critique ideias, não pessoas."
+        item_topic: "Mantenha-se no tema e não inunde a discussão."
+        item_respect: "Sem discurso de ódio, doxxing ou spam."
+        item_report: "Viu um comentário problemático? Use o botão de denúncia."
+        read_more: "Leia as diretrizes completas da comunidade e dos comentários"
       editor:
         page_title: "Escrever artigo"
         loading_preview: "Carregando pré-visualização"

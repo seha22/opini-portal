@@ -72,10 +72,12 @@ module Opini
       setup_navigation_links
       localize_default_navigation_links
       setup_pages
+      setup_report_link
       setup_home_flag
       setup_article_flag
       setup_editor_flag
       setup_profile_flag
+      report_governance
       bust_caches
       true
     end
@@ -232,6 +234,30 @@ module Opini
         @changed = true if FeatureFlag.enable(flag)
         say "flag #{flag} dinyalakan"
       end
+    end
+
+    def setup_report_link
+      path = "/report-abuse"
+      if NavigationLink.exists?(url: [path, URL.url(path)])
+        say "tata kelola: tautan /report-abuse sudah tersedia"
+        return
+      end
+
+      upsert_nav(name: "Laporkan Pelanggaran", url: path, icon: "flag",
+                 position: NAV_START + PAGES.size, section: :other)
+      say "tata kelola: tautan /report-abuse ditambahkan"
+    end
+
+    # Setelan keamanan dilaporkan agar pemilik dapat memilih nilainya di admin.
+    def report_governance
+      say "tata kelola: new_user_status=#{Settings::Authentication.new_user_status} " \
+          "invite_only_mode=#{Settings::Authentication.invite_only_mode} " \
+          "comment_antispam_creation=#{Settings::RateLimit.comment_antispam_creation} " \
+          "spam_trigger_terms=#{Settings::RateLimit.spam_trigger_terms.size} istilah"
+      say "tata kelola: contact_email #{Settings::General.contact_email.present? ? 'terisi' : 'kosong'}"
+      missing = PAGES.keys.reject { |slug| Page.exists?(slug: slug, subforem_id: nil) }
+      pages_status = missing.empty? ? "#{PAGES.size} halaman tersedia" : "halaman belum ada: #{missing.join(', ')}"
+      say "tata kelola: #{pages_status}"
     end
 
     def bust_caches

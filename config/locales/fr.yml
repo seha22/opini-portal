@@ -35,6 +35,7 @@ fr:
       body_earned: "Vous n'avez plus de pépite à offrir. Chaque fois que l'un de vos articles ou commentaires est choisi comme pépite, vous en recevez une nouvelle à transmettre."
       close: Compris
   core:
+    comment_conduct_html: 'J’ai lu les <a href="/code-of-conduct">règles de la communauté</a>.'
     add_comment: Ajouter un commentaire
     beta: bêta
     comment: Commentaire

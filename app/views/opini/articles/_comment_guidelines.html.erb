@@ -1,0 +1,12 @@
+<%# Ringkasan Pedoman Komentar (F5, spec 3.3), tepat di atas area komentar. Teks statis per-locale: aman di fragment/edge cache
+    (tanpa data pengguna). Locals: article. Ringkasan, bukan teks hukum final; teks lengkap ada di halaman /code-of-conduct. %>
+<% return unless article.show_comments %>
+<aside class="opini-comment-guidelines print-hidden" aria-labelledby="opini-comment-guidelines-title">
+  <h2 class="opini-comment-guidelines__title" id="opini-comment-guidelines-title"><%= t("views.opini.comment_guidelines.title") %></h2>
+  <ul class="opini-comment-guidelines__list">
+    <% %w[idea topic respect report].each do |item| %>
+      <li><%= t("views.opini.comment_guidelines.item_#{item}") %></li>
+    <% end %>
+  </ul>
+  <a class="opini-comment-guidelines__more" href="/code-of-conduct"><%= t("views.opini.comment_guidelines.read_more") %></a>
+</aside>

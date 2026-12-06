@@ -409,3 +409,32 @@
     padding-left: var(--su-2);
   }
 }
+
+// F5: ringkasan Pedoman Komentar di atas area komentar.
+.opini-article {
+  .opini-comment-guidelines {
+    max-width: var(--opini-read-width);
+    margin: var(--su-6) auto var(--su-4);
+    padding: var(--su-3) var(--su-4);
+    border-left: 4px solid var(--opini-accent);
+    background: var(--base-0);
+    border-radius: var(--radius);
+    font-size: var(--fs-s);
+    color: var(--opini-soft);
+  }
+
+  .opini-comment-guidelines__title {
+    margin: 0 0 var(--su-1);
+    font-size: var(--fs-base);
+    color: var(--base-100);
+  }
+
+  .opini-comment-guidelines__list {
+    margin: 0 0 var(--su-2);
+    padding-left: var(--su-4);
+  }
+
+  .opini-comment-guidelines__more {
+    font-weight: 600;
+  }
+}
