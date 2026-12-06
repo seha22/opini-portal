@@ -1,6 +1,10 @@
-<%# Berbagi: WhatsApp (tautan biasa) + Salin tautan (JS: opiniArticle). Locals: article. %>
-<section class="opini-share" aria-labelledby="opini-share-title">
-  <h2 class="opini-share__title" id="opini-share-title"><%= t("views.opini.article.share.heading") %></h2>
+<%# Berbagi: WhatsApp (tautan biasa) + Salin tautan (JS: opiniArticle).
+    Locals: article, placement (opsional: "header" | "footer", default "footer").
+    Dirender dua kali di halaman baca => id heading harus unik per penempatan. %>
+<% placement = local_assigns[:placement].to_s == "header" ? "header" : "footer" %>
+<% title_id = "opini-share-title-#{placement}" %>
+<section class="opini-share opini-share--<%= placement %>" aria-labelledby="<%= title_id %>">
+  <h2 class="opini-share__title<%= " screen-reader-only" if placement == "header" %>" id="<%= title_id %>"><%= t("views.opini.article.share.heading") %></h2>
   <div class="opini-share__actions">
     <a class="opini-share__button opini-share__button--whatsapp" href="<%= opini_whatsapp_url(article) %>" target="_blank" rel="noopener noreferrer"
        aria-label="<%= t("views.opini.article.share.whatsapp_label") %>">

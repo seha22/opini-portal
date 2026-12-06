@@ -16,9 +16,6 @@ id:
         label_featured: "Pilihan Redaksi"
         label_fallback: "Sorotan Pekan Ini"
         by: "oleh %{name}"
-        reading_time:
-          one: "%{count} menit baca"
-          other: "%{count} menit baca"
       feed:
         load_more: "Muat lagi"
         loading: "Memuat…"

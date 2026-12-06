@@ -16,9 +16,6 @@ pt:
         label_featured: "Escolha da redação"
         label_fallback: "Destaques da semana"
         by: "por %{name}"
-        reading_time:
-          one: "%{count} min de leitura"
-          other: "%{count} min de leitura"
       feed:
         load_more: "Carregar mais"
         loading: "Carregando…"

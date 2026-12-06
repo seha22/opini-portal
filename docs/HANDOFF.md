@@ -7,7 +7,7 @@ Terakhir diperbarui 6 Des 2026 (WIB).
 - **F1 selesai** (fondasi konfigurasi): branding sementara, locale `id` (penuh), 9 kanal, navigasi kanal, 5 halaman tata kelola DRAFT, batas 4 tag (sudah bawaan). Detail di bagian "F1" di bawah.
 - **F6 sebagian**: staging live di Coolify, storage R2 (lewat proxy app). Detail di bagian "F6" di bawah.
 - **F2 selesai** (6 Des 2026). Implementasi + perbaikan review sudah di-commit dan di-push ke `origin/staging`; belum di-deploy ke Coolify staging.
-- **F3 selesai** (6 Des 2026): kartu bergaya berita + halaman baca (flag `opini_article`); belum di-deploy.
+- **F3 selesai** (6 Des 2026): kartu bergaya berita + halaman baca (flag `opini_article`). Revisi mengikuti keputusan user (hero `large`, share di header) sudah di-push; deploy staging menyusul di sesi ini.
 - F4, F5 dan F7 belum dimulai (lihat `docs/rencana.md`).
 
 ## Lingkungan dev (box Linux Debian 13, user non-root dengan sudo)
@@ -131,15 +131,19 @@ Catatan yang ditunda:
 ## F3 — Kartu artikel & halaman baca (selesai 6 Des 2026; belum di-deploy ke staging)
 
 - Flag baru `opini_article` (Admin > Feature Flags; mati secara bawaan; `opini:setup` menyalakannya hanya bila flag belum pernah ada, kecuali `OPINI_ARTICLE_ENABLED=false`; compose staging meneruskan `OPINI_ARTICLE_ENABLED` default true). Flag mati = halaman artikel bawaan Forem utuh. Beranda opini (flag `opini_home`) memakai kartu baru tanpa flag tambahan.
-- Berkas inti yang diubah: (1) `app/views/articles/show.html.erb`: satu variabel `opini_article`, cabang `elsif` meta (render `opini/articles/meta`), kelas `opini-article` pada `<article>`, render `opini/articles/kicker` di awal header meta, render `opini/articles/footer` sebelum `articles/full_comment_area`, dan cabang pertama pada blok bottom content (dilewati saat flag aktif karena artikel terkait dirender di footer). Risiko merge: konflik kecil bila upstream mengubah blok-blok itu. (2) `app/assets/stylesheets/views.scss`: dua `@import` (`opini/card`, `opini/article`). Bug upstream `twitter:creator` kosong tidak diubah di berkas bawaan; hanya diperbaiki di meta versi Opini.
+- Berkas inti yang diubah: (1) `app/views/articles/show.html.erb`: satu variabel `opini_article`, cabang `elsif` meta (render `opini/articles/meta`), kelas `opini-article` pada `<article>`, render `opini/articles/kicker` di awal header meta, render `opini/articles/share` (placement header) setelah `<h1>`, render `opini/articles/footer` sebelum `articles/full_comment_area`, dan cabang pertama pada blok bottom content (dilewati saat flag aktif karena artikel terkait dirender di footer). Risiko merge: konflik kecil bila upstream mengubah blok-blok itu. (2) `app/assets/stylesheets/views.scss`: dua `@import` (`opini/card`, `opini/article`). Bug upstream `twitter:creator` kosong tidak diubah di berkas bawaan; hanya diperbaiki di meta versi Opini.
 - Berkas lain yang diubah: `app/helpers/opini/home_helper.rb` (badge menyertakan `bg`/`fg`), `app/views/opini/home/{_feed,_sidebar_popular}.html.erb` (memakai kartu baru), `app/assets/stylesheets/opini/_home.scss` (hapus gaya `.opini-popular__*`), `spec/requests/opini/home_spec.rb` (selektor), `config/locales/views/opini/{id,en,fr,pt}.yml`.
 - Berkas baru: `app/services/opini/{excerpt,reading}.rb`, `app/helpers/opini/{card_helper,reading_helper}.rb`, `app/views/opini/articles/_{card,meta,kicker,share,author_box,related,footer}.html.erb`, `app/assets/stylesheets/opini/{_card,_article}.scss`, `app/javascript/packs/opiniArticle.js` (+ `__tests__/opiniArticle.test.js`), `lib/tasks/opini_demo.rake` (`bin/rails opini:demo`, hanya development), spec: `spec/requests/opini/article_spec.rb`, `spec/services/opini/{excerpt,reading}_spec.rb`, `spec/helpers/opini/card_helper_spec.rb`.
-- Kartu: varian `large`, `list`, `compact`; judul menjadi satu tautan utama (stretched link). Hero beranda F2 tetap memakai markup F2; varian `large` belum dipakai di view (lihat pertanyaan di laporan).
+- Kartu: varian `large`, `list`, `compact`; judul menjadi satu tautan utama (stretched link). Hero beranda memakai kartu `large` (label Pilihan Redaksi/fallback dipertahankan); partial `_hero_headline.html.erb` dihapus. `alt` cover kartu tetap kosong (keputusan user).
 - Cache: ID artikel terkait/penulis di `Rails.cache` (kunci memuat id + `updated_at`, TTL 30 menit); HTML di fragment cache dengan `opini_cache_key` (locale + status login). Tanpa `current_user`.
-- Ditunda: caption/sumber cover (F4, perlu kolom DB), alt gambar cover bawaan masih berbahasa Inggris ("Cover image for ..."), review visual di browser (sudah: screenshot di /workspace/opini-shots/f3-*.png).
+- Ditunda: caption/sumber cover (F4, perlu kolom DB), alt gambar cover bawaan di `show.html.erb` masih berbahasa Inggris ("Cover image for ..."). Tombol Ikuti ada di sidebar dan kotak penulis, belum di blok metadata header. Screenshot revisi: `/workspace/opini-shots/f3-*.png`.
+
+Revisi keputusan user (6 Des 2026, setelah F3 awal):
+- Hero merender `opini/articles/card` varian `large` (`heading: 2`, `priority: true` → `fetchpriority="high"` hanya di hero). Picks kanan tetap `_hero_pick`.
+- Tombol WhatsApp + Salin tautan juga di header halaman baca (setelah `<h1>`). Partial share punya `placement` (`header`/`footer`) agar id heading unik; varian CSS `opini-share--header` lebih ringkas. JS `opiniArticle.js` tidak diload dua kali.
 
 ## Langkah berikutnya
-1. Minta izin pengguna untuk redeploy Coolify staging dan menjalankan task `opini-setup`. Setelah disetujui dan revisi siap tersedia di `origin/staging`, lakukan deploy, jalankan task, lalu verifikasi F2 di staging.
-2. F3 selesai; lanjut ke F4 (profil penulis & form tulis) setelah user setuju. Data contoh dev: `bin/rails opini:demo`.
+1. Redeploy Coolify staging (disetujui user 6 Des 2026) + jalankan task `opini-setup` agar flag `opini_article` menyala (tidak menimpa branding admin). Verifikasi lewat IP + header Host.
+2. Lanjut ke F4 (profil penulis & form tulis) setelah user setuju. Data contoh dev: `bin/rails opini:demo`.
 3. Review/merge `staging` → `main` lewat PR bila diperlukan.
 4. Hal menunggu user: nama final/domain, review isi 5 halaman DRAFT (termasuk alamat surel pengaduan), kebijakan sanksi bertahap, review bahasa locale `id`, logo. Pilihan URL publik R2 untuk produksi.

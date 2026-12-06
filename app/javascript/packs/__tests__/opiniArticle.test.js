@@ -61,6 +61,28 @@ describe('opiniArticle copy link', () => {
     );
   });
 
+  it('announces only in the status of the share block that was clicked (top + bottom)', async () => {
+    const block = (name) => `
+      <section class="opini-share opini-share--${name}">
+        <button type="button" data-opini-copy-link data-url="https://x.test/a"
+          data-copied-text="Tautan disalin" data-failed-text="Gagal"><span>Salin</span></button>
+        <p data-opini-copy-status role="status"></p>
+      </section>`;
+    document.body.innerHTML = block('header') + block('footer');
+    Object.assign(navigator, {
+      clipboard: { writeText: jest.fn().mockResolvedValue() },
+    });
+    const [top, bottom] = document.querySelectorAll('[data-opini-copy-link]');
+    await handleCopy(bottom);
+    const [topStatus, bottomStatus] = document.querySelectorAll(
+      '[data-opini-copy-status]',
+    );
+    expect(bottomStatus.textContent).toBe('Tautan disalin');
+    expect(topStatus.textContent).toBe('');
+    await handleCopy(top);
+    expect(topStatus.textContent).toBe('Tautan disalin');
+  });
+
   it('handles delegated clicks on the button only', () => {
     const button = renderShare();
     const inner = button.querySelector('span');

@@ -51,16 +51,35 @@ RSpec.describe "Opini article page" do
       expect(doc.at_css(".opini-kicker__read").text).to match(/\d+/)
     end
 
-    it "renders the WhatsApp share link safely and the copy button" do
+    it "places the top share block right after the title and the other in the footer" do
       get article.path
-      link = doc.at_css(".opini-share__button--whatsapp")
+      top = doc.at_css(".crayons-article__header__meta .opini-share--header")
+      expect(top).to be_present
+      expect(top.previous_element.name).to eq("h1")
+      expect(doc.at_css(".opini-article-footer .opini-share--footer")).to be_present
+    end
+
+    it "gives each share block a unique heading id referenced by its aria-labelledby" do
+      get article.path
+      ids = doc.css("[id]").pluck("id")
+      expect(ids.size).to eq(ids.uniq.size)
+      blocks = doc.css(".opini-share")
+      expect(blocks.size).to eq(2)
+      blocks.each { |b| expect(doc.css("##{b['aria-labelledby']}").size).to eq(1) }
+    end
+
+    it "renders the WhatsApp share link safely and the copy button, at the top and the bottom" do
+      get article.path
+      links = doc.css(".opini-share__button--whatsapp")
+      expect(links.size).to eq(2)
+      expect(links.pluck("href").uniq.size).to eq(1)
+      expect(doc.css("[data-opini-copy-link]").pluck("data-url")).to eq([article_url(article)] * 2)
+      expect(doc.css(".opini-share [data-opini-copy-status][aria-live]").size).to eq(2)
+      link = links.first
       expect(link["href"]).to start_with("https://wa.me/?text=")
       expect(CGI.unescape(link["href"])).to include("Esai Uji Coba", article_url(article))
       expect(link["target"]).to eq("_blank")
       expect(link["rel"]).to eq("noopener noreferrer")
-      copy = doc.at_css("[data-opini-copy-link]")
-      expect(copy["data-url"]).to eq(article_url(article))
-      expect(doc.at_css("[data-opini-copy-status][aria-live]")).to be_present
     end
 
     it "renders the author box with bio, profile link, and other posts by the author" do

@@ -16,9 +16,6 @@ en:
         label_featured: "Editors' Pick"
         label_fallback: "This Week's Highlights"
         by: "by %{name}"
-        reading_time:
-          one: "%{count} min read"
-          other: "%{count} min read"
       feed:
         load_more: "Load more"
         loading: "Loading…"

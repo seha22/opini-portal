@@ -186,8 +186,12 @@ RSpec.describe "Opini home" do
         no_image = featured_article(published_ago: 1.day.ago, image: false, title: "Judul Tanpa Gambar")
         get root_path
         doc = Nokogiri::HTML(response.body)
-        expect(doc.at_css(".opini-hero__title a").text).to eq(with_image.title)
-        expect(doc.at_css(".opini-hero__media img")["src"]).to include("hero.jpg")
+        image = doc.at_css(".opini-hero .opini-card--large .opini-card__image")
+        expect(doc.at_css(".opini-hero .opini-card--large .opini-card__title a").text).to eq(with_image.title)
+        expect(doc.at_css(".opini-hero .opini-card--large h2.opini-card__title")).to be_present
+        expect(image["src"]).to include("hero.jpg")
+        expect(image["fetchpriority"]).to eq("high")
+        expect(image["alt"]).to eq("")
         expect(doc.at_css(".opini-hero__label").text).to eq(I18n.t("views.opini.hero.label_featured"))
         expect(doc.css(".opini-pick__title a").map(&:text)).to eq([no_image.title])
       end
@@ -198,9 +202,10 @@ RSpec.describe "Opini home" do
         article.update_columns(description: "Ringkasan tulisan unggulan")
         get root_path
         doc = Nokogiri::HTML(response.body)
-        expect(doc.at_css(".opini-hero__badge")["href"]).to eq("/t/#{slug}")
-        expect(doc.at_css(".opini-hero__summary").text).to include("Ringkasan tulisan unggulan")
-        expect(doc.at_css(".opini-hero__byline").text).to include(article.user.name)
+        card = doc.at_css(".opini-hero .opini-card--large")
+        expect(card.at_css(".opini-card__badge")["href"]).to eq("/t/#{slug}")
+        expect(card.at_css(".opini-card__excerpt").text).to include("Ringkasan tulisan unggulan")
+        expect(card.at_css(".opini-card__author").text).to include(article.user.name)
       end
 
       it "renders no hero (and no error) without any article" do
@@ -213,7 +218,7 @@ RSpec.describe "Opini home" do
         create(:article, :past, past_published_at: 1.day.ago, score: 30, title: "Populer Pekan Ini")
         get root_path
         doc = Nokogiri::HTML(response.body)
-        expect(doc.at_css(".opini-hero__title a").text).to eq("Populer Pekan Ini")
+        expect(doc.at_css(".opini-hero .opini-card--large .opini-card__title a").text).to eq("Populer Pekan Ini")
         expect(doc.at_css(".opini-hero__label").text).to eq(I18n.t("views.opini.hero.label_fallback"))
       end
 

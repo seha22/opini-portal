@@ -224,7 +224,8 @@
                 <% end %>
                 <%= @article.type_of == "status" ? @article.title_finalized : @article.title %>
               </h1>
-              
+              <%= render "opini/articles/share", article: @article, placement: "header" if opini_article %>
+
               <% if @article.type_of == "full_post" %>
                 <% cache("main-article-tags-#{@article.cached_tag_list_array.sort.join('-')}", expires_in: 72.hours) do %>
                   <% preload_tag_colors([@article]) %>

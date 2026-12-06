@@ -255,6 +255,31 @@
     color: var(--base-70);
     font-size: var(--fs-s);
   }
+
+  // Varian atas (di bawah judul): satu deret ringkas, tanpa judul visual.
+  // Status tidak memesan ruang saat kosong; teks muncul tepat di bawah tombol.
+  &--header {
+    margin: var(--su-2) 0 var(--su-3);
+
+    .opini-share__actions {
+      flex-wrap: wrap;
+      gap: var(--su-2);
+    }
+
+    .opini-share__button {
+      padding: 0 var(--su-3);
+      font-size: var(--fs-s);
+    }
+
+    .opini-share__status {
+      min-height: 0;
+      margin-top: var(--su-1);
+
+      &:empty {
+        margin: 0;
+      }
+    }
+  }
 }
 
 .opini-author {

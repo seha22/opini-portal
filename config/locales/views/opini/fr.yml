@@ -16,9 +16,6 @@ fr:
         label_featured: "Choix de la rédaction"
         label_fallback: "Les temps forts de la semaine"
         by: "par %{name}"
-        reading_time:
-          one: "%{count} min de lecture"
-          other: "%{count} min de lecture"
       feed:
         load_more: "Voir plus"
         loading: "Chargement…"
