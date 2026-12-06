@@ -7,6 +7,7 @@ Terakhir diperbarui 6 Des 2026 (WIB).
 - **F1 selesai** (fondasi konfigurasi): branding sementara, locale `id` (penuh), 9 kanal, navigasi kanal, 5 halaman tata kelola DRAFT, batas 4 tag (sudah bawaan). Detail di bagian "F1" di bawah.
 - **F6 sebagian**: staging live di Coolify, storage R2 (lewat proxy app). Detail di bagian "F6" di bawah.
 - **F2 selesai** (6 Des 2026) dan sudah ikut ter-deploy ke staging bersama F3 (6 Des 2026, malam).
+- **F4 selesai dan sudah di-deploy ke staging** (6 Des 2026, malam WIB): profil, editor Opini, paksa v2, migrasi caption/catatan kurator. Flag `opini_editor` dan `opini_profile` dinyalakan lewat `opini:setup`.
 - **F3 selesai dan sudah di-deploy ke staging** (6 Des 2026, malam WIB): kartu bergaya berita + halaman baca (flag `opini_article` dinyalakan lewat `opini:setup`). Revisi keputusan user (hero `large`, share di header) ikut ter-deploy (commit `b82f309a7`).
 - **F4 selesai di working tree** (6 Des 2026), belum di-commit/deploy; detail di bagian "F4". F5 dan F7 belum dimulai (lihat `docs/rencana.md`).
 
@@ -183,10 +184,12 @@ Catatan/risiko F4:
 - Teks bawaan Inggris di editor yang belum dilokalkan (hanya saat flag aktif): isi modal Opsi Lanjutan (jadwal, seri, canonical), modal AI, "Top tags", modal "unsaved changes".
 
 ## Langkah berikutnya
-1. F3 sudah di-deploy ke staging (6 Des 2026 malam WIB). Staging belum punya artikel, jadi hero/kartu/halaman baca belum bisa dilihat di sana sampai ada tulisan. Branding DikabarinAja utuh; flag `opini_article` sudah menyala.
-2. Lanjut ke F4 (profil penulis & form tulis) setelah user setuju. Data contoh dev: `bin/rails opini:demo`.
+1. F4 sudah di-deploy ke staging (6 Des 2026 malam WIB). Branding DikabarinAja utuh; flag `opini_editor` dan `opini_profile` sudah menyala; migrasi `main_image_caption` dan `curator_note` sudah diterapkan saat boot. Beranda `<title>` kini "DikabarinAja". Profil `/seha` merender markup opini.
+2. Lanjut ke F5 (kurasi & moderasi bawaan) setelah user setuju. Catatan kurator masih hanya terbaca admin sampai F5.
 3. Review/merge `staging` → `main` lewat PR bila diperlukan.
 4. Hal menunggu user: nama final/domain, review isi 5 halaman DRAFT (termasuk alamat surel pengaduan), kebijakan sanksi bertahap, review bahasa locale `id`, logo. Pilihan URL publik R2 untuk produksi.
+
+Deploy staging F4 (6 Des 2026, disetujui user): aplikasi `opini-portal-staging` (deployment `fop349czdsitrfkqegsy1jmm`, commit `b8456080a`) finished, web/postgres/redis/sidekiq healthy, durasi sekitar 6 menit 59 detik (21:21–21:28 WIB). Task `opini-setup` sukses: branding admin (DikabarinAja + logo) tidak ditimpa; flag `opini_home` dan `opini_article` sudah ada tidak diubah; flag `opini_editor` dan `opini_profile` dinyalakan. Migrasi saat boot: `AddMainImageCaptionToArticles` (0.02s) dan `AddCuratorNoteToArticles` (0.002s) sukses (log web; ada peringatan strong_migrations "No lock timeout set", kolom nullable tanpa default, cepat). Verifikasi `curl -H "Host: opini-staging.168.110.210.173.sslip.io" http://168.110.210.173/`: beranda HTTP 200, `<title>DikabarinAja</title>`, markup opini-home; `/enter` 200; `/seha` 200 dengan markup `opini-profile` (tab Terbit/Pilihan/Tentang), judul "Seha - DikabarinAja".
 
 ### F4 — Catatan QA (6 Des 2026)
 - Tes: RSpec 1.654 contoh, 0 gagal (opini, i18n, stories, articles, user, admin/articles, services/articles). Jest: 3 suite upstream (`ArticleCoverImage`, `Options`, `Title`; 29 tes) gagal sama persis di baseline HEAD `08db32b38` (dicek dengan worktree), tes baru lulus. RuboCop berkas baru: bersih. Offense di `articles_controller.rb`/`stories_controller.rb`/`layouts/application.html.erb` sudah ada di upstream.
