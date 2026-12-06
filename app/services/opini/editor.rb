@@ -12,6 +12,35 @@ module Opini
       FeatureFlag.enabled?(FLAG)
     end
 
+    # Keputusan produk: saat flag aktif semua penulis memakai editor rich v2 (preferensi
+    # Users::Setting#editor_version diabaikan, tidak diubah). Flag mati => nil => perilaku upstream.
+    def self.forced_version
+      "v2" if enabled?
+    end
+
+    # JSON `data-article` untuk editor v2. Sama dengan article.to_json(options) kecuali body_markdown
+    # (lihat body_for_v2_editor). Hanya dipakai saat flag aktif.
+    def self.article_json(article, options)
+      article.as_json(options).merge("body_markdown" => body_for_v2_editor(article)).to_json
+    end
+
+    # Editor v2 punya kolom judul/tag sendiri; kolom artikel sudah diisi dari front matter saat simpan
+    # (Article#evaluate_front_matter). Maka untuk artikel ber-front-matter yang valid kirim hanya isinya,
+    # tanpa blok YAML. Parse gagal / tanpa judul di YAML => body dikirim apa adanya. Tidak menulis ke DB.
+    def self.body_for_v2_editor(article)
+      body = article.body_markdown
+      return body if body.blank?
+
+      fixed = MarkdownProcessor::Fixer::FixAll.call(body)
+      parsed = ContentRenderer.front_matter_parser.call(fixed)
+      front_matter = parsed.front_matter
+      return body unless front_matter.is_a?(Hash) && front_matter["title"].present?
+
+      parsed.content.to_s.sub(/\A\s*\n/, "")
+    rescue Psych::Exception, ContentRenderer::ContentParsingError
+      body
+    end
+
     # Nilai atribut data-opini-editor di _v2_form; nil saat flag mati (atribut tidak dirender, data-article
     # bawaan tidak berubah). Hanya dirender di halaman tulis/sunting milik penulis, jadi `article.curator_note`
     # (catatan pribadi untuk kurator) hanya sampai ke penulisnya sendiri.

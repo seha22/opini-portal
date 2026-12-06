@@ -139,6 +139,76 @@ RSpec.describe "Opini editor" do
     end
   end
 
+  describe "forcing the rich (v2) editor when the flag is on" do
+    let(:yaml_markdown) do
+      "---\ntitle: Judul dari YAML\npublished: false\ntags: #{channel}, ekonomi\n" \
+        "description: Lead YAML\n---\n\nIsi artikel di bawah front matter."
+    end
+    let(:legacy) do
+      build(:article, user: user, body_markdown: yaml_markdown, with_main_image: false, with_tags: false)
+        .tap(&:save!)
+    end
+
+    before { user.setting.update!(editor_version: :v1) }
+
+    it "uses v2 for new articles despite a v1 preference when the flag is on" do
+      stub_flag(true)
+      get "/new"
+      expect(editor_main["data-version"]).to eq("v2")
+      expect(editor_main["data-opini-editor"]).to be_present
+    end
+
+    it "honours the v1 preference for new articles when the flag is off" do
+      stub_flag(false)
+      get "/new"
+      expect(editor_main["data-version"]).to eq("v1")
+    end
+
+    it "opens a front-matter article in v2 with the body stripped of the YAML block" do
+      stub_flag(true)
+      get "#{legacy.path}/edit"
+      expect(editor_main["data-version"]).to eq("v2")
+      json = JSON.parse(editor_main["data-article"])
+      expect(json["title"]).to eq("Judul dari YAML")
+      expect(json["cached_tag_list"]).to include(channel)
+      expect(json["body_markdown"]).to eq("Isi artikel di bawah front matter.")
+      expect(json["body_markdown"]).not_to include("---", "title:")
+      expect(JSON.parse(editor_main["data-opini-editor"])["article"]["description"]).to eq("Lead YAML")
+    end
+
+    it "does not write to the database on GET" do
+      stub_flag(true)
+      legacy
+      expect { get "#{legacy.path}/edit" }.not_to(change { legacy.reload.body_markdown })
+    end
+
+    it "keeps upstream behaviour for front-matter articles when the flag is off" do
+      stub_flag(false)
+      get "#{legacy.path}/edit"
+      expect(editor_main["data-version"]).to eq("v1")
+      expect(JSON.parse(editor_main["data-article"])["body_markdown"]).to eq(yaml_markdown)
+    end
+
+    it "sends the body untouched when the front matter cannot be parsed, still in v2" do
+      stub_flag(true)
+      legacy
+      error = Psych::SyntaxError.new("f", 1, 1, 0, "x", "y")
+      allow(ContentRenderer.front_matter_parser).to receive(:call).and_raise(error)
+      get "#{legacy.path}/edit"
+      expect(editor_main["data-version"]).to eq("v2")
+      expect(JSON.parse(editor_main["data-article"])["body_markdown"]).to eq(yaml_markdown)
+    end
+
+    it "hides the editor chooser in settings when the flag is on and shows it when off" do
+      stub_flag(true)
+      get "/settings/customization"
+      expect(response.body).not_to include("users_setting[editor_version]")
+      stub_flag(false)
+      get "/settings/customization"
+      expect(response.body).to include("users_setting[editor_version]")
+    end
+  end
+
   describe "the curator note stays private" do
     let(:article) do
       make_article(tag_list: channel, body_markdown: "Isi publik.", curator_note: "RAHASIA-KURATOR")

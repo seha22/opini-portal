@@ -31,6 +31,12 @@ Terakhir diperbarui 6 Des 2026 (WIB).
 3. Object storage: **Cloudflare R2** (S3-compatible); kredensial via ENV/Coolify, tidak boleh ada di repo.
 4. Branch: kerja di `staging`; `main` hanya via PR (`main` belum pernah di-push dari sini).
 5. Toolchain Ruby/Node lewat mise; PostgreSQL/Redis lewat apt (tanpa Docker; Docker tidak tersedia di box).
+6. **Editor v2 dipaksa saat flag `opini_editor` aktif** (6 Des 2026). Preferensi `Users::Setting#editor_version` (v1/basic) diabaikan, tidak diubah di DB; artikel baru dan sunting selalu v2. Flag mati => perilaku upstream 100%.
+   - Kode inti (hook 1 baris, tiap berkas diberi komentar "Fork Opini Portal"): `app/controllers/articles_controller.rb` (`edit`: `Opini::Editor.forced_version || (has_frontmatter? ? ...)`; `base_editor_assignments`: satu baris setelah `@version = ...`), `app/views/articles/_v2_form.html.erb` (opsi `to_json` dipindah ke variabel `article_json_options` tanpa mengubah daftarnya; saat flag aktif memakai `Opini::Editor.article_json`), `app/views/users/_customization.html.erb` (kartu "Writing"/pemilih editor disembunyikan saat flag aktif; kartu itu hanya berisi pemilih editor). Dampak merge: konflik kecil bila upstream mengubah baris-baris tersebut.
+   - Logika di namespace: `Opini::Editor.forced_version`, `.article_json`, `.body_for_v2_editor`.
+   - **Artikel lama ber-front-matter di v2**: kolom (judul, tag, deskripsi, cover, dll.) sudah diisi `Article#evaluate_front_matter` saat simpan, dan sudah ada di `data-article`. Yang dikirim ke editor hanya *isi* tanpa blok YAML (fixer `MarkdownProcessor::Fixer::FixAll` + `ContentRenderer.front_matter_parser`, sama dengan ContentRenderer), supaya judul/tag tidak muncul dua kali. Tidak ada tulis ke DB saat GET; format baru baru tersimpan saat penulis menyimpan dari v2.
+   - **Berisiko / apa adanya**: bila parse gagal (`Psych::Exception`/`ContentParsingError`; ingat `ContentRenderer#has_front_matter?` mengembalikan true pada error) atau YAML tanpa `title`, `body_markdown` dikirim utuh (YAML tetap terlihat di textarea) dan editor tetap v2. Saat penulis menyimpan, YAML itu tetap diproses Forem seperti biasa (front matter menimpa kolom), jadi penulis perlu merapikannya manual.
+   - Tes: `spec/requests/opini/editor_spec.rb` blok "forcing the rich (v2) editor when the flag is on".
 
 ## Perubahan pada kode inti Forem
 F1 hanya menyentuh 3 berkas inti (kecil, risiko konflik merge rendah):

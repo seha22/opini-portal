@@ -111,7 +111,7 @@ class ArticlesController < ApplicationController
   def edit
     authorize @article
 
-    @version = @article.has_frontmatter? ? "v1" : "v2"
+    @version = Opini::Editor.forced_version || (@article.has_frontmatter? ? "v1" : "v2") # Fork Opini Portal: paksa v2
     @user = @article.user
     @organizations = @user&.member_organizations
     @user_approved_liquid_tags = Users::ApprovedLiquidTags.call(@user)
@@ -332,6 +332,7 @@ class ArticlesController < ApplicationController
   def base_editor_assignments
     @user = current_user
     @version = @user.setting.editor_version if @user
+    @version = Opini::Editor.forced_version || @version # Fork Opini Portal: paksa v2 saat flag aktif
     @organizations = @user&.member_organizations
     # Signed-out GET /new(:template) renders only the sign-in prompt, and Articles::Builder
     # only reads name and submission_template when building a tag-prefilled draft for a user.

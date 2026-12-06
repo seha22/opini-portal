@@ -39,7 +39,8 @@
     </div>
   </div>
 
-  <% if policy(Article).has_existing_articles_or_can_create_new_ones? %>
+  <%# Fork Opini Portal: pemilih editor disembunyikan saat flag :opini_editor aktif (v2 dipaksa) %>
+  <% if policy(Article).has_existing_articles_or_can_create_new_ones? && !Opini::Editor.enabled? %>
   <div class="crayons-card crayons-card--content-rows">
     <h2 class="crayons-subtitle-1">
       <%= t("views.settings.custom.writing") %>

@@ -49,7 +49,7 @@ Spec bag. 2.
 - Acceptance (bag. 2.3): kartu rapi tanpa gambar terdistorsi; halaman baca nyaman, tidak terhalang elemen fixed/sticky di mobile, menampilkan blok penulis, reaksi, artikel terkait, komentar.
 
 ## F4 — Profil penulis & form tulis
-Selesai 6 Des 2026, belum di-deploy ke staging (detail di HANDOFF). Flag baru: `opini_editor`, `opini_profile`; migrasi `main_image_caption` + `curator_note`.
+Selesai 6 Des 2026 (editor v2 dipaksa saat `opini_editor` aktif). Deploy staging menyusul di sesi ini. Flag: `opini_editor`, `opini_profile`; migrasi `main_image_caption` + `curator_note`.
 Spec bag. 4.
 - Profil: header + statistik, tab Terbit / Pilihan / Tentang.
 - Editor: cover + keterangan/sumber (kolom baru), lead (pakai field `description` bawaan), pilih kanal utama, tag tambahan maks 3, catatan untuk kurator.
