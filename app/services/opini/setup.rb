@@ -73,6 +73,7 @@ module Opini
       localize_default_navigation_links
       setup_pages
       setup_home_flag
+      setup_article_flag
       bust_caches
       true
     end
@@ -202,15 +203,23 @@ module Opini
       end
     end
 
-    # Flag :opini_home dinyalakan hanya saat belum pernah ada, supaya pilihan admin menang.
+    # Flag :opini_home / :opini_article dinyalakan hanya saat belum pernah ada, supaya pilihan admin menang.
     def setup_home_flag
-      if ENV["OPINI_HOME_ENABLED"] == "false"
-        say "LEWATI flag #{Opini::Home::FLAG}: OPINI_HOME_ENABLED=false"
-      elsif FeatureFlag.exist?(Opini::Home::FLAG)
-        say "flag #{Opini::Home::FLAG} sudah ada; tidak diubah"
+      setup_flag(Opini::Home::FLAG, "OPINI_HOME_ENABLED")
+    end
+
+    def setup_article_flag
+      setup_flag(Opini::Reading::FLAG, "OPINI_ARTICLE_ENABLED")
+    end
+
+    def setup_flag(flag, env_name)
+      if ENV[env_name] == "false"
+        say "LEWATI flag #{flag}: #{env_name}=false"
+      elsif FeatureFlag.exist?(flag)
+        say "flag #{flag} sudah ada; tidak diubah"
       else
-        @changed = true if FeatureFlag.enable(Opini::Home::FLAG)
-        say "flag #{Opini::Home::FLAG} dinyalakan"
+        @changed = true if FeatureFlag.enable(flag)
+        say "flag #{flag} dinyalakan"
       end
     end
 

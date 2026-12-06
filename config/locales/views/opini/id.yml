@@ -56,3 +56,32 @@ id:
           body: "Bagikan sudut pandangmu di %{community}."
           button: "Mulai Menulis"
           button_signed_out: "Daftar & Menulis"
+      card:
+        ago: "%{distance} lalu"
+        date_format: "%-d %b %Y"
+        reading_time:
+          one: "%{count} menit baca"
+          other: "%{count} menit baca"
+        reactions:
+          one: "%{count} reaksi"
+          other: "%{count} reaksi"
+        comments:
+          one: "%{count} komentar"
+          other: "%{count} komentar"
+      article:
+        kicker_aria_label: "Kanal dan estimasi waktu baca"
+        share:
+          heading: "Bagikan tulisan ini"
+          whatsapp: "WhatsApp"
+          whatsapp_label: "Bagikan ke WhatsApp"
+          whatsapp_text: "%{title} %{url}"
+          copy: "Salin tautan"
+          copied: "Tautan disalin"
+          copy_failed: "Tautan tidak dapat disalin otomatis. Salin dari bilah alamat."
+        author:
+          heading: "Tentang penulis"
+          no_bio: "Penulis belum menambahkan bio."
+          profile: "Lihat profil"
+          more_from: "Tulisan lain dari %{name}"
+        related:
+          heading: "Tulisan terkait"

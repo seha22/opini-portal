@@ -7,7 +7,7 @@
   <section class="opini-feed" data-opini-feed>
     <% if stories.any? %>
       <div class="opini-feed__list" data-opini-feed-list data-loaded-text="<%= t("views.opini.feed.loaded", count: stories.size) %>">
-        <%= render_story_cards(stories) %>
+        <%= opini_render_cards(stories, variant: "list") %>
       </div>
     <% else %>
       <p class="opini-feed__empty"><%= t("views.opini.feed.empty.#{@opini_filter}") %></p>

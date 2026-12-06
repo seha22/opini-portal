@@ -1,0 +1,146 @@
+require "rails_helper"
+
+RSpec.describe "Opini article page" do
+  let(:slugs) { Opini::Setup::CHANNELS.pluck(:slug) }
+  let(:author) { create(:user, twitter_username: nil) }
+  let(:front_matter) do
+    ["---", "title: Esai Uji Coba", "published: true", "description: Ringkasan esai uji.",
+     "tags: #{slugs.first}, topikaktif", "---", "", "Isi paragraf."].join("\n")
+  end
+  let(:article) do
+    create(:article, user: author, title: "Esai Uji Coba", tags: "#{slugs.first}, topikaktif", score: 10,
+                     main_image: "https://example.test/cover.jpg", body_markdown: front_matter)
+  end
+
+  def set_flag(enabled)
+    allow(FeatureFlag).to receive(:enabled?).and_call_original
+    allow(FeatureFlag).to receive(:enabled?).with(:opini_article).and_return(enabled)
+  end
+
+  def doc
+    Nokogiri::HTML(response.body)
+  end
+
+  before do
+    Rails.cache.clear
+    slugs.each { |slug| create(:tag, name: slug, supported: true) }
+  end
+
+  context "when the opini_article flag is off" do
+    before { set_flag(false) }
+
+    it "renders the stock Forem article page untouched" do
+      get article.path
+      expect(response).to have_http_status(:ok)
+      expect(response.body).not_to include("opini-article")
+      expect(response.body).not_to include("opini-share")
+      expect(doc.at_css("article#article-show-container")).to be_present
+      expect(response.body).to include("twitter:creator")
+    end
+  end
+
+  context "when the opini_article flag is on" do
+    before { set_flag(true) }
+
+    it "marks the article and shows the channel badge linking to the channel tag" do
+      get article.path
+      expect(response).to have_http_status(:ok)
+      expect(doc.at_css("article#article-show-container.opini-article")).to be_present
+      badge = doc.at_css(".opini-kicker__badge")
+      expect(badge["href"]).to eq("/t/#{slugs.first}")
+      expect(doc.at_css(".opini-kicker__read").text).to match(/\d+/)
+    end
+
+    it "renders the WhatsApp share link safely and the copy button" do
+      get article.path
+      link = doc.at_css(".opini-share__button--whatsapp")
+      expect(link["href"]).to start_with("https://wa.me/?text=")
+      expect(CGI.unescape(link["href"])).to include("Esai Uji Coba", article_url(article))
+      expect(link["target"]).to eq("_blank")
+      expect(link["rel"]).to eq("noopener noreferrer")
+      copy = doc.at_css("[data-opini-copy-link]")
+      expect(copy["data-url"]).to eq(article_url(article))
+      expect(doc.at_css("[data-opini-copy-status][aria-live]")).to be_present
+    end
+
+    it "renders the author box with bio, profile link, and other posts by the author" do
+      author.profile.update!(summary: "Penulis lepas soal ekonomi.")
+      other = create(:article, user: author, title: "Tulisan Lain Penulis", score: 5)
+      get article.path
+      box = doc.at_css(".opini-author")
+      expect(box.text).to include(author.name, "Penulis lepas soal ekonomi.")
+      expect(box.at_css("a.opini-author__profile")["href"]).to eq("/#{author.username}")
+      expect(box.css(".opini-card--compact .opini-card__link").map(&:text)).to eq([other.title])
+    end
+
+    it "renders related articles from the same channel, excluding the article itself" do
+      same = create(:article, title: "Sekanal", tags: slugs.first, score: 20)
+      create(:article, title: "Beda Kanal", tags: slugs.second, score: 90)
+      get article.path
+      related = doc.css(".opini-related .opini-card__link").map(&:text)
+      expect(related.first).to eq(same.title)
+      expect(related).not_to include(article.title)
+    end
+
+    it "keeps the stock reactions, comments area, and drops the duplicate bottom content" do
+      get article.path
+      expect(doc.at_css("#action-space")).to be_present
+      expect(doc.at_css("#comments")).to be_present
+      expect(doc.at_css("#aync-bottom-content")).to be_nil
+    end
+
+    it "emits correct Open Graph and Twitter meta" do
+      get article.path
+      meta = ->(attr, name) { doc.at_css("meta[#{attr}='#{name}']")&.[]("content") }
+      expect(meta.call("property", "og:type")).to eq("article")
+      expect(meta.call("property", "og:title")).to include("Esai Uji Coba")
+      expect(meta.call("property", "og:description")).to eq("Ringkasan esai uji.")
+      expect(meta.call("name", "description")).to eq("Ringkasan esai uji.")
+      expect(meta.call("name", "twitter:card")).to eq("summary_large_image")
+    end
+
+    it "uses the cover as og:image / twitter:image and sets article:* meta" do
+      get article.path
+      meta = ->(attr, name) { doc.at_css("meta[#{attr}='#{name}']")&.[]("content") }
+      expect(meta.call("property", "og:image")).to eq("https://example.test/cover.jpg")
+      expect(meta.call("name", "twitter:image")).to eq("https://example.test/cover.jpg")
+      expect(meta.call("property", "article:published_time")).to be_present
+      expect(meta.call("property", "article:author")).to end_with("/#{author.username}")
+    end
+
+    it "omits twitter:creator when the author has no Twitter handle" do
+      get article.path
+      expect(doc.at_css("meta[name='twitter:creator']")).to be_nil
+    end
+
+    it "includes twitter:creator when the author has one" do
+      author.update_columns(twitter_username: "penulis_uji")
+      get article.path
+      expect(doc.at_css("meta[name='twitter:creator']")["content"]).to eq("@penulis_uji")
+    end
+
+    it "falls back to the site social image when there is no cover, and to a body excerpt for the description" do
+      allow(Settings::General).to receive(:main_social_image).and_return("https://example.test/site.png")
+      body = "---\ntitle: Tanpa Cover\npublished: true\n---\n\nParagraf awal yang menjadi cuplikan."
+      plain = create(:article, user: author, main_image: nil, tags: slugs.first, body_markdown: body)
+      plain.update_columns(description: "")
+      get plain.path
+      expect(doc.at_css("meta[property='og:image']")["content"]).to eq("https://example.test/site.png")
+      expect(doc.at_css("meta[property='og:description']")["content"]).to include("Paragraf awal")
+    end
+
+    it "returns 404 for an unknown article" do
+      expect { get "/#{author.username}/tidak-ada-xyz" }.to raise_error(ActiveRecord::RecordNotFound)
+    end
+
+    it "does not leak per-user data into the shared fragments" do
+      get article.path
+      anon_html = doc.at_css(".opini-article-footer").to_html
+      sign_in create(:user)
+      Rails.cache.clear
+      get article.path
+      expect(doc.at_css(".opini-article-footer").to_html.gsub(/\s+/, " "))
+        .to eq(anon_html.gsub(/\s+/, " "))
+    end
+  end
+end

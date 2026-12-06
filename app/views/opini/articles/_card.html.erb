@@ -1,0 +1,73 @@
+<%# Kartu artikel bergaya berita. Locals: story (ArticleDecorator), variant (large|list|compact),
+    badge ({slug:, name:, bg:, fg:} atau nil), heading (2..4), rank (opsional, hanya compact).
+    TANPA data per-pengguna: dipakai di dalam fragment cache bersama.
+    Satu tautan utama = judul, diperluas ke seluruh kartu lewat ::after (stretched link);
+    badge dan penulis tetap tautan terpisah di atasnya. Gambar dekoratif => alt="" (judul ada di sebelahnya). %>
+<% heading = heading.to_i.between?(2, 4) ? heading.to_i : 3 %>
+<% user = story.cached_user %>
+<% author = opini_author_name(user) %>
+<% time = opini_card_time(story) %>
+<% compact = variant == "compact" %>
+<article class="opini-card opini-card--<%= variant %>">
+  <% if compact %>
+    <% if rank %><span class="opini-card__rank" aria-hidden="true"><%= rank %></span><% end %>
+  <% else %>
+    <% width, height = Opini::CardHelper::COVER_SIZES.fetch(variant) %>
+    <div class="opini-card__media">
+      <% if story.main_image.present? %>
+        <img class="opini-card__image" src="<%= cloud_cover_url(story.main_image) %>" width="<%= width %>" height="<%= height %>" alt=""
+             loading="<%= variant == "large" ? "eager" : "lazy" %>" decoding="async">
+      <% else %>
+        <div class="opini-card__fallback" aria-hidden="true"<% if (style = opini_cover_fallback_style(badge)) %> style="<%= style %>"<% end %>>
+          <span class="opini-card__initial"><%= opini_cover_fallback_initial(badge, story) %></span>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+  <div class="opini-card__body">
+    <% unless compact %>
+      <p class="opini-card__meta">
+        <% if badge %>
+          <a class="opini-card__badge" href="<%= tag_path(badge[:slug]) %>"><%= badge[:name] %></a>
+        <% end %>
+        <% if time %>
+          <time class="opini-card__time" datetime="<%= time[:iso] %>"><%= time[:label] %></time>
+        <% end %>
+        <span class="opini-card__read"><%= t("views.opini.card.reading_time", count: opini_reading_minutes(story)) %></span>
+      </p>
+    <% end %>
+    <%= content_tag("h#{heading}", class: "opini-card__title") do %>
+      <a class="opini-card__link" href="<%= story.path %>"><%= story.title %></a>
+    <% end %>
+    <% unless compact %>
+      <% excerpt = Opini::Excerpt.for(story, length: variant == "large" ? 220 : 160) %>
+      <% if excerpt.present? %>
+        <p class="opini-card__excerpt"><%= excerpt %></p>
+      <% end %>
+    <% end %>
+    <footer class="opini-card__footer">
+      <% if user %>
+        <a class="opini-card__author" href="/<%= user.username %>">
+          <% if !compact && user.profile_image_90.present? %>
+            <img class="opini-card__avatar" src="<%= user.profile_image_90 %>" width="28" height="28" alt="" loading="lazy" decoding="async">
+          <% end %>
+          <span class="opini-card__author-name"><%= author %></span>
+        </a>
+      <% end %>
+      <% unless compact %>
+        <span class="opini-card__stats">
+          <span class="opini-card__stat">
+            <%= crayons_icon_tag("small-heart", width: 16, height: 16, class: "opini-card__icon", "aria-hidden": "true") %>
+            <span aria-hidden="true"><%= story.public_reactions_count %></span>
+            <span class="screen-reader-only"><%= t("views.opini.card.reactions", count: story.public_reactions_count) %></span>
+          </span>
+          <span class="opini-card__stat">
+            <%= crayons_icon_tag("small-comment", width: 16, height: 16, class: "opini-card__icon", "aria-hidden": "true") %>
+            <span aria-hidden="true"><%= story.comments_count %></span>
+            <span class="screen-reader-only"><%= t("views.opini.card.comments", count: story.comments_count) %></span>
+          </span>
+        </span>
+      <% end %>
+    </footer>
+  </div>
+</article>

@@ -1,0 +1,13 @@
+<%# Artikel terkait (kanal sama; fallback tag lain / terpopuler). Locals: article. ID di-cache di Rails.cache,
+    HTML di fragment cache; tanpa data per-pengguna. %>
+<% related_ids = Opini::Reading.related_ids(article) %>
+<% if related_ids.any? %>
+  <% cache(opini_cache_key("related", article.id, article.updated_at.to_i), expires_in: Opini::Reading::TTL) do %>
+    <section class="opini-related" aria-labelledby="opini-related-title">
+      <h2 class="opini-related__title" id="opini-related-title"><%= t("views.opini.article.related.heading") %></h2>
+      <div class="opini-related__list">
+        <%= opini_render_cards(opini_load_stories(related_ids), variant: "list", heading: 3) %>
+      </div>
+    </section>
+  <% end %>
+<% end %>

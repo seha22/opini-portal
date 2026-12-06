@@ -228,7 +228,7 @@ RSpec.describe "Opini home" do
       before { Rails.cache.clear }
 
       def story_titles
-        Nokogiri::HTML(response.body).css("[data-opini-feed-list] .crayons-story__title a").map { |a| a.text.strip }
+        Nokogiri::HTML(response.body).css("[data-opini-feed-list] .opini-card__title a").map { |a| a.text.strip }
       end
 
       it "lists the latest articles newest first by default" do
@@ -408,8 +408,8 @@ RSpec.describe "Opini home" do
                                   I18n.t("views.opini.sidebar.channels.title"),
                                   I18n.t("views.opini.sidebar.authors.title"),
                                   I18n.t("views.opini.sidebar.cta.title"))
-        expect(side.css(".opini-popular__item").size).to eq(2)
-        expect(side.at_css(".opini-popular__item a").text).to eq("Tulisan Populer")
+        expect(side.css(".opini-popular .opini-card--compact").size).to eq(2)
+        expect(side.at_css(".opini-popular .opini-card__link").text).to eq("Tulisan Populer")
         expect(side.css(".opini-channels tbody tr").size).to eq(slugs.size)
         expect(side.at_css(".opini-channels a[href='/t/#{slugs.first}']")).to be_present
         expect(side.at_css(".opini-topics a[href='/t/topikaktif']")).to be_present

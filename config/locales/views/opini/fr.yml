@@ -56,3 +56,32 @@ fr:
           body: "Partagez votre point de vue sur %{community}."
           button: "Commencer à écrire"
           button_signed_out: "S'inscrire et écrire"
+      card:
+        ago: "il y a %{distance}"
+        date_format: "%-d %b %Y"
+        reading_time:
+          one: "%{count} min de lecture"
+          other: "%{count} min de lecture"
+        reactions:
+          one: "%{count} réaction"
+          other: "%{count} réactions"
+        comments:
+          one: "%{count} commentaire"
+          other: "%{count} commentaires"
+      article:
+        kicker_aria_label: "Canal et temps de lecture estimé"
+        share:
+          heading: "Partager cet article"
+          whatsapp: "WhatsApp"
+          whatsapp_label: "Partager sur WhatsApp"
+          whatsapp_text: "%{title} %{url}"
+          copy: "Copier le lien"
+          copied: "Lien copié"
+          copy_failed: "Impossible de copier le lien automatiquement. Copiez-le depuis la barre d'adresse."
+        author:
+          heading: "À propos de l'auteur"
+          no_bio: "Cet auteur n'a pas encore ajouté de biographie."
+          profile: "Voir le profil"
+          more_from: "Autres publications de %{name}"
+        related:
+          heading: "Articles associés"

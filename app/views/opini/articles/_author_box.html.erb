@@ -1,0 +1,29 @@
+<%# Kotak profil penulis di akhir artikel. Locals: article, user. %>
+<% bio = opini_author_bio(user) %>
+<% other_ids = Opini::Reading.author_ids(article) %>
+<section class="opini-author" aria-labelledby="opini-author-title">
+  <h2 class="opini-author__heading" id="opini-author-title"><%= t("views.opini.article.author.heading") %></h2>
+  <div class="opini-author__main">
+    <a class="opini-author__avatar-link" href="<%= user.path %>" tabindex="-1" aria-hidden="true">
+      <img class="opini-author__avatar" src="<%= user.profile_image_url_for(length: 90) %>" width="64" height="64" alt="" loading="lazy" decoding="async">
+    </a>
+    <div class="opini-author__text">
+      <p class="opini-author__name"><a href="<%= user.path %>"><%= user.name %></a></p>
+      <p class="opini-author__bio"><%= bio ? truncate(bio, length: 280, separator: " ") : t("views.opini.article.author.no_bio") %></p>
+      <p class="opini-author__links">
+        <a class="opini-author__profile" href="<%= user.path %>"><%= t("views.opini.article.author.profile") %></a>
+      </p>
+    </div>
+    <div class="opini-author__follow print-hidden"><%= follow_button(user, "", "") %></div>
+  </div>
+  <% if other_ids.any? %>
+    <% cache(opini_cache_key("author-more", article.id, article.updated_at.to_i), expires_in: Opini::Reading::TTL) do %>
+      <div class="opini-author__more">
+        <h3 class="opini-author__more-title"><%= t("views.opini.article.author.more_from", name: user.name) %></h3>
+        <div class="opini-author__more-list">
+          <%= opini_render_cards(opini_load_stories(other_ids), variant: "compact", heading: 4) %>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+</section>

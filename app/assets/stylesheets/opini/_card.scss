@@ -1,0 +1,286 @@
+@import 'config/import';
+
+// Opini Portal (F3): kartu artikel gaya berita. Varian: large | list | compact.
+// Judul = satu tautan utama yang diperluas ke seluruh kartu (::after); badge & penulis di atasnya.
+.opini-card {
+  --opini-serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+  --opini-card-ink: var(--body-color);
+  --opini-card-soft: var(--base-70);
+  --opini-card-line: var(--divider);
+  --opini-card-accent: var(--accent-brand);
+
+  position: relative;
+  display: grid;
+  gap: var(--su-3);
+  min-width: 0;
+  padding: var(--su-4) 0;
+  border-top: 1px solid var(--opini-card-line);
+  color: var(--opini-card-ink);
+
+  &__media {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--base-10);
+    aspect-ratio: 16 / 9;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // Tanpa cover: blok warna kanal + inisial serif besar.
+  &__fallback {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      135deg,
+      var(--opini-fallback-bg, var(--base-10)),
+      color-mix(in srgb, var(--opini-fallback-bg, var(--base-10)) 78%, var(--opini-fallback-fg, var(--base-70)))
+    );
+    color: var(--opini-fallback-fg, var(--base-70));
+  }
+
+  &__initial {
+    font-family: var(--opini-serif);
+    font-size: clamp(2.5rem, 9vw, 4rem);
+    font-weight: var(--fw-bold);
+    line-height: 1;
+    opacity: 0.85;
+  }
+
+  &__body {
+    display: grid;
+    align-content: start;
+    gap: var(--su-2);
+    min-width: 0;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--su-1) var(--su-3);
+    margin: 0;
+    color: var(--opini-card-soft);
+    font-size: var(--fs-s);
+  }
+
+  &__badge {
+    position: relative;
+    z-index: 1;
+    color: var(--opini-card-accent);
+    font-weight: var(--fw-bold);
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-family: var(--opini-serif);
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  &__link {
+    color: inherit;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+
+    // Area klik seluruh kartu.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    &:hover {
+      color: var(--opini-card-accent);
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::after {
+        outline: 2px solid var(--opini-card-accent);
+        outline-offset: 2px;
+        border-radius: var(--radius);
+      }
+    }
+  }
+
+  &__excerpt {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    color: var(--opini-card-soft);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--su-2) var(--su-4);
+    margin-top: var(--su-1);
+    font-size: var(--fs-s);
+  }
+
+  &__author {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--su-2);
+    min-width: 0;
+    color: var(--opini-card-ink);
+    font-weight: var(--fw-medium);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--opini-card-accent);
+    }
+  }
+
+  &__avatar {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  &__author-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__stats {
+    display: inline-flex;
+    gap: var(--su-3);
+    color: var(--opini-card-soft);
+  }
+
+  &__stat {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--su-1);
+  }
+
+  &__icon {
+    flex: none;
+    fill: currentColor;
+  }
+
+  // ---- list: gambar di samping pada desktop; di atas pada mobile ----
+  &--list {
+    @media (min-width: $breakpoint-m) {
+      grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+      gap: var(--su-5);
+      align-items: start;
+
+      .opini-card__media {
+        container-type: inline-size;
+      }
+    }
+
+    .opini-card__title {
+      font-size: var(--fs-xl);
+    }
+
+    @media (max-width: $breakpoint-m - 1) {
+      .opini-card__excerpt {
+        -webkit-line-clamp: 2;
+      }
+    }
+  }
+
+  // ---- large: headline sorotan ----
+  &--large {
+    gap: var(--su-4);
+
+    .opini-card__media {
+      container-type: inline-size;
+    }
+
+    .opini-card__title {
+      font-size: var(--fs-2xl);
+
+      @media (min-width: $breakpoint-m) {
+        font-size: var(--fs-3xl);
+        line-height: 1.15;
+      }
+    }
+
+    .opini-card__excerpt {
+      font-size: var(--fs-l);
+      -webkit-line-clamp: 3;
+    }
+  }
+
+  // ---- compact: terpopuler (nomor, judul, penulis) ----
+  &--compact {
+    grid-template-columns: 2ch minmax(0, 1fr);
+    column-gap: var(--su-3);
+    padding: var(--su-3) 0;
+
+    &:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .opini-card__title {
+      font-size: var(--fs-base);
+      line-height: 1.3;
+    }
+
+    .opini-card__link {
+      -webkit-line-clamp: 3;
+    }
+
+    .opini-card__footer {
+      margin-top: 0;
+    }
+
+    .opini-card__author {
+      color: var(--opini-card-soft);
+    }
+  }
+
+  &__rank {
+    color: var(--opini-card-accent);
+    font-family: var(--opini-serif);
+    font-size: var(--fs-2xl);
+    font-weight: var(--fw-bold);
+    line-height: 1;
+  }
+
+  // Compact tanpa nomor (tulisan lain penulis): satu kolom.
+  &--compact:not(:has(.opini-card__rank)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.opini-feed .opini-card:first-child {
+  border-top: 0;
+}

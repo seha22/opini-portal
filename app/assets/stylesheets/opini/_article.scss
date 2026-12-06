@@ -1,0 +1,358 @@
+@import 'config/import';
+
+// Opini Portal (F3): halaman baca. Aktif hanya bila <article> memakai kelas .opini-article
+// (flag :opini_article). Kolom baca 45rem (720px), tubuh 18px / 1.75.
+.opini-article {
+  --opini-serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+  --opini-read-width: 45rem;
+  --opini-read-pad: clamp(var(--su-4), 5vw, var(--su-8));
+  --opini-accent: var(--accent-brand);
+  --opini-soft: var(--base-70);
+  --opini-line: var(--divider);
+
+  // ---- header: kanal, judul, lalu penulis ----
+  .crayons-article__header {
+    padding-inline: 0;
+  }
+
+  .crayons-article__cover {
+    display: block;
+    max-width: var(--opini-read-width);
+    margin: 0 auto var(--su-5);
+    padding-inline: var(--opini-read-pad);
+  }
+
+  .crayons-article__cover__image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9 !important; // menimpa gaya sebaris bawaan (rasio asli); object-fit mencegah distorsi
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  .crayons-article__header__meta {
+    display: flex;
+    flex-direction: column;
+    max-width: var(--opini-read-width);
+    margin: 0 auto;
+    padding-inline: var(--opini-read-pad);
+
+    > * {
+      order: 5;
+    }
+
+    > .opini-kicker {
+      order: 0;
+    }
+
+    > h1 {
+      order: 1;
+      font-family: var(--opini-serif);
+      font-weight: var(--fw-bold);
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+    }
+
+    > .crayons-article__header__top {
+      order: 2;
+      margin-bottom: var(--su-3);
+    }
+  }
+
+  .opini-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--su-1) var(--su-3);
+    margin: 0 0 var(--su-2);
+    font-size: var(--fs-s);
+
+    &__badge {
+      color: var(--opini-accent);
+      font-weight: var(--fw-bold);
+
+      &:hover,
+      &:focus-visible {
+        text-decoration: underline;
+      }
+    }
+
+    &__read {
+      color: var(--opini-soft);
+    }
+  }
+
+  // ---- tubuh tulisan ----
+  .crayons-article__main {
+    padding-inline: 0;
+  }
+
+  .crayons-article__body,
+  .crayons-article__context-note {
+    max-width: var(--opini-read-width);
+    margin-inline: auto;
+    padding-inline: var(--opini-read-pad);
+  }
+
+  .crayons-article__body {
+    font-size: 1.125rem; // 18px
+    line-height: 1.75;
+    overflow-wrap: break-word;
+
+    p,
+    ul,
+    ol,
+    dl {
+      margin-block: 0 1.4em;
+    }
+
+    h2,
+    h3,
+    h4 {
+      margin: 2em 0 0.6em;
+      font-family: var(--opini-serif);
+      line-height: 1.25;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+    }
+
+    blockquote {
+      margin: 1.8em 0;
+      padding: 0.2em 0 0.2em 1.2em;
+      border-left: 4px solid var(--opini-accent);
+      color: var(--opini-soft);
+      font-family: var(--opini-serif);
+      font-size: 1.2rem;
+      font-style: italic;
+    }
+
+    li + li {
+      margin-top: 0.4em;
+    }
+
+    img,
+    figure,
+    video {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--radius);
+    }
+
+    figure,
+    p > img {
+      margin-block: 1.6em;
+    }
+
+    figcaption {
+      margin-top: 0.5em;
+      color: var(--opini-soft);
+      font-size: var(--fs-s);
+      line-height: 1.4;
+    }
+
+    pre,
+    code {
+      font-size: 0.9em;
+    }
+
+    pre {
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    :not(pre) > code {
+      padding: 0.1em 0.35em;
+      border-radius: var(--radius);
+      background: var(--base-10);
+    }
+
+    a:not(.crayons-btn) {
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+  }
+
+  // Tabel/kode lebar bergulir di dalam kolom, bukan melebarkan halaman.
+  .crayons-article__body table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+// ---- blok akhir: berbagi, penulis, terkait ----
+.opini-article-footer {
+  --opini-serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+
+  display: grid;
+  gap: var(--su-6);
+  max-width: 45rem;
+  margin: var(--su-6) auto;
+  padding-inline: clamp(var(--su-4), 5vw, var(--su-8));
+  min-width: 0;
+}
+
+.opini-share {
+  &__title {
+    margin: 0 0 var(--su-2);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-bold);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--su-2);
+  }
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--su-2);
+    min-height: 2.75rem; // target sentuh >= 44px
+    padding: 0 var(--su-4);
+    border: 1px solid var(--base-40);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--body-color);
+    font: inherit;
+    font-weight: var(--fw-medium);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--base-10);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent-brand);
+      outline-offset: 2px;
+    }
+
+    &--whatsapp {
+      border-color: transparent;
+      background: #1a7f4b; // kontras putih 5.3:1
+      color: #fff;
+
+      &:hover {
+        background: #146a3e;
+      }
+    }
+  }
+
+  &__icon {
+    fill: currentColor;
+  }
+
+  &__status {
+    min-height: 1.5em;
+    margin: var(--su-2) 0 0;
+    color: var(--base-70);
+    font-size: var(--fs-s);
+  }
+}
+
+.opini-author {
+  padding-top: var(--su-5);
+  border-top: 2px solid var(--body-color);
+
+  &__heading {
+    margin: 0 0 var(--su-3);
+    font-family: var(--opini-serif);
+    font-size: var(--fs-xl);
+  }
+
+  &__main {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--su-4);
+    align-items: start;
+  }
+
+  &__avatar {
+    display: block;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  &__text {
+    min-width: 0;
+  }
+
+  &__name {
+    margin: 0;
+    font-size: var(--fs-l);
+    font-weight: var(--fw-bold);
+  }
+
+  &__bio {
+    margin: var(--su-1) 0;
+    color: var(--base-80);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  &__links {
+    margin: 0;
+  }
+
+  &__profile {
+    color: var(--accent-brand);
+    font-weight: var(--fw-medium);
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__follow {
+    grid-column: 2;
+  }
+
+  &__more {
+    margin-top: var(--su-5);
+  }
+
+  &__more-title {
+    margin: 0;
+    font-size: var(--fs-base);
+    font-weight: var(--fw-bold);
+  }
+}
+
+.opini-related {
+  &__title {
+    margin: 0 0 var(--su-1);
+    padding-top: var(--su-5);
+    border-top: 2px solid var(--body-color);
+    font-family: var(--opini-serif);
+    font-size: var(--fs-xl);
+  }
+
+  // Dalam kolom 720px: gambar lebih kecil, tetap satu kolom.
+  .opini-card--list {
+    @media (min-width: $breakpoint-m) {
+      grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+    }
+  }
+}
+
+// Bar aksi bawaan Forem tetap (position: fixed) di mobile; beri ruang agar tidak menutupi teks akhir.
+@media (max-width: $breakpoint-m - 1) {
+  .article-wrapper:has(> .opini-article) {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media print {
+  .opini-article-footer {
+    display: none;
+  }
+}

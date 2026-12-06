@@ -1,0 +1,16 @@
+<%# Berbagi: WhatsApp (tautan biasa) + Salin tautan (JS: opiniArticle). Locals: article. %>
+<section class="opini-share" aria-labelledby="opini-share-title">
+  <h2 class="opini-share__title" id="opini-share-title"><%= t("views.opini.article.share.heading") %></h2>
+  <div class="opini-share__actions">
+    <a class="opini-share__button opini-share__button--whatsapp" href="<%= opini_whatsapp_url(article) %>" target="_blank" rel="noopener noreferrer"
+       aria-label="<%= t("views.opini.article.share.whatsapp_label") %>">
+      <span><%= t("views.opini.article.share.whatsapp") %></span>
+    </a>
+    <button type="button" class="opini-share__button" data-opini-copy-link data-url="<%= article_url(article) %>"
+            data-copied-text="<%= t("views.opini.article.share.copied") %>" data-failed-text="<%= t("views.opini.article.share.copy_failed") %>">
+      <%= crayons_icon_tag("link", width: 18, height: 18, class: "opini-share__icon", "aria-hidden": "true") %>
+      <span><%= t("views.opini.article.share.copy") %></span>
+    </button>
+  </div>
+  <p class="opini-share__status" role="status" aria-live="polite" data-opini-copy-status></p>
+</section>

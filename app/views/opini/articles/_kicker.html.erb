@@ -1,0 +1,9 @@
+<%# Badge kanal + estimasi baca di atas judul. Locals: article. %>
+<% slug = Opini::Channels.channel_for(article) %>
+<% tag = slug && Opini::Channels.tags.detect { |channel| channel.name == slug } %>
+<p class="opini-kicker" aria-label="<%= t("views.opini.article.kicker_aria_label") %>">
+  <% if slug %>
+    <a class="opini-kicker__badge" href="<%= tag_path(slug) %>"><%= tag&.pretty_name.presence || slug %></a>
+  <% end %>
+  <span class="opini-kicker__read"><%= t("views.opini.card.reading_time", count: opini_reading_minutes(article)) %></span>
+</p>

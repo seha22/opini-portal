@@ -56,3 +56,32 @@ en:
           body: "Share your perspective on %{community}."
           button: "Start Writing"
           button_signed_out: "Sign up & Write"
+      card:
+        ago: "%{distance} ago"
+        date_format: "%b %-d, %Y"
+        reading_time:
+          one: "%{count} min read"
+          other: "%{count} min read"
+        reactions:
+          one: "%{count} reaction"
+          other: "%{count} reactions"
+        comments:
+          one: "%{count} comment"
+          other: "%{count} comments"
+      article:
+        kicker_aria_label: "Channel and estimated reading time"
+        share:
+          heading: "Share this post"
+          whatsapp: "WhatsApp"
+          whatsapp_label: "Share on WhatsApp"
+          whatsapp_text: "%{title} %{url}"
+          copy: "Copy link"
+          copied: "Link copied"
+          copy_failed: "Could not copy the link automatically. Copy it from the address bar."
+        author:
+          heading: "About the author"
+          no_bio: "This author has not added a bio yet."
+          profile: "View profile"
+          more_from: "More from %{name}"
+        related:
+          heading: "Related posts"

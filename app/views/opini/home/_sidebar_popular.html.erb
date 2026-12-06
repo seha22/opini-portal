@@ -1,16 +1,9 @@
 <% popular_ids = Opini::Home::Queries.popular_week_ids %>
 <% if popular_ids.any? %>
-  <% articles = Article.where(id: popular_ids).limited_column_select.index_by(&:id) %>
   <section class="opini-widget" aria-labelledby="opini-popular-title">
     <h2 class="opini-widget__title" id="opini-popular-title"><%= t("views.opini.sidebar.popular.title") %></h2>
-    <ol class="opini-popular">
-      <% popular_ids.filter_map { |id| articles[id] }.each do |article| %>
-        <% user = article.cached_user %>
-        <li class="opini-popular__item">
-          <a class="opini-popular__title" href="<%= article.path %>"><%= article.title %></a>
-          <span class="opini-popular__meta"><%= user&.name.presence || user&.username %></span>
-        </li>
-      <% end %>
-    </ol>
+    <div class="opini-popular">
+      <%= opini_render_cards(opini_load_stories(popular_ids), variant: "compact", heading: 3, numbered: true) %>
+    </div>
   </section>
 <% end %>

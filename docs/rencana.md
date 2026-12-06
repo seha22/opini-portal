@@ -15,7 +15,8 @@ Dicatat 6 Des 2026 (keputusan user):
 | F0 Setup repo & dev env | Selesai (lihat `docs/HANDOFF.md`) |
 | F1 Fondasi konfigurasi | **Selesai** ✅ (lihat `docs/HANDOFF.md`) |
 | F2 Beranda editorial | **Selesai** ✅ (6 Des 2026; belum di-deploy ke staging) |
-| F3–F5 dan F7 | Belum dimulai |
+| F3 Kartu & halaman baca | **Selesai** ✅ (6 Des 2026; belum di-deploy ke staging) |
+| F4, F5 dan F7 | Belum dimulai |
 | F6 Deploy staging | Sebagian selesai (lihat `docs/HANDOFF.md`) |
 
 ## F0 — Setup repo & dev env (selesai)
@@ -40,6 +41,7 @@ Spec bag. 1.2–1.3.
 - Acceptance (bag. 1.3): headline, feed, sidebar tanpa tumpang tindih/overflow horizontal di desktop & mobile; memakai caching yang ada agar query beranda ringan.
 
 ## F3 — Kartu artikel & halaman baca
+Selesai 6 Des 2026, belum di-deploy ke staging (detail di HANDOFF).
 Spec bag. 2.
 - Kartu: cover 16:9 `object-cover` + fallback, badge kanal, excerpt, footer penulis + metrik.
 - Halaman baca: tipografi 680–760px / 18px, share WhatsApp & salin tautan, author bio card, artikel terkait, meta/Open Graph.

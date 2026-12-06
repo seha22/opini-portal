@@ -37,7 +37,7 @@ module Opini
       return if slug.blank?
 
       tag = tags_by_name[slug]
-      { slug: slug, name: tag&.pretty_name.presence || slug }
+      { slug: slug, name: tag&.pretty_name.presence || slug, bg: tag&.bg_color_hex, fg: tag&.text_color_hex }
     end
   end
 end

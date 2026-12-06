@@ -29,6 +29,7 @@ x-app-env: &app-env
   OPINI_COMMUNITY_NAME: ${OPINI_COMMUNITY_NAME:-}
   OPINI_FORCE_BRANDING: ${OPINI_FORCE_BRANDING:-false}
   OPINI_HOME_ENABLED: ${OPINI_HOME_ENABLED:-true}
+  OPINI_ARTICLE_ENABLED: ${OPINI_ARTICLE_ENABLED:-true}
   # Penyimpanan gambar: kosong = disk lokal (volume uploads). Isi untuk Cloudflare R2.
   AWS_ID: ${AWS_ID:-}
   AWS_SECRET: ${AWS_SECRET:-}

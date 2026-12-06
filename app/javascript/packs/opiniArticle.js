@@ -1,0 +1,61 @@
+// Halaman baca (F3): tombol "Salin tautan". Satu listener terdelegasi pada document;
+// pack dieksekusi ulang pada transisi InstantClick tetapi hanya mengikat sekali.
+
+const SELECTOR = '[data-opini-copy-link]';
+
+function legacyCopy(text) {
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.style.position = 'fixed';
+  area.style.opacity = '0';
+  document.body.appendChild(area);
+  area.select();
+  try {
+    return document.execCommand('copy');
+  } finally {
+    area.remove();
+  }
+}
+
+export async function copyText(text, nav = window.navigator) {
+  if (nav && nav.clipboard && typeof nav.clipboard.writeText === 'function') {
+    try {
+      await nav.clipboard.writeText(text);
+      return true;
+    } catch (_error) {
+      // jatuh ke fallback
+    }
+  }
+  try {
+    return Boolean(legacyCopy(text));
+  } catch (_error) {
+    return false;
+  }
+}
+
+export async function handleCopy(button) {
+  const root = button.closest('.opini-share') || document;
+  const status = root.querySelector('[data-opini-copy-status]');
+  const ok = await copyText(button.dataset.url || window.location.href);
+  if (status) {
+    // Kosongkan dulu supaya pengumuman yang sama tetap dibacakan ulang.
+    status.textContent = '';
+    status.textContent = ok
+      ? button.dataset.copiedText || ''
+      : button.dataset.failedText || '';
+  }
+  return ok;
+}
+
+export function handleClick(event) {
+  const button = event.target.closest && event.target.closest(SELECTOR);
+  if (!button) return;
+  event.preventDefault();
+  handleCopy(button);
+}
+
+if (!window.__opiniArticleBound) {
+  window.__opiniArticleBound = true;
+  document.addEventListener('click', handleClick);
+}

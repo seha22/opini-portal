@@ -214,6 +214,21 @@ RSpec.describe Opini::Setup do
       run_setup
       expect(FeatureFlag.exist?(:opini_home)).to be(false)
     end
+
+    it "enables :opini_article once and keeps the admin's choice afterwards" do
+      run_setup
+      expect(FeatureFlag.enabled?(:opini_article)).to be(true)
+      FeatureFlag.disable(:opini_article)
+      run_setup
+      expect(FeatureFlag.enabled?(:opini_article)).to be(false)
+    end
+
+    it "skips :opini_article when OPINI_ARTICLE_ENABLED=false" do
+      allow(ENV).to receive(:[]).and_call_original
+      allow(ENV).to receive(:[]).with("OPINI_ARTICLE_ENABLED").and_return("false")
+      run_setup
+      expect(FeatureFlag.exist?(:opini_article)).to be(false)
+    end
   end
 
   describe "cache busting" do
