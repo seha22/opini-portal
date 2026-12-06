@@ -1,11 +1,12 @@
 # HANDOFF — Opini Portal
 
-Terakhir diperbarui: 6 Des 2026 (WIB), akhir F1.
+Terakhir diperbarui: 6 Des 2026 (WIB), F6 sebagian (staging live).
 
 ## Status
 - **F0 selesai**: fork `seha22/opini-portal` (upstream `forem/forem`), branch `staging`, dev env jalan, smoke test lulus.
 - **F1 selesai** (fondasi konfigurasi): branding sementara, locale `id` (penuh), 9 kanal, navigasi kanal, 5 halaman tata kelola DRAFT, batas 4 tag (sudah bawaan). Detail di bagian "F1" di bawah.
-- F2–F7 belum dimulai (lihat `docs/rencana.md`).
+- **F6 sebagian**: staging live di Coolify, storage R2 (lewat proxy app). Detail di bagian "F6" di bawah.
+- F2–F5 dan F7 belum dimulai (lihat `docs/rencana.md`).
 
 ## Lingkungan dev (box Linux Debian 13, user non-root dengan sudo)
 | Komponen | Versi | Catatan |
@@ -66,7 +67,36 @@ Catatan/risiko:
 - Aturan instruksi AI: `.cursorrules`, `.windsurfrules`, `.github/copilot-instructions.md` kini identik dengan `AGENTS.md` (bagian "Proyek Opini Portal" ikut direplikasi).
 - Pengujian: `spec/i18n_spec.rb`, `spec/lib/constants/settings/user_experience_spec.rb`, `spec/services/opini`, `spec/requests/pages_spec.rb`, `spec/requests/stories/tagged_articles_spec.rb` lulus; HTTP 200 di `/`, `/t/opini`, `/about`, `/code-of-conduct`, `/terms`, `/privacy`, `/contact`.
 
+## F6 — Staging Coolify (sebagian, 6 Des 2026)
+- URL: `http://opini-staging.168.110.210.173.sslip.io` (domain sslip.io bawaan, HTTP saja; DNS tidak diubah).
+- Coolify: project `opini-portal` (uuid `kk8pfun1qyius1im33x6ig4r`), env `staging`, app `opini-portal-staging`
+  (uuid `tvgcjwg8vq3bvynybd8ee63n`), build pack Docker Compose dari repo publik, branch `staging`, auto-deploy **mati**
+  (deploy manual lewat API/UI). Tidak ada resource lain di Coolify yang disentuh.
+- Server: VPS Oracle **aarch64 (ARM64)**, 2 vCPU, 12 GB RAM, disk 96 GB. Image dibangun di server (~10–15 menit build penuh).
+- Pemakaian memori setelah up (cgroup, 6 Des 2026): web ~510 MiB (puma 2 worker), sidekiq ~410 MiB, postgres ~47 MiB,
+  redis ~6 MiB (total ~1 GiB). RAM tersedia host: ~8,5 GB sebelum deploy, ~8,3 GB sesudah.
+- Compose: `docker-compose.coolify-staging.yml` (root repo); panduan: `deploy/coolify/README.md`.
+  Migrasi otomatis saat web boot (`AUTO_PREPARE_DB=true` → `app_initializer:setup`).
+- Setelan Coolify penting: `inject_build_args_to_dockerfile=false`. Kalau `true`, Coolify menyuntik semua env
+  (termasuk `APP_DOMAIN`) sebagai ARG build sehingga `assets:precompile` mencoba konek DB dan build gagal,
+  dan rahasia ikut masuk metadata image.
+- Env rahasia hanya di Coolify (`SECRET_KEY_BASE`, `POSTGRES_PASSWORD`, `FOREM_OWNER_SECRET`, `AWS_ID`, `AWS_SECRET`).
+- Menjalankan perintah di container (tanpa SSH/terminal): scheduled task Coolify berstatus nonaktif yang dieksekusi manual
+  (`POST /api/v1/applications/<app>/scheduled-tasks/<task>/execute`): `opini-setup` (web, `bin/rails opini:setup`),
+  `diag-web|sidekiq|postgres|redis` (pemakaian memori cgroup).
+- Admin pertama: daftar di `/enter?state=new-user` dengan *Forem Owner Secret*; secret disimpan di box,
+  `/workspace/opini-portal-secrets/staging-admin.txt` (chmod 600), tidak di repo.
+- Storage: Cloudflare R2 bucket `opini-portal-staging` (privat). Gambar dilayani lewat proxy baca-saja
+  `GET /storage/uploads/...` (`app/controllers/opini/storage_proxy_controller.rb` + 1 baris route di `config/routes.rb`,
+  aktif bila `OPINI_STORAGE_PROXY=true`). Tidak ada perubahan pada carrierwave/fog: initializer sudah mendukung
+  `AWS_ENDPOINT`, `AWS_PATH_STYLE`, region `auto`. Catatan R2: `x-amz-acl public-read` saat PUT diterima, tapi GET ACL
+  tidak didukung (jangan panggil `fog file.public_url` tanpa asset host).
+- Jebakan: dari box agen, DNS `*.sslip.io` dibelokkan proxy egress (balasan 500 "Pingora"); uji dengan
+  `curl -H "Host: opini-staging.168.110.210.173.sslip.io" http://168.110.210.173/...`. Dari internet normal tidak masalah.
+- Sisa F6: HTTPS (Let's Encrypt untuk sslip.io atau domain final), URL publik R2 (r2.dev/domain kustom, ubah
+  `CARRIERWAVE_ASSET_HOST`), SMTP (`SMTP_*`, email saat ini tidak terkirim), uji unggah cover + redeploy, backup Postgres.
+
 ## Langkah berikutnya
 1. Review/merge `staging` → `main` lewat PR bila diperlukan.
 2. **F2** (beranda editorial) saat user memberi aba-aba.
-3. Hal menunggu user: nama final/domain, review isi 5 halaman DRAFT (termasuk alamat surel pengaduan), kebijakan sanksi bertahap, review bahasa locale `id`, logo, kredensial R2 (saat F6).
+3. Hal menunggu user: nama final/domain, review isi 5 halaman DRAFT (termasuk alamat surel pengaduan), kebijakan sanksi bertahap, review bahasa locale `id`, logo. Pilihan URL publik R2 untuk produksi.

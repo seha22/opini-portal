@@ -60,6 +60,12 @@ Spec bag. 5.
 - Domain: bawaan Coolify/sslip.io.
 - Tuning worker/thread untuk 2 vCPU / 12 GB; cek RAM VPS sebelum deploy.
 - Acceptance: staging dapat diakses, unggah cover tersimpan di R2 dan bertahan setelah redeploy, Sidekiq memproses job.
+- **Status (6 Des 2026): sebagian selesai.** Staging live di Coolify (project `opini-portal`, env `staging`,
+  app `opini-portal-staging`, compose `docker-compose.coolify-staging.yml`) di
+  `http://opini-staging.168.110.210.173.sslip.io` (HTTP, tanpa TLS). Service web/sidekiq/postgres(pgvector pg17)/redis jalan.
+  Storage gambar = Cloudflare R2 bucket `opini-portal-staging` (privat) via proxy app `/storage/*`.
+  Sisa: uji unggah cover nyata ke R2 + bertahan setelah redeploy, URL publik R2 (r2.dev/domain kustom) untuk produksi,
+  TLS/HTTPS, SMTP. Detail operasional di `deploy/coolify/README.md` dan `docs/HANDOFF.md`.
 
 ## F7 — Moderasi lanjutan (setelah staging live)
 Spec bag. 3.1–3.2.
