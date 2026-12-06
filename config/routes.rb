@@ -34,6 +34,8 @@ Rails.application.routes.draw do
   end
 
   get "/up", to: "rails/health#show", as: :rails_health_check
+  # Opini Portal: proxy baca-saja unggahan R2 (lihat Opini::StorageProxyController)
+  get "/storage/*key", to: "opini/storage_proxy#show", as: :opini_storage_proxy
   get "/r/mobile", to: "deep_links#mobile"
   get "/.well-known/apple-app-site-association", to: "deep_links#aasa"
   get "/a/:code", to: "articles#short_link", as: :article_short, constraints: { code: /[0-9a-pA-P]+/ }
