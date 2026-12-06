@@ -9,7 +9,7 @@ Terakhir diperbarui 6 Des 2026 (WIB).
 - **F2 selesai** (6 Des 2026) dan sudah ikut ter-deploy ke staging bersama F3 (6 Des 2026, malam).
 - **F4 selesai dan sudah di-deploy ke staging** (6 Des 2026, malam WIB): profil, editor Opini, paksa v2, migrasi caption/catatan kurator. Flag `opini_editor` dan `opini_profile` dinyalakan lewat `opini:setup`.
 - **F3 selesai dan sudah di-deploy ke staging** (6 Des 2026, malam WIB): kartu bergaya berita + halaman baca (flag `opini_article` dinyalakan lewat `opini:setup`). Revisi keputusan user (hero `large`, share di header) ikut ter-deploy (commit `b82f309a7`).
-- **F4 selesai di working tree** (6 Des 2026), belum di-commit/deploy; detail di bagian "F4". F5 dan F7 belum dimulai (lihat `docs/rencana.md`).
+- **F5 dan F7** belum dimulai (lihat `docs/rencana.md`).
 
 ## Lingkungan dev (box Linux Debian 13, user non-root dengan sudo)
 | Komponen | Versi | Catatan |
