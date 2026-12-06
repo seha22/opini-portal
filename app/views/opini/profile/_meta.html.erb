@@ -1,0 +1,32 @@
+<%# Meta/Open Graph profil penulis (F4). Locals: user. %>
+<% description = opini_profile_meta_description(user) %>
+<% og_title = t("views.users.meta.og.title", user: user.name, community: community_name) %>
+<% og_image = user_social_image_url(user) %>
+<link rel="canonical" href="<%= user_url(user) %>" />
+<meta name="description" content="<%= description %>">
+<%= meta_keywords_default %>
+
+<meta property="og:type" content="profile" />
+<meta property="og:url" content="<%= user_url(user) %>" />
+<meta property="og:title" content="<%= og_title %>" />
+<meta property="og:image" content="<%= og_image %>" />
+<meta property="og:description" content="<%= description %>" />
+<meta property="og:site_name" content="<%= community_name %>" />
+<meta property="profile:username" content="<%= user.username %>" />
+<meta name="twitter:card" content="summary_large_image">
+<% if Settings::General.social_media_handles["twitter"].present? %>
+  <meta name="twitter:site" content="@<%= Settings::General.social_media_handles["twitter"] %>">
+<% end %>
+<% if user.twitter_username.present? %>
+  <meta name="twitter:creator" content="@<%= user.twitter_username %>">
+<% end %>
+<meta name="twitter:title" content="<%= og_title %>">
+<meta name="twitter:description" content="<%= description %>">
+<meta name="twitter:image:src" content="<%= og_image %>" />
+<% if opini_profile_noindex?(user) %>
+  <meta name="robots" content="noindex">
+  <meta name="robots" content="nofollow">
+<% end %>
+<% if user.articles_count.positive? %>
+  <%= auto_discovery_link_tag(:rss, app_url("/feed/#{user.username}"), title: t("views.stories.meta.rss", name: community_name)) %>
+<% end %>

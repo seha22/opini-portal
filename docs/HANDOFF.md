@@ -8,7 +8,7 @@ Terakhir diperbarui 6 Des 2026 (WIB).
 - **F6 sebagian**: staging live di Coolify, storage R2 (lewat proxy app). Detail di bagian "F6" di bawah.
 - **F2 selesai** (6 Des 2026) dan sudah ikut ter-deploy ke staging bersama F3 (6 Des 2026, malam).
 - **F3 selesai dan sudah di-deploy ke staging** (6 Des 2026, malam WIB): kartu bergaya berita + halaman baca (flag `opini_article` dinyalakan lewat `opini:setup`). Revisi keputusan user (hero `large`, share di header) ikut ter-deploy (commit `b82f309a7`).
-- F4, F5 dan F7 belum dimulai (lihat `docs/rencana.md`).
+- **F4 selesai di working tree** (6 Des 2026), belum di-commit/deploy; detail di bagian "F4". F5 dan F7 belum dimulai (lihat `docs/rencana.md`).
 
 ## Lingkungan dev (box Linux Debian 13, user non-root dengan sudo)
 | Komponen | Versi | Catatan |
@@ -144,8 +144,45 @@ Revisi keputusan user (6 Des 2026, setelah F3 awal):
 
 Deploy staging F3 (6 Des 2026, disetujui user): aplikasi `opini-portal-staging` (deployment `ik2ulin2ldwxaapofqa6vejc`) finished, web/postgres/redis/sidekiq healthy, durasi sekitar 6 menit 12 detik (20:05–20:11 WIB). Task `opini-setup` sukses: branding admin (DikabarinAja + logo) tidak ditimpa, flag `opini_home` sudah ada tidak diubah, flag `opini_article` dinyalakan. Verifikasi `curl -H "Host: opini-staging.168.110.210.173.sslip.io" http://168.110.210.173/` → HTTP 200, markup `opini-home` / `opini-feed` / `opini-channel-bar` ada, teks "Beranda DikabarinAja", feed "Belum ada tulisan." (belum ada artikel di staging, jadi hero dan kartu belum tampil). `/enter`, `/about`, `/t/opini` juga 200. Catatan: `<title></title>` pada beranda staging masih kosong (perlu dicek apakah ini sudah ada sebelumnya).
 
+## F4 — Profil penulis & form tulis (dikerjakan 6 Des 2026; belum di-commit/deploy)
+
+Flag baru (Admin > Feature Flags; mati secara bawaan; `opini:setup` menyalakannya hanya bila flag belum pernah ada, kecuali ENV `OPINI_EDITOR_ENABLED=false` / `OPINI_PROFILE_ENABLED=false`; compose staging meneruskan keduanya, default true): `opini_editor`, `opini_profile`. Flag mati = editor/profil bawaan Forem utuh.
+
+Migrasi (nullable, tanpa default, tanpa backfill): `20261206140000_add_main_image_caption_to_articles` (`articles.main_image_caption` string) dan `20261206140100_add_curator_note_to_articles` (`articles.curator_note` text). `db/schema.rb` hanya berubah 3 baris. Tidak ada indeks baru.
+
+Perilaku:
+- **Judul halaman (A1)**: akar masalah `yield(:title)` bernilai `""` (bukan nil), jadi fallback `title || community_name` tak pernah jalan. Diperbaiki di layout dengan `.presence`, berlaku untuk semua halaman tanpa `title`.
+- **Cover (B)**: `main_image_caption` (teks polos, maks 200, HTML dibuang) tampil sebagai `<figure>/<figcaption>` di halaman baca (flag `opini_article`). `curator_note` (maks 500) tidak pernah di JSON publik/API/feed; hanya dikirim ke editor penulis (lewat `data-opini-editor`, bukan `data-article`) dan dibaca admin di Admin > Content Manager > Artikel (detail).
+- **Editor (C)**: Jika `opini_editor` aktif, `_v2_form` menambah `data-opini-editor` (kanal dari `Tag#pretty_name`, batas, label Indonesia, nilai artikel). Komponen di `app/javascript/article-form/opini/*`. Kanal utama = tag pertama; tag tambahan maks 3; kanal wajib hanya saat terbit (draf boleh tanpa). Lead = kolom `description` (input diisi hanya bila lead ditulis penulis, bukan hasil otomatis). Status draf memakai penyimpanan lokal bawaan (localStorage), tidak ada auto-save server baru. Validasi server: `Opini::ArticleEditorFields` (hanya `published` + `full_post` + bukan feed import, dan artikel baru / status terbit berubah / tag berubah).
+- **Profil (D)**: `Opini::AuthorProfile`, concern `Opini::ProfileRendering`, view `opini/profile/*`. Tab lewat `?filter=terbit|pilihan|tentang` (bukan `?tab=`, karena `tab` tidak ada di `safe_params_list.vcl` dan akan dibuang Fastly); paginasi `?page=`. TTL edge 60 detik. `?view=comments` tetap tampilan bawaan. Pinned articles bawaan dan lencana (badge) belum dipakai di v1.
+
+Perubahan pada kode inti F4 (berkas, tujuan, dampak merge):
+1. `app/views/layouts/application.html.erb`: `yield(:title).presence` (1 baris). Konflik kecil bila baris itu berubah.
+2. `app/views/articles/show.html.erb`: alt cover memakai i18n (1 baris); cabang `elsif opini_article && main_image` merender `opini/articles/cover` (2 baris); render `opini/articles/header_follow` di blok penulis (1 baris).
+3. `app/views/articles/_v2_form.html.erb`: blok `data-opini-editor` (3 baris, hanya bila flag aktif).
+4. `app/views/admin/articles/show.html.erb`: 1 baris render catatan kurator.
+5. `app/models/article.rb`: `include Opini::ArticleEditorFields` (1 baris).
+6. `app/services/articles/attributes.rb` (+2 atribut) dan `app/controllers/articles_controller.rb` (+1 baris param) agar caption/catatan tersimpan lewat jalur bawaan.
+7. `app/controllers/stories_controller.rb`: `include Opini::ProfileRendering` + `return render_opini_profile if opini_profile?` (2 baris).
+8. JS editor (risiko konflik tertinggi bila upstream mengubah editor): `articleForm.jsx`, `components/{Form,Meta,Header,Tabs,PageTitle,EditorActions,Options,TagsField,ErrorList}.jsx`, `actions.js` (1 baris), `packs/articleForm.jsx` (2 baris). Semua cabang Opini bergantung pada prop `opini` (null bila flag mati). Perubahan perilaku untuk editor bawaan: `ErrorList` menampilkan pesan `base` berupa larik satu per baris.
+9. `app/assets/stylesheets/views.scss`: 3 `@import` (`opini/editor`, `opini/profile`). `docker-compose.coolify-staging.yml`: 2 ENV.
+10. Spec lama yang memanggil `Opini::Setup.call` (`home_spec`, `queries_spec`) kini mematikan `:opini_editor` karena setup menyalakannya dan spec itu membuat artikel tanpa kanal.
+
+Berkas baru: `app/services/opini/{editor,author_profile}.rb`, `app/models/concerns/opini/article_editor_fields.rb`, `app/controllers/concerns/opini/profile_rendering.rb`, `app/helpers/opini/profile_helper.rb`, `app/views/opini/profile/*`, `app/views/opini/articles/{_cover,_header_follow}.html.erb` (partial `_share` kini menerima `url`/`whatsapp_url`/`heading`/placement `profile`), `app/views/opini/admin/_curator_note.html.erb`, `app/assets/stylesheets/opini/{_editor,_profile}.scss`, `app/javascript/article-form/opini/*` (+ tes), locale `views.opini.{editor,profile,admin}` dan `article.cover_alt` di 4 bahasa, spec `spec/requests/opini/{title,editor,profile}_spec.rb`, `spec/models/opini/article_editor_fields_spec.rb`. Data contoh dev: `bin/rails opini:demo` (idempoten; mengisi bio 3 penulis, sorotan, keterangan cover, 1 draf dengan catatan kurator).
+
+Catatan/risiko F4:
+- Penghapusan tag kanal oleh moderator lewat tag adjustment sengaja dikecualikan dari validasi kanal (keputusan sementara; lihat pertanyaan ke user).
+- API publik (`/api/articles` POST) dan impor lain juga terkena kewajiban kanal bila `opini_editor` aktif (kecuali status post dan impor feed).
+- Profil opini masih menjalankan query stories/komentar bawaan sebelum cabang render (dibuang); cukup murah karena edge cache.
+- Teks bawaan Inggris di editor yang belum dilokalkan (hanya saat flag aktif): isi modal Opsi Lanjutan (jadwal, seri, canonical), modal AI, "Top tags", modal "unsaved changes".
+
 ## Langkah berikutnya
 1. F3 sudah di-deploy ke staging (6 Des 2026 malam WIB). Staging belum punya artikel, jadi hero/kartu/halaman baca belum bisa dilihat di sana sampai ada tulisan. Branding DikabarinAja utuh; flag `opini_article` sudah menyala.
 2. Lanjut ke F4 (profil penulis & form tulis) setelah user setuju. Data contoh dev: `bin/rails opini:demo`.
 3. Review/merge `staging` → `main` lewat PR bila diperlukan.
 4. Hal menunggu user: nama final/domain, review isi 5 halaman DRAFT (termasuk alamat surel pengaduan), kebijakan sanksi bertahap, review bahasa locale `id`, logo. Pilihan URL publik R2 untuk produksi.
+
+### F4 — Catatan QA (6 Des 2026)
+- Tes: RSpec 1.654 contoh, 0 gagal (opini, i18n, stories, articles, user, admin/articles, services/articles). Jest: 3 suite upstream (`ArticleCoverImage`, `Options`, `Title`; 29 tes) gagal sama persis di baseline HEAD `08db32b38` (dicek dengan worktree), tes baru lulus. RuboCop berkas baru: bersih. Offense di `articles_controller.rb`/`stories_controller.rb`/`layouts/application.html.erb` sudah ada di upstream.
+- Editor Opini hanya muncul pada editor "rich" (`version == "v2"`, default pengguna baru; enum `Users::Setting.editor_version` v2=0, v1=1). Pengguna yang memilih editor basic markdown (front matter, v1) dan artikel berfront-matter dibuka di editor basic tanpa panel Opini.
+- Screenshot dev: `/workspace/opini-shots/f4-*.png`. Skrip bantu (dev saja): `/workspace/opini-notes/devlogin.sh`, `cdpshot.py`.

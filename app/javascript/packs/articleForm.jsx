@@ -48,6 +48,7 @@ function loadForm() {
         coAuthorInvitationsEnabled,
         coAuthorInvitations,
         coAuthorInvitationsMax,
+        opiniEditor,
       } = root.dataset;
       render(
         <ArticleForm
@@ -63,6 +64,7 @@ function loadForm() {
           coAuthorInvitationsEnabled={coAuthorInvitationsEnabled === 'true'}
           coAuthorInvitations={coAuthorInvitations}
           coAuthorInvitationsMax={coAuthorInvitationsMax}
+          opiniEditor={opiniEditor}
         />,
         createRootFragment(root, root.firstElementChild),
       );

@@ -381,3 +381,31 @@
     display: none;
   }
 }
+
+// F4: gambar sampul + keterangan/sumber, dan tombol Ikuti di metadata penulis header.
+.opini-article {
+  .opini-cover {
+    max-width: var(--opini-read-width);
+    margin: 0 auto var(--su-5);
+    padding-inline: var(--opini-read-pad);
+
+    .crayons-article__cover {
+      max-width: none;
+      margin: 0 0 var(--su-2);
+      padding-inline: 0;
+    }
+  }
+
+  .opini-cover__caption {
+    color: var(--opini-soft);
+    font-size: var(--fs-s);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .opini-header-follow {
+    flex-shrink: 0;
+    margin-left: auto;
+    padding-left: var(--su-2);
+  }
+}

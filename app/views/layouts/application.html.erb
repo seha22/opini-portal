@@ -15,7 +15,7 @@
       <link rel="preload" href="/sidebars/home" as="fetch" crossorigin="same-origin">
     <% end %>
     <meta charset="utf-8">
-    <% title = yield(:title) %>
+    <% title = yield(:title).presence %>
     <title><%= title || community_name.to_s %></title>
     <%= yield(:page_meta) %>
     <% unless internal_navigation? %>

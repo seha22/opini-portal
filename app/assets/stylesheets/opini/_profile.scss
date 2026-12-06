@@ -1,0 +1,229 @@
+@import 'config/import';
+
+// Opini Portal (F4): profil penulis. Aktif hanya bila view opini/profile/show dirender (flag :opini_profile).
+// Selaras dengan beranda (F2) dan halaman baca (F3): judul bersuara serif, garis tegas, tanpa dekorasi.
+// Kelas .opini-feed-tabs dan .opini-feed dipakai ulang dari _home.scss (variabel --opini-* didefinisikan di sini).
+.opini-profile {
+  --opini-line: var(--divider);
+  --opini-ink: var(--body-color);
+  --opini-ink-soft: var(--base-60);
+  --opini-accent: var(--accent-brand);
+  --opini-accent-underline: 2px;
+  --opini-serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+  min-width: 0;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: var(--su-5) var(--su-4) var(--su-8);
+
+  // ---- Header ----
+  &__header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--su-4) var(--su-5);
+    align-items: start;
+    padding-bottom: var(--su-5);
+    border-bottom: 2px solid var(--opini-ink);
+    min-width: 0;
+
+    @media (min-width: $breakpoint-m) {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+  }
+
+  &__avatar {
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--base-10);
+
+    @media (min-width: $breakpoint-m) {
+      width: 7rem;
+      height: 7rem;
+    }
+  }
+
+  &__identity {
+    min-width: 0;
+  }
+
+  &__name {
+    margin: 0;
+    font-family: var(--opini-serif);
+    font-size: var(--fs-2xl);
+    font-weight: var(--fw-bold);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+
+    @media (min-width: $breakpoint-m) {
+      font-size: var(--fs-3xl);
+    }
+  }
+
+  &__name-icons {
+    margin-left: var(--su-2);
+    white-space: nowrap;
+  }
+
+  &__handle {
+    margin: var(--su-1) 0 0;
+    color: var(--opini-ink-soft);
+    overflow-wrap: anywhere;
+  }
+
+  &__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--su-3);
+    margin: var(--su-2) 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--opini-ink-soft);
+    font-size: var(--fs-s);
+
+    li + li::before {
+      content: '·';
+      margin-right: var(--su-3);
+    }
+  }
+
+  &__bio {
+    max-width: 40rem;
+    margin: var(--su-3) 0 0;
+    font-size: var(--fs-l);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  // Aksi: Ikuti + menu, lalu Bagikan. Di mobile turun satu baris penuh di bawah identitas.
+  &__actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--su-3);
+    min-width: 0;
+
+    @media (min-width: $breakpoint-m) {
+      grid-column: auto;
+      align-items: flex-end;
+    }
+
+    .opini-share {
+      margin: 0;
+    }
+
+    .opini-share__button {
+      min-height: 2.5rem;
+      padding: 0 var(--su-3);
+      font-size: var(--fs-s);
+    }
+
+    .opini-share__status {
+      min-height: 0;
+      margin-top: var(--su-1);
+
+      &:empty {
+        margin: 0;
+      }
+    }
+  }
+
+  &__follow {
+    display: flex;
+    align-items: center;
+  }
+
+  // ---- Statistik: angka besar di atas label ----
+  &__stats {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--su-2) var(--su-6);
+    margin: 0;
+    padding-top: var(--su-4);
+    border-top: 1px solid var(--opini-line);
+  }
+
+  &__stat {
+    display: flex;
+    flex-direction: column-reverse;
+    min-width: 0;
+
+    dt {
+      color: var(--opini-ink-soft);
+      font-size: var(--fs-s);
+    }
+
+    dd {
+      margin: 0;
+      font-family: var(--opini-serif);
+      font-size: var(--fs-xl);
+      font-weight: var(--fw-bold);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  // ---- Tab & panel ----
+  // Gaya tab dipakai ulang dari .opini-feed-tabs; di layar sempit daftar tab dapat digulir.
+  &__tabs {
+    margin-top: var(--su-5);
+  }
+
+  &__panel {
+    min-width: 0;
+  }
+}
+
+// ---- Tab "Tentang Penulis" ----
+.opini-about {
+  max-width: 45rem;
+  padding-top: var(--su-2);
+
+  &__title {
+    margin: 0 0 var(--su-3);
+    font-family: var(--opini-serif, Georgia, serif);
+    font-size: var(--fs-xl);
+  }
+
+  &__bio {
+    margin: 0 0 var(--su-5);
+    font-size: var(--fs-l);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+
+  &__facts {
+    display: grid;
+    gap: var(--su-3);
+    margin: 0;
+
+    > div {
+      display: grid;
+      gap: var(--su-1);
+      padding-top: var(--su-3);
+      border-top: 1px solid var(--divider);
+
+      @media (min-width: $breakpoint-m) {
+        grid-template-columns: 9rem minmax(0, 1fr);
+        gap: var(--su-4);
+      }
+    }
+
+    dt {
+      color: var(--base-60);
+      font-size: var(--fs-s);
+      font-weight: var(--fw-medium);
+    }
+
+    dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--su-1) var(--su-4);
+  }
+}

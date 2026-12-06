@@ -1,8 +1,13 @@
-import { h } from 'preact';
+import { h, Fragment } from 'preact';
 import PropTypes from 'prop-types';
 import { ArticleCoverImage } from './ArticleCoverImage';
 import { TagsField } from './TagsField';
 import { Title } from './Title';
+import {
+  OpiniCoverFields,
+  OpiniLeadField,
+  OpiniChannelFields,
+} from '../opini/OpiniFields';
 
 export const Meta = ({
   titleDefaultValue,
@@ -18,9 +23,14 @@ export const Meta = ({
   videoSourceUrl,
   onVideoUrlChange,
   coAuthorsData,
+  opini, // Opini Portal (F4): null bila flag :opini_editor mati
 }) => {
   return (
-    <div className="crayons-article-form__top text-padding drop-area">
+    <div
+      className={`crayons-article-form__top text-padding drop-area${
+        opini ? ' opini-editor' : ''
+      }`}
+    >
       <ArticleCoverImage
         mainImage={mainImage}
         onMainImageUrlChange={onMainImageUrlChange}
@@ -30,16 +40,27 @@ export const Meta = ({
         videoSourceUrl={videoSourceUrl}
         onVideoUrlChange={onVideoUrlChange}
       />
+      {opini && <OpiniCoverFields opini={opini} mainImage={mainImage} />}
       <Title
         defaultValue={titleDefaultValue}
         onChange={titleOnChange}
         switchHelpContext={switchHelpContext}
       />
-      <TagsField
-        defaultValue={tagsDefaultValue}
-        onInput={tagsOnInput}
-        switchHelpContext={switchHelpContext}
-      />
+      {opini ? (
+        <Fragment>
+          <OpiniLeadField opini={opini} />
+          <OpiniChannelFields
+            opini={opini}
+            switchHelpContext={switchHelpContext}
+          />
+        </Fragment>
+      ) : (
+        <TagsField
+          defaultValue={tagsDefaultValue}
+          onInput={tagsOnInput}
+          switchHelpContext={switchHelpContext}
+        />
+      )}
       {coAuthorsData?.length > 0 && (
         <div className="spec-article__co_authors color-base-60 mt-2 text-sm">
           Co-authored by: {coAuthorsData.map(u => (
@@ -67,6 +88,7 @@ Meta.propTypes = {
   videoSourceUrl: PropTypes.string,
   onVideoUrlChange: PropTypes.func,
   coAuthorsData: PropTypes.array,
+  opini: PropTypes.object,
 };
 
 Meta.displayName = 'Meta';

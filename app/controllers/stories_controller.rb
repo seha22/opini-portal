@@ -1,6 +1,7 @@
 class StoriesController < ApplicationController
   helper ProfileHelper
   include Opini::HomeRendering
+  include Opini::ProfileRendering
 
   DEFAULT_HOME_FEED_ATTRIBUTES_FOR_SERIALIZATION = {
     only: %i[
@@ -453,6 +454,8 @@ class StoriesController < ApplicationController
     end
 
     set_user_json_ld unless internal_navigation? || user_signed_in?
+
+    return render_opini_profile if opini_profile?
 
     render template: "users/show"
   end

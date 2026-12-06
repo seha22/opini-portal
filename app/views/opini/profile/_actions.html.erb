@@ -1,0 +1,44 @@
+<%# Aksi profil: Ikuti (tombol bawaan Forem, diisi JS), Bagikan, dan menu tindakan bawaan (blokir/tandai/lapor). Locals: user. %>
+<div class="opini-profile__actions print-hidden">
+  <div class="opini-profile__follow">
+    <%= follow_button(user, "", "") %>
+    <div class="profile-dropdown ml-2 s:relative hide-if-belongs-to-current-user-<%= user.id %>" data-username="<%= user.username %>">
+      <button id="user-profile-dropdown" aria-expanded="false" aria-controls="user-profile-dropdownmenu" aria-haspopup="true" class="crayons-btn crayons-btn--ghost-dimmed crayons-btn--icon">
+        <%= crayons_icon_tag("overflow-horizontal", class: "dropdown-icon", title: t("views.users.dropdown")) %>
+      </button>
+
+      <div id="user-profile-dropdownmenu" class="crayons-dropdown left-2 right-2 s:right-0 s:left-auto top-100 mt-1">
+        <% if user_signed_in? %>
+          <a href="javascript:void(0);" id="user-profile-dropdownmenu-block-button" data-profile-user-id="<%= user.id %>" class="border-none crayons-link crayons-link--block"><%= t("views.users.block", user: user.username) %></a>
+          <a
+            href="javascript:void(0);"
+            id="user-profile-dropdownmenu-flag-button"
+            data-profile-user-id="<%= user.id %>"
+            data-profile-user-name="@<%= user.username %>"
+            class="border-none crayons-link crayons-link--block">
+            <%= t("views.users.flag", user: user.username) %>
+          </a>
+          <a
+            href="javascript:void(0);"
+            id="user-profile-dropdownmenu-spam-button"
+            data-profile-user-id="<%= user.id %>"
+            data-profile-user-name="@<%= user.username %>"
+            data-is-user-spam="<%= user.spam? %>"
+            class="border-none crayons-link crayons-link--block">
+            <%= t("views.users.#{user.spam? ? 'unspam' : 'spam'}", user: user.username) %>
+          </a>
+          <span
+            class="admin-actions hidden"
+            data-path="<%= admin_user_path(user) %>"
+            data-text="<%= t("views.users.view_admin_profile") %>"></span>
+        <% end %>
+        <span class="report-abuse-link-wrapper" data-path="/report-abuse?url=<%= user_url(user) %>"></span>
+      </div>
+    </div>
+  </div>
+  <%= render "opini/articles/share",
+             placement: "profile",
+             url: user_url(user),
+             whatsapp_url: opini_profile_whatsapp_url(user),
+             heading: t("views.opini.profile.share.heading") %>
+</div>

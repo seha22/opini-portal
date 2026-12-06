@@ -24,6 +24,8 @@ import {
   headingIncrement,
 } from '@utilities/markdown/markdownLintCustomRules';
 import { getOSKeyboardModifierKeyString } from '@utilities/runtime';
+import { parseOpiniConfig, validateOpiniFields } from './opini/validation';
+import { composeTagList, parseTagList, splitTags } from './opini/tagRules';
 
 /*
   Although the state fields: id, description, canonicalUrl, publishedAtDate, publishedAtTime, series, allSeries and
@@ -145,9 +147,12 @@ export class ArticleForm extends Component {
     coAuthorInvitationsEnabled: PropTypes.bool,
     coAuthorInvitations: PropTypes.string,
     coAuthorInvitationsMax: PropTypes.string,
+    // Opini Portal (F4): JSON dari data-opini-editor (kosong bila flag :opini_editor mati)
+    opiniEditor: PropTypes.string,
   };
 
   static defaultProps = {
+    opiniEditor: null,
     organizations: '[]',
     aiDisclosureEnabled: false,
     coAuthorInvitationsEnabled: false,
@@ -178,6 +183,9 @@ export class ArticleForm extends Component {
       coAuthorInvitationsMax,
     } = this.props;
     let { organizations } = this.props;
+    this.opini = parseOpiniConfig(this.props.opiniEditor);
+    // Kolom khusus editor Opini (keterangan cover, catatan kurator, lead) dikirim terpisah dari data-article.
+    this.opiniExtras = this.opini?.article || {};
     this.article = JSON.parse(article);
     this.coAuthorInvitations = JSON.parse(coAuthorInvitations || '[]');
     organizations = organizations ? JSON.parse(organizations) : null;
@@ -199,6 +207,23 @@ export class ArticleForm extends Component {
             bodyMarkdown: previousContent.bodyMarkdown || '',
             videoSourceUrl: previousContent.videoSourceUrl || null,
             edited: true,
+            ...(this.opini
+              ? {
+                  // Salinan lokal lama tanpa kolom Opini: pakai nilai artikel, jangan dikosongkan.
+                  mainImageCaption:
+                    previousContent.mainImageCaption ??
+                    this.opiniExtras.main_image_caption ??
+                    '',
+                  description:
+                    previousContent.description ??
+                    this.opiniExtras.description ??
+                    '',
+                  curatorNote:
+                    previousContent.curatorNote ??
+                    this.opiniExtras.curator_note ??
+                    '',
+                }
+              : {}),
           }
         : {};
 
@@ -217,7 +242,15 @@ export class ArticleForm extends Component {
       id: this.article.id || null, // eslint-disable-line react/no-unused-state
       title: this.article.title || '',
       tagList: this.article.cached_tag_list || '',
-      description: '', // eslint-disable-line react/no-unused-state
+      // Editor Opini mengisi lead dari artikel (hanya yang ditulis penulis); editor bawaan selalu kosong.
+      description: this.opiniExtras.description || '', // eslint-disable-line react/no-unused-state
+      // Hanya ada saat editor Opini aktif, agar editor bawaan tidak ikut mengirim/menghapus kolom ini.
+      ...(this.opini
+        ? {
+            mainImageCaption: this.opiniExtras.main_image_caption || '',
+            curatorNote: this.opiniExtras.curator_note || '',
+          }
+        : {}),
       canonicalUrl: this.article.canonical_url || '', // eslint-disable-line react/no-unused-state
       publishedAtTime: this.publishedAtTime,
       publishedAtDate: this.publishedAtDate,
@@ -263,7 +296,56 @@ export class ArticleForm extends Component {
       markdownLintErrors: [],
       ...previousContentState,
     };
+
+    if (this.opini) {
+      // Nilai awal kolom tag tambahan (kanal utama tidak termasuk); dihitung ulang saat "batalkan perubahan".
+      // Kanal (pilihan dropdown) dan tag tambahan (chip) disimpan terpisah di state agar tag yang diketik
+      // tidak berubah menjadi kanal atau hilang saat kanal diganti; tagList selalu hasil gabungan keduanya.
+      const initial = splitTags(this.state.tagList, this.opiniSlugs());
+      this.state.opiniExtrasDefault = initial.extras.join(', ');
+      this.state.opiniChannel = initial.channel;
+      this.state.opiniExtras = this.state.opiniExtrasDefault;
+      // Artikel lama yang sudah terbit tanpa kanal tidak dipaksa memilih kanal saat disimpan.
+      const { channel } = splitTags(this.article.cached_tag_list, this.opiniSlugs());
+      this.opiniRequireChannel = !(this.article.published && !channel);
+    }
   }
+
+  opiniSlugs = () => this.opini.channels.map(({ slug }) => slug);
+
+  opiniExtrasOf = (tagList) =>
+    splitTags(tagList, this.opiniSlugs()).extras.join(', ');
+
+  handleOpiniChannelChange = (channel) => {
+    this.setState(({ opiniExtras }) => ({
+      opiniChannel: channel,
+      tagList: composeTagList(channel, parseTagList(opiniExtras)),
+      edited: true,
+    }));
+  };
+
+  handleOpiniExtraTags = (value) => {
+    this.setState(({ opiniChannel }) => ({
+      opiniExtras: value,
+      tagList: composeTagList(opiniChannel, parseTagList(value)),
+    }));
+  };
+
+  // Menjalankan validasi klien editor Opini; mengembalikan true bila boleh lanjut kirim.
+  passesOpiniValidation = (publishing) => {
+    if (!this.opini) {
+      return true;
+    }
+    const errors = validateOpiniFields(this.state, this.opini, {
+      publishing,
+      requireChannel: this.opiniRequireChannel,
+    });
+    if (Object.keys(errors).length === 0) {
+      return true;
+    }
+    this.handleArticleError(errors);
+    return false;
+  };
 
   componentDidMount() {
     window.addEventListener('beforeunload', this.localStoreContent);
@@ -316,8 +398,17 @@ export class ArticleForm extends Component {
       return;
     }
 
-    const { version, title, tagList, mainImage, bodyMarkdown, videoSourceUrl } =
-      this.state;
+    const {
+      version,
+      title,
+      tagList,
+      mainImage,
+      bodyMarkdown,
+      videoSourceUrl,
+      mainImageCaption,
+      description,
+      curatorNote,
+    } = this.state;
     const updatedAt = new Date();
     localStorage.setItem(
       `editor-${version}-${this.url}`,
@@ -328,6 +419,8 @@ export class ArticleForm extends Component {
         bodyMarkdown,
         videoSourceUrl,
         updatedAt,
+        // Kolom editor Opini (undefined bila editor bawaan => tidak ikut tersimpan)
+        ...(this.opini ? { mainImageCaption, description, curatorNote } : {}),
       }),
     );
   };
@@ -499,6 +592,7 @@ export class ArticleForm extends Component {
 
   onPublish = (e) => {
     e.preventDefault();
+    if (!this.passesOpiniValidation(true)) return;
     this.setState({ submitting: true });
     const payload = {
       ...this.state,
@@ -517,6 +611,7 @@ export class ArticleForm extends Component {
 
   onSaveDraft = (e) => {
     e.preventDefault();
+    if (!this.passesOpiniValidation(false)) return;
     this.setState({ submitting: true });
     const payload = {
       ...this.state,
@@ -537,7 +632,8 @@ export class ArticleForm extends Component {
     e.preventDefault();
     // eslint-disable-next-line no-alert
     const revert = window.confirm(
-      'Are you sure you want to revert to the previous save?',
+      this.opini?.labels.revert_confirm ||
+        'Are you sure you want to revert to the previous save?',
     );
     if (!revert && navigator.userAgent !== 'DEV-Native-ios') return;
 
@@ -548,7 +644,21 @@ export class ArticleForm extends Component {
       formKey: new Date().toISOString(),
       title: this.article.title || '',
       tagList: this.article.cached_tag_list || '',
-      description: '', // eslint-disable-line react/no-unused-state
+      description: this.opiniExtras.description || '', // eslint-disable-line react/no-unused-state
+      ...(this.opini
+        ? {
+            mainImageCaption: this.opiniExtras.main_image_caption || '',
+            curatorNote: this.opiniExtras.curator_note || '',
+            opiniExtrasDefault: this.opiniExtrasOf(
+              this.article.cached_tag_list,
+            ),
+            opiniExtras: this.opiniExtrasOf(this.article.cached_tag_list),
+            opiniChannel: splitTags(
+              this.article.cached_tag_list,
+              this.opiniSlugs(),
+            ).channel,
+          }
+        : {}),
       canonicalUrl: this.article.canonical_url || '', // eslint-disable-line react/no-unused-state
       publishedAtTime: this.publishedAtTime,
       publishedAtDate: this.publishedAtDate,
@@ -647,6 +757,23 @@ export class ArticleForm extends Component {
       aiAvailable,
     } = this.state;
 
+    // Opini Portal (F4): objek tunggal untuk komponen editor Opini; null bila flag mati.
+    const opini = this.opini
+      ? {
+          ...this.opini,
+          values: {
+            mainImageCaption: this.state.mainImageCaption,
+            description: this.state.description,
+            curatorNote: this.state.curatorNote,
+            channel: this.state.opiniChannel,
+            extraTagsDefault: this.state.opiniExtrasDefault,
+          },
+          onFieldChange: this.handleConfigChange,
+          onChannelChange: this.handleOpiniChannelChange,
+          onExtraTagsInput: this.handleOpiniExtraTags,
+        }
+      : null;
+
     return (
       <form
         ref={(element) => {
@@ -669,6 +796,7 @@ export class ArticleForm extends Component {
           onToggle={this.handleOrgIdChange}
           siteLogo={siteLogo}
           displayModal={() => this.showModal(true)}
+          opiniLabels={opini?.labels}
         />
 
         <span aria-live="polite" className="screen-reader-only">
@@ -707,6 +835,7 @@ export class ArticleForm extends Component {
             videoSourceUrl={this.state.videoSourceUrl}
             onVideoUrlChange={this.handleVideoUrlChange}
             coAuthorsData={this.state.coAuthorsData}
+            opini={opini}
           />
         )}
 
@@ -753,6 +882,7 @@ export class ArticleForm extends Component {
           submitting={submitting}
           previewLoading={previewLoading}
           switchHelpContext={this.switchHelpContext}
+          opini={opini}
         />
 
         <KeyboardShortcuts

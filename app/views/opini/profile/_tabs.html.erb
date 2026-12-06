@@ -1,0 +1,8 @@
+<%# Tab server-render (tautan ?filter=). Pola navigasi: aria-current="page" pada tab aktif. Locals: user. %>
+<nav class="opini-feed-tabs opini-profile__tabs" aria-label="<%= t("views.opini.profile.tabs.aria_label") %>">
+  <% Opini::AuthorProfile::TABS.each do |tab| %>
+    <a href="<%= opini_profile_path(user, tab: tab) %>"<%= ' aria-current="page"'.html_safe if tab == @opini_tab %>>
+      <%= t("views.opini.profile.tabs.#{tab}") %>
+    </a>
+  <% end %>
+</nav>

@@ -1,0 +1,42 @@
+<%# Header profil: avatar besar, nama/@username, peran/kota/bergabung, bio, aksi, statistik. Locals: user, profile, stats. %>
+<% role = opini_profile_role(profile) %>
+<% location = opini_profile_location(profile) %>
+<% bio = opini_profile_bio(user) %>
+<header class="opini-profile__header">
+  <img class="opini-profile__avatar" src="<%= user.profile_image_url_for(length: 320) %>" width="112" height="112" alt="" decoding="async">
+
+  <div class="opini-profile__identity">
+    <h1 class="opini-profile__name">
+      <%= user.name %>
+      <% name_icons = safe_join([subscription_icon(user), community_leader_icon(user)].compact_blank, " ") %>
+      <% if name_icons.present? %><span class="opini-profile__name-icons"><%= name_icons %></span><% end %>
+      <% if user.spam? %><span class="c-indicator c-indicator--danger">Spam</span><% end %>
+    </h1>
+    <p class="opini-profile__handle">@<%= user.username %></p>
+    <ul class="opini-profile__facts">
+      <% if role %><li><%= role %></li><% end %>
+      <% if location %><li><%= location %></li><% end %>
+      <li><%= t("views.opini.profile.joined", date: opini_profile_joined(user)) %></li>
+    </ul>
+    <% if bio %>
+      <p class="opini-profile__bio"><%= bio %></p>
+    <% end %>
+  </div>
+
+  <%= render "opini/profile/actions", user: user %>
+
+  <dl class="opini-profile__stats" aria-label="<%= t("views.opini.profile.stats.aria_label") %>">
+    <div class="opini-profile__stat">
+      <dt><%= t("views.opini.profile.stats.articles") %></dt>
+      <dd><%= number_with_delimiter(stats[:articles]) %></dd>
+    </div>
+    <div class="opini-profile__stat">
+      <dt><%= t("views.opini.profile.stats.followers") %></dt>
+      <dd><%= number_with_delimiter(stats[:followers]) %></dd>
+    </div>
+    <div class="opini-profile__stat">
+      <dt><%= t("views.opini.profile.stats.reactions") %></dt>
+      <dd><%= number_with_delimiter(stats[:reactions]) %></dd>
+    </div>
+  </dl>
+</header>

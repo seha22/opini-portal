@@ -13,6 +13,7 @@ import { CoAuthorSelector } from './CoAuthorSelector';
 import { CoAuthorInvitationSelector } from './CoAuthorInvitationSelector';
 import { Modal, ButtonNew as Button } from '@crayons';
 import CogIcon from '@images/cog.svg';
+import { OpiniCuratorNote } from '../opini/OpiniFields';
 
 /**
  * Component comprising a trigger button and dropdown with additional post options.
@@ -47,7 +48,9 @@ export const Options = ({
   onConfigChange,
   previewLoading,
   externalOpenSignal = 0,
+  opini, // Opini Portal (F4): label Indonesia + catatan kurator; null bila flag mati
 }) => {
+  const opiniLabels = opini?.labels;
   const [isOptionsModalOpen, setIsOptionsModalOpen] = useState(false);
   const [seriesShowCreateForm, setSeriesShowCreateForm] = useState(false);
   const modalContentRef = useRef(null);
@@ -230,16 +233,18 @@ export const Options = ({
         id="post-options-btn"
         variant="ghost"
         icon={CogIcon}
-        title="Advanced Post options"
-        aria-label="Advanced Post options"
+        title={opiniLabels?.options_button || 'Advanced Post options'}
+        aria-label={opiniLabels?.options_button || 'Advanced Post options'}
         disabled={previewLoading}
         onClick={() => setIsOptionsModalOpen(true)}
       >
-        <span className="hidden xl:inline-block ml-1">Advanced Options</span>
+        <span className="hidden xl:inline-block ml-1">
+          {opiniLabels?.options_button || 'Advanced Options'}
+        </span>
       </Button>
       {isOptionsModalOpen && (
         <Modal
-          title="Advanced Post Options"
+          title={opiniLabels?.options_title || 'Advanced Post Options'}
           onClose={handleModalClose}
           size="large"
           backdropDismissible
@@ -309,6 +314,8 @@ export const Options = ({
                 />
               )}
 
+              {opini && <OpiniCuratorNote opini={opini} />}
+
               {publishedField}
             </div>
             <div className="post-options-modal__footer">
@@ -320,7 +327,7 @@ export const Options = ({
                   handleModalClose();
                 }}
               >
-                Done
+                {opiniLabels?.options_done || 'Done'}
               </Button>
             </div>
           </div>
@@ -354,6 +361,7 @@ Options.propTypes = {
   onConfigChange: PropTypes.func.isRequired,
   previewLoading: PropTypes.bool.isRequired,
   externalOpenSignal: PropTypes.number,
+  opini: PropTypes.object,
 };
 
 Options.displayName = 'Options';

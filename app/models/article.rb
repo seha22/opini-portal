@@ -11,6 +11,7 @@ class Article < ApplicationRecord
   include ActivityTrackable
   include ProcessedHtmlFinalizable
   include AiDisclosable
+  include Opini::ArticleEditorFields # Fork Opini Portal (F4)
 
   acts_as_taggable_on :tags
   resourcify

@@ -80,8 +80,43 @@ namespace :opini do
       puts "dibuat: #{article.path}"
     end
 
-    %i[opini_home opini_article].each { |flag| FeatureFlag.enable(flag) }
-    puts "Flag opini_home & opini_article dinyalakan (dev). Selesai."
+    # --- F4: profil penulis, sorotan, keterangan cover, draf ---
+    profiles = [
+      { summary: "Jurnalis ekonomi lepas. Menulis soal harga pangan, UMKM, dan kebijakan daerah.",
+        location: "Bandung", employment_title: "Jurnalis lepas", website_url: "https://example.com/dina" },
+      { summary: "Guru SMA dan pengamat pendidikan. Percaya sekolah yang baik dimulai dari ruang kelas yang didengar.",
+        location: "Yogyakarta", employment_title: "Guru dan penulis opini" },
+      { summary: "Pejalan, pengamat budaya populer, penikmat pasar malam.",
+        location: "Medan", employment_title: "Penulis perjalanan" },
+    ]
+    authors.first(profiles.size).zip(profiles).each do |user, attrs|
+      profile = user.profile || user.create_profile!
+      title = attrs.delete(:employment_title)
+      profile.update!(attrs.merge(data: profile.data.merge("employment_title" => title)))
+      puts "profil diisi: /#{user.username}"
+    end
+
+    captions = {
+      "Mengapa Harga Beras Terus Naik di Akhir Tahun" => "Foto: Dina Pratiwi / Dokumentasi pribadi",
+      "Menimbang Kembali Sekolah Lima Hari" => "Ilustrasi: Redaksi",
+      "Kecerdasan Buatan di Ruang Redaksi Kecil" => "Sumber gambar: Arsip DikabarinAja"
+    }
+    captions.each { |title, caption| Article.where(title: title).where(main_image_caption: nil).update_all(main_image_caption: caption) }
+    featured_titles = rows.first(6).map(&:first).first(5)
+    Article.where(title: featured_titles).where(featured: false).update_all(featured: true)
+
+    draft_title = "Draf: Catatan tentang Literasi Digital Warga"
+    unless Article.exists?(title: draft_title)
+      # Tanpa front matter => dibuka di editor v2 (kolom terpisah), seperti artikel dari form tulis.
+      draft = Article.create!(user: authors.first, title: draft_title, body_markdown: body, published: false,
+                              tag_list: "humaniora")
+      draft.update_columns(curator_note: "Mohon cek angka literasi di paragraf kedua sebelum terbit.")
+      puts "draf dibuat: #{draft.path}/edit"
+    end
+
+    %i[opini_home opini_article opini_editor opini_profile].each { |flag| FeatureFlag.enable(flag) }
+    puts "Flag opini_home, opini_article, opini_editor & opini_profile dinyalakan (dev). Selesai."
+    puts "Penulis demo: #{authors.first(3).map { |u| "/#{u.username}" }.join(', ')}"
   end
 end
 # rubocop:enable Metrics/BlockLength, Layout/LineLength

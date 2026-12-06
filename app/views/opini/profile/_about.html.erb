@@ -1,0 +1,52 @@
+<%# Tab "Tentang Penulis": bio lengkap, bergabung, lokasi, peran, situs, tautan sosial, dan field profil tambahan. Locals: user, profile. %>
+<% bio = opini_profile_bio(user) %>
+<% role = opini_profile_role(profile) %>
+<% location = opini_profile_location(profile) %>
+<% website = opini_profile_website(profile) %>
+<% socials = social_authentication_links_for(user) %>
+<% extra_fields = profile.ui_attributes_for(area: :header).merge(profile.ui_attributes_for(area: :left_sidebar)) %>
+<section class="opini-about" aria-labelledby="opini-about-title">
+  <h2 class="opini-about__title" id="opini-about-title"><%= t("views.opini.profile.about.heading", name: user.name) %></h2>
+  <p class="opini-about__bio"><%= bio || t("views.opini.profile.about.no_bio") %></p>
+
+  <dl class="opini-about__facts">
+    <div>
+      <dt><%= t("views.opini.profile.about.joined") %></dt>
+      <dd><%= opini_profile_joined(user) %></dd>
+    </div>
+    <% if location %>
+      <div>
+        <dt><%= t("views.opini.profile.about.location") %></dt>
+        <dd><%= location %></dd>
+      </div>
+    <% end %>
+    <% if role %>
+      <div>
+        <dt><%= t("views.opini.profile.about.role") %></dt>
+        <dd><%= role %></dd>
+      </div>
+    <% end %>
+    <% if website %>
+      <div>
+        <dt><%= t("views.opini.profile.about.website") %></dt>
+        <dd><a href="<%= website %>" target="_blank" rel="noopener me<%= " ugc" unless user.trusted? %>"><%= website %></a></dd>
+      </div>
+    <% end %>
+    <% if socials.any? %>
+      <div>
+        <dt><%= t("views.opini.profile.about.social") %></dt>
+        <dd class="opini-about__social">
+          <% socials.each do |provider_name, url| %>
+            <a href="<%= url %>" target="_blank" rel="noopener me"><%= provider_name.to_s.titleize %></a>
+          <% end %>
+        </dd>
+      </div>
+    <% end %>
+    <% extra_fields.each do |label, value| %>
+      <div>
+        <dt><%= sanitized_sidebar t("views.users.profile_fields.#{label.downcase}", default: label.titleize) %></dt>
+        <dd><%= sanitized_sidebar value %></dd>
+      </div>
+    <% end %>
+  </dl>
+</section>

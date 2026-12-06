@@ -1,0 +1,31 @@
+<%# Profil penulis editorial (F4), di balik flag :opini_profile. Dirender oleh Opini::ProfileRendering.
+    Aman untuk edge cache (vary X-Loggedin): tanpa data per-penonton; tombol Ikuti diisi JS bawaan Forem. %>
+<% title @user.name %>
+<% stats = Opini::AuthorProfile.stats(@user) %>
+
+<%= content_for :page_meta, render("opini/profile/meta", user: @user) %>
+
+<% unless internal_navigation? || user_signed_in? %>
+  <script type="application/ld+json">
+    <%= structured_data_json(@user_json_ld).html_safe %>
+  </script>
+<% end %>
+
+<main id="main-content" class="opini-profile" data-opini-profile>
+  <%= render "opini/profile/header", user: @user, profile: @profile, stats: stats %>
+  <%= render "opini/profile/tabs", user: @user %>
+
+  <div class="opini-profile__panel" id="opini-profile-panel">
+    <% if @opini_tab == "tentang" %>
+      <%= render "opini/profile/about", user: @user, profile: @profile %>
+    <% else %>
+      <%= render "opini/profile/list", user: @user, tab: @opini_tab, page: @opini_page %>
+    <% end %>
+  </div>
+</main>
+
+<%= javascript_include_tag "opiniHome", "opiniArticle", defer: true, onerror: "this.remove()" %>
+<%= javascript_include_tag "profileDropdown", defer: true %>
+<% if user_signed_in? %>
+  <%= javascript_include_tag "articleModerationTools", "asyncUserStatusCheck", defer: true %>
+<% end %>

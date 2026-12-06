@@ -3,6 +3,7 @@ require "rails_helper"
 RSpec.describe Opini::Home::Queries do
   before do
     Opini::Setup.call(io: StringIO.new)
+    FeatureFlag.disable(:opini_editor) # setup menyalakannya (kanal wajib); spec ini membuat artikel tanpa kanal
     Rails.cache.clear
   end
 

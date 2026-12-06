@@ -1,0 +1,81 @@
+@import 'config/import';
+
+// Opini Portal (F4): bidang tambahan editor tulis v2. Aktif hanya bila Meta memberi kelas
+// .opini-editor (flag :opini_editor); editor bawaan tidak terpengaruh.
+.opini-editor {
+  // Pratinjau 250x105 bawaan diganti pratinjau 16:9 di bawah.
+  .crayons-article-form__cover__image {
+    display: none;
+  }
+
+  &__cover {
+    margin-bottom: var(--su-4);
+  }
+
+  &__cover-hint {
+    margin: 0 0 var(--su-2);
+    color: var(--base-70);
+    font-size: var(--fs-s);
+  }
+
+  &__cover-preview {
+    display: block;
+    width: 100%;
+    max-width: 28rem;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover; // menjaga rasio: dipotong, tidak ditarik
+    margin-bottom: var(--su-3);
+    border-radius: var(--radius);
+    background: var(--base-10);
+  }
+
+  &__field {
+    margin-bottom: var(--su-4);
+  }
+
+  &__field-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--su-2);
+  }
+
+  &__counter {
+    flex-shrink: 0;
+    color: var(--base-60);
+    font-size: var(--fs-xs);
+    font-variant-numeric: tabular-nums;
+
+    &--over {
+      color: var(--accent-danger);
+      font-weight: var(--fw-bold);
+    }
+  }
+
+  &__taxonomy {
+    display: grid;
+    gap: var(--su-4);
+    margin-top: var(--su-4);
+
+    @media (min-width: 768px) {
+      grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  &__tip {
+    margin: 0;
+    padding: var(--su-2) var(--su-4);
+    color: var(--base-70);
+    background: var(--base-5, var(--base-10));
+    border-left: 3px solid var(--accent-brand);
+    font-size: var(--fs-s);
+  }
+
+  &__draft-status {
+    margin: 0 0 0 auto;
+    color: var(--base-60);
+    font-size: var(--fs-xs);
+  }
+}

@@ -74,6 +74,8 @@ module Opini
       setup_pages
       setup_home_flag
       setup_article_flag
+      setup_editor_flag
+      setup_profile_flag
       bust_caches
       true
     end
@@ -203,13 +205,22 @@ module Opini
       end
     end
 
-    # Flag :opini_home / :opini_article dinyalakan hanya saat belum pernah ada, supaya pilihan admin menang.
+    # Flag :opini_home / :opini_article / :opini_editor / :opini_profile dinyalakan hanya saat belum
+    # pernah ada, supaya pilihan admin menang.
     def setup_home_flag
       setup_flag(Opini::Home::FLAG, "OPINI_HOME_ENABLED")
     end
 
     def setup_article_flag
       setup_flag(Opini::Reading::FLAG, "OPINI_ARTICLE_ENABLED")
+    end
+
+    def setup_editor_flag
+      setup_flag(Opini::Editor::FLAG, "OPINI_EDITOR_ENABLED")
+    end
+
+    def setup_profile_flag
+      setup_flag(Opini::AuthorProfile::FLAG, "OPINI_PROFILE_ENABLED")
     end
 
     def setup_flag(flag, env_name)

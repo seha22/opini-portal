@@ -51,6 +51,9 @@ export function processPayload(payload) {
     coAuthorsData,
     coAuthorInvitations,
     coAuthorInvitationsMax,
+    opiniExtrasDefault, // Opini Portal (F4): hanya untuk UI
+    opiniExtras,
+    opiniChannel,
     /* eslint-enable no-unused-vars */
     coAuthorInvitationsEnabled,
     coAuthorInvitees,

@@ -1,0 +1,15 @@
+<%# Gambar sampul + keterangan/sumber (F4). Menggantikan blok cover bawaan saat flag :opini_article menyala. Locals: article. %>
+<% cover_url = cloud_cover_url(article.main_image) %>
+<% caption = article.main_image_caption.presence %>
+<figure class="opini-cover">
+  <a class="crayons-article__cover" href="<%= cover_url %>">
+    <img
+      src="<%= cover_url %>"
+      style="aspect-ratio: auto 1000 / <%= article.main_image_height %>;"
+      width="1000" height="<%= article.main_image_height %>"
+      class="crayons-article__cover__image" alt="<%= t("views.opini.article.cover_alt", title: article.title) %>">
+  </a>
+  <% if caption %>
+    <figcaption class="opini-cover__caption"><%= caption %></figcaption>
+  <% end %>
+</figure>

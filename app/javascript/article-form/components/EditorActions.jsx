@@ -26,9 +26,11 @@ export const EditorActions = ({
   submitting,
   previewLoading,
   switchHelpContext,
+  opini, // Opini Portal (F4): null bila flag :opini_editor mati
 }) => {
   const isVersion1 = version === 'v1';
   const isVersion2 = version === 'v2';
+  const opiniLabels = opini?.labels;
 
   if (submitting) {
     return (
@@ -38,9 +40,11 @@ export const EditorActions = ({
           onClick={onPublish}
           disabled
         >
-          {published && isVersion2
-            ? 'Publishing...'
-            : `Saving ${isVersion2 ? 'post' : ''}...`}
+          {opiniLabels
+            ? opiniLabels[published && isVersion2 ? 'publishing' : 'saving']
+            : published && isVersion2
+              ? 'Publishing...'
+              : `Saving ${isVersion2 ? 'post' : ''}...`}
         </Button>
       </div>
     );
@@ -110,7 +114,13 @@ export const EditorActions = ({
             disabled={previewLoading}
             onFocus={(event) => switchHelpContext(event, 'editor-actions')}
           >
-            Save <span className="hidden s:inline">Draft</span>
+            {opiniLabels ? (
+              opiniLabels.save_draft
+            ) : (
+              <Fragment>
+                Save <span className="hidden s:inline">Draft</span>
+              </Fragment>
+            )}
           </Button>
         )}
 
@@ -150,6 +160,7 @@ export const EditorActions = ({
             previewLoading={previewLoading}
             externalOpenSignal={optionsModalSignal}
             onFocus={(event) => switchHelpContext(event, 'editor-actions')}
+            opini={opini}
           />
         )}
 
@@ -195,10 +206,25 @@ export const EditorActions = ({
             disabled={previewLoading}
             onFocus={(event) => switchHelpContext(event, 'editor-actions')}
           >
-            Revert <span className="hidden s:inline">new changes</span>
+            {opiniLabels ? (
+              opiniLabels.revert
+            ) : (
+              <Fragment>
+                Revert <span className="hidden s:inline">new changes</span>
+              </Fragment>
+            )}
           </Button>
         )}
       </div>
+      {opiniLabels && (
+        <p
+          className="opini-editor__draft-status"
+          role="status"
+          data-testid="opini-draft-status"
+        >
+          {edited ? opiniLabels.draft_local : opiniLabels.draft_clean}
+        </p>
+      )}
     </div>
   );
 };
@@ -217,6 +243,7 @@ EditorActions.propTypes = {
   onConfigChange: PropTypes.func.isRequired,
   submitting: PropTypes.bool.isRequired,
   previewLoading: PropTypes.bool.isRequired,
+  opini: PropTypes.object,
 };
 
 EditorActions.displayName = 'EditorActions';

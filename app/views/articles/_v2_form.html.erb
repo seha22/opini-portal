@@ -60,6 +60,9 @@
 %>
 <main id="main-content"
   data-article="<%= article.to_json(only: %i[id user_id title cached_tag_list published published_at body_markdown main_image organization_id canonical_url updated_at video_source_url ai_disclosure_level], methods: %i[series all_series co_author_ids_list co_authors_data]) %>"
+  <% if (opini_editor_config = Opini::Editor.view_config(article)) %><%# Fork Opini Portal (F4): di balik flag :opini_editor %>
+    data-opini-editor="<%= opini_editor_config.to_json %>"
+  <% end %>
   data-organizations="<%= serialized_organizations.to_json %>"
   data-version="<%= version %>"
   data-site-logo='<%= render "layouts/logo" %>'

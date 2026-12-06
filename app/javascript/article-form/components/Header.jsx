@@ -13,6 +13,7 @@ export const Header = ({
   onToggle,
   siteLogo,
   displayModal,
+  opiniLabels, // Opini Portal (F4): label Indonesia; undefined = teks bawaan
 }) => {
   return (
     <div className="crayons-article-form__header">
@@ -26,8 +27,13 @@ export const Header = ({
         organizationId={organizationId}
         onToggle={onToggle}
         previewLoading={previewLoading}
+        labels={opiniLabels}
       />
-      <Tabs onPreview={onPreview} previewShowing={previewShowing} />
+      <Tabs
+        onPreview={onPreview}
+        previewShowing={previewShowing}
+        labels={opiniLabels}
+      />
       <Close displayModal={displayModal} />
     </div>
   );
@@ -42,6 +48,7 @@ Header.propTypes = {
   organizationId: PropTypes.string,
   onToggle: PropTypes.func.isRequired,
   siteLogo: PropTypes.string.isRequired,
+  opiniLabels: PropTypes.object,
 };
 
 Header.displayName = 'Header';

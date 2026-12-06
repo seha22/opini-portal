@@ -1,0 +1,10 @@
+<%# Catatan penulis untuk kurator (F4); hanya dirender di Admin > Content Manager > Artikel (detail). Locals: article.
+    Kolom dibaca lewat pick karena controller admin memilih kolom terbatas (ADMIN_ARTICLE_COLUMNS). %>
+<% curator_note = Article.where(id: article.id).pick(:curator_note) %>
+<% if curator_note.present? %>
+  <aside class="crayons-notice crayons-notice--info mb-4" aria-labelledby="opini-curator-note-title">
+    <h2 class="crayons-subtitle-3" id="opini-curator-note-title"><%= t("views.opini.admin.curator_note.title") %></h2>
+    <p class="mt-1" style="white-space: pre-line;"><%= curator_note %></p>
+    <p class="fs-s color-base-60 mt-2"><%= t("views.opini.admin.curator_note.private") %></p>
+  </aside>
+<% end %>

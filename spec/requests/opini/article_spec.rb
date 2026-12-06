@@ -37,6 +37,14 @@ RSpec.describe "Opini article page" do
       expect(doc.at_css("article#article-show-container")).to be_present
       expect(response.body).to include("twitter:creator")
     end
+
+    it "does not render the Opini cover figure, caption, or header follow button" do
+      article.update_columns(main_image_caption: "Foto: Rani")
+      get article.path
+      expect(doc.at_css("figure.opini-cover")).to be_nil
+      expect(response.body).not_to include("Foto: Rani")
+      expect(response.body).not_to include("opini-header-follow")
+    end
   end
 
   context "when the opini_article flag is on" do
@@ -146,6 +154,30 @@ RSpec.describe "Opini article page" do
       get plain.path
       expect(doc.at_css("meta[property='og:image']")["content"]).to eq("https://example.test/site.png")
       expect(doc.at_css("meta[property='og:description']")["content"]).to include("Paragraf awal")
+    end
+
+    it "renders the cover as a figure with a figcaption for the caption, escaped" do
+      article.update_columns(main_image_caption: "Foto: <b>Rani</b> / Antara")
+      get article.path
+      figure = doc.at_css("figure.opini-cover")
+      expect(figure.at_css("img.crayons-article__cover__image")["alt"]).to eq("Cover image for Esai Uji Coba")
+      expect(figure.at_css("figcaption.opini-cover__caption").text).to eq("Foto: <b>Rani</b> / Antara")
+      expect(figure.at_css("figcaption b")).to be_nil
+    end
+
+    it "renders the cover without a figcaption when there is no caption" do
+      get article.path
+      expect(doc.at_css("figure.opini-cover img")).to be_present
+      expect(doc.at_css("figcaption")).to be_nil
+    end
+
+    it "places the stock follow button in the author metadata of the header, without duplicate ids" do
+      get article.path
+      header_button = doc.at_css(".crayons-article__header__author .opini-header-follow button.follow-action-button")
+      expect(header_button).to be_present
+      expect(JSON.parse(header_button["data-info"])).to include("id" => author.id, "className" => "User")
+      ids = doc.css("[id]").pluck("id")
+      expect(ids.size).to eq(ids.uniq.size)
     end
 
     it "returns 404 for an unknown article" do

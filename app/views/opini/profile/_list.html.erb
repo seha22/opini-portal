@@ -1,0 +1,24 @@
+<%# Daftar tulisan penulis (tab terbit/pilihan) dengan kartu `list` dan "Muat lagi" (opiniHome.js).
+    Data dimuat DI DALAM blok cache; blok tidak memuat data per-pengguna. Locals: user, tab, page. %>
+<% list_key = opini_cache_key("profile-list", user.id, tab, page, RequestStore.store[:subforem_id]) %>
+<% cache(list_key, expires_in: Opini::AuthorProfile::LIST_TTL) do %>
+  <% result = Opini::AuthorProfile.article_ids(user, tab: tab, page: page) %>
+  <% stories = opini_load_stories(result[:ids]) %>
+  <section class="opini-feed" data-opini-feed aria-labelledby="opini-profile-list-title">
+    <h2 class="screen-reader-only" id="opini-profile-list-title"><%= t("views.opini.profile.tabs.#{tab}") %></h2>
+    <% if stories.any? %>
+      <div class="opini-feed__list" data-opini-feed-list data-loaded-text="<%= t("views.opini.feed.loaded", count: stories.size) %>">
+        <%= opini_render_cards(stories, variant: "list") %>
+      </div>
+    <% else %>
+      <p class="opini-feed__empty"><%= t("views.opini.profile.empty.#{tab}", name: user.name) %></p>
+    <% end %>
+    <% if result[:has_next] && page < Opini::AuthorProfile::MAX_PAGE %>
+      <p class="screen-reader-only" data-opini-feed-status aria-live="polite" aria-atomic="true"></p>
+      <p class="opini-feed__more" data-opini-feed-more>
+        <a class="c-cta c-cta--secondary" rel="next" href="<%= opini_profile_path(user, tab: tab, page: page + 1) %>"
+           data-no-instant data-opini-load-more data-loading-text="<%= t("views.opini.feed.loading") %>"><%= t("views.opini.feed.load_more") %></a>
+      </p>
+    <% end %>
+  </section>
+<% end %>

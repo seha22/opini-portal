@@ -1,11 +1,12 @@
 import { h } from 'preact';
 import PropTypes from 'prop-types';
 
-export const Tabs = ({ onPreview, previewShowing }) => {
+export const Tabs = ({ onPreview, previewShowing, labels }) => {
+  // `labels`: label Indonesia dari editor Opini (F4); undefined = teks bawaan
   return (
     <nav
       className="crayons-article-form__tabs crayons-tabs ml-auto"
-      aria-label="View post modes"
+      aria-label={labels?.modes_label || 'View post modes'}
     >
       <ul className="crayons-tabs__list">
         <li>
@@ -20,7 +21,7 @@ export const Tabs = ({ onPreview, previewShowing }) => {
             type="button"
             aria-current={previewShowing ? null : 'page'}
           >
-            Edit
+            {labels?.edit_tab || 'Edit'}
           </button>
         </li>
         <li>
@@ -35,7 +36,7 @@ export const Tabs = ({ onPreview, previewShowing }) => {
             type="button"
             aria-current={previewShowing ? 'page' : null}
           >
-            Preview
+            {labels?.preview_tab || 'Preview'}
           </button>
         </li>
       </ul>
@@ -46,6 +47,7 @@ export const Tabs = ({ onPreview, previewShowing }) => {
 Tabs.propTypes = {
   previewShowing: PropTypes.bool.isRequired,
   onPreview: PropTypes.func.isRequired,
+  labels: PropTypes.object,
 };
 
 Tabs.displayName = 'Tabs';

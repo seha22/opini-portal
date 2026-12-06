@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_02_213000) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_06_140100) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "citext"
   enable_extension "ltree"
@@ -168,6 +168,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_02_213000) do
     t.float "compellingness_score", default: 0.0, null: false
     t.datetime "created_at", precision: nil, null: false
     t.datetime "crossposted_at", precision: nil
+    t.text "curator_note"
     t.string "description"
     t.integer "displayed_comments_count"
     t.datetime "edited_at", precision: nil
@@ -189,6 +190,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_02_213000) do
     t.datetime "last_experience_level_rating_at", precision: nil
     t.string "main_image"
     t.string "main_image_background_hex_color", default: "#dddddd"
+    t.string "main_image_caption"
     t.boolean "main_image_from_frontmatter", default: false
     t.integer "main_image_height", default: 420
     t.datetime "marked_as_spam_at"

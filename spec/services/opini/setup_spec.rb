@@ -189,7 +189,9 @@ RSpec.describe Opini::Setup do
 
   describe "opini_home feature flag" do
     def reset_flag
-      FeatureFlag.remove(:opini_home) if FeatureFlag.exist?(:opini_home)
+      %i[opini_home opini_article opini_editor opini_profile].each do |flag|
+        FeatureFlag.remove(flag) if FeatureFlag.exist?(flag)
+      end
     end
 
     before { reset_flag }
@@ -228,6 +230,26 @@ RSpec.describe Opini::Setup do
       allow(ENV).to receive(:[]).with("OPINI_ARTICLE_ENABLED").and_return("false")
       run_setup
       expect(FeatureFlag.exist?(:opini_article)).to be(false)
+    end
+
+    %w[editor profile].each do |name|
+      flag = :"opini_#{name}"
+      env_name = "OPINI_#{name.upcase}_ENABLED"
+
+      it "enables :#{flag} once and keeps the admin's choice afterwards" do
+        run_setup
+        expect(FeatureFlag.enabled?(flag)).to be(true)
+        FeatureFlag.disable(flag)
+        run_setup
+        expect(FeatureFlag.enabled?(flag)).to be(false)
+      end
+
+      it "skips :#{flag} when #{env_name}=false" do
+        allow(ENV).to receive(:[]).and_call_original
+        allow(ENV).to receive(:[]).with(env_name).and_return("false")
+        run_setup
+        expect(FeatureFlag.exist?(flag)).to be(false)
+      end
     end
   end
 

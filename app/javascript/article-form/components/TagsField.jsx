@@ -14,7 +14,14 @@ import { MultiSelectAutocomplete } from '@crayons';
  * @param {string} defaultValue Comma separated list of any currently selected tags
  * @param {Function} switchHelpContext Callback to switch the help context when the field is focused
  */
-export const TagsField = ({ onInput, defaultValue, switchHelpContext }) => {
+export const TagsField = ({
+  onInput,
+  defaultValue,
+  switchHelpContext,
+  maxSelections = 4, // Opini Portal: editor Opini membatasi tag tambahan (kanal utama dihitung terpisah)
+  labelText,
+  placeholder,
+}) => {
   const [topTags, setTopTags] = useState([]);
   const { defaultSelections, fetchSuggestions, syncSelections } = useTagsField({
     defaultValue,
@@ -35,11 +42,11 @@ export const TagsField = ({ onInput, defaultValue, switchHelpContext }) => {
       staticSuggestionsHeading={
         <h2 className="c-autocomplete--multi__top-tags-heading">Top tags</h2>
       }
-      labelText={locale('core.tags_field_label')}
+      labelText={labelText || locale('core.tags_field_label')}
       showLabel={false}
-      placeholder={locale('core.tags_field_placeholder')}
+      placeholder={placeholder || locale('core.tags_field_placeholder')}
       border={false}
-      maxSelections={4}
+      maxSelections={maxSelections}
       SuggestionTemplate={TagAutocompleteOption}
       SelectionTemplate={TagAutocompleteSelection}
       onSelectionsChanged={syncSelections}
@@ -54,4 +61,7 @@ TagsField.propTypes = {
   onInput: PropTypes.func.isRequired,
   defaultValue: PropTypes.string,
   switchHelpContext: PropTypes.func,
+  maxSelections: PropTypes.number,
+  labelText: PropTypes.string,
+  placeholder: PropTypes.string,
 };

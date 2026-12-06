@@ -141,13 +141,15 @@
               </div>
             <% elsif @article.video.present? %>
               <%= render "articles/video_player", meta_tags: true, article: @article %>
+            <% elsif opini_article && @article.main_image.present? %>
+              <%= render "opini/articles/cover", article: @article %>
             <% elsif @article.main_image.present? %>
               <a class="crayons-article__cover" href="<%= cloud_cover_url(@article.main_image) %>">
                 <img
                   src="<%= cloud_cover_url(@article.main_image) %>"
                   style="aspect-ratio: auto 1000 / <%= @article.main_image_height %>;"
                   width="1000" height="<%= @article.main_image_height %>"
-                  class="crayons-article__cover__image" alt="Cover image for <%= @article.title %>">
+                  class="crayons-article__cover__image" alt="<%= t("views.opini.article.cover_alt", title: @article.title) %>">
               </a>
             <% end %>
 
@@ -213,6 +215,7 @@
                       <% end %>
                     </p>
                   </div>
+                  <%= render "opini/articles/header_follow", user: @user if opini_article %>
                 </div>
               </div>
 

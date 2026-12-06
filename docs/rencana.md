@@ -16,7 +16,8 @@ Dicatat 6 Des 2026 (keputusan user):
 | F1 Fondasi konfigurasi | **Selesai** ✅ (lihat `docs/HANDOFF.md`) |
 | F2 Beranda editorial | **Selesai** ✅ (6 Des 2026; belum di-deploy ke staging) |
 | F3 Kartu & halaman baca | **Selesai** ✅ (6 Des 2026; sudah di-deploy ke staging) |
-| F4, F5 dan F7 | Belum dimulai |
+| F4 Profil penulis & form tulis | **Selesai** ✅ (6 Des 2026; di-push ke `staging`, belum di-deploy; lihat `docs/HANDOFF.md`) |
+| F5 dan F7 | Belum dimulai |
 | F6 Deploy staging | Sebagian selesai (lihat `docs/HANDOFF.md`) |
 
 ## F0 — Setup repo & dev env (selesai)
@@ -48,6 +49,7 @@ Spec bag. 2.
 - Acceptance (bag. 2.3): kartu rapi tanpa gambar terdistorsi; halaman baca nyaman, tidak terhalang elemen fixed/sticky di mobile, menampilkan blok penulis, reaksi, artikel terkait, komentar.
 
 ## F4 — Profil penulis & form tulis
+Selesai 6 Des 2026, belum di-deploy ke staging (detail di HANDOFF). Flag baru: `opini_editor`, `opini_profile`; migrasi `main_image_caption` + `curator_note`.
 Spec bag. 4.
 - Profil: header + statistik, tab Terbit / Pilihan / Tentang.
 - Editor: cover + keterangan/sumber (kolom baru), lead (pakai field `description` bawaan), pilih kanal utama, tag tambahan maks 3, catatan untuk kurator.

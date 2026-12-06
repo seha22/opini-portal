@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import { EditorBody } from './EditorBody';
 import { Meta } from './Meta';
 import { ErrorList } from './ErrorList';
+import { OpiniBodyTip } from '../opini/OpiniFields';
 
 export const Form = ({
   titleDefaultValue,
@@ -24,6 +25,7 @@ export const Form = ({
   videoSourceUrl,
   onVideoUrlChange,
   coAuthorsData,
+  opini, // Opini Portal (F4): null bila flag :opini_editor mati
 }) => {
   const contentRef = useRef(null);
 
@@ -39,7 +41,9 @@ export const Form = ({
 
   return (
     <div className="crayons-article-form__content crayons-card" id="CreatePost_Content" ref={contentRef}>
-      {errors && <ErrorList errors={errors} />}
+      {errors && (
+        <ErrorList errors={errors} heading={opini?.labels.errors_heading} />
+      )}
 
       {version === 'v2' && (
         <Meta
@@ -56,8 +60,11 @@ export const Form = ({
           videoSourceUrl={videoSourceUrl}
           onVideoUrlChange={onVideoUrlChange}
           coAuthorsData={coAuthorsData}
+          opini={opini}
         />
       )}
+
+      {opini && version === 'v2' && <OpiniBodyTip labels={opini.labels} />}
 
       <EditorBody
         defaultValue={bodyDefaultValue}
@@ -89,6 +96,7 @@ Form.propTypes = {
   videoSourceUrl: PropTypes.string,
   onVideoUrlChange: PropTypes.func,
   coAuthorsData: PropTypes.array,
+  opini: PropTypes.object,
 };
 
 Form.displayName = 'Form';
