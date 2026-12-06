@@ -6,8 +6,8 @@ Terakhir diperbarui 6 Des 2026 (WIB).
 - **F0 selesai**: fork `seha22/opini-portal` (upstream `forem/forem`), branch `staging`, dev env jalan, smoke test lulus.
 - **F1 selesai** (fondasi konfigurasi): branding sementara, locale `id` (penuh), 9 kanal, navigasi kanal, 5 halaman tata kelola DRAFT, batas 4 tag (sudah bawaan). Detail di bagian "F1" di bawah.
 - **F6 sebagian**: staging live di Coolify, storage R2 (lewat proxy app). Detail di bagian "F6" di bawah.
-- **F2 selesai** (6 Des 2026). Implementasi + perbaikan review sudah di-commit dan di-push ke `origin/staging`; belum di-deploy ke Coolify staging.
-- **F3 selesai** (6 Des 2026): kartu bergaya berita + halaman baca (flag `opini_article`). Revisi mengikuti keputusan user (hero `large`, share di header) sudah di-push; deploy staging menyusul di sesi ini.
+- **F2 selesai** (6 Des 2026) dan sudah ikut ter-deploy ke staging bersama F3 (6 Des 2026, malam).
+- **F3 selesai dan sudah di-deploy ke staging** (6 Des 2026, malam WIB): kartu bergaya berita + halaman baca (flag `opini_article` dinyalakan lewat `opini:setup`). Revisi keputusan user (hero `large`, share di header) ikut ter-deploy (commit `b82f309a7`).
 - F4, F5 dan F7 belum dimulai (lihat `docs/rencana.md`).
 
 ## Lingkungan dev (box Linux Debian 13, user non-root dengan sudo)
@@ -128,7 +128,7 @@ Catatan yang ditunda:
 - ESLint frontend gagal karena konfigurasi bawaan `eslint-config-preact` tidak kompatibel dengan ESLint 8. Saat seluruh suite Jest dijalankan, 7 suite upstream di luar F2 gagal. Hasilnya belum dibandingkan dengan baseline.
 - Feed masih memakai kartu bawaan Forem hingga F3. Pengunjung anonim di bawah 768 px membuka pencarian lewat ikon Cari di baris kanal, dengan top bar bawaan Forem. Topik tren di dev menampilkan tag berbahasa Inggris dari data seed.
 
-## F3 — Kartu artikel & halaman baca (selesai 6 Des 2026; belum di-deploy ke staging)
+## F3 — Kartu artikel & halaman baca (selesai dan di-deploy ke staging 6 Des 2026)
 
 - Flag baru `opini_article` (Admin > Feature Flags; mati secara bawaan; `opini:setup` menyalakannya hanya bila flag belum pernah ada, kecuali `OPINI_ARTICLE_ENABLED=false`; compose staging meneruskan `OPINI_ARTICLE_ENABLED` default true). Flag mati = halaman artikel bawaan Forem utuh. Beranda opini (flag `opini_home`) memakai kartu baru tanpa flag tambahan.
 - Berkas inti yang diubah: (1) `app/views/articles/show.html.erb`: satu variabel `opini_article`, cabang `elsif` meta (render `opini/articles/meta`), kelas `opini-article` pada `<article>`, render `opini/articles/kicker` di awal header meta, render `opini/articles/share` (placement header) setelah `<h1>`, render `opini/articles/footer` sebelum `articles/full_comment_area`, dan cabang pertama pada blok bottom content (dilewati saat flag aktif karena artikel terkait dirender di footer). Risiko merge: konflik kecil bila upstream mengubah blok-blok itu. (2) `app/assets/stylesheets/views.scss`: dua `@import` (`opini/card`, `opini/article`). Bug upstream `twitter:creator` kosong tidak diubah di berkas bawaan; hanya diperbaiki di meta versi Opini.
@@ -142,8 +142,10 @@ Revisi keputusan user (6 Des 2026, setelah F3 awal):
 - Hero merender `opini/articles/card` varian `large` (`heading: 2`, `priority: true` → `fetchpriority="high"` hanya di hero). Picks kanan tetap `_hero_pick`.
 - Tombol WhatsApp + Salin tautan juga di header halaman baca (setelah `<h1>`). Partial share punya `placement` (`header`/`footer`) agar id heading unik; varian CSS `opini-share--header` lebih ringkas. JS `opiniArticle.js` tidak diload dua kali.
 
+Deploy staging F3 (6 Des 2026, disetujui user): aplikasi `opini-portal-staging` (deployment `ik2ulin2ldwxaapofqa6vejc`) finished, web/postgres/redis/sidekiq healthy, durasi sekitar 6 menit 12 detik (20:05–20:11 WIB). Task `opini-setup` sukses: branding admin (DikabarinAja + logo) tidak ditimpa, flag `opini_home` sudah ada tidak diubah, flag `opini_article` dinyalakan. Verifikasi `curl -H "Host: opini-staging.168.110.210.173.sslip.io" http://168.110.210.173/` → HTTP 200, markup `opini-home` / `opini-feed` / `opini-channel-bar` ada, teks "Beranda DikabarinAja", feed "Belum ada tulisan." (belum ada artikel di staging, jadi hero dan kartu belum tampil). `/enter`, `/about`, `/t/opini` juga 200. Catatan: `<title></title>` pada beranda staging masih kosong (perlu dicek apakah ini sudah ada sebelumnya).
+
 ## Langkah berikutnya
-1. Redeploy Coolify staging (disetujui user 6 Des 2026) + jalankan task `opini-setup` agar flag `opini_article` menyala (tidak menimpa branding admin). Verifikasi lewat IP + header Host.
+1. F3 sudah di-deploy ke staging (6 Des 2026 malam WIB). Staging belum punya artikel, jadi hero/kartu/halaman baca belum bisa dilihat di sana sampai ada tulisan. Branding DikabarinAja utuh; flag `opini_article` sudah menyala.
 2. Lanjut ke F4 (profil penulis & form tulis) setelah user setuju. Data contoh dev: `bin/rails opini:demo`.
 3. Review/merge `staging` → `main` lewat PR bila diperlukan.
 4. Hal menunggu user: nama final/domain, review isi 5 halaman DRAFT (termasuk alamat surel pengaduan), kebijakan sanksi bertahap, review bahasa locale `id`, logo. Pilihan URL publik R2 untuk produksi.
