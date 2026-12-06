@@ -45,6 +45,27 @@ bundle exec erblint <berkas>       # ERB (bila dipakai)
 Catatan: `bin/setup` menjalankan `bundle config cache_all true` yang mengubah `vendor/cache`; jangan commit perubahan `vendor/cache` (`git checkout -- vendor/cache`).
 PostgreSQL 17 + ekstensi `pgvector` wajib; Redis lokal di `localhost:6379`.
 
+
+### Skill CLI (Claude Code, Codex, Antigravity)
+
+Skill pendukung ada di `.agents/skills/` (satu salinan, dipakai bersama). Claude Code membacanya lewat symlink `.claude/skills` → `.agents/skills`. Codex dan Antigravity (`agy`) membaca `.agents/skills` secara native. Symlink `.codex/skills` disediakan untuk kompatibilitas Codex lama. Sumber, commit, dan lisensi tercatat di `.agents/skills/ATTRIBUTION.md`.
+
+| Skill | Kapan dipakai | Cara memanggil |
+| --- | --- | --- |
+| `frontend-design` | Kerja UI/tampilan (beranda, kartu, form, tema, CSS, komponen Preact) supaya tidak terlihat generik | Claude Code / Antigravity: `/frontend-design`. Codex: `$frontend-design` atau sebut namanya di brief. |
+| `code-review` | Meninjau diff/PR (keamanan, performa, kebenaran, maintainability) | `/code-review` (atau `$code-review` di Codex), atau minta "review this before I merge". |
+| `requesting-code-review` | Wajib setelah fitur besar dan sebelum merge | `/requesting-code-review` — dispatch reviewer terpisah (bukan review sendiri di sesi yang sama); perbaiki temuan Critical/Important sebelum lanjut. |
+| `test-driven-development` | Fitur atau bugfix baru: tulis tes yang gagal dulu, baru implementasi | `/test-driven-development`. Verifikasi dengan tes yang relevan (RSpec berkas terkait / Jest); jangan jalankan full suite tanpa perlu. |
+| `systematic-debugging` | Bug, tes gagal, atau perilaku tak terduga — cari akar masalah sebelum mengusulkan perbaikan | `/systematic-debugging`. |
+
+**Aturan pakai:**
+1. **Kerja UI:** muat dan ikuti `frontend-design` sebelum merancang atau mengubah tampilan. Susun rencana token (warna, tipografi, layout, prinsip) dulu, review supaya tidak generic/AI slop, baru menulis kode.
+2. **Sebelum merge** ke `staging`/`main`, atau setelah fitur besar selesai: jalankan `requesting-code-review` dan/atau `code-review` pada diff. Jangan merge jika masih ada temuan Critical atau Important yang belum ditangani.
+3. **Bug / tes gagal:** ikuti `systematic-debugging` sebelum mengusulkan perbaikan.
+4. **Fitur atau bugfix baru:** ikuti `test-driven-development` (RSpec/Jest sesuai konvensi repo), kecuali prototipe atau berkas konfigurasi.
+
+Skill Rails khusus tidak dipasang: tidak ada sumber resmi/tepercaya yang berdiri sendiri; ikuti pola tes dan kode di repo, plus TDD dan debugging di atas.
+
 ---
 
 # Aturan Bawaan Forem (dipertahankan dari upstream)
