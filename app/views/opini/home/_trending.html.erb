@@ -1,0 +1,13 @@
+<% cache(opini_cache_key("trending", RequestStore.store[:subforem_id]), expires_in: 30.minutes) do %>
+  <% trending = Opini::Home::Queries.trending_tags %>
+  <% if trending.any? %>
+    <nav class="opini-trending" aria-label="<%= t("views.opini.trending.aria_label") %>">
+      <span class="opini-trending__label"><%= t("views.opini.trending.label") %></span>
+      <ul class="opini-trending__list">
+        <% trending.each do |name, pretty_name| %>
+          <li><a class="opini-trending__link" href="<%= tag_path(name) %>"><span aria-hidden="true">#</span><%= pretty_name.presence || name %></a></li>
+        <% end %>
+      </ul>
+    </nav>
+  <% end %>
+<% end %>

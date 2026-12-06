@@ -1,0 +1,7 @@
+<nav class="opini-feed-tabs" aria-label="<%= t("views.opini.feed.tabs.aria_label") %>">
+  <% Opini::Home::FILTERS.each do |filter| %>
+    <a href="<%= opini_feed_path(filter: filter) %>"<%= ' aria-current="page"'.html_safe if filter == @opini_filter %>>
+      <%= t("views.opini.feed.tabs.#{filter}") %>
+    </a>
+  <% end %>
+</nav>

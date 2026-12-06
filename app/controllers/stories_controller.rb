@@ -1,5 +1,6 @@
 class StoriesController < ApplicationController
   helper ProfileHelper
+  include Opini::HomeRendering
 
   DEFAULT_HOME_FEED_ATTRIBUTES_FOR_SERIALIZATION = {
     only: %i[
@@ -253,6 +254,8 @@ class StoriesController < ApplicationController
         ),
       )
     end
+
+    return render_opini_home if opini_home?
 
     unless user_signed_in?
       assign_feed_stories # Feed fetched async for signed-in users

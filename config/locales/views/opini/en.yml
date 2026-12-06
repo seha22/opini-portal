@@ -1,0 +1,55 @@
+---
+en:
+  views:
+    opini:
+      home:
+        heading: "%{community} home"
+      channel_bar:
+        aria_label: "Channels"
+        home: "Home"
+        write: "Write"
+      trending:
+        label: "Trending Topics"
+        aria_label: "Trending topics"
+      hero:
+        aria_label: "Top stories"
+        label_featured: "Editors' Pick"
+        label_fallback: "This Week's Highlights"
+        by: "by %{name}"
+        reading_time:
+          one: "%{count} min read"
+          other: "%{count} min read"
+      feed:
+        load_more: "Load more"
+        loading: "Loading…"
+        empty:
+          terbaru: "No posts yet."
+          terpopuler: "No popular posts this week."
+          pilihan: "No featured posts yet."
+        tabs:
+          aria_label: "Sort posts"
+          terbaru: "Latest"
+          terpopuler: "Popular"
+          pilihan: "Featured"
+      sidebar:
+        aria_label: "Sidebar"
+        popular:
+          title: "Popular This Week"
+        channels:
+          title: "Active Channels & Topics"
+          caption: "Posts per channel"
+          channel: "Channel"
+          week: "7 days"
+          month: "30 days"
+          week_short: "7d"
+          month_short: "30d"
+        authors:
+          title: "Active Writers"
+          count:
+            one: "%{count} post this month"
+            other: "%{count} posts this month"
+        cta:
+          title: "Have an idea?"
+          body: "Share your perspective on %{community}."
+          button: "Start Writing"
+          button_signed_out: "Sign up & Write"

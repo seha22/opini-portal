@@ -1,0 +1,43 @@
+module Opini
+  module HomeHelper
+    # Kunci fragment cache: kunci rilis Forem + locale aktual (release_adjusted_cache_key
+    # tidak memuat I18n.locale) + status login (vary edge: X-Loggedin).
+    def opini_cache_key(*parts)
+      release_adjusted_cache_key(["opini", *parts].join("-")) + "-#{I18n.locale}-#{user_signed_in?}"
+    end
+
+    def opini_feed_path(filter: Opini::Home::DEFAULT_FILTER, page: nil)
+      query = {}
+      query[:filter] = filter unless filter == Opini::Home::DEFAULT_FILTER
+      query[:page] = page if page.to_i > 1
+      query.empty? ? root_path : root_path(query)
+    end
+
+    # Memuat artikel sesuai urutan ID. Dipanggil DI DALAM blok fragment cache.
+    # Tidak ada data per-pengguna (aman untuk fragment cache bersama).
+    def opini_load_stories(ids)
+      ids = Array(ids)
+      return [] if ids.empty?
+
+      by_id = Article.where(id: ids).limited_column_select.index_by(&:id)
+      stories = ArticleDecorator.decorate_collection(by_id.values_at(*ids).compact)
+      preload_tag_colors(stories) if respond_to?(:preload_tag_colors)
+      ActiveRecord::Associations::Preloader.new(
+        records: stories.map(&:object), associations: :context_notes, scope: ContextNote.order(:id),
+      ).call
+      Article.preload_reaction_counts_for_reactable(
+        stories.map(&:object).select { |story| story.public_reactions_count.positive? },
+      )
+      stories
+    end
+
+    # Kanal resmi pertama pada tag artikel -> { slug:, name: } atau nil.
+    def opini_channel_badge(article)
+      slug = Opini::Channels.channel_for(article)
+      return if slug.blank?
+
+      tag = Opini::Channels.tags.detect { |t| t.name == slug }
+      { slug: slug, name: tag&.pretty_name.presence || slug }
+    end
+  end
+end

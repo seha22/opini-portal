@@ -1,0 +1,55 @@
+---
+id:
+  views:
+    opini:
+      home:
+        heading: "Beranda %{community}"
+      channel_bar:
+        aria_label: "Kanal"
+        home: "Beranda"
+        write: "Tulis"
+      trending:
+        label: "Topik Tren"
+        aria_label: "Topik yang sedang ramai"
+      hero:
+        aria_label: "Sorotan utama"
+        label_featured: "Pilihan Redaksi"
+        label_fallback: "Sorotan Pekan Ini"
+        by: "oleh %{name}"
+        reading_time:
+          one: "%{count} menit baca"
+          other: "%{count} menit baca"
+      feed:
+        load_more: "Muat lagi"
+        loading: "Memuat…"
+        empty:
+          terbaru: "Belum ada tulisan."
+          terpopuler: "Belum ada tulisan populer pekan ini."
+          pilihan: "Belum ada tulisan pilihan."
+        tabs:
+          aria_label: "Urutkan tulisan"
+          terbaru: "Terbaru"
+          terpopuler: "Terpopuler"
+          pilihan: "Pilihan"
+      sidebar:
+        aria_label: "Bilah samping"
+        popular:
+          title: "Terpopuler Pekan Ini"
+        channels:
+          title: "Kanal & Topik Aktif"
+          caption: "Jumlah tulisan per kanal"
+          channel: "Kanal"
+          week: "7 hari"
+          month: "30 hari"
+          week_short: "7h"
+          month_short: "30h"
+        authors:
+          title: "Penulis Aktif"
+          count:
+            one: "%{count} tulisan bulan ini"
+            other: "%{count} tulisan bulan ini"
+        cta:
+          title: "Punya gagasan?"
+          body: "Bagikan sudut pandangmu di %{community}."
+          button: "Mulai Menulis"
+          button_signed_out: "Daftar & Menulis"

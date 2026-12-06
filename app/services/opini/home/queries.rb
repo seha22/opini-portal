@@ -1,0 +1,170 @@
+module Opini
+  module Home
+    # Query beranda editorial. Nilai yang disimpan di Rails.cache hanya ID / tuple kecil.
+    module Queries
+      TRENDING_TTL = 30.minutes
+      TRENDING_WINDOW = 7.days
+      TRENDING_MIN = 3
+
+      # Topik (non-kanal) yang paling banyak dipakai tulisan terbit 7 hari terakhir.
+      # Bila kurang dari TRENDING_MIN, dilengkapi tag ber-hotness_score tertinggi.
+      # Hasil: [[name, pretty_name], ...] — name untuk URL /t/<name>, pretty_name untuk label.
+      def self.trending_tags(limit: 10)
+        ids = Rails.cache.fetch(Opini::Home.cache_key("trending-tags", limit), expires_in: TRENDING_TTL) do
+          compute_trending_tag_ids(limit)
+        end
+        by_id = Tag.where(id: ids).pluck(:id, :name, :pretty_name).index_by(&:first)
+        ids.filter_map { |id| by_id[id]&.drop(1) }
+      end
+
+      HERO_TTL = 5.minutes
+      FEED_TTL = 90.seconds
+      HERO_CANDIDATES = 10
+      HERO_PICKS = 4
+
+      # Sorotan utama: { headline: id, picks: [id, ...], fallback: bool }.
+      # Headline = featured terbaru yang punya gambar (bila tak ada, featured terbaru);
+      # picks = featured berikutnya. Tanpa featured: artikel terpopuler pekan ini
+      # (fallback: true). Tanpa artikel sama sekali: {}.
+      def self.hero_ids
+        Rails.cache.fetch(Opini::Home.cache_key("hero"), expires_in: HERO_TTL) { compute_hero_ids }
+      end
+
+      # Feed bertab: { ids: [id, ...], has_next: bool } — PER_PAGE + 1 ID diambil agar
+      # has_next diketahui tanpa COUNT.
+      def self.feed_ids(filter:, page: 1)
+        filter = Opini::Home.normalize_filter(filter)
+        page = Opini::Home.normalize_page(page)
+        Rails.cache.fetch(Opini::Home.cache_key("feed", filter, page), expires_in: FEED_TTL) do
+          ids = feed_scope(filter, page).ids
+          { ids: ids.first(Opini::Home::PER_PAGE), has_next: ids.size > Opini::Home::PER_PAGE }
+        end
+      end
+
+      SIDEBAR_TTL = 10.minutes
+      SIDEBAR_STATS_TTL = 30.minutes
+      POPULAR_LIMIT = 7
+      AUTHORS_LIMIT = 5
+      AUTHORS_WINDOW = 30.days
+
+      # Tulisan terpopuler 7 hari terakhir (urut skor): [id, ...].
+      def self.popular_week_ids(limit: POPULAR_LIMIT)
+        Rails.cache.fetch(Opini::Home.cache_key("popular-week", limit), expires_in: SIDEBAR_TTL) do
+          Articles::Feeds::Timeframe.call("week", number_of_articles: limit).ids
+        end
+      end
+
+      # Jumlah tulisan terbit per kanal resmi: [[name, pretty_name, count_7d, count_30d], ...],
+      # urut menurut aktivitas 7 hari (lalu 30 hari, lalu urutan kanal resmi). Kanal tanpa tulisan tetap muncul.
+      def self.channel_activity
+        rows = Rails.cache.fetch(Opini::Home.cache_key("channel-activity"), expires_in: SIDEBAR_STATS_TTL) do
+          compute_channel_activity
+        end
+        tags = Opini::Channels.tags.index_by(&:id)
+        rows.filter_map do |tag_id, week, month|
+          tag = tags[tag_id]
+          [tag.name, tag.pretty_name.presence || tag.name, week, month] if tag
+        end
+      end
+
+      # Penulis dengan tulisan terbit terbanyak 30 hari terakhir (bukan spam/suspended):
+      # [{ user: User, count: Integer, article: Article }, ...] — article = tulisan terbarunya.
+      def self.active_authors(limit: AUTHORS_LIMIT)
+        rows = Rails.cache.fetch(Opini::Home.cache_key("active-authors", limit), expires_in: SIDEBAR_STATS_TTL) do
+          compute_active_authors(limit)
+        end
+        users = User.where(id: rows.map(&:first)).includes(:roles).index_by(&:id)
+        articles = Article.where(id: rows.map(&:last)).select(:id, :title, :path, :slug, :user_id).index_by(&:id)
+        rows.filter_map do |user_id, count, article_id|
+          user = users[user_id]
+          article = articles[article_id]
+          { user: user, count: count, article: article } if user && article && !user.spam_or_suspended?
+        end.first(limit)
+      end
+
+      def self.compute_channel_activity
+        channel_ids = Opini::Channels.tag_ids
+        week = channel_counts(channel_ids, 7.days)
+        month = channel_counts(channel_ids, 30.days)
+        rows = channel_ids.each_with_index.map { |id, i| [id, week.fetch(id, 0), month.fetch(id, 0), i] }
+        rows.sort_by { |_, w, m, i| [-w, -m, i] }.map { |id, w, m, _| [id, w, m] }
+      end
+
+      def self.channel_counts(channel_ids, window)
+        return {} if channel_ids.empty?
+
+        ActsAsTaggableOn::Tagging
+          .joins("INNER JOIN articles ON articles.id = taggings.taggable_id")
+          .where(taggable_type: "Article", context: "tags", tag_id: channel_ids)
+          .merge(base.where(published_at: window.ago..))
+          .group(:tag_id).count
+      end
+
+      # Ambil kandidat lebih banyak dari `limit` karena penulis spam/suspended dibuang saat render.
+      def self.compute_active_authors(limit)
+        window = base.where(published_at: AUTHORS_WINDOW.ago..)
+        counts = window.group(:user_id).order(Arel.sql("COUNT(*) DESC, articles.user_id")).limit(limit * 2).count
+        return [] if counts.empty?
+
+        latest = window.where(user_id: counts.keys)
+          .order(:user_id, published_at: :desc, id: :desc)
+          .pluck(Arel.sql("DISTINCT ON (articles.user_id) articles.user_id"), :id).to_h
+        counts.filter_map { |user_id, count| [user_id, count, latest[user_id]] if latest[user_id] }
+      end
+
+      def self.compute_hero_ids
+        rows = base.featured.order(published_at: :desc, id: :desc).limit(HERO_CANDIDATES)
+          .pluck(:id, Arel.sql("articles.main_image IS NOT NULL AND articles.main_image <> ''"))
+        if rows.any?
+          headline = (rows.detect(&:last) || rows.first).first
+          picks = rows.map(&:first) - [headline]
+          return { headline: headline, picks: picks.first(HERO_PICKS), fallback: false }
+        end
+
+        ids = Articles::Feeds::Timeframe.call("week", number_of_articles: HERO_PICKS + 1).ids
+        return {} if ids.empty?
+
+        { headline: ids.first, picks: ids.drop(1), fallback: true }
+      end
+
+      # Offset query, satu halaman + 1 baris. Urutan konsisten dengan feed bawaan.
+      def self.feed_scope(filter, page)
+        per = Opini::Home::PER_PAGE
+        scope =
+          case filter
+          when "terpopuler"
+            Articles::Feeds::Timeframe.call("week", page: page, number_of_articles: per)
+          when "pilihan"
+            base.featured.order(published_at: :desc, id: :desc).page(page).per(per)
+          else
+            Articles::Feeds::Latest.call(minimum_score: Settings::UserExperience.home_feed_minimum_score,
+                                         page: page, number_of_articles: per)
+              .where("articles.score >= ?", Settings::UserExperience.index_minimum_score)
+          end
+        scope.limit(per + 1).offset((page - 1) * per)
+      end
+
+      def self.base
+        Article.published.from_subforem.where("articles.score > ?", Articles::Feeds::Latest::MINIMUM_SCORE)
+      end
+
+      def self.compute_trending_tag_ids(limit)
+        channel_ids = Opini::Channels.tag_ids
+        counts = ActsAsTaggableOn::Tagging
+          .joins("INNER JOIN articles ON articles.id = taggings.taggable_id")
+          .where(taggable_type: "Article", context: "tags")
+          .merge(base.where(published_at: TRENDING_WINDOW.ago..))
+          .where.not(tag_id: channel_ids)
+          .group(:tag_id).order(Arel.sql("COUNT(*) DESC, taggings.tag_id")).limit(limit).count
+        ids = counts.keys
+        return ids if ids.size >= TRENDING_MIN
+
+        filler = Tag.from_subforem.where.not(id: channel_ids + ids).where("taggings_count > 0")
+          .order(hotness_score: :desc, id: :asc).limit(limit - ids.size).ids
+        ids + filler
+      end
+      private_class_method :base, :compute_trending_tag_ids, :compute_hero_ids, :feed_scope,
+                           :compute_channel_activity, :channel_counts, :compute_active_authors
+    end
+  end
+end

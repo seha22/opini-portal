@@ -1,0 +1,10 @@
+<%# Sidebar kanan. Data dimuat DI DALAM blok cache (10 mnt) dan identik untuk semua pengguna;
+    CTA berada DI LUAR blok karena teksnya beda anon/login. %>
+<aside class="opini-sidebar" aria-label="<%= t("views.opini.sidebar.aria_label") %>">
+  <% cache(opini_cache_key("sidebar", RequestStore.store[:subforem_id]), expires_in: 10.minutes) do %>
+    <%= render "opini/home/sidebar_popular" %>
+    <%= render "opini/home/sidebar_channels" %>
+    <%= render "opini/home/sidebar_authors" %>
+  <% end %>
+  <%= render "opini/home/write_cta" %>
+</aside>

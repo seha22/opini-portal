@@ -1,0 +1,21 @@
+<% authors = Opini::Home::Queries.active_authors %>
+<% if authors.any? %>
+  <section class="opini-widget" aria-labelledby="opini-authors-title">
+    <h2 class="opini-widget__title" id="opini-authors-title"><%= t("views.opini.sidebar.authors.title") %></h2>
+    <ul class="opini-authors">
+      <% authors.each do |author| %>
+        <% user = author[:user] %>
+        <li class="opini-authors__item">
+          <a class="opini-authors__avatar" href="<%= user.path %>" tabindex="-1" aria-hidden="true">
+            <img src="<%= user.profile_image_90 %>" alt="" width="40" height="40" loading="lazy" decoding="async">
+          </a>
+          <div class="opini-authors__body">
+            <a class="opini-authors__name" href="<%= user.path %>"><%= user.name.presence || user.username %></a>
+            <a class="opini-authors__latest" href="<%= author[:article].path %>"><%= author[:article].title %></a>
+            <span class="opini-authors__count"><%= t("views.opini.sidebar.authors.count", count: author[:count]) %></span>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>

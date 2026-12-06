@@ -36,6 +36,17 @@ module Opini
 
     NAV_START = 11
 
+    # Tautan bawaan upstream berbahasa Inggris (dibuat `navigation_links:create`) dan penanganannya.
+    # :rename = ganti nama ke label fork (dihapus bila label fork sudah ada); :delete = duplikat tautan fork.
+    LOCALIZED_NAV_LINKS = [
+      { name: "Terms of Use", url: "/terms", action: :rename, to: "Ketentuan Penggunaan" },
+      { name: "Code of Conduct", url: "/code-of-conduct", action: :rename, to: "Pedoman Komunitas & Komentar" },
+      { name: "Privacy Policy", url: "/privacy", action: :rename, to: "Kebijakan Privasi" },
+      { name: "Contact", url: "/contact", action: :delete },
+      { name: "Home", url: "/", action: :rename, to: "Beranda" },
+      { name: "Reading List", url: "/readinglist", action: :rename, to: "Daftar Bacaan" },
+    ].freeze
+
     # key = slug Page (route bawaan Forem memakai slug ini); nav = label tautan footer (section other)
     PAGES = {
       "about" => { title: "Tentang Portal", icon: "smart" },
@@ -58,7 +69,10 @@ module Opini
       setup_locale
       setup_tags
       setup_navigation_links
+      localize_default_navigation_links
       setup_pages
+      setup_home_flag
+      bust_caches
       true
     end
 
@@ -70,17 +84,24 @@ module Opini
       io.puts("[opini:setup] #{message}")
     end
 
-    # Terapkan nilai ENV bila diset; jika tidak, hanya timpa nilai kosong / bawaan Forem
-    # supaya hasil edit admin tidak hilang saat task dijalankan ulang.
+    # ENV OPINI_* hanyalah *seed*: nilai ditulis hanya bila setelan belum dikustomisasi admin
+    # (kosong, bawaan Forem, atau placeholder fork). Paksa timpa dengan OPINI_FORCE_BRANDING=true.
     def apply_setting(klass, name, env_key, fallback)
       current = klass.public_send(name)
-      explicit = ENV[env_key].presence
-      return if explicit.nil? && current.present? && current != klass.get_default(name)
+      return unless force_branding? || placeholder?(klass, name, current, fallback)
 
-      value = explicit || fallback
+      value = ENV[env_key].presence || fallback
       klass.public_send(:"#{name}=", value) if current != value
     rescue ActiveRecord::RecordInvalid => e
       say "GAGAL set #{klass}.#{name}: #{e.message}"
+    end
+
+    def force_branding?
+      ENV["OPINI_FORCE_BRANDING"] == "true"
+    end
+
+    def placeholder?(klass, name, current, fallback)
+      current.blank? || current == klass.get_default(name) || current == fallback
     end
 
     def setup_branding
@@ -142,6 +163,53 @@ module Opini
                    position: NAV_START + index, section: :other)
       end
       say "navigation links diterapkan"
+    end
+
+    # Tautan bawaan upstream berbahasa Inggris dibuat `navigation_links:create` saat boot
+    # (selama belum ada admin). Hanya record dengan nama Inggris persis yang disentuh;
+    # nama hasil edit admin dibiarkan.
+    def localize_default_navigation_links
+      LOCALIZED_NAV_LINKS.each do |rule|
+        NavigationLink.where(name: rule[:name]).find_each do |link|
+          next unless NavigationLink.normalize_url(link.url) == rule[:url]
+
+          localize_nav_link(link, rule)
+        end
+      end
+      say "navigation links bawaan Inggris dilokalkan"
+    end
+
+    def localize_nav_link(link, rule)
+      if rule[:action] == :delete || nav_link_exists?(rule[:to], rule[:url], link)
+        link.destroy!
+      else
+        link.update!(name: rule[:to])
+      end
+    end
+
+    def nav_link_exists?(name, url, link)
+      NavigationLink.where(name: name, url: url, subforem_id: link.subforem_id).where.not(id: link.id).exists?
+    end
+
+    # Flag :opini_home dinyalakan hanya saat belum pernah ada, supaya pilihan admin menang.
+    def setup_home_flag
+      if ENV["OPINI_HOME_ENABLED"] == "false"
+        say "LEWATI flag #{Opini::Home::FLAG}: OPINI_HOME_ENABLED=false"
+      elsif FeatureFlag.exist?(Opini::Home::FLAG)
+        say "flag #{Opini::Home::FLAG} sudah ada; tidak diubah"
+      else
+        FeatureFlag.enable(Opini::Home::FLAG)
+        say "flag #{Opini::Home::FLAG} dinyalakan"
+      end
+    end
+
+    def bust_caches
+      Settings::General.admin_action_taken_at = Time.current
+      subforem_ids = [nil, *Subforem.ids]
+      Rails.cache.delete("navigation_links")
+      [true, false].product(subforem_ids).each do |signed, subforem_id|
+        Rails.cache.delete("navigation_links-#{signed}-#{subforem_id}")
+      end
     end
 
     def setup_pages

@@ -108,5 +108,5 @@ id:
           text_html: Dibuat dengan penuh cinta dan %{rails}. %{community} <span title="copyright">&copy;</span> %{copyright}.
           rails: Ruby on Rails
         sidebar_desc_html: "%{community}\n%{desc}"
-      create_post: Buat Tulisan
+      create_post: Tulis
       signout: Keluar

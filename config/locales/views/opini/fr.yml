@@ -1,0 +1,55 @@
+---
+fr:
+  views:
+    opini:
+      home:
+        heading: "Accueil de %{community}"
+      channel_bar:
+        aria_label: "Rubriques"
+        home: "Accueil"
+        write: "Écrire"
+      trending:
+        label: "Sujets tendance"
+        aria_label: "Sujets du moment"
+      hero:
+        aria_label: "À la une"
+        label_featured: "Choix de la rédaction"
+        label_fallback: "Les temps forts de la semaine"
+        by: "par %{name}"
+        reading_time:
+          one: "%{count} min de lecture"
+          other: "%{count} min de lecture"
+      feed:
+        load_more: "Voir plus"
+        loading: "Chargement…"
+        empty:
+          terbaru: "Aucune publication pour l'instant."
+          terpopuler: "Aucune publication populaire cette semaine."
+          pilihan: "Aucune publication à la une pour l'instant."
+        tabs:
+          aria_label: "Trier les publications"
+          terbaru: "Récents"
+          terpopuler: "Populaires"
+          pilihan: "À la une"
+      sidebar:
+        aria_label: "Barre latérale"
+        popular:
+          title: "Populaires cette semaine"
+        channels:
+          title: "Rubriques et sujets actifs"
+          caption: "Publications par rubrique"
+          channel: "Rubrique"
+          week: "7 jours"
+          month: "30 jours"
+          week_short: "7j"
+          month_short: "30j"
+        authors:
+          title: "Auteurs actifs"
+          count:
+            one: "%{count} publication ce mois-ci"
+            other: "%{count} publications ce mois-ci"
+        cta:
+          title: "Une idée ?"
+          body: "Partagez votre point de vue sur %{community}."
+          button: "Commencer à écrire"
+          button_signed_out: "S'inscrire et écrire"

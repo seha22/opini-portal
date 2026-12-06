@@ -1,0 +1,473 @@
+require "rails_helper"
+
+RSpec.describe "Opini home" do
+  def enable_opini_home(enabled: true)
+    allow(FeatureFlag).to receive(:enabled?).and_call_original
+    allow(FeatureFlag).to receive(:enabled?).with(:opini_home).and_return(enabled)
+  end
+
+  context "when the opini_home flag is off" do
+    before { enable_opini_home(enabled: false) }
+
+    it "renders the stock Forem home" do
+      get root_path
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include('id="index-container"')
+      expect(response.body).not_to include("opini-home")
+    end
+  end
+
+  context "when the opini_home flag is on" do
+    before { enable_opini_home }
+
+    it "renders the skeleton for signed-out visitors with the configured community name" do
+      allow(Settings::Community).to receive(:community_name).and_return("Portal Uji")
+      get root_path
+      expect(response).to have_http_status(:ok)
+      doc = Nokogiri::HTML(response.body)
+      expect(doc.at_css("main#main-content.opini-home")).to be_present
+      expect(doc.at_css("h1.screen-reader-only").text).to include("Portal Uji")
+      expect(response.body).not_to include('id="index-container"')
+      expect(response.body).not_to include("Opini Portal")
+    end
+
+    it "renders the three filter tabs with the active one marked" do
+      get root_path, params: { filter: "pilihan" }
+      doc = Nokogiri::HTML(response.body)
+      tabs = doc.css(".opini-feed-tabs a")
+      expect(tabs.size).to eq(3)
+      expect(doc.css('.opini-feed-tabs a[aria-current="page"]').pluck("href")).to eq(["/?filter=pilihan"])
+    end
+
+    it "falls back to the default tab on an unknown filter and non-scalar page" do
+      get "/?filter=xyz&page[]=2"
+      expect(response).to have_http_status(:ok)
+      doc = Nokogiri::HTML(response.body)
+      expect(doc.css('.opini-feed-tabs a[aria-current="page"]').pluck("href")).to eq(["/"])
+    end
+
+    it "sets the opini surrogate keys" do
+      get root_path
+      expect(response.headers["Surrogate-Key"]).to include("main_app_home_page", "opini-home")
+    end
+
+    it "renders for signed-in users without the feed preloads" do
+      sign_in create(:user)
+      get root_path
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("opini-home")
+      expect(response.body).not_to include('href="/stories/feed')
+      expect(response.body).not_to include('href="/sidebars/home"')
+    end
+
+    it "keeps the stock feed preloads on the stock home for signed-in users" do
+      enable_opini_home(enabled: false)
+      sign_in create(:user)
+      get root_path
+      expect(response.body).to include('href="/sidebars/home"')
+    end
+
+    it "renders tab labels from i18n in the active locale" do
+      get root_path
+      labels = Nokogiri::HTML(response.body).css(".opini-feed-tabs a").map { |a| a.text.strip }
+      expect(labels).to eq(%w[terbaru terpopuler pilihan].map { |k| I18n.t("views.opini.feed.tabs.#{k}") })
+    end
+
+    context "with the channel bar and trending topics" do
+      let(:channel_slugs) { Opini::Setup::CHANNELS.pluck(:slug) }
+
+      before do
+        Opini::Setup.call(io: StringIO.new)
+        Rails.cache.clear
+      end
+
+      it "renders the 9 official channels, the write CTA and the configured community name" do
+        allow(Settings::Community).to receive(:community_name).and_return("Portal Uji")
+        get root_path
+        doc = Nokogiri::HTML(response.body)
+        hrefs = doc.css("#opini-channel-bar a.opini-channel-bar__link").pluck("href")
+        expect(hrefs).to eq(["/"] + channel_slugs.map { |slug| "/t/#{slug}" })
+        expect(doc.at_css("#opini-channel-bar")["aria-label"]).to eq(I18n.t("views.opini.channel_bar.aria_label"))
+        write = doc.at_css("#opini-channel-bar a.opini-channel-bar__write")
+        expect(write.text.strip).to eq(I18n.t("views.opini.channel_bar.write"))
+        expect(write["href"]).to eq("/new")
+        expect(response.body).to include("Portal Uji")
+        expect(response.body).not_to include("Opini Portal")
+      end
+
+      describe "write CTA with fragment caching active" do # rubocop:disable RSpec/NestedGroups
+        let(:store) { ActiveSupport::Cache::MemoryStore.new }
+
+        def write_href
+          Nokogiri::HTML(response.body).at_css("#opini-channel-bar a.opini-channel-bar__write")["href"]
+        end
+
+        before do
+          allow(ActionController::Base).to receive_messages(perform_caching: true, cache_store: store)
+          allow_any_instance_of(ActionController::Base).to receive_messages(perform_caching: true, cache_store: store) # rubocop:disable RSpec/AnyInstance
+        end
+
+        it "serves the same correct link to anon and signed-in users, in either order" do
+          get root_path
+          expect(write_href).to eq("/new")
+          sign_in create(:user)
+          get root_path
+          expect(write_href).to eq("/new")
+          expect(store.instance_variable_get(:@data).keys.grep(/channel-bar/)).not_to be_empty
+        end
+
+        it "shows anonymous visitors Forem's registration form (not the editor) at the CTA target" do
+          get "/new"
+          expect(response).to have_http_status(:ok)
+          expect(response.body).not_to include("article-form")
+          expect(response.body).to include("registration")
+        end
+      end
+
+      it "also renders the channel bar on a channel tag page" do
+        get "/t/#{channel_slugs.first}"
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include('id="opini-channel-bar"')
+      end
+
+      it "does not render the channel bar when the flag is off" do
+        enable_opini_home(enabled: false)
+        get root_path
+        expect(response.body).not_to include("opini-channel-bar")
+      end
+
+      it "lists recent non-channel tags as trending topics and leaves channels out" do
+        create(:article, :past, tags: "pemilu, #{channel_slugs.first}", past_published_at: 1.day.ago, score: 5)
+        get root_path
+        trending = Nokogiri::HTML(response.body).css(".opini-trending__link").pluck("href")
+        expect(trending).to include("/t/pemilu")
+        expect(trending).not_to include("/t/#{channel_slugs.first}")
+      end
+
+      it "omits trending topics on page 2" do
+        create(:article, :past, tags: "pemilu", past_published_at: 1.day.ago, score: 5)
+        get root_path, params: { page: 2 }
+        expect(response.body).not_to include("opini-trending")
+      end
+
+      it "shows governance pages and channels in the footer" do
+        get root_path
+        footer_hrefs = Nokogiri::HTML(response.body).css("footer#footer .footer__nav-link a").pluck("href")
+        expect(footer_hrefs).to include("/terms", "/privacy", "/about", "/t/#{channel_slugs.first}")
+      end
+    end
+
+    describe "hero" do
+      def featured_article(published_ago:, image: true, **attrs)
+        article = create(:article, :past, past_published_at: published_ago, score: 5, **attrs)
+        article.update_columns(featured: true, main_image: image ? "https://example.com/hero.jpg" : nil)
+        article
+      end
+
+      before { Rails.cache.clear }
+
+      it "shows the newest featured article with an image as headline and the others as picks" do
+        with_image = featured_article(published_ago: 3.days.ago, title: "Judul Bergambar")
+        no_image = featured_article(published_ago: 1.day.ago, image: false, title: "Judul Tanpa Gambar")
+        get root_path
+        doc = Nokogiri::HTML(response.body)
+        expect(doc.at_css(".opini-hero__title a").text).to eq(with_image.title)
+        expect(doc.at_css(".opini-hero__media img")["src"]).to include("hero.jpg")
+        expect(doc.at_css(".opini-hero__label").text).to eq(I18n.t("views.opini.hero.label_featured"))
+        expect(doc.css(".opini-pick__title a").map(&:text)).to eq([no_image.title])
+      end
+
+      it "shows the channel badge, byline and summary" do
+        slug = Opini::Setup::CHANNELS.first[:slug]
+        article = featured_article(published_ago: 1.day.ago, tags: "pemilu, #{slug}")
+        article.update_columns(description: "Ringkasan tulisan unggulan")
+        get root_path
+        doc = Nokogiri::HTML(response.body)
+        expect(doc.at_css(".opini-hero__badge")["href"]).to eq("/t/#{slug}")
+        expect(doc.at_css(".opini-hero__summary").text).to include("Ringkasan tulisan unggulan")
+        expect(doc.at_css(".opini-hero__byline").text).to include(article.user.name)
+      end
+
+      it "renders no hero (and no error) without any article" do
+        get root_path
+        expect(response).to have_http_status(:ok)
+        expect(response.body).not_to include("opini-hero")
+      end
+
+      it "falls back to this week's popular articles, labelled as highlights" do
+        create(:article, :past, past_published_at: 1.day.ago, score: 30, title: "Populer Pekan Ini")
+        get root_path
+        doc = Nokogiri::HTML(response.body)
+        expect(doc.at_css(".opini-hero__title a").text).to eq("Populer Pekan Ini")
+        expect(doc.at_css(".opini-hero__label").text).to eq(I18n.t("views.opini.hero.label_fallback"))
+      end
+
+      it "omits the hero on page 2" do
+        featured_article(published_ago: 1.day.ago)
+        get root_path, params: { page: 2 }
+        expect(response.body).not_to include("opini-hero")
+      end
+    end
+
+    describe "feed tabs" do
+      before { Rails.cache.clear }
+
+      def story_titles
+        Nokogiri::HTML(response.body).css("[data-opini-feed-list] .crayons-story__title a").map { |a| a.text.strip }
+      end
+
+      it "lists the latest articles newest first by default" do
+        create(:article, :past, past_published_at: 3.hours.ago, score: 5, title: "Lama")
+        create(:article, :past, past_published_at: 1.hour.ago, score: 5, title: "Baru")
+        get root_path
+        expect(story_titles).to eq(%w[Baru Lama])
+      end
+
+      it "terpopuler excludes articles older than 7 days" do
+        create(:article, :past, past_published_at: 2.days.ago, score: 20, title: "Minggu Ini")
+        create(:article, :past, past_published_at: 9.days.ago, score: 80, title: "Terlalu Lama")
+        get root_path, params: { filter: "terpopuler" }
+        expect(story_titles).to eq(["Minggu Ini"])
+      end
+
+      it "pilihan lists only featured articles" do
+        create(:article, :past, past_published_at: 1.day.ago, score: 5, title: "Biasa")
+        create(:article, :past, past_published_at: 2.days.ago, score: 5,
+                                title: "Unggulan").update_columns(featured: true)
+        get root_path, params: { filter: "pilihan" }
+        expect(story_titles).to eq(["Unggulan"])
+      end
+
+      it "treats an unknown filter like terbaru" do
+        create(:article, :past, past_published_at: 1.hour.ago, score: 5, title: "Baru")
+        get root_path, params: { filter: "xyz" }
+        expect(story_titles).to eq(["Baru"])
+      end
+
+      it "shows the empty state for an empty tab and an out-of-range page" do
+        get root_path, params: { filter: "pilihan" }
+        expect(response.body).to include(I18n.t("views.opini.feed.empty.pilihan"))
+        get root_path, params: { page: 999 }
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include(I18n.t("views.opini.feed.empty.terbaru"))
+      end
+
+      it "accepts a non-scalar page parameter" do
+        get "/?page[]=2"
+        expect(response).to have_http_status(:ok)
+      end
+
+      context "with pagination" do # rubocop:disable RSpec/NestedGroups
+        let(:per) { Opini::Home::PER_PAGE }
+
+        before do
+          (per + 1).times { |i| create(:article, :past, past_published_at: (i + 1).hours.ago, score: 5) }
+        end
+
+        it "links to the next page and the second page holds the remainder" do
+          get root_path
+          doc = Nokogiri::HTML(response.body)
+          expect(doc.at_css("a[data-opini-load-more]")["href"]).to eq("/?page=2")
+          expect(doc.at_css("a[data-opini-load-more]").text.strip).to eq(I18n.t("views.opini.feed.load_more"))
+          expect(story_titles.size).to eq(per)
+
+          get root_path, params: { page: 2 }
+          expect(story_titles.size).to eq(1)
+          expect(response.body).not_to include("data-opini-load-more")
+        end
+
+        it "keeps the filter in the load-more link" do
+          Article.find_each { |a| a.update_columns(featured: true) }
+          get root_path, params: { filter: "pilihan" }
+          link = Nokogiri::HTML(response.body).at_css("a[data-opini-load-more]")
+          expect(link["href"]).to eq("/?filter=pilihan&page=2")
+        end
+      end
+
+      it "has no load-more link when everything fits on one page" do
+        create(:article, :past, past_published_at: 1.hour.ago, score: 5)
+        get root_path
+        expect(response.body).not_to include("data-opini-load-more")
+      end
+    end
+
+    describe "signed-in users and fragment caches" do
+      let(:store) { ActiveSupport::Cache::MemoryStore.new }
+
+      it "renders articles favorited by a user without error" do
+        article = create(:article, :past, past_published_at: 1.hour.ago, score: 5, title: "Favorit")
+        article.update_columns(favorited_by_user_id: create(:user).id, featured: true)
+        sign_in create(:user)
+        get root_path
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include("Favorit")
+      end
+
+      it "caches hero and feed fragments and serves identical content to anon and signed-in users" do
+        allow(ActionController::Base).to receive_messages(perform_caching: true, cache_store: store)
+        allow_any_instance_of(ActionController::Base).to receive_messages(perform_caching: true, cache_store: store) # rubocop:disable RSpec/AnyInstance
+        create(:article, :past, past_published_at: 1.hour.ago, score: 5,
+                                title: "Cache Uji").update_columns(featured: true)
+        get root_path
+        keys = store.instance_variable_get(:@data).keys
+        expect(keys.grep(/opini-hero/)).not_to be_empty
+        expect(keys.grep(/opini-feed/)).not_to be_empty
+        sign_in create(:user)
+        get root_path
+        expect(response.body).to include("Cache Uji")
+      end
+
+      it "keeps current_user out of the opini views and helpers" do
+        files = Dir[Rails.root.join("app/views/opini/**/*"), Rails.root.join("app/helpers/opini/**/*")].select do |f|
+          File.file?(f)
+        end
+        offenders = files.select { |f| File.read(f).match?(/current_user|session_current_user_id/) }
+        expect(offenders).to be_empty
+      end
+    end
+
+    describe "sidebar" do
+      let(:store) { ActiveSupport::Cache::MemoryStore.new }
+      let(:slugs) { Opini::Setup::CHANNELS.pluck(:slug) }
+
+      before do
+        Opini::Setup.call(io: StringIO.new)
+        Rails.cache.clear
+      end
+
+      def sidebar
+        Nokogiri::HTML(response.body).at_css("aside.opini-sidebar")
+      end
+
+      def enable_fragment_cache
+        allow(ActionController::Base).to receive_messages(perform_caching: true, cache_store: store)
+        allow_any_instance_of(ActionController::Base).to receive_messages(perform_caching: true, cache_store: store) # rubocop:disable RSpec/AnyInstance
+      end
+
+      it "renders without error and without data, for anonymous and signed-in visitors" do
+        get root_path
+        expect(response).to have_http_status(:ok)
+        cta = sidebar.at_css(".opini-cta a[href='/new']")
+        expect(cta.text.strip).to eq(I18n.t("views.opini.sidebar.cta.button_signed_out"))
+        expect(sidebar.at_css(".opini-popular")).to be_nil
+        expect(sidebar.at_css(".opini-authors")).to be_nil
+
+        sign_in create(:user)
+        get root_path
+        expect(response).to have_http_status(:ok)
+        expect(sidebar.at_css(".opini-cta a[href='/new']").text.strip).to eq(I18n.t("views.opini.sidebar.cta.button"))
+      end
+
+      it "shows popular articles numbered, channel counts, active topics and active writers" do
+        author = create(:user, name: "Penulis Teladan")
+        create(:article, :past, user: author, title: "Tulisan Populer", tags: "#{slugs.first}, topikaktif",
+                                past_published_at: 1.day.ago, score: 30)
+        create(:article, :past, user: author, title: "Tulisan Lain", past_published_at: 2.days.ago, score: 10)
+
+        get root_path
+        side = sidebar
+        titles = side.css(".opini-widget__title").map { |node| node.text.strip }
+        expect(titles).to include(I18n.t("views.opini.sidebar.popular.title"),
+                                  I18n.t("views.opini.sidebar.channels.title"),
+                                  I18n.t("views.opini.sidebar.authors.title"),
+                                  I18n.t("views.opini.sidebar.cta.title"))
+        expect(side.css(".opini-popular__item").size).to eq(2)
+        expect(side.at_css(".opini-popular__item a").text).to eq("Tulisan Populer")
+        expect(side.css(".opini-channels tbody tr").size).to eq(slugs.size)
+        expect(side.at_css(".opini-channels a[href='/t/#{slugs.first}']")).to be_present
+        expect(side.at_css(".opini-topics a[href='/t/topikaktif']")).to be_present
+        expect(side.at_css(".opini-authors__name[href='#{author.path}']").text).to eq("Penulis Teladan")
+        expect(side.at_css(".opini-authors__latest").text).to eq("Tulisan Populer")
+      end
+
+      it "omits suspended writers" do
+        bad = create(:user, name: "Penulis Terblokir")
+        bad.add_role(:suspended)
+        create(:article, :past, user: bad, past_published_at: 1.day.ago, score: 5)
+        get root_path
+        expect(sidebar.at_css(".opini-authors")).to be_nil
+      end
+
+      it "names the portal from settings in the call to action" do
+        allow(Settings::Community).to receive(:community_name).and_return("Portal Uji")
+        get root_path
+        expect(sidebar.at_css(".opini-cta__body").text).to include("Portal Uji")
+        expect(response.body).not_to include("Opini Portal")
+      end
+
+      it "keeps the call to action outside the cached block" do
+        enable_fragment_cache
+        get root_path
+        sign_in create(:user)
+        get root_path
+        expect(sidebar.at_css(".opini-cta a").text.strip).to eq(I18n.t("views.opini.sidebar.cta.button"))
+        expect(store.instance_variable_get(:@data).keys.grep(/opini-sidebar/)).not_to be_empty
+      end
+
+      it "serves a cache hit without running any home query" do
+        enable_fragment_cache
+        create(:article, :past, title: "Cache Hit", tags: slugs.first, past_published_at: 1.day.ago, score: 5)
+        get root_path
+        expect(response.body).to include("Cache Hit")
+
+        queries = []
+        callback = lambda { |*args|
+          sql = args.last[:sql]
+          queries << sql if sql.match?(/FROM "(articles|taggings|tags)"|FROM "users"/i)
+        }
+        ActiveSupport::Notifications.subscribed(callback, "sql.active_record") { get root_path }
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include("Cache Hit")
+        expect(queries).to be_empty
+      end
+
+      it "does not use per-viewer helpers inside the sidebar partials" do
+        offenders = Dir[Rails.root.join("app/views/opini/home/_sidebar*")].select do |file|
+          File.read(file).match?(/current_user|user_signed_in\?|session/)
+        end
+        expect(offenders).to be_empty
+      end
+    end
+
+    describe "locale" do
+      it "renders the English labels under /locale/en" do
+        get "/locale/en"
+        follow_redirect! while response.redirect?
+        expect(response.body).to include(I18n.t("views.opini.feed.tabs.terbaru", locale: :en))
+      end
+
+      it "renders English labels with I18n.with_locale" do
+        I18n.with_locale(:en) { get root_path }
+        labels = Nokogiri::HTML(response.body).css(".opini-feed-tabs a").map { |a| a.text.strip }
+        expect(labels).to include("Latest")
+      end
+    end
+
+    describe "format negotiation" do
+      it "serves the opini home for Accept: */*" do
+        get root_path, headers: { "Accept" => "*/*" }
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include("opini-home")
+      end
+
+      it "serves the opini home for a browser-like Accept header" do
+        get root_path, headers: { "Accept" => "text/html,application/xhtml+xml,*/*;q=0.8" }
+        expect(response.body).to include("opini-home")
+      end
+
+      it "does not serve the opini home for JSON" do
+        get root_path, headers: { "Accept" => "application/json" }
+        expect(response.body).not_to include("opini-home")
+      end
+    end
+
+    %w[/latest /top/week /curated].each do |path|
+      it "keeps #{path} on the stock feed" do
+        get path
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include('id="index-container"')
+        expect(response.body).not_to include("opini-home")
+      end
+    end
+  end
+end

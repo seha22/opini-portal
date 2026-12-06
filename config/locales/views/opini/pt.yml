@@ -1,0 +1,55 @@
+---
+pt:
+  views:
+    opini:
+      home:
+        heading: "Início de %{community}"
+      channel_bar:
+        aria_label: "Canais"
+        home: "Início"
+        write: "Escrever"
+      trending:
+        label: "Tópicos em alta"
+        aria_label: "Tópicos do momento"
+      hero:
+        aria_label: "Destaques"
+        label_featured: "Escolha da redação"
+        label_fallback: "Destaques da semana"
+        by: "por %{name}"
+        reading_time:
+          one: "%{count} min de leitura"
+          other: "%{count} min de leitura"
+      feed:
+        load_more: "Carregar mais"
+        loading: "Carregando…"
+        empty:
+          terbaru: "Ainda não há publicações."
+          terpopuler: "Nenhuma publicação popular esta semana."
+          pilihan: "Ainda não há publicações em destaque."
+        tabs:
+          aria_label: "Ordenar publicações"
+          terbaru: "Recentes"
+          terpopuler: "Populares"
+          pilihan: "Em destaque"
+      sidebar:
+        aria_label: "Barra lateral"
+        popular:
+          title: "Populares da semana"
+        channels:
+          title: "Canais e tópicos ativos"
+          caption: "Publicações por canal"
+          channel: "Canal"
+          week: "7 dias"
+          month: "30 dias"
+          week_short: "7d"
+          month_short: "30d"
+        authors:
+          title: "Autores ativos"
+          count:
+            one: "%{count} publicação este mês"
+            other: "%{count} publicações este mês"
+        cta:
+          title: "Tem uma ideia?"
+          body: "Compartilhe seu ponto de vista no %{community}."
+          button: "Começar a escrever"
+          button_signed_out: "Cadastrar e escrever"

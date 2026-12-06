@@ -24,7 +24,11 @@ x-app-env: &app-env
   RAILS_MAX_THREADS: ${RAILS_MAX_THREADS:-5}
   SIDEKIQ_CONCURRENCY: ${SIDEKIQ_CONCURRENCY:-5}
   DATABASE_POOL_SIZE: ${DATABASE_POOL_SIZE:-10}
-  OPINI_COMMUNITY_NAME: ${OPINI_COMMUNITY_NAME:-Opini Portal}
+  # Seed branding untuk opini:setup (hanya mengisi setelan yang belum diubah admin).
+  # Kosong = pakai placeholder fork. OPINI_FORCE_BRANDING=true = paksa timpa setelan admin.
+  OPINI_COMMUNITY_NAME: ${OPINI_COMMUNITY_NAME:-}
+  OPINI_FORCE_BRANDING: ${OPINI_FORCE_BRANDING:-false}
+  OPINI_HOME_ENABLED: ${OPINI_HOME_ENABLED:-true}
   # Penyimpanan gambar: kosong = disk lokal (volume uploads). Isi untuk Cloudflare R2.
   AWS_ID: ${AWS_ID:-}
   AWS_SECRET: ${AWS_SECRET:-}

@@ -96,6 +96,16 @@ Catatan/risiko:
 - Sisa F6: HTTPS (Let's Encrypt untuk sslip.io atau domain final), URL publik R2 (r2.dev/domain kustom, ubah
   `CARRIERWAVE_ASSET_HOST`), SMTP (`SMTP_*`, email saat ini tidak terkirim), uji unggah cover + redeploy, backup Postgres.
 
+## F2 — Beranda editorial, Brief 1 (fondasi; belum UI final)
+Rencana: `tmp/opini-f2-plan.md`. Toggle: Feature Flag `opini_home` (default mati; `opini:setup` menyalakannya hanya bila flag belum pernah ada, dilewati bila `OPINI_HOME_ENABLED=false`).
+Berkas inti yang disentuh (dampak merge upstream kecil, mudah diterapkan ulang):
+- `app/controllers/stories_controller.rb`: `include Opini::HomeRendering` + `return render_opini_home if opini_home?` di `handle_base_index` (setelah blok `agent_page_request?`, sebelum `assign_feed_stories`). Satu-satunya titik cabang; hanya untuk `/` tanpa `timeframe`/`feed_type`/`tag`.
+- `app/views/layouts/application.html.erb` baris 4: tambah `&& !@opini_home` agar 5 preload feed/billboard/sidebar bawaan tidak jalan di beranda opini.
+- `app/assets/stylesheets/views.scss`: `@import 'opini/home';`.
+Berkas baru: `app/services/opini/{home,channels}.rb`, `app/controllers/concerns/opini/home_rendering.rb`, `app/helpers/opini/home_helper.rb`, `app/views/opini/home/index.html.erb` (kerangka), `app/assets/stylesheets/opini/_home.scss` (kerangka), `config/locales/views/opini/{id,en,fr,pt}.yml`, `spec/requests/opini/home_spec.rb`.
+`opini:setup` (perubahan perilaku): ENV `OPINI_*` kini hanya *seed* (menulis hanya bila setelan masih kosong/bawaan/placeholder; `OPINI_FORCE_BRANDING=true` menimpa); logo tak disentuh; tautan navigasi bawaan Inggris dilokalkan/dihapus (Terms of Use, Code of Conduct, Privacy Policy, Contact, Home, Reading List); flag `opini_home`; bust cache `admin_action_taken_at` + `navigation_links*`. Compose staging: `OPINI_COMMUNITY_NAME` tanpa default, tambah `OPINI_FORCE_BRANDING`, `OPINI_HOME_ENABLED`.
+Setelah deploy, jalankan ulang task `opini-setup` di staging.
+
 ## Langkah berikutnya
 1. Review/merge `staging` → `main` lewat PR bila diperlukan.
 2. **F2** (beranda editorial) saat user memberi aba-aba.

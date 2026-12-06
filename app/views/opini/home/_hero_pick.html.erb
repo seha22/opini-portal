@@ -1,0 +1,16 @@
+<% badge = opini_channel_badge(story) %>
+<% user = story.cached_user %>
+<article class="opini-pick">
+  <% if story.main_image.present? %>
+    <a class="opini-pick__media" href="<%= story.path %>" tabindex="-1" aria-hidden="true">
+      <img src="<%= cloud_cover_url(story.main_image) %>" width="240" height="135" alt="" class="opini-pick__image" loading="lazy" decoding="async">
+    </a>
+  <% end %>
+  <div class="opini-pick__body">
+    <% if badge %>
+      <a class="opini-pick__badge" href="<%= tag_path(badge[:slug]) %>"><%= badge[:name] %></a>
+    <% end %>
+    <h3 class="opini-pick__title"><a href="<%= story.path %>"><%= story.title %></a></h3>
+    <p class="opini-pick__byline"><%= t("views.opini.hero.by", name: user&.name.presence || user&.username) %></p>
+  </div>
+</article>

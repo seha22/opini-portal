@@ -1,0 +1,16 @@
+<%# Baris kanal global (di luar #page-content). Isi sama untuk anon & login: tautan Tulis = new_path,
+    yang untuk anon dialihkan Forem ke halaman masuk (ArticlesController#new -> authorize). %>
+<% cache(opini_cache_key("channel-bar", RequestStore.store[:subforem_id]), expires_in: 1.hour) do %>
+  <nav class="opini-channel-bar print-hidden" id="opini-channel-bar" aria-label="<%= t("views.opini.channel_bar.aria_label") %>">
+    <div class="opini-channel-bar__inner">
+      <ul class="opini-channel-bar__list">
+        <li><a class="opini-channel-bar__link" href="<%= root_path %>"><%= t("views.opini.channel_bar.home") %></a></li>
+        <% Opini::Channels.tags.each do |tag| %>
+          <li><a class="opini-channel-bar__link" href="<%= tag_path(tag.name) %>"><%= tag.pretty_name.presence || tag.name %></a></li>
+        <% end %>
+      </ul>
+      <a class="c-cta c-cta--branded opini-channel-bar__write whitespace-nowrap" href="<%= new_path %>" data-no-instant><%= t("views.opini.channel_bar.write") %></a>
+    </div>
+  </nav>
+<% end %>
+<%= javascript_include_tag "opiniChannelBar", defer: true, onerror: "this.remove()" %>

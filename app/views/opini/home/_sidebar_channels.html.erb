@@ -1,0 +1,40 @@
+<% channels = Opini::Home::Queries.channel_activity %>
+<% topics = Opini::Home::Queries.trending_tags(limit: 10).first(6) %>
+<% if channels.any? || topics.any? %>
+  <section class="opini-widget" aria-labelledby="opini-channels-title">
+    <h2 class="opini-widget__title" id="opini-channels-title"><%= t("views.opini.sidebar.channels.title") %></h2>
+    <% if channels.any? %>
+      <table class="opini-channels">
+        <caption class="screen-reader-only"><%= t("views.opini.sidebar.channels.caption") %></caption>
+        <colgroup>
+          <col>
+          <col class="opini-channels__num">
+          <col class="opini-channels__num">
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col"><span class="screen-reader-only"><%= t("views.opini.sidebar.channels.channel") %></span></th>
+            <th scope="col" title="<%= t("views.opini.sidebar.channels.week") %>"><span aria-hidden="true"><%= t("views.opini.sidebar.channels.week_short") %></span><span class="screen-reader-only"><%= t("views.opini.sidebar.channels.week") %></span></th>
+            <th scope="col" title="<%= t("views.opini.sidebar.channels.month") %>"><span aria-hidden="true"><%= t("views.opini.sidebar.channels.month_short") %></span><span class="screen-reader-only"><%= t("views.opini.sidebar.channels.month") %></span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% channels.each do |name, pretty_name, week, month| %>
+            <tr>
+              <th scope="row"><a href="<%= tag_path(name) %>"><%= pretty_name %></a></th>
+              <td><%= week %></td>
+              <td><%= month %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% end %>
+    <% if topics.any? %>
+      <ul class="opini-topics" aria-label="<%= t("views.opini.trending.aria_label") %>">
+        <% topics.each do |name, pretty_name| %>
+          <li><a class="opini-topics__link" href="<%= tag_path(name) %>"><span aria-hidden="true">#</span><%= pretty_name.presence || name %></a></li>
+        <% end %>
+      </ul>
+    <% end %>
+  </section>
+<% end %>

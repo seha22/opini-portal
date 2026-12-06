@@ -1,0 +1,34 @@
+<%= content_for :page_meta do %>
+  <link rel="canonical" href="<%= app_url(request.path) %>" />
+  <meta name="description" content="<%= Settings::Community.community_description %>">
+  <%= meta_keywords_default %>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="<%= app_url(request.path) %>" />
+  <meta property="og:title" content="<%= community_name %>" />
+  <meta property="og:image" content="<%= Settings::General.main_social_image %>">
+  <meta property="og:description" content="<%= Settings::Community.community_description %>" />
+  <meta property="og:site_name" content="<%= community_name %>" />
+
+  <meta name="twitter:title" content="<%= community_name %>">
+  <meta name="twitter:description" content="<%= Settings::Community.community_description %>">
+  <meta name="twitter:image:src" content="<%= Settings::General.main_social_image %>">
+  <meta name="twitter:card" content="summary_large_image">
+  <%= auto_discovery_link_tag(:rss, app_url("feed"), title: t("views.stories.meta.rss", name: community_name)) %>
+<% end %>
+
+<main id="main-content" class="opini-home" data-opini-home>
+  <h1 class="screen-reader-only"><%= t("views.opini.home.heading", community: community_name) %></h1>
+
+  <%= render "opini/home/trending" if @opini_page == 1 %>
+  <%= render "opini/home/hero" if @opini_page == 1 %>
+
+  <div class="opini-home__body">
+    <div class="opini-home__main">
+      <%= render "opini/home/feed_tabs" %>
+      <%= render "opini/home/feed" %>
+    </div>
+    <%= render "opini/home/sidebar" %>
+  </div>
+</main>
+<%= javascript_include_tag "opiniHome", defer: true, onerror: "this.remove()" %>
