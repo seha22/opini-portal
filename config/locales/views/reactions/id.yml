@@ -1,0 +1,42 @@
+---
+id:
+  views:
+    reactions:
+      category:
+        hands: Tepuk tangan
+        like: Suka
+        readinglist: Daftar bacaan
+        thinking: Berpikir
+        thumbsup: Jempol ke atas
+        thumbsdown: Jempol ke bawah
+        unicorn: Unicorn
+        vomit: Tandai
+        lightbulb: Bohlam
+        raised_hands: Tangan terangkat
+        rocket: Roket
+        exploding_head: Kepala meledak
+        fire: Api
+      drawer_button: Tambah reaksi
+      summary:
+        count_html:
+          one: "%{count}%{start}\_reaksi%{end}"
+          other: "%{count}%{start}\_reaksi%{end}"
+        title: Reaksi
+      like:
+        title: Suka
+        aria_label: Suka
+        icon: Tombol hati favorit
+        text: Suka
+      unicorn:
+        title: Unicorn
+        aria_label: Beri reaksi unicorn
+      readingList:
+        title: Simpan
+        aria_label: Tambahkan ke daftar bacaan
+        icon: Tombol simpan
+        text: Simpan
+      subscribe:
+        title: Berlangganan Komentar
+        aria_label: Berlangganan Komentar
+        icon: Tombol simpan
+        text: Berlangganan Komentar

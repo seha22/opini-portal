@@ -1,0 +1,37 @@
+---
+id:
+  views:
+    podcasts:
+      meta:
+        title: Podcast
+        description: Temukan podcast teknis untuk %{member}
+        og:
+          title: Podcast di %{community}
+      browse: Jelajahi
+      heading: Podcast
+      close: "×"
+      form:
+        heading: Usulkan Podcast
+        errors:
+          one: '1 kesalahan saat membuat podcast:'
+          other: "%{count} kesalahan saat membuat podcast:"
+        owner: Saya pemilik podcast ini
+        return: "< kembali ke podcast"
+        suggest: Usulkan
+      list: podcast
+      listen: Klik di sini untuk mengunduh/mendengarkan
+      source: Sumber episode
+      statuses:
+        ssl_failed: Verifikasi sertifikat SSL gagal saat mengambil feed_url podcast
+        unparsable: RSS podcast tidak dapat diurai
+        unplayable: Podcast ini mungkin tidak dapat diputar di peramban
+        unreachable: feed_url podcast tidak dapat dijangkau
+      speed: 1x
+      tag: podcast
+      initializing: memulai...
+      unsupported: Peramban Anda tidak mendukung elemen audio.
+      featured_shows: Acara unggulan
+      latest_episodes: Episode terbaru
+      suggest_a_podcast: Usulkan Podcast
+      view_all_podcasts: Lihat semua podcast
+      follow: Ikuti

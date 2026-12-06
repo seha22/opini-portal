@@ -1,0 +1,58 @@
+---
+id:
+  views:
+    credits:
+      meta:
+        title: Kredit
+      ledger:
+        class:
+          listing: Listing
+        category: Kategori
+        item: Item
+        cost: Biaya (kredit)
+        date: Tanggal
+        misc: Item lain-lain
+      listing:
+        create: Buat Listing
+        dashboard: Buka Dasbor Listing
+      new:
+        meta:
+          title: Beli Kredit
+        heading: Beli kredit untuk @%{name}
+        hook:
+          text_html: Kredit digunakan untuk %{listings} serta produk dan layanan mendatang.
+          listings: "listing %{community}"
+        form:
+          amount:
+            label: Jumlah yang Dibeli
+            placeholder: Masukkan jumlah apa pun
+          method:
+            label: Metode Pembayaran
+            number: "**** **** **** %{last}"
+            exp: "%{mm}/%{yy}"
+            add: Tambah Kartu Baru
+          submit: Selesaikan Pembelian
+          submitting: Mengirim...
+          note_org: "*Semua admin organisasi memiliki akses ke kredit milik organisasi"
+        switch:
+          org: Beralih ke %{name}
+          user: Beralih ke pembelian pribadi
+        status:
+          subtitle:
+            org: Berapa kredit yang dimiliki %{name}?
+            user: Berapa kredit yang saya miliki saat ini?
+          desc:
+            org: "%{name} memiliki %{count} kredit."
+            user: Anda memiliki %{count} kredit.
+        how:
+          subtitle: Bagaimana cara mendapatkan kredit?
+          desc_html: Anggota menerima <strong>5 kredit</strong> untuk setiap lencana profil yang Anda raih.
+      purchase: Beli kredit tambahan
+      tag: 'Tag: %{name}'
+      status:
+        user:
+          one: "Anda memiliki %{count} kredit pribadi untuk dibelanjakan"
+          other: "Anda memiliki %{count} kredit pribadi untuk dibelanjakan"
+        org_html:
+          one: "%{name} memiliki %{num} kredit untuk dibelanjakan"
+          other: "%{name} memiliki %{num} kredit untuk dibelanjakan"

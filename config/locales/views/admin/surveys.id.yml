@@ -1,0 +1,19 @@
+id:
+  admin:
+    surveys:
+      index:
+        title: Kelola Survei
+        create: Buat Survei Baru
+        empty: Survei tidak ditemukan.
+        table:
+          title: Judul
+          active: Aktif
+          polls_count: Jajak Pendapat
+          created_at: Dibuat Pada
+          actions: Aksi
+      new:
+        title: Survei Baru
+      edit:
+        title: Ubah Survei
+      show:
+        title: Detail Survei

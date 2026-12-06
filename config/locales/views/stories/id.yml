@@ -1,0 +1,59 @@
+---
+id:
+  views:
+    stories:
+      meta:
+        description_tagged: "Konten %{tag} di %{name}"
+        page: " Halaman %{page}"
+        rss: "Umpan RSS %{name}"
+      status_placeholder: "Apa yang sedang Anda pikirkan?"
+      status_expanded_placeholder: "Ada yang ingin ditambahkan?"
+      submit: "Kirim"
+      status_hint_html: "<strong>Tulisan Singkat</strong> tampil di beranda tetapi tidak di notifikasi atau profil Anda — <a href='/new'>Buka Editor Lengkap</a>"
+      heading: Tulisan
+      discuss: "#diskusi"
+      follow: Ikuti
+      menu:
+        aria_left: tombol-navigasi-kiri
+        aria_right: tombol-navigasi-kanan
+      sort:
+        aria_label: Lihat tulisan berdasarkan
+        aria_tagged: Lihat tulisan bertag berdasarkan
+        relevant: Relevan
+        week: Minggu
+        month: Bulan
+        year: Tahun
+        infinity: Sepanjang masa
+        latest: Terbaru
+        latest_less_filtered: Terbaru (Lebih sedikit disaring)
+        signin_html: "👋 <a href=\"%{path}\">Masuk</a> untuk dapat mengurutkan tulisan berdasarkan <strong>relevan</strong>, <strong>terbaru</strong>, atau <strong>teratas</strong>."
+        top: Teratas
+      feed:
+        discover: Jelajahi
+        following: Diikuti
+        curated: Terkurasi
+        top_this_week: Teratas minggu ini
+        top_this_month: Teratas bulan ini
+        top_this_year: Teratas tahun ini
+        top_this_infinity: Teratas sepanjang masa
+        no_results:
+          discover:
+            title: "Tidak ada tulisan ditemukan"
+            description: "Kembali lagi nanti atau buat tulisan Anda sendiri!"
+            action_text: "Buat Tulisan"
+            action_href: "/new"
+          following:
+            title: "Belum ada tulisan dari orang yang Anda ikuti"
+            description: "Ikuti beberapa anggota untuk melihat tulisan terbaru mereka di beranda Anda."
+            action_text: "Kembali ke tab jelajahi"
+            action_href: "/discover"
+          curated:
+            title: "Tidak ada tulisan terkurasi"
+            description: "Kembali lagi nanti untuk melihat tulisan favorit komunitas!"
+            action_text: "Kembali ke tab jelajahi"
+            action_href: "/discover"
+          default:
+            title: "Tidak ada tulisan ditemukan"
+            description: "Kembali lagi nanti atau buat tulisan Anda sendiri!"
+            action_text: "Buat Tulisan"
+            action_href: "/new"

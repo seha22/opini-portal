@@ -1,0 +1,226 @@
+---
+id:
+  views:
+    moderations:
+      heading: Pusat Moderasi
+      actions:
+        meta:
+          title: Memoderasi %{title}
+          title2: '[Moderasi] %{title}'
+        heading: Moderasi Tulisan
+        subtitle: Nilai kualitas tulisan ini
+        abusive:
+          subtitle_html: Tandai %{user} sebagai Kasar
+          desc_html: Ini setara dengan menandai <b>semua</b> tulisan pengguna ini dan akan menurunkan skor tulisan mereka.
+        adjust:
+          heading: Sesuaikan tag
+          subtitle: Tambah atau hapus tag
+          aria_label: Buka bagian penyesuaian tag
+          icon: Sesuaikan tag
+          add: Tambah tag
+          add_placeholder: Tambahkan tag
+          previous: Penyesuaian tag sebelumnya
+          history:
+            added_by: ditambahkan oleh
+            removed_by: dihapus oleh
+          reason:
+            remove_tag: Alasan menghapus tag (opsional)
+            add_tag: Alasan menambahkan tag (opsional)
+          remove: Hapus tag
+          submit: Kirim
+          cancel: Batal
+          maximum_tags:
+            icon: Info
+            text: Sebuah tulisan hanya dapat memiliki empat tag.
+          add_tag:
+            header: Tambah tag baru
+            button_text: Tambah tag baru
+            icon: Tambah tag
+          cannot_remove_admin_adjusted_tag_html: Tag ini ditambahkan oleh Admin sehingga tidak dapat dihapus sekarang. Jika menurut Anda ini keliru, silakan hubungi kami di <a href="mailto:%{contact_email}">%{contact_email}</a>.
+          cannot_add_admin_adjusted_tag_html: Tag ini dihapus oleh Admin sehingga tidak dapat ditambahkan sekarang. Jika menurut Anda ini keliru, silakan hubungi kami di <a href="mailto:%{contact_email}">%{contact_email}</a>.
+        approve:
+          add: Tandai sebagai disetujui
+          remove: Cabut persetujuan
+        checkmark: Tanda centang
+        close: Tutup panel aksi moderator
+        delete:
+          subtitle: Hapus Komentar Ini
+          button: Hapus Komentar
+        edit:
+          post: Ubah Tulisan
+          article_admin: Admin:Artikel
+          comment_admin: Admin:Komentar
+          user_admin: Admin:Pengguna
+          resource_admin: ResourceAdmin:Artikel
+        errors:
+          one: '1 kesalahan mencegah blok ini disimpan:'
+          other: '%{count} kesalahan mencegah blok ini disimpan:'
+        experience:
+          heading: Tetapkan tingkat pengalaman
+          heading2: Tingkat Pengalaman Tulisan
+          subtitle: Pilih audiens yang paling sesuai untuk tulisan ini
+          aria_label: Buka bagian tingkat pengalaman
+          icon: Buku
+          desc_html: Siapa yang <em>mungkin</em> paling terbantu oleh tulisan ini, berdasarkan tingkat pengalaman secara keseluruhan?
+          from: '%{lvl} - '
+          level:
+            Advanced: Mahir
+            Beginner: Pemula
+            Expert: Pakar
+            Mid-level: Menengah
+            Novice: Baru belajar
+        admin:
+          heading: Aksi moderasi
+          heading2: Aksi moderasi untuk %{user}
+          subtitle: Aksi moderasi untuk %{user}
+          aria_label: Buka aksi admin
+          icon: Mahkota
+        flag_user: Tandai %{username}
+        unflag_user: Batalkan tanda %{username}
+        how: Bagaimana cara kerjanya?
+        hidden:
+          subtitle: Komentar Tersembunyi
+          by: Komentar oleh %{user}
+        hint:
+          subtitle: Semua reaksi negatif bersifat privat.
+          desc_html: |-
+            Gunakan <b>Kualitas Tinggi</b> untuk menaikkan konten ini karena alasan apa pun (kualitas, kegunaan, dll.).
+            <br />
+            Gunakan <b>Kualitas Rendah</b> untuk menurunkan konten ini karena alasan apa pun (kualitas, kegunaan, dll.).
+            <br />
+            Gunakan <b>Laporkan ke Admin</b> untuk pelanggaran kode etik (pelecehan, perilaku tidak pantas, spam, dll.).
+        other: Hal lain yang dapat Anda lakukan
+        add_reaction: Tambahkan reaksi
+        score: Skor
+        suspend:
+          suspend_title: Tangguhkan %{username}
+          suspend_user: Tangguhkan %{username}
+          suspend_modal_text: Setelah ditangguhkan, %{username} tidak dapat berkomentar atau menerbitkan tulisan sampai penangguhannya dicabut.
+          suspend_modal_button: Kirim & Tangguhkan
+          unsuspend_title: Cabut Penangguhan %{username}
+          unsuspend_user: Cabut penangguhan %{username}
+          unsuspend_modal_text: Setelah penangguhan dicabut, %{username} dapat kembali berkomentar dan menerbitkan tulisan.
+          unsuspend_modal_button: Kirim & Cabut Penangguhan
+        flag: Tandai
+        tag:
+          subtitle: Penyesuaian Tag
+          add: Tambah
+          added_html: '<b>Tag yang ditambahkan saat ini:</b> %{tag}'
+          live_html: '<b>Tag aktif saat ini:</b> %{tags}'
+          reason: Alasan penyesuaian (Bersikaplah santun) - Cukup tuliskan alasannya, notifikasi akan mengurus sisanya.
+          remove: Hapus
+          removed_html: '<b>Tag yang dihapus saat ini:</b> %{tag}'
+          select: Pilih Tag
+          submit: Kirim Penyesuaian Tag
+          tag_name: Nama Tag
+          undo:
+            button: '×'
+            confirm: Yakin ingin membatalkan %{type} tag %{tag}?
+            type:
+              addition: penambahan
+              removal: penghapusan
+        thumb_down: Jempol turun
+        thumb_up: Jempol naik
+        toggle: Buka/tutup bagian
+        feature: Jadikan Tulisan Unggulan
+        unfeature: Cabut Status Unggulan Tulisan
+        unpublish: Batalkan Terbit Tulisan
+        unpublish_all:
+          title: Batalkan terbit semua tulisan
+          button: Batalkan terbit semua tulisan %{username}
+          modal_text1: Setelah dibatalkan terbitnya, semua tulisan %{username} akan tersembunyi dan hanya dapat diakses oleh yang bersangkutan.
+          modal_text2: Jika %{username} tidak ditangguhkan, mereka tetap dapat menerbitkan ulang tulisannya dari dasbor.
+          modal_button: Batalkan terbit semua tulisan
+        unpublish_post:
+          modal_text1: Setelah dibatalkan terbitnya, tulisan ini tidak akan terlihat oleh publik dan hanya dapat diakses oleh %{username}.
+          modal_text2: Mereka tetap dapat menerbitkan ulang tulisan ini jika tidak ditangguhkan.
+        mark_as_spam: "Tandai Tulisan sebagai Spam"
+        unmark_as_spam: "Hapus Tanda Spam"
+        mark_spam_post:
+          title: "Tandai tulisan sebagai spam"
+          modal_text1: "Menandai tulisan ini sebagai spam akan membatalkan terbitnya dan menghapusnya dari mesin pencari dan pencarian situs."
+          modal_text2: "%{username} tidak dapat menerbitkannya ulang kecuali moderator menghapus tanda spam."
+        vomit: Laporan valid dan terbuka
+        vote_down: Kualitas Rendah
+        flag_to_admins: Laporkan ke Admin
+        vote_up: Kualitas Tinggi
+        featured_past_day:
+          one: '%{count} tulisan dari satu hari terakhir menjadi unggulan.'
+          other: '%{count} tulisan dari satu hari terakhir menjadi unggulan.'
+      feed:
+        inbox_filter: Kotak Masuk
+        latest_filter: Terbaru
+        inbox_html: <strong>Kotak Masuk</strong> adalah daftar tulisan berurutan waktu yang belum diperiksa oleh beberapa moderator atau anggota.
+        latest_html: <strong>Terbaru</strong> menampilkan semua tulisan berurutan waktu, terlepas dari sudah atau belum diperiksa.
+      article:
+        approved: Disetujui
+        email_digest_eligible: Layak Masuk Rangkuman
+        hide_billboard_locations: Sembunyikan lokasi billboard
+        author_id: ID Penulis
+        comments: komentar
+        contains_video: Berisi video
+        co_author_ids: ID Penulis Bersama
+        max_score: Skor maksimum
+        no_max_if_zero: Tanpa batas maksimum jika diisi nol
+        baseline_score: Skor dasar
+        no_baseline_if_zero: Tanpa skor dasar jika diisi nol
+        set_to_min_indexing: Setel ke pengindeksan minimum
+        edit: Ubah
+        featured: Unggulan
+        favorited_by: Dipilih sebagai permata oleh
+        unfavorite: Hapus permata
+        likes: suka
+        notes:
+          user_notes: catatan pengguna
+          view_all: Lihat semua
+        pinned: Disematkan
+        pin_post: Sematkan tulisan
+        published_at: Diterbitkan pada
+        save: Simpan
+        unpin_post: Lepas sematan tulisan
+        unplublished: Belum diterbitkan
+        user: Pengguna
+        user_warned: Pengguna diperingatkan
+        view_details: Lihat detail
+      aside:
+        all: Semua tag
+        code_of_conduct: Kode Etik
+        external: Tautan eksternal
+        feedback:
+          subtitle: Punya masukan untuk meningkatkan pengalaman Anda sebagai moderator?
+          description: Silakan kirim email ke %{email}!
+        hello: 'Halo! 👋'
+        thanks: Terima kasih telah membantu menjaga %{community} tetap aman! ❤️
+        inbox: Kotak Masuk
+        resources: Sumber Daya
+        tag: Panduan Moderasi Tag
+        terms_and_conditions: Syarat & Ketentuan
+        trusted: Panduan Pengguna Tepercaya
+        following_tags: Tag yang diikuti
+        moderating_tags: Tag yang dimoderasi
+      author: Penulis
+      comments:
+        view_comment: Lihat Komentar
+        view_details: Lihat Detail
+      date: Tanggal
+      notice:
+        subtitle: 'Moderator %{community}'
+        desc1_html: Kami secara berkala memberikan hak istimewa tambahan kepada beberapa anggota %{community} untuk membantu memoderasi komunitas.
+        desc2_html: Baca %{code} kami serta pelajari %{trusted} dan %{tag}.
+        desc3_html: Jika Anda ingin membantu kami sebagai pengguna tepercaya atau moderator tag, silakan kirim email ke %{email} dan beri tahu peran yang Anda minati beserta alasannya. Untuk moderasi tag, mohon sebutkan tag yang ingin Anda moderasi.
+        desc4: P.S. Anda belum masuk.
+        code_of_conduct: Kode Etik
+        tag: Panduan Moderasi Tag
+        trusted: Panduan Pengguna Tepercaya
+      post: Tulisan
+      priviliged_actions:
+        description: Semua aksi moderator memengaruhi skor. Skor keseluruhan adalah gabungan aksi moderator dan reaksi publik.
+        no_flags: Artikel tidak memiliki tanda.
+        no_quality_reactions: Artikel tidak memiliki reaksi kualitas dari pengguna tepercaya.
+        title: Aksi moderator
+      members:
+        all: Semua
+        new: Baru
+        established: Mapan
+        filter: Saring berdasarkan Anggota
+        label: 'Anggota'

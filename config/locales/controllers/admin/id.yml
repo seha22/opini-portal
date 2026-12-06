@@ -1,0 +1,299 @@
+---
+id:
+  admin_controller:
+    dashboard:
+      title: Dasbor Admin
+      welcome: Selamat datang di dasbor admin
+    users:
+      title: Kelola Pengguna
+      suspend: Tangguhkan
+      unsuspend: Batalkan penangguhan
+      ban: Blokir
+      unban: Buka blokir
+      delete: Hapus
+      edit: Ubah
+      view: Lihat
+    articles:
+      title: Kelola Artikel
+      delete: Hapus
+      edit: Ubah
+      view: Lihat
+      publish: Terbitkan
+      unpublish: Batalkan penerbitan
+    comments:
+      title: Kelola Komentar
+      delete: Hapus
+      edit: Ubah
+      view: Lihat
+      moderate: Moderasi
+    reports:
+      title: Kelola Laporan
+      view: Lihat
+      resolve: Selesaikan
+      dismiss: Abaikan
+    settings:
+      title: Kelola Pengaturan
+      save: Simpan
+      cancel: Batal
+  admin:
+    articles_controller:
+      saved: Artikel disimpan!
+      pinned: Artikel disematkan!
+      unpinned: Sematan artikel dilepas!
+      favorite_removed: Permata dihapus.
+    comments_controller:
+      favorite_removed: Permata dihapus.
+    badge_achievements_controller:
+      deleted: Pencapaian lencana telah dihapus!
+      rewarded: Lencana sedang diberikan. Tugas akan segera selesai.
+      congrats: Selamat atas pencapaian Anda! 🎉 Dan terima kasih telah menjadi bagian penting dari %{community}!
+      award: Silakan pilih lencana untuk diberikan
+      wrong: Terjadi kesalahan.
+    badges_controller:
+      created: Lencana telah dibuat!
+      updated: Lencana telah diperbarui!
+    broadcasts_controller:
+      created: Siaran telah dibuat!
+      deleted: Siaran telah dihapus!
+      updated: Siaran telah diperbarui!
+      wrong: Terjadi kesalahan saat menghapus siaran.
+    bulk_assign_role_controller:
+      role_assigment: Peran %{role} diberikan kepada pengguna.
+      role_blank: Silakan pilih peran yang akan ditambahkan.
+      success_message: Peran sedang ditambahkan. Tugas akan segera selesai.
+    consumer_apps_controller:
+      created: '%{app} telah dibuat!'
+      deleted: '%{app} telah dihapus!'
+      updated: '%{app} telah diperbarui!'
+      wrong: Terjadi kesalahan saat menghapus %{app}.
+    billboards_controller:
+      created: Billboard telah dibuat!
+      deleted: Billboard telah dihapus!
+      updated: Billboard telah diperbarui!
+      wrong: Terjadi kesalahan saat menghapus Billboard.
+    emails:
+      customerio_cutover_notice: Pengiriman email telah dipindahkan ke Customer.io. Catatan di bawah bersifat historis; susun siaran dan buletin baru di ruang kerja Customer.io.
+      override_footer_html: Timpa HTML footer email
+      override_footer_description: Aktifkan untuk menimpa footer email di seluruh aplikasi bagi email ini.
+      custom_footer_html: "HTML Footer Kustom:"
+      custom_footer_placeholder: '<p style="text-align: center; color: #666;">Teks footer kustom untuk email ini</p>'
+      custom_footer_description: Berikan HTML kustom untuk footer email ini. Biarkan kosong jika Anda tidak ingin footer ditampilkan.
+      footer: "Footer:"
+      no_footer: "(Tanpa footer)"
+      invalid_footer_preview: "(Footer tidak valid tidak dapat dipratinjau)"
+      override_footer_label: "Timpa Footer:"
+      custom_footer_label: "HTML Footer Kustom:"
+      status_yes: "Ya"
+      status_no: "Tidak"
+    emails_controller:
+      created: Email telah dibuat!
+      drafted: Email telah disimpan sebagai draf!
+      activated: Email telah diaktifkan!
+      deleted: Email telah dihapus!
+      updated: Email telah diperbarui!
+      wrong: Terjadi kesalahan saat menghapus Email.
+    user_queries_controller:
+      created: Kueri pengguna berhasil dibuat.
+      updated: Kueri pengguna berhasil diperbarui.
+      deleted: Kueri pengguna berhasil dihapus.
+      activated: Kueri pengguna berhasil diaktifkan.
+      deactivated: Kueri pengguna berhasil dinonaktifkan.
+    audience_segments_controller:
+      created: Segmen audiens berhasil dibuat.
+      updated: Segmen audiens berhasil diperbarui.
+      deleted: Segmen audiens berhasil dihapus.
+      cannot_delete_in_use: Segmen audiens tidak dapat dihapus selama digunakan oleh email atau billboard.
+      users_added: "%{count} pengguna berhasil ditambahkan ke segmen."
+      user_removed: Pengguna dikeluarkan dari segmen.
+      users_removed: "%{count} pengguna dikeluarkan dari segmen."
+      system_segment_protected: Segmen audiens sistem tidak dapat diubah.
+      no_valid_users_found: Tidak ditemukan pengguna yang valid dari masukan yang diberikan.
+      no_users_selected: Tidak ada pengguna yang dipilih untuk dikeluarkan.
+      no_users_removed: Tidak ditemukan pengguna yang cocok di segmen ini untuk dikeluarkan.
+      user_not_in_segment: Pengguna tidak dapat dikeluarkan karena tidak berada di segmen ini.
+      segment_created_with_users: "Segmen dibuat dengan %{count} pengguna."
+      could_not_resolve: "Tidak dapat diselesaikan: %{unresolved}."
+      already_in_segment: "%{count} pengguna sudah ada di segmen ini."
+      ineligible_users_warning: "Peringatan: %{count} pengguna di segmen ini saat ini tidak memenuhi syarat menerima email."
+    gdpr_delete_requests_controller:
+      deleted: Berhasil ditandai sebagai dihapus
+    extensions_controller:
+      update_success: Ekstensi telah diperbarui.
+    html_variants_controller:
+      fork: '%{name} FORK-%{rand}'
+      created: Varian HTML telah dibuat!
+      deleted: Varian HTML telah dihapus!
+      updated: Varian HTML telah diperbarui!
+      wrong: Terjadi kesalahan saat menghapus Varian HTML.
+    invitations_controller:
+      duplicate: 'Undangan tidak dikirim. Sudah ada pengguna terdaftar dengan email: %{email}'
+      create_success: Undangan telah dikirim ke email pengguna.
+      destroy_success: Undangan untuk %{email} dibatalkan.
+      resend_success: Undangan dikirim ulang ke %{email}.
+    listing_categories_controller:
+      created: Kategori listing telah dibuat!
+      updated: Kategori listing telah diperbarui!
+      deleted: Kategori listing telah dihapus!
+    listings_controller:
+      updated: Listing berhasil diperbarui
+      destroyed: "'%{title}' berhasil dihapus"
+      no_credit: Kredit yang tersedia tidak cukup
+    mods_controller:
+      trusted: '%{username} sekarang memiliki peran Tepercaya!'
+    navigation_links_controller:
+      deleted: Tautan navigasi %{link} dihapus
+      created: 'Berhasil membuat tautan navigasi: %{link}'
+      updated: 'Berhasil memperbarui tautan navigasi: %{link}'
+    organization_memberships_controller:
+      not_exist: 'Organisasi #%{org_id} tidak ada.'
+      wrong: Terjadi kesalahan saat mengeluarkan pengguna dari %{org}
+      added: Pengguna berhasil ditambahkan ke %{org}
+      removed: Pengguna berhasil dikeluarkan dari %{org}
+      updated: Pengguna berhasil diperbarui menjadi %{type}
+    organizations_controller:
+      name_updated: Nama organisasi berhasil diperbarui.
+      credit_updated: Kredit berhasil diperbarui
+      deletion_scheduled: 'Penghapusan organisasi "%{organization_name}" telah dijadwalkan.'
+      error: 'Organisasi Anda, %{organization_name}, tidak dapat dihapus: %{error}.'
+      fully_trusted_enabled: Status tepercaya penuh telah diaktifkan untuk organisasi ini.
+      fully_trusted_disabled: Status tepercaya penuh telah dinonaktifkan untuk organisasi ini.
+      baseline_score_updated: Skor dasar diperbarui!
+      verified_enabled: Organisasi ini telah diverifikasi.
+      verified_disabled: Verifikasi untuk organisasi ini telah dicabut.
+      org_feature_enabled: "%{feature} telah diaktifkan untuk organisasi ini."
+      org_feature_disabled: "%{feature} telah dinonaktifkan untuk organisasi ini."
+      org_feature_invalid: "Fitur organisasi yang ditentukan tidak valid."
+      bulk_add_users:
+        added: "Berhasil menambahkan %{count} pengguna (%{usernames}) ke organisasi."
+        already_members: "Sudah menjadi anggota: %{usernames}."
+        not_found: "Pengguna tidak ditemukan: %{usernames}."
+        failed: "Gagal menambahkan %{count} pengguna: %{errors}."
+        empty_input: "Silakan berikan setidaknya satu nama pengguna."
+    org_features_controller:
+      invalid_feature: "Fitur yang ditentukan tidak valid."
+      global_enabled: "%{feature} telah diaktifkan untuk semua organisasi."
+      global_disabled: "Akses global %{feature} telah dinonaktifkan. Hanya organisasi yang diaktifkan secara individual yang tetap memiliki akses."
+      cta_updated: "Pengaturan CTA peningkatan telah diperbarui."
+    pages_controller:
+      updated: Halaman berhasil diperbarui.
+      created: Halaman berhasil dibuat.
+      deleted: Halaman berhasil dihapus.
+      code_of_conduct:
+        title: Kode Etik
+        description: Halaman yang menjelaskan cara berperilaku di platform ini
+      privacy_policy:
+        title: Kebijakan Privasi
+        description: Halaman yang menjelaskan kebijakan privasi
+      terms_of_use:
+        title: Ketentuan Penggunaan
+        description: Halaman yang menjelaskan ketentuan penggunaan aplikasi
+    page_templates_controller:
+      created: Templat halaman berhasil dibuat!
+      updated: Templat halaman berhasil diperbarui!
+      deleted: Templat halaman berhasil dihapus!
+      cannot_delete_with_pages: Templat tidak dapat dihapus selama masih memiliki halaman terkait. Silakan hapus atau pindahkan halaman terlebih dahulu.
+    podcasts_controller:
+      new_owner_added: Pemilik baru ditambahkan!
+      no_such_user: Pengguna tidak ditemukan
+      scheduled: "Pengambilan episode podcast telah dijadwalkan (%{title}, #%{id})"
+      updated: Podcast diperbarui
+    profile_field_groups_controller:
+      deleted: Grup %{group} dihapus
+      updated: Grup %{group} diperbarui
+      created: 'Berhasil membuat grup: %{group}'
+    profile_fields_controller:
+      created: Kolom profil %{field} dibuat
+      deleted: Kolom profil %{field} dihapus
+      updated: Kolom profil %{field} diperbarui
+    response_templates_controller:
+      saved: 'Templat balasan: "%{title}" berhasil disimpan.'
+      updated: Templat balasan "%{title}" telah diperbarui.
+      deleted: Templat balasan "%{title}" telah dihapus.
+    secrets_controller:
+      not_in_vault: Tidak ada di Vault
+      updated: Rahasia %{key} berhasil diperbarui di Vault.
+      value: '%{first8}******'
+    settings_controller:
+      confirmation: Nama pengguna saya adalah @%{username} dan tindakan ini 100% aman dan sesuai.
+    spaces_controller:
+      update_success: Ruang telah diperbarui.
+    subforems_controller:
+      created: Subforum telah dibuat!
+      created_with_ai: Subforem telah dibuat! Detailnya sedang dibuat di latar belakang.
+      updated: Subforum telah diperbarui!
+      deleted: Subforum telah dihapus!
+    tags:
+      moderators_controller:
+        not_found: 'Nama pengguna "%{username}" tidak ditemukan'
+        not_found_or: 'ID pengguna #%{user_id} tidak ditemukan, atau akunnya mengalami kesalahan: %{errors}'
+        removed: '@%{username} - ID #%{user_id} dicopot sebagai moderator tag.'
+        added: '%{username} ditambahkan sebagai moderator tag!'
+    tags_controller:
+      created: '%{tag_name} telah dibuat!'
+      updated: 'Tag %{tag_name} berhasil diperbarui!'
+      update_fail: 'Pembaruan tag gagal: %{errors}'
+      form:
+        moderation_instructions: "Instruksi moderasi"
+        moderation_instructions_description: "Instruksi moderasi AI kustom untuk tulisan yang diberi tag ini. Jika diisi, instruksi akan ditambahkan ke prompt moderasi konten AI."
+    surveys_controller:
+      created: Survei telah dibuat!
+      updated: Survei telah diperbarui!
+      deleted: Survei telah dihapus!
+      wrong: Terjadi kesalahan pada operasi survei.
+    tools_controller:
+      article_busted: 'Cache artikel #%{article} berhasil dibersihkan'
+      user_busted: 'Cache pengguna #%{user} berhasil dibersihkan'
+      link_busted: 'Cache %{link} berhasil dibersihkan'
+      social_images_queued: 'Pembuatan ulang gambar sosial untuk @%{user} telah diantrekan'
+      user_not_found: 'Pengguna tidak ditemukan'
+    flag_appeals_controller:
+      approved: Banding disetujui dan pengguna/konten berhasil dipulihkan.
+      rejected: Banding ditolak.
+      invalid_action: Tindakan penyelesaian tidak valid.
+      already_resolved: Banding ini sudah diselesaikan.
+    users_controller:
+      exported: Data diekspor ke %{receiver}. Tugas akan segera selesai.
+      email_fail: Email gagal terkirim!
+      email_sent: Email terkirim!
+      confirm_sent: Email konfirmasi terkirim!
+      verify_sent: Email verifikasi terkirim!
+      manual_verification_sent: Email diverifikasi secara manual!
+      full_delete_html: '@%{user} (email: %{email}, user_id: %{id}) sedang dihapus. Akun dan kontennya sedang dihapus di latar belakang, yang dapat memakan waktu beberapa menit untuk akun dengan banyak aktivitas. Jika ini penghapusan GDPR, setelah penghapusan selesai, hapus pengguna tersebut dari Mailchimp & Google Analytics dan konfirmasikan di %{the_page}.'
+      no_email: tidak ada email
+      parameter_missing: Subjek dan isi wajib diisi!
+      role_removed: 'Peran: %{role} berhasil dicabut dari pengguna!'
+      identity_removed: Identitas %{provider} berhasil dihapus dan dicadangkan.
+      the_page: halaman
+      banished: Pengguna ini sedang dibuang di latar belakang. Tugas akan segera selesai.
+      unlocked: Akun pengguna dibuka kuncinya!
+      unpublished: Tulisan sedang dibatalkan penerbitannya di latar belakang. Tugas akan segera selesai.
+      updated: Pengguna telah diperbarui
+      updated_json: Berhasil! %{username} telah diperbarui.
+      credits_added: Kredit telah ditambahkan!
+      credits_removed: Kredit telah dikurangi.
+      tag_not_found: 'Tag "%{tag_name}" tidak ditemukan'
+      email_confirmed: Email dikonfirmasi!
+      email_confirm_fail: Konfirmasi email gagal.
+      pending_email_confirmed: Perubahan email yang tertunda dikonfirmasi!
+      pending_email_confirm_fail: Tidak ada perubahan email tertunda untuk dikonfirmasi.
+    welcome_controller:
+      thread_content: |
+        ---
+        title: Welcome Thread - v0
+        published: false
+        description: Perkenalkan diri Anda kepada komunitas!
+        tags: welcome
+        ---
+
+        Halo! Selamat datang di %{community}!
+
+        ![WELCOME TO THE INTERNET](https://slack-imgs.com/?c=1&url=http%3A%2F%2Fmedia0.giphy.com%2Fmedia%2FzhbrTTpmSCYog%2Fgiphy-downsized.gif)
+
+        Tinggalkan komentar di bawah untuk memperkenalkan diri kepada komunitas!✌️
+    concepts_controller:
+      created: Konsep berhasil dibuat. Klasifikasi isian ulang telah diantrekan.
+      updated: Konsep berhasil diperbarui. Klasifikasi isian ulang telah diantrekan.
+      deleted: Konsep berhasil dihapus.
+      failed_deletion: Terjadi kesalahan saat menghapus konsep.
+      lookback_triggered: "Penelusuran ulang konsep selama %{days} hari telah diantrekan."
+      invalid_days: "Silakan berikan jumlah hari yang valid, lebih besar dari 0 dan lebih besar dari cakupan penelusuran ulang saat ini."

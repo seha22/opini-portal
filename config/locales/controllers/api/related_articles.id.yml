@@ -1,0 +1,11 @@
+id:
+  api:
+    related_articles:
+      invalid_mode: Mode harus keyword atau hybrid.
+      invalid_query: "q harus berupa string tidak kosong paling banyak %{maximum} karakter"
+      invalid_terms: "q harus berisi antara 1 dan %{maximum} pencarian yang dipisahkan koma"
+      invalid_term: "Setiap pencarian harus mengandung huruf atau angka"
+      invalid_interval: "end harus sama dengan atau setelah start"
+      invalid_date: "%{parameter} harus berupa tanggal yang valid dalam format YYYY-MM-DD"
+      invalid_pagination: "%{parameter} harus berupa angka"
+      invalid_sort: "sort harus recent atau relevance"

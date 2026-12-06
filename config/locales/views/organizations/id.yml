@@ -1,0 +1,229 @@
+---
+id:
+  views:
+    organization_settings:
+      page:
+        heading: Halaman Organisasi yang Dapat Disesuaikan Sepenuhnya
+        cover_image: Gambar sampul
+        cover_image_hint: "Rasio aspek yang disarankan: 8:1 (mis. 1600×200 atau 2400×300)"
+        remove_cover_image: Hapus gambar sampul
+        readme: Konten halaman (Markdown)
+        readme_placeholder: "Gunakan Markdown dan tag Liquid untuk menyesuaikan halaman organisasi Anda.\n\nContoh:\n{% org_team your-org-slug %}\n{% org_team your-org-slug limit=5 %}\n{% org_posts your-org-slug %}\n{% org_posts your-org-slug limit=5 sort=reactions min_reactions=10 since=30d %}\n{% org_lead_form 42 %}"
+        default_notice: "Halaman Anda saat ini memakai tata letak bawaan."
+        default_explanation: "Secara bawaan, halaman organisasi Anda menampilkan anggota tim dan tulisan terbaru secara otomatis. Menambahkan konten khusus di bawah akan menggantikan seluruh tata letak bawaan."
+        default_example_toggle: "Tampilkan contoh untuk meniru halaman bawaan"
+        default_example: "## Kenali tim kami\n{%% org_team %{slug} %%}\n\n## Tulisan terbaru\n{%% org_posts %{slug} %%}"
+        save: Simpan halaman
+        preview: Pratinjau
+      pages:
+        show_in_navigation: "Tampilkan di tab organisasi"
+        navigation_hint: "Halaman tersembunyi tetap dapat dibuka lewat URL-nya."
+        hidden_from_tabs: "Disembunyikan dari tab"
+        heading: Halaman Kustom
+        new_page: Buat halaman baru
+        edit_page: Ubah halaman
+        title: Judul
+        slug: Akhiran slug
+        description: Deskripsi
+        created: Halaman berhasil dibuat.
+        updated: Halaman berhasil diperbarui.
+        deleted: Halaman berhasil dihapus.
+        reordered: Urutan halaman diperbarui.
+        confirm_delete: Yakin ingin menghapus halaman ini?
+        showcase: Showcase
+        showcase_hint: Ini adalah halaman utama Showcase bawaan.
+        no_pages: Belum ada halaman kustom. Klik "Buat halaman baru" untuk memulai.
+        edit: Ubah
+        manage_pages: Kelola Halaman
+        description_help: Kelola halaman organisasi Anda, termasuk halaman Showcase bawaan.
+        create_heading: Buat halaman baru
+        edit_heading: Ubah halaman
+        slug_help: Hanya huruf kecil, angka, dan tanda hubung (mis. "tentang-kami").
+        showcase_slug_help: Ini adalah halaman Showcase (bawaan), sehingga akhiran slug dikunci pada "readme".
+        content_label: Konten Halaman (Markdown)
+        description_placeholder: Deskripsi singkat untuk SEO dan berbagi...
+        cancel: Batal
+        your_pages: Halaman Anda
+        order_help: Gunakan tanda panah untuk mengatur urutan tab kustom. Showcase selalu berada di urutan pertama.
+        pinned_first: Disematkan di awal
+        reorder: "Ubah urutan %{title}"
+        move_up: Naikkan
+        move_down: Turunkan
+        move_up_title: "Naikkan %{title}"
+        move_down_title: "Turunkan %{title}"
+        back_to_pages: Kembali ke halaman
+        embed_section_heading: Halaman HTML Sematan (Sandbox)
+        embed_section_description: Buat widget HTML kustom dan sematan interaktif yang hanya dapat ditampilkan di dalam sematan artikel atau Showcase. Demi keamanan, halaman ini dijalankan dalam sandbox ketat pada iframe terisolasi tanpa akses ke cookie, penyimpanan peramban, atau data pengguna.
+        new_embed_page: Buat halaman HTML sematan
+        edit_embed_page: Ubah halaman HTML sematan
+        no_embed_pages: Belum ada halaman HTML sematan. Klik "Buat halaman HTML sematan" untuk membuat widget sematan ber-sandbox.
+        embed_only_badge: Hanya sematan · Sandbox
+        embed_slug_help: Hanya huruf kecil, angka, dan tanda hubung (mis. "kalkulator-harga"). Tidak dapat diakses langsung lewat URL — hanya dapat disematkan lewat tag Liquid.
+        embed_content_label: HTML Kustom (Sandbox)
+        embed_content_placeholder: "<!DOCTYPE html>\n<html>\n  <head>\n    <meta charset=\"utf-8\">\n    <style>\n      body { font-family: system-ui, sans-serif; margin: 16px; }\n    </style>\n  </head>\n  <body>\n    <h2>Interactive Widget</h2>\n    <script>\n      // Runs inside a strictly sandboxed opaque origin (no cookie or user data access)\n    </script>\n  </body>\n</html>"
+        embed_sandbox_notice_title: Isolasi Sandbox Ketat
+        embed_sandbox_notice_body: "Halaman ini hanya dapat dilihat lewat iframe {% embed ... %} atau {% page ... %} dan tidak dapat dibuka langsung di tab peramban. <style>, <script>, formulir, dan tautan target=\"_blank\" kustom didukung, sedangkan cookie, penyimpanan peramban, dan data pengguna halaman induk diblokir sepenuhnya."
+        embed_preview_error: Pratinjau sandbox tidak dapat ditampilkan saat ini.
+        embed_usage_label: Tag sematan Liquid
+      header_cta:
+        heading: Tombol CTA Header
+        description: Tambahkan tombol ajakan bertindak (CTA) pada header halaman organisasi Anda. Anda dapat membuat tombol sederhana atau menu tarik-turun dengan beberapa tautan.
+        button_text: Teks tombol
+        button_text_placeholder: "Coba Produk Kami"
+        button_text_help: Label yang ditampilkan pada tombol CTA di header halaman organisasi Anda.
+        button_url: URL tombol
+        button_url_help: Untuk tombol sederhana, pengunjung akan diarahkan ke sini saat mengkliknya. Kosongkan jika memakai tautan tarik-turun.
+        button_url_overridden: Diabaikan - tautan tarik-turun yang aktif.
+        dropdown_links: Tautan tarik-turun (opsional)
+        dropdown_links_help: Tambahkan beberapa tautan untuk mengubah CTA menjadi menu tarik-turun. Setiap tautan memerlukan label dan URL. Jika diisi, tautan ini ditampilkan menggantikan URL tombol tunggal.
+        link_text_placeholder: "Label tautan"
+        link_image_placeholder: "URL gambar (opsional)"
+        add_link: Tambah tautan
+        remove_link: Hapus tautan
+        save: Simpan CTA header
+      lead_forms:
+        heading: Formulir Prospek
+        sidebar_link: Formulir Prospek
+        back_to_settings: Kembali ke pengaturan
+        create_heading: Buat formulir prospek baru
+        form_title: Judul
+        form_title_placeholder: "Dapatkan buletin mingguan kami"
+        form_description: Deskripsi
+        form_description_placeholder: "Daftar untuk menerima kabar tentang produk dan pengumuman terbaru kami."
+        form_description_help: Teks opsional yang ditampilkan di atas tombol kirim untuk menjelaskan apa yang didaftarkan pengguna.
+        form_button_text: Teks tombol
+        create_button: Buat formulir
+        your_forms: Formulir Anda
+        status_active: Aktif
+        status_inactive: Nonaktif
+        submissions_count:
+          zero: Belum ada kiriman
+          one: 1 kiriman
+          other: "%{count} kiriman"
+        embed_code: Sematan
+        copy_embed: Salin kode sematan
+        download_csv: Unduh CSV
+        activate: Aktifkan
+        deactivate: Nonaktifkan
+        delete: Hapus
+        confirm_delete: Yakin ingin menghapus formulir prospek ini beserta semua kirimannya?
+        edit: Ubah
+        edit_heading: Ubah formulir prospek
+        save_button: Simpan perubahan
+        cancel: Batal
+        created: Formulir prospek berhasil dibuat.
+        updated: Formulir prospek berhasil diperbarui.
+        deleted: Formulir prospek dihapus.
+        activated: Formulir prospek diaktifkan.
+        deactivated: Formulir prospek dinonaktifkan.
+        csv:
+          name: Nama
+          email: Email
+          company: Perusahaan
+          job_title: Jabatan
+          username: Nama pengguna
+          submitted_at: Dikirim pada
+      verification:
+        heading: Verifikasi
+        description: Verifikasi organisasi Anda dengan menaruh tautan ke halaman organisasi Anda di situs web Anda. Ini akan menambahkan lencana terverifikasi pada profil Anda.
+        verified: Organisasi Anda telah terverifikasi!
+        verified_on: "Diverifikasi pada %{date}"
+        verified_url_html: "Diverifikasi lewat <a href=\"%{url}\" target=\"_blank\" rel=\"noopener\" class=\"crayons-link\">%{url}</a>"
+        website_required: Anda perlu mengisi URL situs web pada detail profil sebelum dapat memverifikasi organisasi Anda.
+        how_it_works: "Cara kerjanya:"
+        step_1_html: "Tambahkan tautan ke halaman organisasi Anda dari halaman mana pun di situs web Anda (<strong>%{url}</strong>)"
+        step_2_html: "Tautan harus mengarah ke <strong>%{org_url}</strong>"
+        step_3: Masukkan URL halaman yang memuat tautan tersebut di bawah ini, lalu kami akan memeriksanya
+        url_label: URL halaman yang akan diverifikasi
+        url_placeholder: "https://%{domain}/about"
+        url_help: Masukkan URL lengkap halaman di situs web Anda yang memuat tautan ke halaman organisasi Anda.
+        submit: Verifikasi Organisasi
+        domain_mismatch: URL verifikasi harus berada pada domain yang sama dengan URL situs web Anda.
+        url_required: Harap berikan URL untuk diverifikasi.
+        check_started: Pemeriksaan verifikasi dimulai. Muat ulang halaman ini beberapa detik lagi untuk melihat hasilnya.
+        status_pending: Verifikasi sedang berlangsung. Muat ulang halaman ini beberapa detik lagi untuk melihat hasilnya.
+        status_failed: Verifikasi gagal
+        reset_on_domain_change: Domain situs web Anda berubah, sehingga verifikasi Anda telah direset. Silakan verifikasi ulang dengan domain baru Anda.
+      sidebar:
+        invitations: Undangan
+      social_links:
+        heading: Tautan Sosial
+        description: Hubungkan profil sosial organisasi Anda. Masukkan nama pengguna atau URL lengkap.
+        save: Simpan tautan sosial
+      org_features_upgrade:
+        heading: Fitur Premium
+        cta_fallback: "Ini adalah fitur premium. Hubungi tim kemitraan kami untuk mengetahui lebih lanjut."
+        button_text: "Pelajari Lebih Lanjut"
+    organizations:
+      dropdown: Aksi organisasi
+      empty: 404 bio tidak ditemukan
+      verified_badge: Organisasi Terverifikasi
+      external:
+        icon: Ikon tautan eksternal
+      follow: Ikuti
+      social:
+        twitter: Twitter
+        github: GitHub
+        youtube: YouTube
+        discord: Discord
+        linkedin: LinkedIn
+        instagram: Instagram
+        facebook: Facebook
+        spotify: Spotify
+        twitch: Twitch
+        mastodon: Mastodon
+      header_cta:
+        expand: Bentangkan opsi
+      github:
+        icon: Logo GitHub
+      joined:
+        icon: Bergabung
+        text_html: "Bergabung pada\_%{date}"
+      location:
+        icon: Lokasi
+      logo: "Foto profil %{org}"
+      size: Jumlah karyawan
+      sponsor:
+        text: "Sponsor Komunitas %{level} ❤️"
+        level:
+          gold: Emas
+          silver: Perak
+          bronze: Perunggu
+          tag: Tag
+          media: Media
+          devrel: Devrel
+      stack: Teknologi kami
+      story: Kisah kami
+      side:
+        post:
+            icon: Tulisan
+            text:
+              one: 1 tulisan diterbitkan
+              other: "%{count} tulisan diterbitkan"
+        member:
+          icon: Anggota
+          text:
+            one: 1 anggota
+            other: "%{count} anggota"
+      support: Email dukungan
+      team: Kenali tim kami
+      all_members: Lihat Semua Anggota
+      twitter:
+        icon: Logo Twitter
+      cover_image_alt: "Gambar sampul %{org}"
+      settings_link: Pengaturan Organisasi
+      admin_link: Admin
+      showcase: Showcase
+      all_posts: Semua Tulisan
+      confirm_invitation:
+        title: Konfirmasi Undangan Organisasi
+        greeting: "Halo %{name}!"
+        invited_by_html: "<strong>%{inviter_name}</strong> mengundang Anda untuk bergabung dengan <strong>%{organization_name}</strong> sebagai anggota."
+        invited_html: "Anda diundang untuk bergabung dengan <strong>%{organization_name}</strong> sebagai anggota."
+        what_is_organization: "Apa itu organisasi?"
+        organization_explanation: "Organisasi di %{community} memungkinkan tim dan kelompok berkolaborasi, berbagi konten, dan membangun kehadiran bersama. Sebagai anggota, Anda dapat menerbitkan artikel atas nama organisasi dan berkolaborasi dengan tim Anda."
+        confirm_button: "Terima Undangan"
+        wrong_user: "Anda harus masuk sebagai pengguna yang diundang untuk mengonfirmasi undangan ini."
+        sign_in_required: "Silakan masuk untuk mengonfirmasi keanggotaan organisasi Anda."
+        sign_in_button: "Masuk"
+        invalid_token: "Token undangan tidak valid atau sudah kedaluwarsa."

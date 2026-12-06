@@ -1,0 +1,35 @@
+---
+id:
+  views:
+    editor:
+      meta:
+        title: Edit Tulisan
+      heading:
+        new: Tulisan Baru
+      create: Buat Tulisan
+      close:
+        icon: Tutup
+        title: Tutup editor
+      cover_image:
+        add: Unggah Gambar Sampul
+        change: Ganti
+      cover_video_link:
+        add: Tautan Video Sampul
+        change: Ganti Tautan Video
+      edit: Edit
+      modes: Lihat mode tulisan
+      new_title: Judul tulisan baru di sini...
+      preview: Pratinjau
+      ai_helper:
+        sidecar_title: "Asisten %{community_name}"
+        title: "Asisten %{community_name}"
+        greeting: "Halo! Saya asisten menulis Anda. Saya memahami panduan Editor %{community_name}. Butuh bantuan soal markdown, embed, pemformatan, atau saran tentang pedoman dan harapan komunitas?"
+      video:
+        progress:
+          heading: "⏳ Transkode Video Sedang Berlangsung ⏳"
+          notice_1: Anda akan menerima email saat proses ini selesai.
+          notice_2: Ini adalah tulisan biasa yang belum terbit. Tambahkan judul/tag/isi/dll., lalu tandai sebagai terbit setelah video selesai diproses.
+        submit_image:
+          button: Kirim Perubahan
+          text: 'URL Gambar Pratinjau: '
+          placeholder: URL Thumbnail Baru

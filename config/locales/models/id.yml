@@ -1,0 +1,205 @@
+---
+id:
+  models:
+    api_secret:
+      api_limit_reached: Batas 10 kunci rahasia API per pengguna telah tercapai
+    application_record:
+      uninferrable: Tidak dapat menentukan decorator untuk %{class}.
+    article:
+      a_post_by: Tulisan oleh %{user_name}
+      marked_as_spam: "Tulisan ini ditandai sebagai spam oleh moderator dan tidak dapat diterbitkan."
+      video_unpermitted: tidak dapat ditambahkan oleh anggota tanpa izin
+      video_processing: tidak dapat diatur menjadi true selama video masih diproses
+      cannot_search_tags_for: 'Tidak dapat mencari tag untuk: %{tag}'
+      cannot_search_tags_for_tags: 'Tidak dapat mencari tag untuk: %{tags}'
+      unique_coauthor: ID penulis bersama harus unik
+      too_many_tags: melebihi batas maksimum 4 tag
+      is_too_long: terlalu panjang.
+      invalid_date: harus diisi dengan format DD/MM/YYYY dan tanggal hari ini atau sebelumnya
+      series_unpermitted: harus berupa seri yang Anda izinkan untuk diposting
+      event_not_found: harus merujuk ke acara yang ada
+      event_articles_disabled: tidak mengizinkan artikel bertag
+      event_not_accepting_articles: hanya dapat ditandai saat acara sedang berlangsung
+      invalid_coauthor: harus berupa ID pengguna yang valid
+      invalid_hidden_billboard_locations: harus berupa larik lokasi billboard tulisan yang valid
+      invalid_hidden_billboard_locations_list: 'berisi lokasi billboard yang tidak valid: %{locations}'
+      same_author: tidak boleh pengguna yang sama dengan penulis
+      must_not_have_spaces: tidak boleh mengandung spasi
+      published: Diterbitkan
+      unique_url: sudah digunakan. Kirim email ke %{email} untuk keterangan lebih lanjut.
+      future_or_current_published_at: hanya published_at saat ini atau mendatang yang diizinkan
+
+      immutable_published_at: mengubah published_at untuk artikel yang sudah terbit tidak diizinkan
+      mention_too_many:
+        one: Anda tidak dapat menyebut lebih dari %{count} pengguna dalam satu tulisan!
+        other: Anda tidak dapat menyebut lebih dari %{count} pengguna dalam satu tulisan!
+      mention_rate_limit_reached: Anda telah mencapai batas penyebutan pengguna. Silakan coba lagi nanti.
+      ai_disclosure:
+        not_disclosed: Tidak Diungkapkan
+        no_ai: Tanpa AI
+        some_ai: Dibantu AI
+        fully_autonomous: Sepenuhnya Otonom
+    audience_segment:
+      type_ofs:
+        manual: Dikelola di tempat lain
+        trusted: Tepercaya
+        posted: Memiliki setidaknya satu tulisan
+        no_posts_yet: Belum pernah menulis
+        dark_theme: Mengaktifkan tema gelap
+        light_theme: Mengaktifkan tema terang
+        no_experience: Belum menetapkan tingkat pengalaman
+        experience1: Memiliki tingkat pengalaman satu
+        experience2: Memiliki tingkat pengalaman dua
+        experience3: Memiliki tingkat pengalaman tiga
+        experience4: Memiliki tingkat pengalaman empat
+        experience5: Memiliki tingkat pengalaman lima
+    billboard:
+      invalid_location: '%{location} bukan kode ISO 3166-2 target yang diaktifkan'
+    broadcast:
+      single_active: Anda hanya dapat memiliki satu siaran pengumuman yang aktif
+    comment:
+      cannot_be_empty: tidak boleh kosong. Silakan masukkan teks sebelum mengirim.
+      deleted: '[dihapus]'
+      has_been_deleted: '%{type} telah dihapus.'
+      hidden: '[disembunyikan oleh penulis tulisan]'
+      image_only: '[gambar]'
+      is_not_valid: tidak valid.
+      locked: diskusi pada tulisan ini dikunci
+      parent_deleted: Anda tidak dapat membalas komentar yang telah dihapus.
+      published_article: bukan artikel yang sudah terbit
+      ai_disclosure:
+        not_disclosed: Tidak Diungkapkan
+        no_ai: Tanpa AI
+        some_ai: Dibantu AI
+        fully_autonomous: Sepenuhnya Otonom
+      type:
+        Article: Artikel
+        item: item
+        PodcastEpisode: Episode podcast
+      suspended_too_many: Pengguna ditangguhkan karena terlalu banyak interaksi spam, dipicu oleh autovomit.
+      mention_too_many:
+        one: Anda tidak dapat menyebut lebih dari %{count} pengguna dalam satu komentar!
+        other: Anda tidak dapat menyebut lebih dari %{count} pengguna dalam satu komentar!
+      mention_rate_limit_reached: Anda telah mencapai batas penyebutan pengguna. Silakan coba lagi nanti.
+    co_author_invitation:
+      declined: "@%{username} menolak undangan Anda untuk menjadi penulis bersama tulisan ini."
+      must_follow_author: "@%{username} harus mengikuti Anda sebelum Anda dapat mengundangnya sebagai penulis bersama."
+      personal_posts_only: Undangan penulis bersama hanya tersedia untuk tulisan pribadi.
+      too_many:
+        one: Anda dapat mengundang hingga %{count} penulis bersama.
+        other: Anda dapat mengundang hingga %{count} penulis bersama.
+    event:
+      owned_page_slug_taken: Bertentangan dengan slug halaman yang sudah ada
+    event_membership:
+      already_member: sudah menjadi sub-acara dari acara induk ini
+      cannot_belong_to_self: tidak dapat menjadi bagian dari dirinya sendiri
+      would_create_cycle: akan membuat hierarki acara melingkar
+      max_depth_exceeded: "Hierarki acara tidak boleh melebihi %{max} tingkat"
+      parent_not_found: "Acara induk tidak ditemukan (ID: %{ids})"
+      child_not_found: "Sub-acara tidak ditemukan (ID: %{ids})"
+      invalid_event_id: "ID acara tidak valid: %{value}"
+    feedback_message:
+      reported: '(Anda) sebelumnya telah melaporkan URL ini.'
+    github_issue:
+      issue_comment_not_found: Komentar isu %{issue_id} tidak ditemukan
+      issue_not_found: Isu %{issue_id} tidak ditemukan
+    html_variant:
+      no_edits: tidak dapat diubah setelah diterbitkan dan disetujui
+    identity:
+      no_email_msg: Email tidak ditemukan. Silakan hubungkan ulang akun %{provider} Anda untuk menghindari kesalahan.
+    listing:
+      too_many_tags: melebihi batas maksimum 8 tag
+      too_many_linebreaks: memiliki terlalu banyak baris baru. Maksimum 12 diizinkan.
+      image_not_allowed: tidak diizinkan menyertakan gambar.
+      liquid_not_allowed: tidak diizinkan menyertakan tag liquid.
+    mention:
+      is_not_valid: tidak valid.
+    organization:
+      integer_only: Hanya bilangan bulat. Tanpa tanda.
+      reserved_word: '%<value>s adalah kata yang dicadangkan. Hubungi admin situs untuk bantuan mendaftarkan organisasi Anda.'
+      unknown_platform: "berisi platform yang tidak dikenal: %{platform}"
+      social_link_too_long: "URL untuk %{platform} terlalu panjang (maks. 200 karakter)"
+      header_cta_text_too_long: "teks tombol terlalu panjang (maks. %{max} karakter)"
+      header_cta_url_too_long: "URL terlalu panjang (maks. %{max} karakter)"
+      header_cta_links_invalid: "tautan harus berupa larik"
+      header_cta_too_many_links: "memiliki terlalu banyak tautan (maks. %{max})"
+      header_cta_link_missing_fields: "setiap tautan harus memiliki teks dan URL"
+      header_cta_url_invalid: "Tautan harus berupa URL HTTP, HTTPS, atau Mailto yang valid"
+      social_link_invalid: "harus berupa URL HTTP atau HTTPS yang valid"
+      social_link_domain_mismatch: "Domain URL harus sesuai dengan platform yang dipilih (%{platform})"
+    lead_submission:
+      already_submitted: Anda sudah mengirim formulir ini.
+    page:
+      navigation_organization_only: "hanya dapat dinonaktifkan untuk halaman organisasi"
+      navigation_showcase_required: "harus tetap aktif untuk halaman Showcase"
+      body_must_exist: harus ada jika body_html atau body_json tidak ada.
+      embed_html_invalid_slug: harus menggunakan format jalur sematan (<pemilik>/embed/<slug>).
+      embed_html_requires_organization: harus dimiliki oleh organisasi atau pengguna untuk halaman embed_html.
+      embed_html_template_immutable: tidak dapat diubah menjadi atau dari embed_html.
+      embed_html_too_complex: melebihi batas aman kedalaman bersarang atau jumlah elemen HTML.
+      embed_html_too_large: tidak boleh melebihi %{max_kb} KB.
+      event_page_invalid_slug: harus menggunakan format jalur halaman acara (%{prefix}<slug>).
+      multiple_owners_not_allowed: Halaman hanya dapat dimiliki oleh satu pemilik (organisasi, pengguna, atau acara).
+      slug_blank: tidak boleh kosong
+      organization_embed_pages_limit_reached: Organisasi ini telah mencapai batas maksimum %{max} halaman sematan.
+      user_embed_pages_limit_reached: Anda telah mencapai batas maksimum %{max} halaman sematan.
+      user_page_must_be_embed_html: harus embed_html untuk halaman milik pengguna.
+      redirect_to_url_invalid: harus berupa URL lengkap (diawali http:// atau https://) atau jalur aplikasi (diawali /).
+      redirect_to_url_invalid_path: bukan jalur yang dikenali di aplikasi ini.
+    podcast_episode_appearance:
+      provided_role_is_not_valid: peran yang diberikan tidak valid
+    poll_skip:
+      cannot_vote_more_than_once: tidak dapat memilih lebih dari sekali dalam satu jajak pendapat
+    poll_vote:
+      cannot_vote_more_than_once: tidak dapat memilih lebih dari sekali dalam satu jajak pendapat
+    profile_pin:
+      only_five: tidak boleh memiliki lebih dari lima tulisan yang disematkan
+      pin_unpermitted: harus memiliki izin yang sesuai untuk menyematkan
+    rating_vote:
+      not_permitted: tidak diizinkan melakukan tindakan ini.
+    reaction:
+      is_not_valid: tidak valid.
+    response_template:
+      user_nil_only: tidak boleh memiliki ID pengguna terkait.
+      comment_markdown: Templat komentar harus menggunakan Markdown sebagai jenis konten.
+      email_text: Templat email harus menggunakan teks biasa atau HTML sebagai jenis konten.
+      limit_reached: Batas 30 templat balasan per pengguna telah tercapai
+    settings:
+      campaign:
+        share_your_project: Bagikan proyek Anda
+      community:
+        message: tidak boleh menyertakan karakter "<" maupun ">"
+        new_forem: Forem Baru
+        user: pengguna
+      general:
+        community_sponsors: Sponsor Komunitas
+        the_community_mascot: Maskot komunitas
+      user_experience:
+        message: 'harus berupa hex 3 atau 6 karakter (diawali dengan #)'
+    tag:
+      alias_for: alias_for harus merujuk ke tag yang ada
+    tag_adjustment:
+      too_many_tags: Maksimum 4 tag per artikel.
+      unpermitted: tidak memiliki hak untuk menyesuaikan tag ini
+      not_live: yang dipilih untuk dihapus bukan tag yang sedang aktif.
+      unique: tidak boleh tag yang sudah disesuaikan
+    tweet:
+      tweet_not_found: Tweet tidak ditemukan
+      authentication_error: Kesalahan autentikasi; silakan hubungi admin Forem Anda mengenai kemungkinan kunci Twitter yang hilang
+    user:
+      could_not_send: konfirmasi tidak dapat dikirim. %{e_message}
+      password_not_matched: tidak cocok dengan konfirmasi kata sandi
+      has_been_banished: telah diblokir permanen.
+      user_could_not_be_saved: Pengguna tidak dapat disimpan. %{e_message}
+    user_block:
+      cant_be_the_same: tidak boleh sama dengan blocked_id
+    user_subscription:
+      non_apple: Tidak dapat berlangganan dengan relai privat Apple. Silakan perbarui email.
+      source_not_found: Sumber tidak ditemukan. Pastikan %{source} Anda aktif!
+      not_enabled: Langganan pengguna tidak diaktifkan untuk sumber ini.
+    users:
+      deleted_user:
+        name: '[Pengguna Dihapus]'
+      setting:
+        invalid_hex: bukan warna hex yang valid
+        invalid_rss: bukan umpan RSS/Atom yang valid

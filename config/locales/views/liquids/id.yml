@@ -1,0 +1,44 @@
+---
+id:
+  views:
+    liquids:
+      github:
+        view: Lihat di GitHub
+      medium:
+        logo: Logo Medium
+      poll:
+        show_results: Tampilkan hasilnya saja
+      reddit:
+        author: 'Penulis: %{author}'
+        see: Lihat Tulisan Lengkap
+      stackexchange:
+        answer:
+          text_html: "%{answer} terkait %{title}"
+          answer: jawaban
+        answers: 'Jawaban: %{count}'
+        comments: 'Komentar: %{count}'
+        open:
+          answer: Buka Jawaban Lengkap
+          article: Buka Artikel Lengkap
+          question: Buka Pertanyaan Lengkap
+      twitter:
+        view: Lihat di Twitter
+      user_subscription:
+        confirm:
+          subtitle: Konfirmasi berlangganan
+          button_text: Konfirmasi langganan
+          cancel_text: Batal
+          text_html: "Anda akan membagikan alamat email, nama pengguna, nama, dan URL profil %{community} Anda kepada %{username}. Setelah dilakukan, tindakan ini tidak dapat dibatalkan."
+        logged_out: "Anda harus masuk ke %{community} terlebih dahulu."
+        sign_in: Masuk
+        subscribe:
+          apple:
+            button: Berlangganan
+            desc_html: "Halo! Sepertinya saat membuat akun %{community}, Anda mendaftar dengan Apple menggunakan alamat email relai pribadi. Jika ingin berlangganan, silakan %{update} terlebih dahulu ke alamat email lain."
+            update: perbarui alamat email Anda di Pengaturan
+          button: Berlangganan
+          desc_html: "Anda akan berlangganan dengan alamat email yang terkait dengan akun %{community} Anda. Untuk memakai alamat email lain, Anda dapat %{update}."
+          update: perbarui alamat email Anda di Pengaturan
+      wikipedia:
+        logo: Logo Wikipedia
+        view: Lihat di Wikipedia

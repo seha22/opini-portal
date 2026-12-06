@@ -1,0 +1,65 @@
+---
+id:
+  views:
+    tags:
+      meta:
+        title: Tag
+        description: Tag untuk diikuti di %{community}
+        og:
+          description: "%{community} luar biasa!"
+      heading:
+        default: Tag
+        search_results: Hasil pencarian untuk %{q}
+      search:
+        aria_labels:
+          search_input: Kata kunci pencarian tag
+          submit: Cari tag
+        placeholder: Cari tag
+      edit:
+        meta:
+          title: Edit %{tag}
+        admin: "Admin"
+        help: "Bantuan"
+        view: "Lihat"
+        form:
+          pretty_name:
+            label: Nama tampilan
+            placeholder: Ini adalah nama di bagian atas halaman tag.
+          bg_color_hex:
+            label: Warna tag
+          short_summary:
+            label: Ringkasan singkat
+            placeholder: Gambaran singkat tentang tag ini.
+          wiki_body_markdown:
+            label: Isi wiki (markdown)
+            placeholder: Ini adalah bagian 'tentang'. Silakan tambahkan FAQ, sumber daya tambahan, dll.
+          rules_markdown:
+            label: Aturan (markdown)
+            placeholder: Opsional - Dapat digunakan untuk tantangan, misalnya panduan pengiriman tulisan.
+          submit: Simpan
+      follow: Ikuti
+      hide: Sembunyikan
+      aria_labels:
+        follow: "Ikuti tag: %{tag_name}"
+        hide: "Sembunyikan tag: %{tag_name}"
+      following_tags: Tag yang diikuti
+      hidden_tags: Tag yang disembunyikan
+      moderator:
+        text_html: "dipisahkan koma, spasi opsional. Contoh: %{code}"
+        code: 123
+        placeholder: "dipisahkan koma, spasi opsional. Contoh: 1,2,3"
+      published:
+        one: 1 tulisan
+        other: "%{count} tulisan"
+      sidebar:
+        about: 'tentang #%{tag}'
+        admin: Admin
+        edit: Edit
+        guidelines: panduan pengiriman tulisan
+        moderate: Moderasi
+        mods: moderator tag
+        new: Buat Tulisan
+        older: 'Tulisan #%{tag} yang lebih lama'
+        published:
+          one: 1 Tulisan Terbit
+          other: "%{count} Tulisan Terbit"

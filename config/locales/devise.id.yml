@@ -1,0 +1,93 @@
+---
+id:
+  devise:
+    confirmations:
+      confirmed: "Alamat email Anda berhasil dikonfirmasi."
+      send_instructions: "Dalam beberapa menit, Anda akan menerima email berisi petunjuk untuk mengonfirmasi alamat email Anda."
+      send_paranoid_instructions: "Jika alamat email Anda terdaftar di basis data kami, dalam beberapa menit Anda akan menerima email berisi petunjuk untuk mengonfirmasi alamat email Anda."
+    failure:
+      already_authenticated: "Anda sudah masuk."
+      inactive: "Akun Anda belum diaktifkan."
+      invalid: "Tidak dapat masuk."
+      last_attempt: "Anda punya satu kesempatan lagi sebelum akun Anda dikunci."
+      locked: "Tidak dapat masuk."
+      not_found_in_database: "Tidak dapat masuk."
+      timeout: "Sesi Anda telah berakhir. Silakan masuk kembali untuk melanjutkan."
+      unauthenticated: "Anda perlu masuk atau daftar sebelum melanjutkan."
+      unconfirmed: "Anda harus mengonfirmasi alamat email sebelum melanjutkan."
+      magic_link_invalid: "Tautan masuk tidak valid atau sudah kedaluwarsa."
+    mailer:
+      confirmation_instructions:
+        subject: "Petunjuk konfirmasi"
+      email_changed:
+        subject: "Email Diubah"
+      password_change:
+        subject: "Kata Sandi Diubah"
+      reset_password_instructions:
+        subject: "Petunjuk atur ulang kata sandi"
+        admin_triggered_html: "Seorang admin (%{admin}) meminta pengaturan ulang kata sandi ini untuk membantu Anda mendapatkan kembali akses ke akun Anda."
+      unlock_instructions:
+        subject: "Petunjuk buka kunci"
+      magic_link:
+        subject: "Ini tautan masuk ajaib Anda ✨"
+    omniauth_callbacks:
+      failure: "Tidak dapat mengautentikasi Anda dari %{kind} karena \"%{reason}\"."
+      success: "Berhasil diautentikasi dari akun %{kind}."
+    passwords:
+      no_token: "Anda tidak dapat mengakses halaman ini tanpa berasal dari email atur ulang kata sandi. Jika Anda berasal dari email tersebut, pastikan Anda memakai URL lengkap yang diberikan."
+      reset_instructions_sent: "Petunjuk atur ulang kata sandi telah dikirim."
+      reset_password:
+        email_placeholder: "anda@email.com"
+        forgot_password: "Kirimi Saya Tautan Masuk"
+        forgot_password_description: "Masukkan alamat email yang terkait dengan akun Anda, dan kami akan mengirimkan tautan sekali pakai atau tautan atur ulang kata sandi."
+        go_back: "Kembali"
+        send_reset_link_button: "Kirim tautan atur ulang kata sandi"
+      send_instructions: "Dalam beberapa menit, Anda akan menerima email berisi petunjuk cara mengatur ulang kata sandi."
+      send_paranoid_instructions: "Jika alamat email Anda terdaftar di basis data kami, dalam beberapa menit Anda akan menerima tautan pemulihan kata sandi di alamat email Anda."
+      updated: "Kata sandi Anda berhasil diubah. Sekarang Anda sudah masuk."
+      updated_not_active: "Kata sandi Anda berhasil diubah."
+    registrations:
+      agreement:
+        sign_in_html: "Dengan masuk, Anda menyetujui <a href=\"%{privacy_path}\">kebijakan privasi</a>, <a href=\"%{terms_path}\">ketentuan penggunaan</a>, dan <a href=\"%{code_of_conduct_path}\">kode etik</a> kami."
+        sign_up_html: "Dengan mendaftar, Anda menyetujui <a href=\"%{privacy_path}\">kebijakan privasi</a>, <a href=\"%{terms_path}\">ketentuan penggunaan</a>, dan <a href=\"%{code_of_conduct_path}\">kode etik</a> kami."
+      already_have_an_account_html: "Sudah punya akun? <a href=\"%{sign_up_path}\">Masuk</a>."
+      create_account_html: "Baru di %{community_name}? <a href=\"%{sign_up_path}\">Buat akun</a>."
+      destroyed: "Sampai jumpa! Akun Anda berhasil dibatalkan. Kami berharap dapat bertemu Anda lagi segera."
+      errors:
+        bummer: "Mohon maaf atas ketidaknyamanannya..."
+        mobile_app_no_new_account_html: "Sayangnya, saat ini kami belum mendukung pembuatan akun baru di aplikasi seluler. Jika Anda ingin membuat akun baru untuk bergabung dengan %{community_name}, silakan lakukan melalui web di <a href=\"%{path}\">%{path}></a>"
+      invite_only_disclaimer_html: "Karena ini adalah komunitas khusus undangan, Anda tidak dapat bergabung tanpa undangan. Jika ingin meminta undangan, silakan hubungi admin komunitas di %{contact_link}"
+      or: "ATAU"
+      signed_up: "Selamat datang! Anda berhasil mendaftar."
+      signed_up_but_inactive: "Anda berhasil mendaftar. Namun, kami belum dapat memasukkan Anda karena akun Anda belum diaktifkan."
+      signed_up_but_locked: "Anda berhasil mendaftar. Namun, kami belum dapat memasukkan Anda karena akun Anda terkunci."
+      signed_up_but_unconfirmed: "Pesan berisi tautan konfirmasi telah dikirim ke alamat email Anda. Silakan ikuti tautan tersebut untuk mengaktifkan akun Anda."
+      title:
+        invite_only_commuty: "%{community_name} hanya untuk yang diundang."
+        join_community: "Bergabung dengan %{community_name}"
+        welcome_back_community: "Bergabung dengan %{community_name}"
+      update_needs_confirmation: "Akun Anda berhasil diperbarui, tetapi kami perlu memverifikasi alamat email baru Anda. Silakan periksa email Anda dan ikuti tautan konfirmasi untuk mengonfirmasi alamat email baru."
+      updated: "Akun Anda berhasil diperbarui."
+      updated_but_not_signed_in: "Akun Anda berhasil diperbarui, tetapi karena kata sandi Anda diubah, Anda perlu masuk kembali."
+    sessions:
+      already_signed_out: "Berhasil keluar."
+      signed_in: "Berhasil masuk."
+      signed_out: "Berhasil keluar."
+    unlocks:
+      send_instructions: "Dalam beberapa menit, Anda akan menerima email berisi petunjuk cara membuka kunci akun Anda."
+      send_paranoid_instructions: "Jika akun Anda ada, dalam beberapa menit Anda akan menerima email berisi petunjuk cara membuka kuncinya."
+      unlocked: "Kunci akun Anda berhasil dibuka. Silakan masuk untuk melanjutkan."
+    passwordless:
+      not_found_in_database: "Tidak dapat menemukan pengguna dengan alamat email tersebut"
+      magic_link_sent: "Tautan masuk telah dikirim ke alamat email Anda. Silakan ikuti tautan tersebut untuk masuk ke akun Anda."
+      magic_link_sent_paranoid: "Jika akun Anda ada, Anda akan menerima email berisi tautan masuk. Silakan ikuti tautan tersebut untuk masuk ke akun Anda."
+  errors:
+    messages:
+      already_confirmed: "sudah dikonfirmasi, silakan coba masuk"
+      confirmation_period_expired: "harus dikonfirmasi dalam %{period}, silakan minta yang baru"
+      expired: "telah kedaluwarsa, silakan minta yang baru"
+      not_found: "tidak ditemukan"
+      not_locked: "tidak terkunci"
+      not_saved:
+        one: "1 galat mencegah %{resource} ini disimpan:"
+        other: "%{count} galat mencegah %{resource} ini disimpan:"

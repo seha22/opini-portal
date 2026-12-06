@@ -1,0 +1,168 @@
+---
+id:
+  views:
+    comments:
+      meta:
+        title_root: Diskusi tentang %{title}
+        description: Sebuah artikel dari komunitas
+        og:
+          title: Diskusi tentang %{title}
+          title_rel: "%{root} — %{site}"
+          title_root: "[Diskusi] %{title} — %{site}"
+          description: "Komentar %{site}"
+      parent:
+        subtitle_html: "%{start}Diskusi tentang: %{end}%{title}"
+        metadata_html: "%{name}%{on}"
+        date: " pada %{date}"
+        full: Diskusi lengkap
+        read: Baca tulisan lengkap
+        view: Lihat tulisan
+        view_full:
+          one: Lihat diskusi lengkap (%{count} komentar)
+          other: Lihat diskusi lengkap (%{count} komentar)
+        reply_html: "%{start}Balasan untuk:%{end} %{title}"
+      delete:
+        heading: Yakin ingin menghapus komentar ini?
+        desc_html: Tindakan ini tidak dapat dibatalkan. Mungkin Anda hanya ingin %{action}?
+        action: Edit
+        submit: Hapus
+        edit: Edit
+        cancel: Tutup
+        comment_deleted: Komentar dihapus
+      collapse: Ciutkan
+      edit: Mengedit komentar
+      edited:
+        text_html: "&bull; Diedit pada %{date}"
+        short_html: "&bull; Diedit"
+      expand: Bentangkan
+      visible_signed_in:
+        text_html: "Sebagian komentar mungkin hanya terlihat oleh pengunjung yang sudah masuk. %{sign_in} untuk melihat semua komentar."
+        sign_in: "Masuk"
+      limited_unauthenticated:
+        text_html: "Hanya menampilkan sebagian dari seluruh komentar. Silakan %{sign_in} untuk melihat semua komentar pada tulisan ini."
+        sign_in: "masuk"
+      hidden:
+        text_html: Beberapa komentar disembunyikan oleh penulis tulisan - %{info}
+        info: pelajari selengkapnya
+        comment_hidden: Komentar disembunyikan oleh penulis tulisan
+      hider:
+        description_html: Yakin ingin menyembunyikan komentar ini? Komentar akan tersembunyi di tulisan Anda, tetapi tetap dapat dilihat melalui %{permalink} komentar.
+        hide_child: Sembunyikan juga komentar balasannya
+        note_html: Untuk tindakan lebih lanjut, Anda dapat mempertimbangkan untuk memblokir orang ini dan/atau %{reporting}
+        permalink: tautan permanen
+        reporting: melaporkan pelanggaran
+        submit: Konfirmasi
+      locked: Diskusi telah dikunci. Komentar baru tidak dapat ditambahkan.
+      orphan:
+        deleted: "[Komentar dari tulisan yang dihapus]"
+      re:
+        text_html: "%{re}%{title}"
+        re: 'Re: '
+      settings:
+        meta:
+          title: Pengaturan Komentar
+        heading: Pengaturan Komentar
+        state:
+          show:
+            subtitle: Notifikasi utas ditampilkan
+            desc: Anda akan menerima semua notifikasi untuk komentar ini dan komentar Anda lainnya dalam rangkaian ini.
+          mute:
+            subtitle: Notifikasi utas dibisukan
+            desc: Semua notifikasi untuk komentar ini dan komentar Anda lainnya dalam utas saat ini dibisukan.
+        subscribe:
+          subtitle: Langganan
+          desc: Anda masih berlangganan semua komentar di utas yang lebih luas, sehingga Anda tetap menerima notifikasi untuk balasan pada komentar ini.
+          mute: Bisukan notifikasi
+          unmute: Aktifkan notifikasi
+      quality:
+        low: Komentar ditandai berkualitas rendah/tidak konstruktif oleh komunitas.
+        superlow: Skor komentar di bawah batas penyembunyian, hanya ditampilkan untuk admin
+        conduct: Lihat Kode Etik
+        hidden:
+          icon: Info
+          text:
+            visible_in_permalink: Komentar disembunyikan oleh penulis tulisan - utas hanya terlihat di tautan permanen ini
+            accessible_via_permalink: Komentar disembunyikan oleh penulis tulisan - utas hanya dapat diakses melalui tautan permanen
+      write:
+        errors:
+          one: '1 kesalahan menghalangi komentar ini disimpan:'
+          other: "%{count} kesalahan menghalangi komentar ini disimpan:"
+        field:
+          aria_label: Tambahkan komentar ke diskusi
+          placeholder: Tambahkan ke diskusi
+          submit: Unggah
+          templates: Templat
+          upload: Unggah gambar
+          use: Gunakan templat respons
+          guide:
+            title: Panduan Markdown
+            icon: Panduan editor
+        template:
+          article: Tulisan ini dilengkapi templat komentar
+          create:
+            subtitle: Buat templat
+            desc: Templat memungkinkan Anda menjawab pertanyaan umum dengan cepat atau menyimpan cuplikan untuk dipakai ulang.
+          moderator: Pengguna Tepercaya
+          personal: Pribadi
+        submit: Kirim
+        preview: Pratinjau
+        continue_editing: Lanjutkan mengedit
+        cancel: Tutup
+        ai_disclosure_title: Nyatakan penggunaan alat AI
+      ai_disclosure:
+        no_ai_description: Ditulis tanpa bantuan AI.
+        some_ai_description: Pemberi komentar menyatakan menggunakan alat AI untuk membantu menulis komentar ini.
+        fully_autonomous_description: Pemberi komentar menyatakan bahwa komentar ini dihasilkan secara otonom oleh AI.
+      menu:
+        aria_label: Buka/tutup menu tarik-turun
+        icon: Menu tarik-turun
+        copy:
+          aria_label: Salin tautan ke komentar %{user}
+          text: Salin tautan
+        settings:
+          aria_label: Buka pengaturan komentar %{user}
+        action:
+          aria_label: "%{action} komentar %{user}"
+          hide: Sembunyikan
+          unhide: Tampilkan
+          hide_text: Sembunyikan
+          unhide_text: Tampilkan
+        moderate:
+          aria_label: Moderasi komentar %{user}
+        admin_profile:
+          aria_label: Lihat profil admin %{user}
+          text: Lihat Profil Admin
+        report:
+          aria_label: Laporkan komentar %{user} sebagai kasar atau melanggar kode etik dan/atau syarat dan ketentuan kami
+      footer:
+        heart:
+          aria_label: suka
+          title: Suka
+          icon: 'Sukai komentar: '
+          count_html: "%{num}%{likes}"
+          text: Suka
+        reply:
+          aria_label: Balas komentar...
+          icon: Tombol komentar
+          done: Dibalas
+          text: Balas
+          placeholder: Balas...
+        thread:
+          icon: Utas
+          text: Utas
+        view:
+          icon: Tombol lihat
+          text: Lihat
+        subscribe:
+          icon: Tombol langganan
+          text: Berlangganan komentar
+      count:
+        one: "%{count} komentar"
+        other: "%{count} komentar"
+      empty: Baru
+      add: "Tambah\_Komentar"
+      summary:
+        count_html:
+          one: "%{count}%{start}\_komentar%{end}"
+          other: "%{count}%{start}\_komentar%{end}"
+        title: Komentar

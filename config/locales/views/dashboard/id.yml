@@ -1,0 +1,335 @@
+---
+id:
+  views:
+    dashboard:
+      gems:
+        heading: "Dasbor » Permata"
+        icon: "Permata"
+        balance:
+          unlimited: "Anda memiliki permata tanpa batas untuk diberikan"
+          leader:
+            zero: "Anda tidak memiliki permata tersisa untuk diberikan hari ini"
+            one: "Anda memiliki 1 permata tersisa untuk diberikan hari ini"
+            other: "Anda memiliki %{count} permata tersisa untuk diberikan hari ini"
+          earned:
+            zero: "Anda belum memiliki permata untuk diberikan saat ini"
+            one: "Anda memiliki 1 permata untuk diberikan"
+            other: "Anda memiliki %{count} permata untuk diberikan"
+        explainer:
+          earned: "Setiap kali seseorang memilih salah satu tulisan atau komentar Anda sebagai permata, Anda mendapat satu permata untuk diteruskan. Permata itu langka, jadi simpan untuk tulisan atau komentar yang memberi Anda pelajaran, memulai diskusi yang bagus, atau menyenangkan hari Anda. Untuk memberikannya, pilih ikon permata pada tulisan atau komentar tersebut."
+          leader: "Sebagai pemimpin komunitas, jatah permata Anda diperbarui secara berkala. Simpan permata untuk tulisan dan komentar yang memberi Anda pelajaran, memulai diskusi yang bagus, atau menyenangkan hari seseorang."
+        give_cta: "Cari sesuatu untuk diberi permata"
+        curation_cta: "Buka dasbor kurasi"
+        sections:
+          label: "Permata"
+          received: "Diterima"
+          given: "Diberikan"
+          received_empty: "Belum ada tulisan atau komentar Anda yang dipilih sebagai permata."
+          given_empty: "Anda belum memberikan permata."
+      meta:
+        title: Dasbor - %{site}
+      heading: Dasbor
+      actions:
+        mobile:
+          posts: Tulisan (%{num})
+          followers: Pengikut (%{num})
+          following_tags: Tag diikuti (%{num})
+          following_users: Pengguna diikuti (%{num})
+          following_orgs: Organisasi diikuti (%{num})
+          following_pods: Podcast diikuti (%{num})
+          hidden_tags: Tag disembunyikan (%{num})
+          agent_sessions: Sesi Agen (%{num})
+          embed_pages: Halaman Tersemat (%{num})
+          feed_imports: Umpan Impor RSS
+        agent_sessions: Sesi Agen
+        embed_pages: Halaman Tersemat
+        posts: Tulisan
+        series: Seri
+        followers: Pengikut
+        following_tags: Tag diikuti
+        following_users: Pengguna diikuti
+        following_orgs: Organisasi diikuti
+        following_pods: Podcast diikuti
+        gems: "Permata"
+        hidden_tags: Tag disembunyikan
+        listings: Listing
+        analytics: Analitik
+        org_analytics: Analitik Organisasi
+        feed_imports: Umpan Impor RSS
+        for_org: Analitik untuk %{org}
+        upload: Unggah video
+      embed_pages:
+        heading: Halaman Tersemat
+        section_heading: Halaman HTML Tersemat dalam Sandbox
+        section_description: "Buat widget HTML mandiri dan demo interaktif yang hanya dapat ditampilkan di dalam iframe terisolasi tanpa cookie melalui {% embed %} atau {% page %}."
+        new_button: Halaman Tersemat Baru
+        new_heading: Halaman HTML Tersemat Baru
+        edit_heading: Ubah Halaman HTML Tersemat
+        slug_help: "Hanya huruf kecil, angka, dan tanda hubung. Sematkan di tulisan dengan {% embed <url> %} atau atur tinggi khusus dengan {% embed <url> 450 %}."
+        empty: "Anda belum membuat halaman HTML tersemat."
+        confirm_delete: "Yakin ingin menghapus halaman tersemat ini? Tulisan yang menyematkannya tidak akan menampilkannya lagi."
+        created: Halaman tersemat dibuat.
+        updated: Halaman tersemat diperbarui.
+        deleted: Halaman tersemat dihapus.
+      analytics:
+        meta:
+          title: Analitik
+        heading: Analitik untuk %{name}
+        audience_heading: Audiens Anda
+        back: "Kembali ke Dasbor Utama"
+        your: Dasbor Anda
+        organizations_menu: Organisasi
+        org: "Dasbor Analitik %{org}"
+        readers: Pembaca
+        comments: Komentar
+        reactions: Reaksi
+        heatmap:
+          title: Aktivitas Harian Anda
+          subtitle: "%{count} kontribusi dalam setahun terakhir"
+          subtitle_year: "%{count} kontribusi pada %{year}"
+          year_picker_label: Periode
+          last_year_option: 12 bulan terakhir
+          loading: Memuat aktivitas…
+          empty: Tidak ada aktivitas dalam setahun terakhir.
+          error: Tidak dapat memuat aktivitas.
+          day: hari
+          days: hari
+          articles: Tulisan
+          comments: Komentar
+          reactions: Reaksi
+          contribution: kontribusi
+          contributions: kontribusi
+          no_activity: Belum ada aktivitas
+          detail_hint: Klik hari mana pun untuk menyematkan rinciannya.
+          stats:
+            total: Total
+            current_streak: Rentetan saat ini
+            longest_streak: Rentetan terpanjang
+            best_day: Hari terbaik
+      article:
+        heading:
+          text_html: "%{archived}%{title}"
+          archived: "[Diarsipkan] "
+        archived: Diarsipkan
+        published: 'Diterbitkan:'
+        published_html: 'Diterbitkan: %{date}'
+        edited: 'Diubah:'
+        edited_html: 'Diubah: %{date}'
+        series: 'Seri:'
+        series_html: "<strong>Seri:</strong> %{series}"
+        draft: Draf
+        scheduled: Terjadwal
+        scheduled_at: 'Dijadwalkan:'
+        language: 'Bahasa:'
+        reactions:
+          title: Reaksi
+          icon: Reaksi
+          text_html:
+            one: "%{num} reaksi"
+            other: "%{num} reaksi"
+        comments:
+          title: Komentar
+          icon: Komentar
+          text_html:
+            one: "%{num} komentar"
+            other: "%{num} komentar"
+        views:
+          title: Tayangan
+          icon: Tayangan
+          lt_25: "< 25"
+          text_html:
+            one: "%{scale} tayangan"
+            other: "%{scale} tayangan"
+          u_25: kurang dari 25
+        subscriptions:
+          title: Langganan
+          icon: Data
+          number: Langganan (%{num})
+        delete: Hapus
+        unpin: Lepas sematan
+        pin:
+          title: Sematkan ke profil
+          button: Sematkan ke profil
+          text: Sematkan
+        manage:
+          aria_label: 'Kelola tulisan: %{title}'
+          text: Kelola
+        lock: Kunci diskusi
+        unlock: Buka kunci diskusi
+        edit:
+          aria_label: 'Ubah tulisan: %{title}'
+          text: Ubah
+        more:
+          title: 'Opsi lainnya untuk tulisan: %{title}'
+          icon: Lainnya...
+        stats: Statistik
+        archive: Arsipkan tulisan
+        unarchive: Batalkan pengarsipan tulisan
+        author: Penulis
+        co_authors: Penulis bersama
+        series_author_change_warning: Penulis tidak dapat diubah untuk tulisan dalam seri.
+        icon: Rincian
+        author_is: 'PENULIS: '
+        save: Simpan
+        submit: Kirim perubahan penulis
+      followers:
+        heading: Dasbor » Pengikut
+        empty: Anda belum memiliki pengikut...
+      following_orgs:
+        heading: Dasbor » Organisasi diikuti
+        empty: Anda belum mengikuti organisasi mana pun...
+      following_pods:
+        heading: Dasbor » Podcast diikuti
+        empty: Anda belum mengikuti podcast mana pun...
+      following_tags:
+        heading: Dasbor » Tag diikuti
+        empty_html: "<span>Ikuti tag untuk mempersonalisasi beranda Anda. Anda dapat menjelajahi tag populer <a href=%{link}>di sini</a></span>."
+      following_users:
+        heading: Dasbor » Pengguna diikuti
+        empty: Anda belum mengikuti pengguna mana pun...
+      hidden_tags:
+        heading: Dasbor » Tag disembunyikan
+        empty_html: "<span>Anda belum menyembunyikan tag apa pun...</span>"
+      tags:
+        following_button: Diikuti
+        options:
+          icon: Opsi
+          hide: Sembunyikan tag
+        unhide_button: Tampilkan
+      listings:
+        meta:
+          title: Dasbor Listing
+      posts:
+        heading: Tulisan
+        archived: Tampilkan yang diarsipkan
+        hide_archived: Sembunyikan yang diarsipkan
+        statuses: Tampilkan tulisan singkat
+        full: Tampilkan tulisan lengkap
+        option:
+          creation-desc: Terbaru Dibuat
+          published-desc: Terbaru Diterbitkan
+          views-desc: Tayangan Terbanyak
+          reactions-desc: Reaksi Terbanyak
+          comments-desc: Komentar Terbanyak
+          aria_label: Urutkan Berdasarkan
+        org: "%{name} (%{num})"
+        personal: Pribadi
+        empty:
+          desc: Di sinilah Anda dapat mengelola tulisan Anda, tetapi Anda belum menulis apa pun.
+          new: Tulis tulisan pertama Anda sekarang
+          status_desc: Anda belum memiliki tulisan singkat di sini...
+      subscriptions:
+        meta:
+          title: Langganan %{title}
+        heading: Langganan
+        subhead:
+          text_html: "%{for} %{source}"
+          for: untuk
+        empty: Anda belum memiliki pelanggan untuk %{kind} ini...
+      feed_imports:
+        heading: Dasbor » Umpan Impor RSS
+        empty: Tambahkan sumber umpan RSS di bawah untuk mulai mengimpor tulisan sebagai draf.
+        no_history: Belum ada riwayat impor. Umpan Anda akan diperiksa secara otomatis.
+        no_notable_history: Semua pemeriksaan terbaru tidak menemukan tulisan baru.
+        history_heading: Riwayat Impor
+        routine_checks:
+          one: "Tampilkan %{count} pemeriksaan rutin (tanpa tulisan baru)"
+          other: "Tampilkan %{count} pemeriksaan rutin (tanpa tulisan baru)"
+        source_filter: Saring menurut sumber
+        all_sources: Semua Sumber
+        source_label: "Sumber:"
+        overview:
+          status:
+            healthy: Sehat
+            degraded: Menurun
+            failing: Gagal
+            inactive: Tidak aktif
+          last_success: "Impor berhasil terakhir %{time} yang lalu"
+        summary:
+          total_imported: Artikel diimpor
+          total_skipped: Item lain dilewati
+          total_failed: Item gagal
+        health:
+          healthy: Umpan Anda berfungsi dengan baik.
+          degraded: Umpan Anda mengalami kegagalan baru-baru ini. Beberapa impor mungkin terlewat.
+          failing: Umpan Anda terus-menerus gagal. Silakan periksa URL umpan Anda di atas.
+        status:
+          pending: Menunggu
+          fetching: Mengambil
+          parsing: Mengurai
+          importing: Mengimpor
+          completed: Selesai
+          no_new_posts: Tidak ada tulisan baru
+          failed: Gagal
+        counts:
+          items_in_feed: Item dalam umpan
+          imported: Diimpor
+          skipped: Dilewati
+          failed: Gagal
+          duration: "Durasi: %{seconds} dtk"
+        items:
+          heading: Rincian Impor
+          title: Judul
+          status: Status
+          article: Artikel
+          statuses:
+            imported: Diimpor
+            skipped_duplicate: Dilewati (duplikat)
+            skipped_medium_reply: Dilewati (balasan Medium)
+            failed: Gagal
+          show_duplicates:
+            one: "Tampilkan %{count} duplikat yang dilewati"
+            other: "Tampilkan %{count} duplikat yang dilewati"
+        sources:
+          your_sources: Sumber Umpan Anda
+          add_heading: Tambah Sumber Umpan
+          welcome_heading: Menerbitkan dari RSS
+          welcome_desc1_html: Tulisan akan masuk ke dasbor Anda <strong>sebagai draf</strong>, lalu Anda dapat menerbitkannya dari sana.
+          welcome_desc2: Pemformatan biasanya tampak baik, tetapi Anda mungkin perlu memperbaikinya secara manual. Untuk Medium, Anda mungkin perlu memperbaiki sematan secara manual.
+          welcome_desc3_html: Untuk mengetahui lebih lanjut tentang cara draf dibuat dari umpan Anda, baca %{guide} ini.
+          welcome_desc4: Umpan Anda akan diambil setiap kali Anda menambahkan sumber, dan pembaruan akan diambil secara otomatis secara berkala setelahnya.
+          welcome_desc5_html: 'Info: URL umpan RSS Medium adalah <em>https://medium.com/feed/@your_username</em>'
+          welcome_desc6: Dengan mengirimkan URL Umpan RSS Anda, Anda menyatakan bahwa Anda memiliki konten terkait dan/atau berhak mensindikasikannya.
+          guide: panduan
+          url_label: URL Umpan RSS
+          url_placeholder: "https://example.com/feed.xml"
+          name_label: Nama (opsional)
+          name_placeholder: Blog Saya
+          org_label: Organisasi (opsional)
+          org_description: Artikel yang diimpor akan diterbitkan atas nama organisasi ini.
+          org_none: Tidak ada (pribadi)
+          org_no_orgs: Anda bukan anggota organisasi mana pun. Artikel akan diterbitkan di bawah akun pribadi Anda.
+          author_label: Penulis Bawaan
+          author_description: Bila penulis item RSS tidak cocok dengan akun yang ada, artikel yang diimpor akan dikaitkan dengan pengguna ini. Untuk menetapkan anggota lain, pilih organisasi dan pastikan Anda memiliki hak admin organisasi.
+          author_self: Saya sendiri (bawaan)
+          submit: Tambah Sumber Umpan
+          edit: Ubah
+          save: Simpan Perubahan
+          delete: Hapus
+          delete_confirm: Yakin ingin menghapus sumber umpan ini?
+          mark_canonical_html: Tandai sumber RSS sebagai URL kanonis secara bawaan <p class='crayons-field__description'>Jika kotak ini dicentang, tulisan akan otomatis menandai sumber umpan sebagai URL kanonis.</p>
+          referential_html: Ganti tautan yang merujuk ke diri sendiri dengan tautan khusus %{community} <p class='crayons-field__description'>Jika kotak ini dicentang, tulisan akan otomatis mengubah URL apa pun di dalamnya agar merujuk ke versi artikel tersebut di %{community} jika tersedia. Ini terutama ditujukan bagi mereka yang memindahkan seluruh blognya ke %{community}.</p>
+          status:
+            healthy: Sehat
+            degraded: Menurun
+            failing: Gagal
+            inactive: Tidak aktif
+          last_fetched: "Terakhir diambil: %{time}"
+          never_fetched: Belum pernah diambil
+        xml_import:
+          heading: Impor dari XML (sekali saja)
+          description: Jika URL umpan Anda diblokir oleh perlindungan bot (mis. Cloudflare), Anda dapat menempelkan XML RSS/Atom mentah di bawah. Artikel akan dibuat sebagai draf.
+          url_blocked_hint_html: "URL umpan tidak berfungsi? %{link} saja."
+          url_blocked_link: Tempel XML Anda langsung
+          note_label: "Hanya sekali:"
+          note: Artikel yang terbit setelah penempelan ini tidak akan muncul otomatis — tempel ulang XML terbaru untuk mengimpor tulisan baru.
+          textarea_label: "Konten XML RSS/Atom"
+          placeholder: Tempel XML RSS/Atom di sini...
+          submit: Impor dari XML
+      summary:
+        reactions: Total reaksi tulisan
+        views: Total tayangan tulisan
+        comments: Total komentar tulisan
+        listings: Listing dibuat
+        credits: Kredit tersedia
+        lt_500: "< 500"

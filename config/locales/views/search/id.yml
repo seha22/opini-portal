@@ -1,0 +1,32 @@
+---
+id:
+  views:
+    search:
+      heading: Hasil pencarian%{for}
+      for: " untuk %{query}"
+      placeholder: Cari...
+      find_related_posts: Temukan tulisan terkait...
+      icon:
+        aria_label: Cari
+        title: Cari
+      powered_by: Didukung oleh Algolia
+      suggestions:
+        submit_search: Kirim pencarian untuk penyaringan lanjutan.
+        displaying_recommendations: Menampilkan Rekomendasi Algolia — Mulai mengetik untuk mencari
+      nav:
+        posts: Tulisan
+        podcasts: Podcast
+        people: Orang
+        comments: Komentar
+        my_posts: Hanya tulisan saya
+        organizations: Organisasi
+        tags: Tag
+      sort:
+        aria_label: Opsi pengurutan hasil pencarian
+        relevance: Paling Relevan
+        newest: Terbaru
+        oldest: Terlama
+      meta:
+        title: Hasil Pencarian%{for}
+        for: " untuk %{query}"
+        description: "%{site} => Hasil Pencarian"

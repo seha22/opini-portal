@@ -1,0 +1,125 @@
+---
+id:
+  views:
+    articles:
+      meta:
+        description: Sebuah artikel dari komunitas
+      ai_disclosure:
+        no_ai_description: Ditulis tanpa bantuan AI.
+        some_ai_description: Penulis menyatakan menggunakan alat AI untuk membantu menulis tulisan ini.
+        fully_autonomous_description: Penulis menyatakan bahwa tulisan ini dihasilkan secara otonom oleh AI.
+      actions:
+        aria_label: Aksi artikel
+      comments:
+        aria_label: Tambahkan komentar pada tulisan - %{title}
+        sort:
+          heading: "Urutkan diskusi: "
+          title:
+            top: Teratas
+            latest: Terbaru
+            oldest: Terlama
+          desc:
+            top: Komentar dengan suara terbanyak dan paling relevan tampil lebih dulu
+            latest: Komentar terbaru tampil lebih dulu
+            oldest: Komentar terlama tampil lebih dulu
+        sort_button:
+          aria_label: Urutkan komentar
+        subtitle:
+          top_html: Komentar teratas %{num}
+          latest_html: Komentar terbaru %{num}
+          oldest_html: Komentar terlama %{num}
+        num: "(%{num})"
+        subscribe: Berlangganan
+      comment_cue:
+        zero: Di sini masih sepi... Jadilah yang pertama dan mulai percakapan!
+        few: Beberapa orang sudah berdiskusi. Jangan biarkan mereka menunggu—sampaikan pendapatmu!
+        many: Kolom komentar sedang ramai. 🔥 Ayo bergabung dan sampaikan pendapatmu!
+        close: Tutup
+      conduct:
+        aria_label: Kontrol etika
+        code: Kode Etik
+        report: Laporkan pelanggaran
+      delete:
+        heading: Yakin ingin menghapus artikel ini?
+        desc:
+          text_html: Tindakan ini tidak dapat dibatalkan. Mungkin Anda hanya ingin %{action}?
+          edit: mengedit
+          unpublish: membatalkan penerbitan
+        action:
+          button: Hapus
+          cancel: Tutup
+          edit: Edit
+          unpublish: Batalkan penerbitan
+      jump_to_comments:
+        aria_label: Lompat ke Komentar
+        label: Lompat ke Komentar
+      boost:
+        label: Dorong
+        aria_label: Dorong
+      lock:
+        meta:
+          title: Konfirmasi Penguncian Diskusi
+        heading: Yakin ingin mengunci diskusi pada tulisan ini?
+        desc_html: Pengguna tidak akan dapat menambahkan komentar baru. Tindakan ini <em class="fw-bold">tidak</em> menghapus komentar yang sudah ada. Anda dapat membuka kunci diskusi kapan saja agar pengguna dapat berkomentar lagi.
+        cancel: Batal
+        notes:
+          label: Catatan (opsional) - hanya terlihat oleh Anda dan admin
+          placeholder: Keterangan lebih lanjut mengapa Anda mengunci diskusi.
+        reason:
+          label: Alasan penguncian diskusi (opsional) - akan ditampilkan secara publik
+          placeholder: Alasan Anda mengunci diskusi ini.
+        submit: Kunci diskusi
+      preview_discuss_html:
+        zero: Diskusi Baru!
+        one: '#diskusi <img src="%{image}" />%{count}'
+        other: '#diskusi <img src="%{image}" />%{count}'
+      save:
+        title: "Simpan tulisan %{title} ke daftar bacaan"
+        aria_label: "Simpan tulisan %{title} ke daftar bacaan"
+        initial: Simpan
+        success: Tersimpan
+      scheduled:
+        subtitle: Tulisan Terjadwal.
+        text: " URL ini bersifat publik tetapi rahasia, jadi bagikan sesuai kebijaksanaan Anda."
+        edit: Klik untuk mengedit
+      series:
+        subtitle: "%{slug} (%{size})"
+        size:
+          one: "Seri %{count} Bagian"
+          other: "Seri %{count} Bagian"
+        published: Diterbitkan %{date}
+        inbetween:
+          num: "..."
+          text:
+            one: satu bagian lagi...
+            other: "%{count} bagian lagi..."
+          title: Lihat selengkapnya
+      unlock:
+        meta:
+          title: Konfirmasi Pembukaan Kunci Diskusi
+        heading: Yakin ingin membuka kunci diskusi pada tulisan ini?
+        desc: Pengguna akan dapat menambahkan komentar baru. Anda dapat mengunci diskusi kapan saja untuk mencegah pengguna berkomentar lagi.
+        cancel: Batal
+        notes: 'Catatan saat diskusi ini dikunci (hanya terlihat oleh Anda dan admin):'
+        reason: 'Alasan diskusi ini dikunci (terlihat publik):'
+        submit: Buka kunci diskusi
+      unpublished:
+        subtitle: Tulisan Belum Terbit.
+        text: " URL ini bersifat publik tetapi rahasia, jadi bagikan sesuai kebijaksanaan Anda."
+        edit: Klik untuk mengedit
+      co_authors_html: bersama %{names}
+      crossposted:
+        text_html: Awalnya diterbitkan di %{url} %{on}
+        on_html: pada %{date}
+      edited: Diedit pada %{date}
+      edited_html: Diedit pada %{date}
+      for_org_html: "%{start} untuk %{end}%{org}"
+      missing: Artikel Tidak Lagi Tersedia
+      published_html: Diposting pada %{date}
+      scheduled_html: Dijadwalkan pada %{date}
+      sign_in_for_full_latest_html: Sebagian tulisan terbaru hanya terlihat oleh anggota. <a href="%{link}">Masuk</a> untuk melihat semua tulisan terbaru.
+      read_next: Baca selanjutnya
+      reading_time:
+        one: "1 mnt baca"
+        other: "%{count} mnt baca"
+      right_nav: Detail penulis

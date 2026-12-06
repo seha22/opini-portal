@@ -1,0 +1,25 @@
+---
+id:
+  views:
+    flag_appeals:
+      heading: Ajukan Banding Moderasi
+      intro: Jika Anda yakin akun atau konten Anda dibatasi atau ditandai karena kekeliruan, silakan jelaskan di bawah. Pemeriksaan keamanan otomatis kami dan tim moderasi komunitas akan meninjau permintaan Anda.
+      reason_label: Mengapa Anda yakin pembatasan atau tanda ini keliru?
+      reason_placeholder: Berikan konteks mengenai aktivitas Anda, tujuan penggunaan, atau konten yang dibatasi...
+      reason_help: Maksimal 3.000 karakter. Mohon singkat dan akurat.
+      submit: Kirim Banding
+      cancel: Batal
+      submitted_heading: Terima kasih atas pengajuan banding Anda
+      home_link: "Beranda %{community}"
+      already_pending: Anda sudah memiliki banding terbuka yang menunggu tinjauan untuk item ini.
+      errors_heading:
+        one: "1 kesalahan mencegah banding ini dikirim:"
+        other: "%{count} kesalahan mencegah banding ini dikirim:"
+      suspended_notice:
+        heading: Akun Ditangguhkan
+        description: Akun Anda telah ditangguhkan dan aksesnya terbatas. Kemampuan Anda untuk menulis dan berkomentar mungkin dibatasi.
+        contact_or_appeal_html: "Untuk informasi lebih lanjut, Anda dapat mengirim pesan ke %{contact} atau %{appeal_link}."
+        appeal_link: mengajukan banding
+      spam_notice:
+        heading: Akun Ditandai
+        description: Akun Anda telah ditandai dan untuk sementara hanya dapat dibaca. Anda dapat melihat dasbor dan statistik tulisan, tetapi tidak dapat menerbitkan, mengubah, atau berkomentar sampai tanda tersebut ditinjau.

@@ -1,0 +1,25 @@
+---
+id:
+  views:
+    manager:
+      meta:
+        title: Kelola %{title}
+      error:
+        pins: "Aduh! %{error} 😬"
+      tools:
+        heading: 'Alat:'
+        subtitle: 'Tingkat Pengalaman Tulisan:'
+        text_html: "Apakah tulisan Anda lebih ditujukan untuk pemula atau pembaca tingkat lanjut? Atur tingkat ini sebagai indikator <em>halus</em> yang membantu menampilkan tulisan kepada orang-orang yang paling diuntungkan."
+      nav:
+        dashboard: Dasbor
+        text: "👉 Kelola Tulisan Anda"
+      rating:
+        heading: Tingkat Pengalaman Tulisan
+        text: Untuk siapa tulisan ini paling relevan?
+        lower: "👈 Pemula"
+        higher: "Ahli 👉"
+      tips:
+        heading: 'Tips:'
+        text_1: Tulis cuitan Anda sendiri tentang tulisan ini, jelaskan secara pribadi mengapa Anda menulisnya atau mengapa orang mungkin merasa tulisan ini berguna. Kami mungkin akan me-retweet Anda.
+        text_2_html: 'Bagikan ke agregator tautan seperti <a href="https://www.reddit.com">Reddit</a>. Usahakan memilih subreddit yang paling sesuai topik, seperti <a href="https://www.reddit.com/r/javascript">/r/javascript</a> atau <a href="https://www.reddit.com/r/python">/r/python</a>, dan sebagainya. <em>Peringatan: orang usil dan troll mungkin berkeliaran.</em>'
+        text_3: Bagikan kepada rekan kerja atau komunitas lokal Anda. Ajak orang meninggalkan pertanyaan untuk Anda di kolom komentar. Ini cara yang bagus untuk memicu diskusi tambahan.

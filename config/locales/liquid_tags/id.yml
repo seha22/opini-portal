@@ -1,0 +1,215 @@
+---
+id:
+  liquid_tags:
+    invalid_url_scheme: "URL tidak valid untuk '%{option}': hanya URL http dan https yang diizinkan"
+    asciinema_tag:
+      invalid_asciinema_id: 'ID Asciinema tidak valid: %{id}'
+    blogcast_tag:
+      invalid_blogcast_id: ID Blogcast tidak valid
+    bolt_tag:
+      invalid_url: URL Bolt tidak valid
+    cloud_run_tag:
+      invalid_cloud_run_url: URL Cloud Run tidak valid
+
+    codepen_tag:
+      invalid_codepen_url: URL CodePen tidak valid
+      invalid_options: Opsi tidak valid
+    codesandbox_tag:
+      invalid_id: 'Kesalahan CodeSandbox: ID tidak valid'
+    comment_tag:
+      invalid_comment: ID atau URL komentar tidak valid
+    dotnet_fiddle_tag:
+      invalid_dotnetfiddle_url: URL DotnetFiddle tidak valid
+    event_tag:
+      not_found: Acara tidak ditemukan
+    descript_tag:
+      invalid_descript_url: URL Descript tidak valid.
+    gist_tag:
+      invalid_filename: Nama berkas tidak valid
+      invalid_format: 'Tautan Gist tidak valid: %{link} Tautan harus mengikuti format berikut: https://gist.github.com/username/gist_id'
+      invalid_gist_link: 'Tautan Gist tidak valid: Anda harus memberikan tautan Gist'
+    git_pitch_tag:
+      invalid_gitpitch_url: URL GitPitch tidak valid
+    github_tag:
+      github_issue_tag:
+        comment_for: Komentar untuk
+        commented_on: berkomentar pada
+        invalid_github_issue_pull: Tautan isu, pull request, atau komentar GitHub tidak valid
+        posted_on: diposting pada
+      github_readme_tag:
+        invalid_options: 'Tag GitHub: opsi tidak valid: %{invalid} | opsi yang didukung: %{valid}'
+        invalid_github_repository: Path atau URL repositori GitHub tidak valid
+    glitch_tag:
+      invalid_glitch_id: ID Glitch tidak valid
+      invalid_options: Opsi tidak valid
+    huggingface_tag:
+      invalid_url: URL Hugging Face Space tidak valid
+    instagram_tag:
+      invalid_instagram_id: ID Instagram tidak valid
+      view_post: Lihat tulisan ini di Instagram
+    js_fiddle_tag:
+      invalid_jsfiddle_url: URL JSFiddle tidak valid
+      invalid_options: Opsi tidak valid
+    jsitor_tag:
+      invalid_jsitor_link: Tautan JSitor tidak valid. Silakan baca panduan editor untuk informasi lebih lanjut
+    kotlin_tag:
+      invalid_kotlin_playground: URL Kotlin Playground tidak valid
+    link_tag:
+      not_exist: "Artikel yang Anda cari tidak ada: %{slug}"
+      not_exist_link: "Artikel yang Anda cari tidak ada: {% link %{slug} %}"
+    liquid_tag_base:
+      invalid_context: Konteks tidak valid. Tag liquid ini hanya dapat digunakan di %{valid}.
+      no_source_found: Sumber tidak ditemukan
+    listing_tag:
+      invalid_url_or_slug: URL atau slug tidak valid. Listing tidak ditemukan.
+    livecodes_tag:
+      invalid_livecodes_url: URL LiveCodes tidak valid
+      invalid_option: "Opsi tidak valid: %{option}. Opsi yang didukung: height (mis. height=500)"
+    lovable_tag:
+      invalid_url: URL Lovable tidak valid
+    loom_tag:
+      invalid_loom_url: URL Loom tidak valid.
+    medium_tag:
+      invalid_link_url: URL tautan tidak valid atau URL tautan tidak ada
+    mux_tag:
+      invalid_mux_url: URL Mux tidak valid.
+    next_tech_tag:
+      invalid_url: URL berbagi Next Tech tidak valid
+    null_tag:
+      liquid_tag_is_disabled: Tag Liquid#%{tag_name} dinonaktifkan
+    organization_tag:
+      invalid_slug: Slug organisasi tidak valid
+      invalid_url: URL organisasi tidak valid
+    page_tag:
+      invalid_page: URL atau path halaman tidak valid atau tidak ada
+    parler_tag:
+      invalid_parler_url: URL Parler tidak valid
+    podcast_tag:
+      invalid_podcast_link: Tautan podcast tidak valid
+    reddit_tag:
+      invalid_reddit_link: 'Tautan Reddit tidak valid: %{url}'
+    replit_tag:
+      invalid_replit_id: URL Replit atau @user/slug tidak valid
+    legacy_code_tag:
+      invalid_tag: Tag kode lama tidak valid
+    slideshare_tag:
+      invalid_slideshare_key: Kunci Slideshare tidak valid
+    soundcloud_tag:
+      invalid_soundcloud_url: "URL Soundcloud tidak valid - coba hapus parameter URL apa pun: '?something=value'"
+    speakerdeck_tag:
+      invalid_speakerdeck_id: ID Speakerdeck tidak valid
+    spotify_tag:
+      invalid_spotify_uri: URI atau URL Spotify tidak valid.
+    stackblitz_tag:
+      invalid_options: Opsi tidak valid
+      invalid_stackblitz_id: ID Stackblitz tidak valid
+    stackery_tag:
+      missing_argument: Stackery - Argumen pemilik dan/atau nama repositori tidak ada
+
+    stackexchange_tag:
+      post_not_found: "Tidak dapat menemukan tulisan dengan ID tersebut: {% %{tag} %{input} %}"
+      invalid_id: 'ID Stack Exchange tidak valid: {% %{tag} %{input} %}'
+      invalid_site: 'Situs Stack Exchange tidak valid: {% %{tag} %{input} %}'
+    tag_tag:
+      invalid_tag_name: nama tag tidak valid
+    trecs_tag:
+      invalid_trecs_id: 'ID rekaman trecs tidak valid: %{id}'
+    tweet_tag:
+      invalid_twitter_id: ID atau URL Twitter tidak valid
+    twitch_tag:
+      invalid_twitch_id: ID, slug, atau URL Twitch tidak valid
+    twitter_timeline_tag:
+      invalid_url: URL Twitter Timeline tidak valid
+    unified_embed:
+      tag:
+        invalid_url: URL yang diberikan mungkin salah ketik atau mengandung kesalahan; silakan periksa dan coba lagi
+        not_found: URL yang diberikan tidak ditemukan; silakan periksa dan coba lagi
+        listings_disabled: Listing dinonaktifkan di Forem ini; URL listing tidak dapat disematkan
+        too_many_redirects: Tautan yang disematkan dialihkan terlalu banyak kali.
+    user_subscription_tag:
+      submit: Kirim
+      submitting: Mengirim...
+      subscribed: Anda sudah berlangganan.
+    warp_tag:
+      invalid_url: URL Warp tidak valid
+    wikipedia_tag:
+      section_not_found: Tidak dapat menemukan bagian artikel Wikipedia - %{input}
+      article_not_found: "Tidak dapat menemukan artikel Wikipedia - %{input}: %{response_detail}"
+      invalid_wikipedia_url: URL Wikipedia tidak valid
+    agent_session_tag:
+      invalid: "Sintaks agent_session tidak valid. Gunakan: {% agent_session ID %}, {% agent_session ID start..end %}, atau {% agent_session ID slice_name %}"
+      not_found: Sesi agen tidak ditemukan
+      unpublished: Hanya pemilik sesi yang dapat menyematkan sesi ini
+    feed_tag:
+      missing_source: "Tag feed memerlukan setidaknya satu sumber: org, tag, atau tags"
+      invalid_option: "Opsi '%{option}' tidak valid untuk tag feed"
+      invalid_org: "Organisasi '%{slug}' tidak ditemukan"
+      invalid_tags: "Opsi tags memerlukan setidaknya satu nama tag"
+      invalid_limit: "Limit harus antara 1 dan 30"
+      invalid_sort: "Sort harus salah satu dari: recent, reactions, comments, score"
+      invalid_since: "Since harus berupa durasi relatif (mis. 30d) atau tanggal (YYYY-MM-DD)"
+    row_tag:
+      no_args: "Tag row tidak menerima argumen apa pun"
+    col_tag:
+      invalid_background: "Background harus salah satu dari: default, subtle"
+      invalid_option: "Opsi '%{option}' tidak valid untuk tag col"
+      invalid_span: "Span harus antara 1 dan 4"
+    org_posts_tag:
+      invalid_slug: Slug organisasi tidak valid
+      invalid_option: "Opsi '%{option}' tidak valid untuk tag org_posts"
+      invalid_limit: "Limit harus antara 1 dan 30"
+      invalid_sort: "Sort harus salah satu dari: recent, reactions, comments, score"
+      invalid_since: "Since harus berupa durasi relatif (mis. 30d) atau tanggal (YYYY-MM-DD)"
+    org_team_tag:
+      invalid_slug: Slug organisasi tidak valid
+      invalid_option: "Opsi '%{option}' tidak valid untuk tag org_team"
+      invalid_limit: "Limit harus antara 1 dan 50"
+      invalid_role: "Role harus salah satu dari: all, admins, members"
+    netlify_tag:
+      invalid_url: "URL Netlify tidak valid. Harus berupa URL https://*.netlify.app"
+    features_tag:
+      no_args: "Tag features tidak menerima argumen apa pun"
+    feature_tag:
+      missing_title: "Tag feature memerlukan opsi title"
+      invalid_icon: "Ikon '%{icon}' tidak valid untuk tag feature. Gunakan emoji atau salah satu dari: %{valid_icons}"
+    offer_tag:
+      default_button: "Pelajari Selengkapnya"
+    quote_tag:
+      missing_author: "Tag quote memerlukan opsi author"
+      invalid_rating: "Rating harus antara 1 dan 5"
+      learn_more: "Pelajari selengkapnya"
+    quotes_tag:
+      no_args: "Tag quotes tidak menerima argumen apa pun"
+    slide_tag:
+      missing_image: "Tag slide memerlukan opsi image"
+      missing_content: "Tag slide memerlukan setidaknya salah satu dari: image, video, atau link"
+    slides_tag:
+      invalid_mode: "Mode slides harus 'default' atau 'carousel'"
+      gallery_label: Galeri media
+      previous: Slide sebelumnya
+      next: Slide berikutnya
+    org_lead_form_tag:
+      not_found: Formulir prospek tidak ditemukan
+      inactive: Formulir prospek ini tidak lagi aktif
+      invalid_id: "ID formulir prospek tidak valid. Gunakan: {% org_lead_form ID %}"
+      data_shared: "Membagikan nama, email, perusahaan, dan jabatan Anda kepada organisasi ini."
+      submitting: Mengirim...
+      submitted: Terkirim
+      already_submitted: "Anda mengirimkan ini pada %{date}"
+      error: Terjadi kesalahan. Silakan coba lagi.
+      sign_in_required: Silakan masuk untuk mengirim formulir ini.
+      field_name: Nama
+      field_email: Email
+      field_company: Perusahaan
+      field_job_title: Jabatan
+      name_email_required: Nama dan email wajib diisi.
+      wrong_organization: Formulir prospek ini bukan milik organisasi ini.
+    org_lead_gate_tag:
+      invalid_id: "ID formulir prospek tidak valid. Gunakan: {% org_lead_gate ID %}...{% endorg_lead_gate %}"
+      sign_in_required: Masuk dengan akun %{community} Anda untuk mengirim formulir ini dan membuka konten.
+      sign_in: Masuk untuk membuka
+      data_shared: "Membagikan nama, email, nama pengguna, perusahaan, dan jabatan Anda kepada organisasi ini."
+    vimeo_tag:
+      invalid_vimeo_id: ID Vimeo tidak valid
+    youtube_tag:
+      invalid_youtube_id: ID atau URL YouTube tidak valid

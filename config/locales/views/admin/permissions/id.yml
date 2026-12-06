@@ -1,0 +1,74 @@
+id:
+  views:
+    admin:
+      permissions:
+        title: Izin Tim Admin
+        subtitle: Kelola administrator platform, peran khusus sumber daya, dan sub-izin terperinci.
+        grant:
+          heading: Berikan peran admin
+          description: Tetapkan peran admin platform atau khusus sumber daya kepada anggota mana pun.
+          username_label: Nama pengguna anggota
+          username_placeholder: nama pengguna
+          role_label: Peran yang diberikan
+          role_prompt: Pilih peran...
+          submit: Berikan peran
+          platform_group: Peran platform
+          resource_group: Peran admin sumber daya
+          configurable_suffix: (mendukung sub-izin)
+          sub_permissions_badge: Pembatasan opsional
+          access_level_legend: Tingkat akses
+          full_access_description: Akses tanpa batas ke semua kemampuan saat ini dan mendatang untuk sumber daya ini.
+          restricted_description: Hanya izinkan aksi yang dipilih di bawah. Cocok untuk alur kerja otomatis dan kolaborator terbatas.
+          allowed_capabilities: Kemampuan yang diizinkan
+          preset_none: Hanya draf (hapus semua)
+          preset_all: Pilih semua
+          summary_full: "Akan diberikan: Akses penuh tanpa batas"
+          summary_restricted_none: "Akan diberikan: Terbatas — hanya akses dasar (0 kemampuan tambahan)"
+          summary_restricted_count: "Akan diberikan: Terbatas — %{count} dari %{total} kemampuan tambahan diizinkan"
+        filters:
+          all: Semua tim
+          super_admin: Super Admin
+          admin: Admin
+          tech_admin: Admin Teknis
+          single_resource_admin: Admin Sumber Daya
+          restricted: Terbatas
+          search_label: Cari anggota tim
+          search_placeholder: Cari berdasarkan @nama pengguna atau nama...
+          search_submit: Cari
+          resource_label: Sumber daya
+          all_resources: Semua sumber daya
+          clear: Hapus filter
+          showing_count:
+            one: "1 anggota tim"
+            other: "%{count} anggota tim"
+          showing_filtered:
+            one: "1 anggota tim yang cocok"
+            other: "%{count} anggota tim yang cocok"
+        table:
+          member: Anggota
+          roles: Peran & izin
+          actions: Aksi
+          member_id: "ID #%{id}"
+          view_member: Kelola anggota
+          add_role_trigger: Tambah peran
+          add_role_prompt: Pilih peran...
+          add_role_submit: Tambah
+          revoke_label: "Cabut %{role} dari @%{username}"
+          revoke_confirm: "Cabut %{role} dari @%{username}?"
+          super_admin_only_tooltip: Hanya Super Admin yang dapat memberikan atau mencabut peran ini.
+          overridden_notice: "Akses penuh berlaku melalui peran %{global_role}."
+          empty_title: Tidak ada anggota tim ditemukan
+          empty_filtered: Tidak ada anggota tim admin yang cocok dengan kriteria pencarian atau filter Anda.
+          empty_default: Belum ada anggota tim admin yang ditetapkan.
+        sub_permissions:
+          configure: Atur
+          edit: Ubah izin
+          cancel: Batal
+          drafts_only: Hanya dasar (tanpa aksi tambahan)
+          allowed_label: "Diizinkan:"
+          summary_none: "0 dari %{total} kemampuan tambahan dipilih (hanya dasar)"
+          summary_count: "%{count} dari %{total} kemampuan tambahan dipilih"
+          access_mode_legend: Mode akses
+          full_access_hint: Memberikan semua kemampuan %{resource} saat ini dan mendatang.
+          restricted_hint_short: Membatasi pemberian ini hanya pada kemampuan yang dicentang di bawah.
+          capabilities_heading: Kemampuan %{resource} yang diizinkan

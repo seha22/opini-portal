@@ -1,0 +1,80 @@
+---
+id:
+  views:
+    listings:
+      meta:
+        description: "Listing %{community}"
+      heading: Listing
+      back: Kembali
+      delete:
+        subtitle: Yakin ingin menghapus listing ini?
+        description:
+          text_html: Tindakan ini tidak dapat dibatalkan. Mungkin Anda hanya ingin %{action} saja?
+          edit: mengubahnya
+          unpublish: membatalkan terbitnya
+        edit: Ubah
+        submit: Hapus
+        unpublish: Batalkan Terbit
+      edit:
+        heading: Ubah Listing
+        bump:
+          subtitle: Naikkan listing Anda
+          button: Naikkan listing
+          description: Anda dapat menaikkan listing dengan harga yang sama seperti listing awal
+          last: 'Terakhir Diterbitkan/Dinaikkan: %{date}'
+        notice: Anda hanya dapat mengubah judul/isi/tag pada draf atau dalam 24 jam pertama sejak listing diterbitkan atau dinaikkan
+        not_published:
+          text_html: Listing ini %{not} diterbitkan.
+          aside_html: Listing ini %{not} diterbitkan
+          not: belum
+        publish: Terbitkan listing
+        unpublish: Batalkan terbit listing
+        update: Perbarui listing
+        update_draft: Perbarui draf
+      to_edit: Ubah
+      errors:
+        one: '1 kesalahan mencegah listing ini disimpan:'
+        other: "%{count} kesalahan mencegah listing ini disimpan:"
+      expired: Listing ini telah kedaluwarsa.
+      form:
+        body_markdown:
+          description: Maksimal 400 karakter, maksimal 12 baris baru, tanpa gambar, *markdown dianjurkan*. Sertakan cara menghubungi bila perlu.
+          placeholder: "..."
+        category:
+          label: Kategori
+          placeholder: Conference CFP (1 Kredit)
+          summary: Detail/aturan kategori
+        expiry:
+          description: Jika berlaku untuk acara atau tenggat yang terikat waktu, dll.
+        location:
+          description: Maksimal 32 karakter, teks biasa
+          label: Lokasi (Jika berlaku untuk acara, dll.)
+          placeholder: Jakarta
+        no_credit: Anda memerlukan setidaknya satu kredit untuk membuat listing.
+        organization:
+          description: Memposting atas nama organisasi akan memakai kredit organisasi.
+          none: Tidak ada
+        publish: Terbitkan listing
+        purchase: Beli kredit
+        save: Simpan draf
+        save_notice: Anda tidak akan dikenai kredit untuk menyimpan draf.
+        tags:
+          placeholder: Tambahkan hingga 8 tag...
+        title:
+          placeholder: Maksimal 128 karakter, teks biasa
+      nav:
+        aria_label: Listing
+        create: Buat
+        manage: Kelola
+      new:
+        meta:
+          title: Listing Baru
+        heading: Buat Listing Komunitas
+        buy: Beli lagi
+        disclaimer:
+          subtitle: Penafian
+          description1: "Admin %{community} dapat mengubah tag dan kategori demi akurasi. Kami juga dapat menurunkan listing yang tidak pantas dan mengembalikan kreditnya."
+          description2: Listing kedaluwarsa 30 hari setelah diterbitkan atau "dinaikkan".
+        organization: Kredit organisasi
+        personal: Kredit pribadi
+      preview_icon: Logo DEV

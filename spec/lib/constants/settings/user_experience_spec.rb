@@ -17,6 +17,10 @@ RSpec.describe Constants::Settings::UserExperience do
       expect(described_class::SUPPORTED_LOCALES).to include("pt")
     end
 
+    it "includes Indonesian" do
+      expect(described_class::SUPPORTED_LOCALES).to include("id" => "Bahasa Indonesia")
+    end
+
     it "is frozen" do
       expect(described_class::SUPPORTED_LOCALES).to be_frozen
     end

@@ -1,0 +1,5 @@
+---
+id:
+  decorators:
+    article_decorator:
+      tagged_with: " Diberi tag %{cached_tag_list}."

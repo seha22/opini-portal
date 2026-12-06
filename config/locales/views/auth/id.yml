@@ -1,0 +1,80 @@
+---
+id:
+  views:
+    auth:
+      background: latar belakang forem
+      create:
+        aria_label: Buat akun baru
+        text: Buat akun
+      creator:
+        text1: Mari mulai perjalanan Forem Anda!
+        text2: Buat akun admin Anda terlebih dahulu.
+        text3: Setelah itu kami akan memandu Anda menyiapkan Forem.
+        hint:
+          aria_label: Edit nama pengguna
+          icon: Edit nama pengguna
+          text_html: "%{start}Nama pengguna Anda akan menjadi\_%{end}%{button}"
+        submit: Buat akun saya
+      already_have_an_account: Sudah punya akun?
+      sign_in: Masuk
+      login:
+        aria_label: Masuk
+        text: Masuk
+        forgot: Lupa kata sandi?
+      provider:
+        text: "%{action} dengan %{provider}"
+        login: Lanjutkan
+        signup: Daftar
+        email:
+          icon: email
+          text: Daftar dengan Email
+      register:
+        errors:
+          one: Ups, kami menemukan %{count} masalah
+          other: Ups, kami menemukan %{count} masalah
+        allow:
+          one_html: Pendaftaran dibatasi untuk email <strong>@%{domain}</strong>.
+          list: Pendaftaran dibatasi untuk email berikut
+        create: Buat akun Anda
+        field:
+          name:
+            aria_label: Nama
+            label: Nama
+          username:
+            aria_label: Nama pengguna
+            desc: Nama pengguna hanya boleh berisi huruf, angka, dan garis bawah. Panjang maksimum nama pengguna adalah 30 karakter.
+            label: Nama pengguna
+          email:
+            aria_label: Email
+            label: Email
+            placeholder: budi@example.com
+          password:
+            aria_label: Kata sandi
+            desc: Minimal 8 karakter
+            label: Kata sandi
+            placeholder: "••••••••"
+            hide: Sembunyikan kata sandi
+            show: Tampilkan kata sandi
+          confirm:
+            aria_label: Konfirmasi Kata Sandi
+            label: Konfirmasi Kata Sandi
+          required: "* - wajib diisi"
+        secret:
+          label: Kunci Rahasia Forem Baru
+          placeholder: Sesuai yang diberikan oleh penyedia Forem Anda
+          hide: Sembunyikan kunci rahasia Forem baru
+          show: Tampilkan kunci rahasia Forem baru
+        submit: Daftar
+      wizard:
+        meta:
+          title: Mari mulai dengan Forem
+        heading: Mari mulai perjalanan Forem Anda
+        step_1: Buat akun. Ini akan menjadi akun super admin pertama.
+        step_2_html: Setelah mendaftar di bawah, Anda dapat mengatur komunitas Anda di %{path}.
+        step_3: Banyak hal yang dapat Anda lakukan sebagai admin, tetapi ada kurva belajarnya.
+        step_4: Jangan ragu menghubungi tim Forem jika ada yang kurang jelas!
+        step_5: "Untuk Memberdayakan Komunitas 🌱"
+      tagline: Kami adalah tempat para pembuat kode berbagi, tetap mengikuti perkembangan, dan mengembangkan karier.
+      title:
+        text_html: "%{name} adalah komunitas dari %{maybe_size}%{label} yang luar biasa"
+        size: "%{num} "

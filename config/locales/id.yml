@@ -1,0 +1,317 @@
+---
+id:
+  div: div
+  span: span
+  img: img
+  contact_prompts:
+    if_any_questions_html: <a href="/contact">Hubungi kami</a> jika Anda memiliki pertanyaan.
+    if_continued_trouble_html: <a href="/contact">Hubungi kami</a> jika Anda terus mengalami kendala.
+    if_we_can_help_html: <a href="/contact">Hubungi kami</a> jika ada hal yang bisa kami bantu.
+  favorites:
+    favorite: Pilih sebagai permata
+    favorited: Dipilih sebagai permata
+    favorited_by_you: Dipilih sebagai permata oleh Anda
+    confirm:
+      title_article: Beri tulisan ini Permata?
+      title_comment: Beri komentar ini Permata?
+      body_article: Yakin ingin memberi tulisan ini Permata?
+      body_comment: Yakin ingin memberi komentar ini Permata?
+      submit: Beri Permata
+      cancel: Batal
+    modal:
+      title: Permata Dipilih!
+      body: Anda memilih ini sebagai permata komunitas!
+      remaining_zero: Anda tidak punya permata lagi untuk dibagikan hari ini.
+      remaining_one: Anda masih punya 1 permata untuk dibagikan hari ini.
+      remaining_other: Anda masih punya %{count} permata untuk dibagikan hari ini.
+      remaining_unlimited: Anda punya permata tanpa batas untuk dibagikan.
+      remaining_earned_zero: "Anda tidak punya permata lagi untuk diberikan."
+      remaining_earned_one: "Anda masih punya 1 permata untuk diberikan."
+      remaining_earned_other: "Anda masih punya %{count} permata untuk diberikan."
+      close: Mengerti
+    modal_exhausted:
+      title: Permata Habis
+      body: Anda tidak punya permata lagi untuk dibagikan hari ini. Jatah Anda akan segera diperbarui!
+      body_earned: "Anda tidak punya permata lagi untuk diberikan. Setiap kali tulisan atau komentar Anda dipilih sebagai permata, Anda mendapat satu permata lagi untuk diteruskan."
+      close: Mengerti
+  core:
+    add_comment: Tambah komentar
+    beta: beta
+    comment: Komentar
+    copy_link: Salin tautan
+    edit_profile: Ubah profil
+    follow: Ikuti
+    follow_back: Ikuti balik
+    following: Mengikuti
+    image_upload_server_error: Terjadi kesalahan pada server!
+    like: Suka
+    loading: memuat...
+    reaction: Reaksi
+    report_abuse: Laporkan penyalahgunaan
+    search: Cari
+    success_settings: Pengaturan berhasil diperbarui.
+    search_placeholder: Cari...
+    search_find_related_posts: Cari tulisan terkait...
+    search_powered_by: Didukung oleh Algolia
+    search_submit_search: Kirim pencarian untuk penyaringan lanjutan.
+    search_displaying_recommendations: Menampilkan Rekomendasi Algolia — Mulai mengetik untuk mencari
+    article_form_save_changes: Simpan perubahan
+    article_form_schedule: Jadwalkan
+    article_form_publish: Terbitkan
+    article_form_loading_preview: Memuat pratinjau
+    article_form_preview_loaded: Pratinjau dimuat
+    article_form_co_authors: Penulis bersama
+    article_form_co_authors_description: Tambahkan hingga 4 penulis bersama dari %{org_name}.
+    article_form_co_authors_placeholder: Tambahkan hingga 4...
+    article_form_co_author_invitations_description: Undang orang yang mengikuti Anda. Mereka akan dicantumkan setelah menerima undangan dari notifikasi mereka.
+    article_form_co_author_invitations_placeholder: Cari pengikut Anda...
+    article_form_co_author_invitations_declined: 'Ditolak: %{names}'
+    article_form_co_author_invitation_new: Undang saat disimpan
+    article_form_co_author_invitation_pending: Menunggu
+    article_form_co_author_invitation_accepted: Diterima
+    article_form_co_author_invitation_edit: Ubah %{name}
+    article_form_co_author_invitation_remove: Hapus %{name}
+    comments_preview: Pratinjau
+    comments_continue_editing: Lanjutkan menyunting
+    survey_enter_response: Tulis tanggapan Anda di sini...
+    survey_thank_you_response: Terima kasih atas tanggapan Anda.
+    survey_thank_you_completing: Terima kasih telah menyelesaikan survei!
+    dashboard_analytics_readers: Pembaca
+    dashboard_analytics_avg_read_time: rata-rata waktu baca %{seconds} dtk
+    dashboard_analytics_comments: Komentar
+    dashboard_analytics_reactions: Reaksi
+    dashboard_analytics_unique_reactors: dari %{count} pengguna unik
+    dashboard_analytics_bookmarks: Markah
+    dashboard_analytics_followers: Pengikut Baru
+    top_contributors_empty: Tidak ada pengguna yang berinteraksi pada periode ini.
+    top_contributors_reactions: reaksi
+    top_contributors_comments: komentar
+    top_contributors_gems: permata
+    top_contributors_weight_note: Permata dan komentar memiliki bobot lebih besar
+    follower_engagement_ratio: "%{ratio}% pengikut berinteraksi"
+    follower_engagement_detail: "(%{engaged} dari %{total})"
+    dashboard_analytics_no_data: Tidak ada data untuk periode ini
+    dashboard_analytics_no_referrers: Belum ada sumber lalu lintas
+    stats_by: oleh
+    editor_new_title: Judul tulisan baru di sini...
+    editor_body_placeholder: Tulis isi tulisan Anda di sini...
+    tags_field_label: Tambahkan hingga 4 tag
+    tags_field_placeholder: Tambahkan hingga 4 tag...
+    counted_organization:
+      one: "%{count} organisasi"
+      other: "%{count} organisasi"
+    counted_user:
+      one: "%{count} orang"
+      other: "%{count} orang"
+    not_following: "Anda belum mengikuti siapa pun"
+    following_everyone: "Anda mengikuti %{details} (semua orang)"
+    you_are_following: "Anda mengikuti"
+    and: "dan"
+    embed_sandbox:
+      deferred_message: "Widget interaktif ditunda agar performa halaman tetap lancar."
+      load_widget: "Muat widget"
+      throttled_message: "Widget dibatasi oleh perlindungan performa."
+      reload_widget: "Muat ulang widget"
+      dismiss: "Tutup"
+      stopped_responding: "Widget ini berhenti merespons dan dijeda agar peramban Anda tetap lancar."
+      slow_responding: "Widget ini terlalu lama merespons."
+      pause: "Jeda"
+      paused: "Widget dijeda."
+      resume_widget: "Lanjutkan widget"
+      reload: "Muat ulang"
+      navigation_blocked: "Navigasi di dalam widget tersemat ini diblokir demi keamanan Anda."
+      preview_error: "Pratinjau sandbox tidak dapat ditampilkan saat ini."
+  datetime:
+    distance_in_words_ago:
+      about_x_hours:
+        one: sekitar 1 jam lalu
+        other: sekitar %{count} jam lalu
+      about_x_months:
+        one: sekitar 1 bulan lalu
+        other: sekitar %{count} bulan lalu
+      about_x_years:
+        one: sekitar 1 tahun lalu
+        other: sekitar %{count} tahun lalu
+      almost_x_years:
+        one: hampir 1 tahun lalu
+        other: hampir %{count} tahun lalu
+      half_a_minute: setengah menit lalu
+      less_than_x_seconds:
+        one: kurang dari 1 detik lalu
+        other: kurang dari %{count} detik lalu
+      less_than_x_minutes:
+        one: kurang dari semenit lalu
+        other: kurang dari %{count} menit lalu
+      over_x_years:
+        one: lebih dari 1 tahun lalu
+        other: lebih dari %{count} tahun lalu
+      x_seconds:
+        one: 1 detik lalu
+        other: "%{count} detik lalu"
+      x_minutes:
+        one: 1 menit lalu
+        other: "%{count} menit lalu"
+      x_days:
+        one: 1 hari lalu
+        other: "%{count} hari lalu"
+      x_months:
+        one: 1 bulan lalu
+        other: "%{count} bulan lalu"
+      x_years:
+        one: 1 tahun lalu
+        other: "%{count} tahun lalu"
+    expired_ago:
+      about_x_hours:
+        one: Kedaluwarsa sekitar 1 jam lalu
+        other: Kedaluwarsa sekitar %{count} jam lalu
+      about_x_months:
+        one: Kedaluwarsa sekitar 1 bulan lalu
+        other: Kedaluwarsa sekitar %{count} bulan lalu
+      about_x_years:
+        one: Kedaluwarsa sekitar 1 tahun lalu
+        other: Kedaluwarsa sekitar %{count} tahun lalu
+      almost_x_years:
+        one: Kedaluwarsa hampir 1 tahun lalu
+        other: Kedaluwarsa hampir %{count} tahun lalu
+      half_a_minute: Kedaluwarsa setengah menit lalu
+      less_than_x_seconds:
+        one: Kedaluwarsa kurang dari 1 detik lalu
+        other: Kedaluwarsa kurang dari %{count} detik lalu
+      less_than_x_minutes:
+        one: Kedaluwarsa kurang dari semenit lalu
+        other: Kedaluwarsa kurang dari %{count} menit lalu
+      over_x_years:
+        one: Kedaluwarsa lebih dari 1 tahun lalu
+        other: Kedaluwarsa lebih dari %{count} tahun lalu
+      x_seconds:
+        one: Kedaluwarsa 1 detik lalu
+        other: Kedaluwarsa %{count} detik lalu
+      x_minutes:
+        one: Kedaluwarsa 1 menit lalu
+        other: Kedaluwarsa %{count} menit lalu
+      x_days:
+        one: Kedaluwarsa 1 hari lalu
+        other: Kedaluwarsa %{count} hari lalu
+      x_months:
+        one: Kedaluwarsa 1 bulan lalu
+        other: Kedaluwarsa %{count} bulan lalu
+      x_years:
+        one: Kedaluwarsa 1 tahun lalu
+        other: Kedaluwarsa %{count} tahun lalu
+    expires_in:
+      about_x_hours:
+        one: Kedaluwarsa dalam sekitar 1 jam
+        other: Kedaluwarsa dalam sekitar %{count} jam
+      about_x_months:
+        one: Kedaluwarsa dalam sekitar 1 bulan
+        other: Kedaluwarsa dalam sekitar %{count} bulan
+      about_x_years:
+        one: Kedaluwarsa dalam sekitar 1 tahun
+        other: Kedaluwarsa dalam sekitar %{count} tahun
+      almost_x_years:
+        one: Kedaluwarsa dalam hampir 1 tahun
+        other: Kedaluwarsa dalam hampir %{count} tahun
+      half_a_minute: Kedaluwarsa dalam setengah menit
+      less_than_x_seconds:
+        one: Kedaluwarsa dalam kurang dari 1 detik
+        other: Kedaluwarsa dalam kurang dari %{count} detik
+      less_than_x_minutes:
+        one: Kedaluwarsa dalam kurang dari semenit
+        other: Kedaluwarsa dalam kurang dari %{count} menit
+      over_x_years:
+        one: Kedaluwarsa dalam lebih dari 1 tahun
+        other: Kedaluwarsa dalam lebih dari %{count} tahun
+      x_seconds:
+        one: Kedaluwarsa dalam 1 detik
+        other: Kedaluwarsa dalam %{count} detik
+      x_minutes:
+        one: Kedaluwarsa dalam 1 menit
+        other: Kedaluwarsa dalam %{count} menit
+      x_days:
+        one: Kedaluwarsa dalam 1 hari
+        other: Kedaluwarsa dalam %{count} hari
+      x_months:
+        one: Kedaluwarsa dalam 1 bulan
+        other: Kedaluwarsa dalam %{count} bulan
+      x_years:
+        one: Kedaluwarsa dalam 1 tahun
+        other: Kedaluwarsa dalam %{count} tahun
+  billboard:
+    promoted: Dipromosikan
+    menu:
+      aria_label: Buka/tutup menu tarik-turun
+      icon: Menu tarik-turun
+      close: Tutup
+      manage_preferences: Kelola preferensi
+      what_is_a_billboard: Apa itu billboard?
+      report_billboard: Laporkan billboard
+      edit_billboard: Ubah billboard
+  admin_api:
+    errors:
+      user_not_found: "Pengguna tidak ditemukan"
+      identity_not_found: "Identitas tidak ditemukan untuk pengguna"
+      user_already_has_identity_for_provider: "Pengguna sudah memiliki identitas untuk penyedia '%{provider}'"
+      identity_uid_taken: "UID identitas %{uid} (%{provider}) sudah terhubung ke pengguna lain"
+      invalid_notification_settings: "notification_setting harus menyertakan setidaknya satu kunci yang didukung (email_newsletter)"
+      invalid_identities: "identities harus berupa larik berisi 1 hingga %{limit} entri"
+      cannot_merge_user_into_itself: "Pengguna tidak dapat digabungkan dengan dirinya sendiri"
+      merge_identity_conflict: "Penggabungan tidak dapat diselesaikan: %{reason}"
+      unknown_provider: "Penyedia '%{provider}' belum dikonfigurasi"
+      invalid_status: "Status tidak diizinkan"
+      email_taken: "Email sudah digunakan"
+      email_invalid: "Email tidak valid"
+      validation_failed: "Validasi gagal"
+  errors:
+    messages:
+      accepted: harus diterima
+      bad_protocol: harus diawali dengan %{protocols}
+      bad_uri: bukan URL yang valid
+      blank: tidak boleh kosong
+      confirmation: tidak cocok dengan %{attribute}
+      contains_prohibited_characters: mengandung karakter non-alfanumerik atau karakter unicode terlarang
+      empty: tidak boleh kosong
+      equal_to: harus sama dengan %{count}
+      even: harus genap
+      exclusion: dicadangkan
+      general: 'Kesalahan: %{errors}'
+      greater_than: harus lebih besar dari %{count}
+      greater_than_or_equal_to: harus lebih besar dari atau sama dengan %{count}
+      inclusion: tidak termasuk dalam daftar
+      integer_only: Hanya bilangan bulat. Tanda tidak diperbolehkan.
+      invalid: tidak valid
+      less_than: harus kurang dari %{count}
+      less_than_or_equal_to: harus kurang dari atau sama dengan %{count}
+      model_invalid: 'Validasi gagal: %{errors}'
+      not_a_number: bukan angka
+      not_an_integer: harus berupa bilangan bulat
+      odd: harus ganjil
+      other_than: harus selain %{count}
+      present: harus kosong
+      processing_error: "Gagal memproses, mungkin bukan gambar?"
+      required: harus ada
+      taken: sudah digunakan
+      too_long:
+        one: terlalu panjang (maksimum 1 karakter)
+        other: terlalu panjang (maksimum %{count} karakter)
+      too_short:
+        one: terlalu pendek (minimum 1 karakter)
+        other: terlalu pendek (minimum %{count} karakter)
+      try_again_email: 'Terjadi kesalahan. Silakan coba lagi atau kirim email ke: %{email}'
+      wrong_length:
+        one: panjangnya salah (seharusnya 1 karakter)
+        other: panjangnya salah (seharusnya %{count} karakter)
+  time:
+    formats:
+      admin_user: "%Y-%m-%d, %H:%M"
+      comment: "%d %B %Y"
+      email_verified: "%e %b '%y, %H:%M"
+      github: "%d %b %Y"
+      json: "%e %b %Y"
+      medium: "%-d %b %Y"
+      members: "%d %b"
+      members_with_year: "%d %b %Y"
+      reddit: "%e %b '%y"
+      short: "%-e %b"
+      short_with_yy: "%-d %b '%y"
+      short_with_year: "%-e %b %Y"
+      stackexchange: "%e %b '%y"

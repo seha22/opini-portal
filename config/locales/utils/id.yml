@@ -1,0 +1,14 @@
+---
+id:
+  xml:
+    opensearch:
+      short_name: "Pencarian %{community}"
+      description: Temukan tulisan dari %{community}.
+    user:
+      image: "Foto profil %{user}"
+  json:
+    author: Penulis aktif %{community}
+  mailer:
+    adjust: Ubah pengaturan email Anda
+    adjust_only_html: Tidak ingin menerima email seperti ini? Ubah pengaturan email Anda di %{path}
+    unsubscribe: Berhenti berlangganan

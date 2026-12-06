@@ -1,0 +1,26 @@
+---
+id:
+  views:
+    actions:
+      copy:
+        text: Disalin ke Papan Klip
+        button: Salin tautan
+      more:
+        title: Lainnya...
+        aria_label: Opsi bagikan tulisan
+      share:
+        facebook:
+          text: Bagikan ke Facebook
+        hackernews:
+          text: Bagikan ke Hacker News
+        linkedin:
+          text: Bagikan ke LinkedIn
+        mastodon:
+          text: Bagikan ke Mastodon
+        reddit:
+          text: Bagikan ke Reddit
+        twitter:
+          text: Bagikan ke X
+          query: '"%{article}" oleh %{author}'
+        link: Bagikan Tulisan melalui...
+        report: Laporkan Pelanggaran

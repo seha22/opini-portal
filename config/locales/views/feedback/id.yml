@@ -1,0 +1,20 @@
+---
+id:
+  views:
+    feedback:
+      meta:
+        title: Masukan
+      heading: Terima kasih atas laporan Anda.
+      home: Kembali ke beranda
+      form:
+        rude_or_vulgar: Kasar atau vulgar
+        harassment: Pelecehan atau ujaran kebencian
+        spam: Spam atau pelanggaran hak cipta
+        listings: Pesan/kategori listing tidak pantas
+        other: Lainnya
+        url: URL yang dilaporkan
+        message:
+          subtitle: Pesan
+          description: Mohon berikan informasi tambahan atau konteks yang membantu kami memahami dan menangani situasi ini.
+          placeholder: "..."
+        submit: Kirim Masukan

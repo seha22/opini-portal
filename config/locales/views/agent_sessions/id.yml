@@ -1,0 +1,36 @@
+---
+id:
+  views:
+    agent_sessions:
+      share_link: Bagikan tautan
+      copy_link: Salin
+      by_author: "oleh %{name}"
+      make_public: Jadikan publik
+      make_private: Jadikan privat
+      public_label: Publik
+      private_label: Privat
+      public_description: Siapa pun dapat melihatnya lewat tautan langsung dan menyematkannya di tulisan mereka
+      private_description: Hanya Anda yang dapat menyematkan sesi ini di tulisan Anda
+      security_warning: Harap tinjau sesi Anda dengan saksama sebelum menjadikannya publik agar Anda tidak membagikan hal yang seharusnya tidak dibagikan.
+      switched_to_model: "Beralih ke %{model}"
+      not_available_title: Sesi tidak tersedia
+      not_available_description: Sesi agen ini tidak ada atau tidak tersedia untuk publik.
+      not_available_sign_in_hint: Jika ini sesi Anda, coba masuk untuk melihatnya.
+      parse_file: Urai Berkas
+      parsing_progress: Menguraikan...
+      step_reading: Membaca berkas
+      step_parsing: Menguraikan pesan
+      scrubbing_secrets: Membersihkan data rahasia
+      ready_to_curate: Siap dikurasi
+      save_and_upload: "Simpan & Unggah"
+      saving: Menyimpan...
+      curate_before_upload: Unggah berkas sesi agen pemrograman. Berkas akan diurai dan dibersihkan secara lokal di peramban Anda — lalu Anda dapat memilih bagian yang disertakan sebelum menyimpan.
+      client_parse_error: Gagal menguraikan berkas sesi.
+      curated_data_too_large: Data hasil kurasi terlalu besar. Harap batalkan pilihan lebih banyak pesan untuk memperkecil ukurannya.
+      unsupported_file_type: Jenis berkas tidak didukung. Gunakan berkas .jsonl atau .json.
+      uploading_to_storage: Mengunggah berkas...
+      upload_complete: Unggahan selesai
+      loading_for_curation: Memuat sesi untuk dikurasi...
+      re_curate: Kurasi ulang dari berkas asli
+      raw_file_retention_notice: "Berkas asli tersedia %{days} hari lagi"
+      raw_file_expired: Berkas asli sudah tidak tersedia (kedaluwarsa setelah 90 hari)

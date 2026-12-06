@@ -1,0 +1,33 @@
+---
+id:
+  devise:
+    failure:
+      invited: Anda memiliki undangan yang belum diterima. Terima undangan tersebut untuk menyelesaikan pembuatan akun Anda.
+    invitations:
+      edit:
+        header: Atur kata sandi Anda
+        submit_button: Mari Mulai
+      invitation_removed: Undangan Anda telah dihapus.
+      invitation_token_invalid: Token undangan yang diberikan tidak valid!
+      new:
+        header: Kirim undangan
+        submit_button: Kirim undangan
+      no_invitations_remaining: Tidak ada sisa undangan
+      send_instructions: Email undangan telah dikirim ke %{email}.
+      updated: Kata sandi Anda berhasil diatur. Sekarang Anda sudah masuk.
+      updated_not_active: Kata sandi Anda berhasil diatur.
+    mailer:
+      invitation_instructions:
+        accept_instructions: Anda dapat menerima undangan dengan mengeklik tautan ini
+        accept: Terima Undangan
+        accept_until: Undangan ini akan kedaluwarsa setelah %{due_date}.
+        hello: Halo
+        ignore: Jika Anda tidak ingin menerima undangan ini, abaikan saja email ini. Akun Anda tidak akan dibuat sampai Anda membuka tautan di atas dan mengatur kata sandi.
+        someone_invited_you: Anda diundang untuk bergabung dengan komunitas %{community_name} di %{url}.
+        subject: Petunjuk undangan
+  time:
+    formats:
+      devise:
+        mailer:
+          invitation_instructions:
+            accept_until_format: "%d %B %Y %H:%M"

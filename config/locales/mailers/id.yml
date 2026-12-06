@@ -1,0 +1,74 @@
+---
+id:
+  mailers:
+    digest_mailer:
+      from: Rangkuman
+      more_top_posts: tulisan teratas %{community} lainnya
+      more_top_posts_based: tulisan teratas %{community} lainnya berdasarkan minat Anda
+      more_top_posts_from: bacaan teratas lainnya dari komunitas
+      more_trending_posts: tulisan %{community} yang sedang tren lainnya
+      more_trending_posts_picked: tulisan %{community} yang sedang tren lainnya, dipilih untuk Anda
+      other_posts: tulisan lain yang mungkin Anda suka
+      other_community_posts: tulisan %{community} lain yang mungkin Anda suka
+      other_top_posts: tulisan teratas %{community} lainnya
+      other_trending_posts: tulisan %{community} lain yang sedang tren
+    custom_mailer:
+      from: Buletin
+    notify_mailer:
+      account_deleted: "%{community} - Konfirmasi Penghapusan Akun"
+      deletion_requested: "%{community} - Permintaan Penghapusan Akun"
+      trusted: Selamat! Anda kini menjadi pengguna "tepercaya" di %{community}!
+      base_subscriber: Selamat! Anda kini berlangganan DEV++
+      moderator: "Selamat! Anda kini menjadi moderator untuk #%{tag_name}"
+      subforem_moderator: "Selamat! Anda kini menjadi moderator untuk %{subforem_name}"
+      new_follower: baru saja mengikuti Anda di %{community}
+      new_mention: "%{name} baru saja menyebut Anda di %{type} mereka"
+      org_deleted: "%{community} - Konfirmasi Penghapusan Organisasi"
+      new_reply: "%{name} membalas %{type} Anda"
+      feedback: Terima kasih atas laporan Anda di %{community}
+      export: Ekspor konten Anda sudah siap
+      unread_notifications:
+        one: "🔥 Anda memiliki %{count} notifikasi belum dibaca di %{community}"
+        other: "🔥 Anda memiliki %{count} notifikasi belum dibaca di %{community}"
+      new_badge: Anda baru saja mendapatkan lencana
+      video_upload: Unggahan video Anda telah selesai
+      gem_received:
+        article_subject: "💎 Tulisan Anda dipilih sebagai permata"
+        comment_subject: "💎 Komentar Anda dipilih sebagai permata"
+        article_heading: Tulisan Anda adalah permata!
+        comment_heading: Komentar Anda adalah permata!
+        untitled: sebuah tulisan
+        greeting: "Halo %{name},"
+        article_intro: "Seseorang di komunitas memilih tulisan Anda, \"%{title}\", sebagai permata."
+        comment_intro: "Seseorang di komunitas memilih komentar Anda pada \"%{title}\" sebagai permata."
+        why: "Permata itu langka. Setiap orang hanya punya beberapa untuk diberikan, dan mereka menyimpannya untuk tulisan dan komentar yang mengajarkan hal baru, memicu diskusi menarik, atau membuat hari seseorang sedikit lebih baik. Milik Anda menonjol, dan sebuah permata membantu lebih banyak orang di %{community} menemukannya. Itu pencapaian besar, jadi terima kasih!"
+        view_article: Lihat tulisan Anda
+        view_comment: Lihat komentar Anda
+        pay_forward_heading: "Anda juga mendapat permata untuk diberikan"
+        pay_forward: "Karena karya Anda dipilih sebagai permata, Anda mendapat satu permata untuk diteruskan. Saat Anda menemukan tulisan atau komentar di %{community} yang mengajarkan sesuatu atau membuat hari Anda lebih baik, pilih ikon permata untuk memilihnya. Dasbor Anda menunjukkan jumlah permata yang bisa Anda berikan dan semua permata yang pernah Anda terima."
+        pay_forward_cta: "Lihat permata Anda"
+        sign_off: Terima kasih telah membuat %{community} lebih baik,
+        team: Tim %{community}
+    verification_mailer:
+      from: "Verifikasi Email %{community} <%{email}>"
+      verify_ownership: Verifikasi Kepemilikan Akun %{community} Anda
+    organization_invitation_mailer:
+      subject: "Anda diundang bergabung dengan %{organization_name} di %{community}"
+      greeting: "Halo %{name}!"
+      invited_by_html: "<strong>%{inviter_name}</strong> mengundang Anda bergabung dengan <strong>%{organization_name}</strong> sebagai anggota."
+      invited_by_text: "%{inviter_name} mengundang Anda bergabung dengan %{organization_name} sebagai anggota."
+      invited_html: "Anda diundang bergabung dengan <strong>%{organization_name}</strong> sebagai anggota."
+      invited_text: "Anda diundang bergabung dengan %{organization_name} sebagai anggota."
+      what_is_organization: "Organisasi di %{community} memungkinkan tim dan kelompok berkolaborasi, berbagi konten, dan membangun kehadiran bersama. Sebagai anggota, Anda dapat menerbitkan artikel atas nama organisasi dan berkolaborasi dengan tim Anda."
+      confirm_button: "Terima Undangan"
+      alternative_link: "Atau salin dan tempel URL ini ke peramban Anda:"
+    organization_membership_notification_mailer:
+      subject: "Anda telah ditambahkan ke %{organization_name} di %{community}"
+      greeting: "Halo %{name}!"
+      added_by_html: "<strong>%{inviter_name}</strong> menambahkan Anda ke <strong>%{organization_name}</strong> sebagai anggota."
+      added_by_text: "%{inviter_name} menambahkan Anda ke %{organization_name} sebagai anggota."
+      added_html: "Anda telah ditambahkan ke <strong>%{organization_name}</strong> sebagai anggota."
+      added_text: "Anda telah ditambahkan ke %{organization_name} sebagai anggota."
+      what_is_organization: "Organisasi di %{community} memungkinkan tim dan kelompok berkolaborasi, berbagi konten, dan membangun kehadiran bersama. Sebagai anggota, Anda dapat menerbitkan artikel atas nama organisasi dan berkolaborasi dengan tim Anda."
+      view_organization_button: "Lihat Organisasi"
+      organization_url: "Kunjungi halaman organisasi Anda"

@@ -1,0 +1,42 @@
+---
+id:
+  create_mascot:
+    name: Maskot
+    error: Maskot sudah ditetapkan
+  broadcast:
+    welcome:
+      ask_question: "Sloan di sini! 👋 Saya perhatikan Anda belum <a href='https://dev.to/t/explainlikeimfive'>mengajukan pertanyaan</a>. Caranya mudah; cukup klik 'Buat Tulisan' di bilah samping halaman tag untuk memulai!"
+      customize_experience: "Sloan di sini! 👋 Tahukah Anda bahwa pengalaman DEV bisa Anda sesuaikan? Coba ubah <a href='settings/customization'>font dan tema</a> untuk menemukan gaya yang paling cocok!"
+      customize_feed: "Hai, saya lagi! 👋 Setelah bergabung dengan komunitas DEV, mari personalisasi konten Anda. Mulailah dengan <a href='/tags'>mengikuti beberapa tag</a> agar beranda Anda lebih sesuai! 🎉"
+      discuss_and_ask: "Sloan di sini! 👋 Saya perhatikan Anda belum <a href='https://dev.to/t/explainlikeimfive'>mengajukan pertanyaan</a> atau <a href='https://dev.to/t/discuss'>memulai diskusi</a>. Keduanya mudah dilakukan; cukup klik 'Buat Tulisan' di bilah samping halaman tag untuk memulai!"
+      download_app: "Sloan di sini, dengan satu tips terakhir! 👋 Sudahkah Anda mengunduh aplikasi seluler DEV? Pertimbangkan untuk <a href='https://dev.to/downloads'>mengunduhnya</a> agar bisa mengakses semua konten DEV favorit Anda di mana saja!"
+      set_up_profile: "Selamat datang di DEV! 👋 Saya Sloan, maskot komunitas, dan saya siap membantu Anda memulai. Mari awali dengan <a href='/settings'>menyiapkan profil Anda</a>!"
+      start_discussion: "Sloan di sini! 👋 Saya perhatikan Anda belum <a href='https://dev.to/t/discuss'>memulai diskusi</a>. Memulai diskusi itu mudah; cukup klik 'Buat Tulisan' di bilah samping halaman tag untuk memulai!"
+      welcome_thread: "Sloan lagi! 👋 DEV adalah komunitas yang ramah. Mengapa tidak memperkenalkan diri dengan meninggalkan komentar di <a href='/welcome'>utas sambutan</a>!"
+    connect:
+      apple: "Anda hebat! 🎉  Punya akun Apple? Pertimbangkan untuk <a href='/settings'>menghubungkannya</a>."
+      facebook: "Anda hebat! 🎉  Punya akun Facebook? Pertimbangkan untuk <a href='/settings'>menghubungkannya</a>."
+      forem: "Anda hebat! 🎉  Punya akun Forem? Pertimbangkan untuk <a href='/settings'>menghubungkannya</a>."
+      github: "Anda hebat! 🎉  Punya akun GitHub? Pertimbangkan untuk <a href='/settings'>menghubungkannya</a> agar Anda bisa menyematkan repositori Anda di profil."
+      google: "Anda hebat! 🎉  Punya akun Google? Pertimbangkan untuk <a href='/settings'>menghubungkannya</a>."
+      mlh: "Anda hebat! 🎉  Punya akun MLH? Pertimbangkan untuk <a href='/settings'>menghubungkannya</a>."
+      twitter: "Anda hebat! 🎉 Punya akun Twitter? Pertimbangkan untuk <a href='/settings'>menghubungkannya</a> agar kami bisa @menyebut Anda jika membagikan tulisan Anda lewat akun Twitter kami <a href='https://twitter.com/thePracticalDev'>@thePracticalDev</a>."
+  errors:
+    authentication:
+      errors:
+        suspended: Tampaknya akun %{community_name} Anda sebelumnya telah ditangguhkan. Karena itu, kami mengambil langkah untuk mencegah Anda membuat akun baru di %{community_name} dan komunitasnya. Jika Anda merasa ini keliru, silakan kirim email ke %{community_email} dan kami akan meninjaunya kembali.
+    fastly_config:
+      must_be_array: 'configs: harus berupa Array berisi String'
+      invalid_config: Konfigurasi Fastly tidak valid - %{invalid_config}. Hanya %{valid_configs_join} yang valid.
+  policies:
+    application_policy:
+      must_be_logged_in: harus masuk terlebih dahulu
+      you_must_be_logged_in: Anda harus masuk terlebih dahulu
+      your_account_is_suspended: Akun Anda ditangguhkan
+    liquid_tag_policy:
+      no_user_found: Pengguna tidak ditemukan
+      not_permitted: Pengguna tidak diizinkan memakai tag liquid ini
+  uploaders:
+    base_uploader:
+      too_many_frames: GIF berisi terlalu banyak frame. Jumlah frame maksimum yang diizinkan adalah %{frame_max}.
+      timeout: Pemrosesan gambar melewati batas waktu.

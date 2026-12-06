@@ -1,0 +1,189 @@
+---
+id:
+  api_secrets_controller:
+    generated: 'Kunci API Anda telah dibuat: %{secret}'
+    revoked: Kunci API Anda telah dicabut.
+  application_controller:
+    bad_request: 'Kesalahan: Permintaan tidak valid'
+    invalid_authenticity_token: 'Kesalahan: Token keaslian tidak valid'
+    not_authorized: 'Kesalahan: tidak diizinkan'
+    please_sign_in: Silakan masuk
+  articles_controller:
+    deleted: Artikel berhasil dihapus.
+  co_author_invitations_controller:
+    not_updated: Undangan ko-penulis itu tidak dapat diperbarui. Mungkin undangan tersebut sudah dijawab atau ditarik.
+  comments_controller:
+    create:
+      success: dibuat
+      failure: komentar sudah ada
+      authorization_error: Hak akses Anda telah ditangguhkan.
+    delete:
+      error: Terjadi kesalahan; komentar TIDAK dihapus.
+      notice: Komentar berhasil dihapus.
+    markdown: 'Terjadi kesalahan pada markdown Anda: %{error}'
+    markdown_html: "<p>😔 Terjadi kesalahan pada markdown Anda</p><hr><p>%{error}</p>"
+    moderated: Tidak diizinkan karena tindakan moderasi
+  confirmations_controller:
+    email_sent: Email terkirim! Silakan hubungi dukungan di %{email} jika Anda kesulitan menerima petunjuk konfirmasi.
+  credits_controller:
+    done:
+      one: "%{count} kredit baru berhasil dibeli!"
+      other: "%{count} kredit baru berhasil dibeli!"
+  devices_controller:
+    not_found: Tidak ditemukan
+  discussion_locks_controller:
+    locked: Diskusi berhasil dikunci!
+    unlocked: Kunci diskusi berhasil dibuka!
+  email_subscriptions_controller:
+    badge_notifications: notifikasi lencana
+    comment_notifications: notifikasi komentar
+    digest_emails: "email rangkuman %{community}"
+    follower_notifications: notifikasi pengikut
+    mention_notifications: notifikasi sebutan
+    this_list: daftar ini
+    unread_notifications: notifikasi belum dibaca
+    newsletter: buletin
+  favorites_controller:
+    create:
+      already_favorited: Ini sudah dipilih sebagai permata.
+      no_allowance: Jatah permata Anda sudah habis.
+      cannot_favorite: Tidak dapat memilih ini sebagai permata.
+  feeds:
+    sources:
+      created: Sumber feed Anda telah ditambahkan dan impor telah dipicu.
+      updated: Sumber feed Anda telah diperbarui.
+      deleted: Sumber feed Anda telah dihapus.
+    validate_url:
+      bot_protection: "URL feed tidak dapat diambil — mungkin dilindungi deteksi bot atau sedang tidak tersedia"
+      not_found: "URL feed tidak dapat diambil — server mengembalikan 404 (Tidak Ditemukan)"
+      server_error: "URL feed tidak dapat diambil — server mengembalikan 500 (Kesalahan Server Internal)"
+      status_error: "URL feed tidak dapat diambil — server mengembalikan kode status %{code}"
+      network_error: "URL feed tidak dapat dijangkau — silakan periksa URL atau koneksi jaringan Anda"
+    xml_imports:
+      success: "Berhasil mengimpor %{count} artikel dari XML yang ditempelkan."
+      blank: "Konten XML tidak boleh kosong."
+      too_large: "Konten XML terlalu besar (maks. 500KB)."
+      too_many_entries: "Feed berisi terlalu banyak entri (maks. %{max}). Silakan impor dalam kelompok yang lebih kecil atau tambahkan sebagai sumber feed."
+      no_entries: "Feed tidak berisi entri untuk diimpor."
+      none_imported: "Tidak ada artikel baru yang diimpor (item mungkin sudah ada atau tidak valid)."
+      invalid_xml: "Tidak dapat mengurai XML — pastikan berupa feed RSS atau Atom yang valid."
+  feedback_messages_controller:
+    error_fill: "Pastikan formulir terisi. 🤖 Kemungkinan kesalahan lain: %{errors}"
+    n_a: T/A
+    submitted: Laporan Anda telah dikirim
+  flag_appeals:
+    submitted_success: Banding Anda telah dikirim untuk ditinjau. Terima kasih!
+    already_pending: Anda sudah memiliki banding terbuka yang menunggu tinjauan untuk item ini.
+  follows_controller:
+    already_followed: sudah diikuti
+    daily_limit: Batas harian mengikuti akun telah tercapai!
+    followed: diikuti
+    unfollowed: tidak lagi diikuti
+  github_repos_controller:
+    repo_not_found: Repositori GitHub tidak ditemukan
+    github_unauthorized: 'GitHub tidak diizinkan: %{e_message}'
+  ai_image_generations_controller:
+    prompt_required: Prompt gambar wajib diisi
+    generation_failed: Gagal membuat gambar. Silakan coba lagi.
+    generation_refused: Prompt ini tidak dapat diubah menjadi gambar. Coba deskripsikan dengan cara lain.
+    timeout: Pembuatan gambar melewati batas waktu. Silakan coba lagi.
+    unexpected_error: Terjadi kesalahan tak terduga saat membuat gambar.
+  image_uploads_controller:
+    server_error: Terjadi kesalahan server!
+  listings_controller:
+    deleted: Listing berhasil dihapus.
+    no_credit: Kredit yang tersedia tidak cukup
+  omniauth_callbacks_controller:
+    log_in_error: 'Kesalahan saat masuk: %{e}'
+    username_taken: nama pengguna sudah dipakai
+    account_switch_title: "Konfirmasi pergantian akun"
+    account_switch_body_html: "Anda masuk sebagai pengguna yang berbeda. Lanjutkan ke %{username}? Tindakan ini akan mengakhiri sesi Anda saat ini dan memasukkan Anda ke akun tersebut."
+    account_switch_confirm: "Konfirmasi pergantian"
+    account_switch_cancel: "Batal"
+    account_switch_expired: "Upaya masuk ini telah kedaluwarsa. Silakan coba masuk lagi."
+  organization_invitations_controller:
+    accepted: Anda bergabung dengan %{organization_name}.
+    declined: Anda menolak undangan untuk bergabung dengan %{organization_name}.
+  organizations_controller:
+    secret_updated: Rahasia organisasi Anda telah diperbarui
+    deletion_scheduled: 'Penghapusan organisasi Anda: "%{organization_name}" telah dijadwalkan. Anda akan diberi tahu saat organisasi dihapus.'
+    not_deleted: Organisasi Anda tidak dihapus; Anda harus menjadi admin, satu-satunya anggota organisasi, dan tidak memiliki artikel yang terhubung dengan organisasi.
+    created: Organisasi Anda berhasil dibuat dan Anda adalah admin.
+    updated: Organisasi Anda berhasil diperbarui.
+    page_save_error: "Halaman tidak dapat disimpan: %{message}"
+    invite:
+      user_not_found: Pengguna dengan nama pengguna "%{username}" tidak ditemukan.
+      already_member: Pengguna ini sudah menjadi anggota organisasi.
+      already_pending: Pengguna ini sudah memiliki undangan yang tertunda.
+      success: Berhasil mengundang %{username} ke organisasi.
+      added_success: Berhasil menambahkan %{username} ke organisasi.
+      rate_limit_exceeded: Anda telah mencapai batas undangan harian sebanyak %{limit} undangan per hari. Silakan coba lagi besok.
+      max_outstanding_exceeded: Anda telah mencapai batas maksimum undangan yang belum dijawab sebanyak %{limit}. Silakan tunggu beberapa undangan diterima atau dibatalkan sebelum mengirim lebih banyak.
+    confirm_invitation:
+      invalid_token: Token undangan tidak valid atau sudah kedaluwarsa.
+      already_confirmed: Undangan ini sudah dikonfirmasi.
+      wrong_user: Anda harus masuk sebagai pengguna yang diundang untuk mengonfirmasi undangan ini.
+      sign_in_required: Silakan masuk untuk mengonfirmasi keanggotaan organisasi Anda.
+      success: Berhasil bergabung dengan %{organization_name}!
+  lead_submissions:
+    inactive_form: Formulir prospek ini tidak lagi menerima kiriman.
+    not_found: Formulir prospek tidak ditemukan.
+    already_submitted: Anda sudah mengirim formulir ini.
+    name_and_email_required: Nama dan email wajib diisi.
+  podcasts_controller:
+    podcast_suggested: Podcast disarankan
+  profiles_controller:
+    updated: Profil Anda telah diperbarui
+  rating_votes_controller:
+    not_upserted_successfully: Gagal disimpan
+  registrations_controller:
+    error:
+      captcha: Anda harus menyelesaikan verifikasi CAPTCHA.
+      recaptcha: Anda harus menyelesaikan reCAPTCHA ✅
+      domain: tidak termasuk dalam domain yang diizinkan.
+  response_templates_controller:
+    response_template_error: 'Kesalahan templat balasan: %{errors}'
+    created: Templat balasan "%{title}" Anda telah dibuat.
+    deleted: Templat balasan "%{title}" Anda telah dihapus.
+    updated: Templat balasan "%{title}" Anda telah diperbarui.
+  social_previews_controller:
+    fonts: Roboto|Roboto+Condensed
+  stories:
+    pinned_articles_controller:
+      not_found: tidak ditemukan
+  stories_controller:
+    404_bio_not_found: 404 bio tidak ditemukan
+    searching: "...mencari"
+  stripe_active_cards_controller:
+    cannot_remove: Kartu tidak dapat dihapus jika Anda memiliki keanggotaan aktif. Silakan batalkan keanggotaan Anda terlebih dahulu.
+    cannot_update: Terjadi masalah saat memperbarui informasi penagihan Anda.
+    updated: Informasi penagihan Anda telah diperbarui
+    removed: Kartu Anda berhasil dihapus.
+  tag_adjustments_controller:
+    failure: 'Gagal: %{errors}'
+    destroyed: Penyesuaian tag dihapus
+  tags_controller:
+    tag_successfully_updated: "Tag berhasil diperbarui! 👍 "
+  users_controller:
+    removed_admin: "%{name} tidak lagi menjadi admin."
+    removed_member: "%{name} tidak lagi menjadi bagian dari organisasi Anda."
+    added_admin: "%{name} sekarang menjadi admin."
+    provide_email: Mohon berikan email untuk menghapus akun Anda.
+    provide_email_delete: Mohon berikan email untuk menghapus akun Anda
+    send_export: " Hasil ekspor akan segera dikirim ke email Anda."
+    invalid_secret: Rahasia organisasi yang diberikan tidak valid.
+    username_blank: Nama pengguna tidak boleh kosong
+    deletion_in_progress: Anda sudah meminta penghapusan akun. Mohon periksa email Anda untuk petunjuk selanjutnya.
+    joined_org: Anda telah bergabung dengan organisasi %{organization_name}.
+    left_org: Anda telah keluar dari organisasi Anda.
+    deletion_requested: Anda telah meminta penghapusan akun. Mohon periksa email Anda untuk petunjuk selanjutnya.
+    log_in_to_delete: Anda harus masuk untuk melanjutkan penghapusan akun.
+    deletion_scheduled: Penghapusan akun Anda telah dijadwalkan. Anda akan diberi tahu saat akun dihapus.
+    removed_identity: Akun %{provider} Anda berhasil dihapus.
+    updated_config: Konfigurasi Anda telah diperbarui. Muat ulang untuk melihat semua perubahan.
+    updated_profile: Profil Anda berhasil diperbarui.
+    token_expired: Token Anda telah kedaluwarsa, silakan minta yang baru. Token hanya berlaku selama 12 jam setelah penghapusan akun dimulai.
+    notifications_settings_updated: Pengaturan notifikasi Anda telah diperbarui.
+  video_states_controller:
+    related_article_not_found: Artikel terkait tidak ditemukan
+    video_state_updated: Status video diperbarui

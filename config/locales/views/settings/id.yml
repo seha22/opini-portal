@@ -1,0 +1,321 @@
+---
+id:
+  views:
+    settings:
+      meta:
+        title: Pengaturan
+      account:
+        connect: Hubungkan Akun %{provider}
+        reconnect: Hubungkan Ulang Akun %{provider}
+        emails: Email akun
+        primary: Email utama
+        provider_email: "Email %{provider}"
+        provider_profile: "Pengaturan profil %{provider}"
+        mlh_sign_in_link: Masuk ke MLH
+        mlh_sign_in_html: "%{link} dengan alamat email ini untuk menyelesaikan penghubungan akun Anda."
+        delete:
+          heading: Hapus akun
+          desc1: 'Menghapus akun Anda akan:'
+          desc1a: |
+            Menghapus profil Anda beserta asosiasi autentikasi Anda.
+
+            Ini tidak mencakup izin aplikasi. Anda harus mencabutnya sendiri:
+          desc1b: Menghapus semua konten yang Anda miliki, seperti artikel, komentar, atau daftar bacaan Anda.
+          desc1c: Membuat nama pengguna Anda tersedia bagi siapa pun.
+          desc2_html: Silakan %{provide} untuk menghapus akun Anda sepenuhnya.
+          provide: berikan email
+          submit: Hapus Akun
+        export:
+          heading: Ekspor konten
+          desc: Anda dapat meminta ekspor seluruh konten Anda. Saat ini kami hanya mendukung ekspor tulisan dan komentar Anda, jika ada. Hasilnya akan dikirim ke kotak masuk email Anda.
+          label: Minta ekspor konten Anda
+          requested: Anda baru saja meminta ekspor konten Anda. Silakan periksa email Anda.
+          submit: Kirim Permintaan Data
+        remove:
+          heading: Hapus Asosiasi OAuth
+          desc1: Anda dapat menghapus salah satu metode autentikasi Anda. Kami tetap memerlukan satu metode untuk mengautentikasi Anda.
+          desc2: 'Menghapus asosiasi OAuth akan:'
+          desc2a: menghilangkan kemampuan Anda untuk masuk dengan akun tersebut
+          desc2b: menghapus URL terkait dari profil Anda
+          desc3: |
+            Perlu diketahui bahwa ini tidak mencabut akses aplikasi OAuth kami;
+            Anda harus mencabutnya di pengaturan penyedia yang bersangkutan:
+          confirm: Yakin sepenuhnya ingin menghapus akun %{provider} Anda?
+          submit: Hapus %{provider}
+          unable_to_remove: Anda tidak dapat menghapus salah satu metode autentikasi karena Anda memerlukan metode yang tersisa untuk mengautentikasi Anda. Silakan tambahkan metode autentikasi lain di atas sebelum melanjutkan.
+        free_billing_info: Anda menggunakan langganan gratis. Tidak ada penagihan aktif pada akun Anda, sehingga tidak perlu pengelolaan pembayaran.
+      billing:
+        heading: Penagihan
+        current_status: Status Langganan Saat Ini
+        free_subscription: Anda menggunakan langganan gratis dan tidak ditagih dalam bentuk apa pun.
+        trial_subscription: Anda saat ini menggunakan langganan percobaan.
+        paying_subscription: Anda menggunakan langganan berbayar berkala.
+        add: Tambah Kartu Kredit
+        another: "+ Tambah Kartu Kredit Lain"
+        cards: Kartu Kredit Anda
+        exp: Kedaluwarsa %{month} / %{year}
+        label: Tambah Kartu
+        number: "%{brand} berakhiran %{last}"
+        make: Jadikan utama
+        primary: utama
+        remove: Hapus kartu
+      characters: "Karakter tersedia yang digunakan: "
+      complete:
+        heading: Konfirmasi email Anda untuk melengkapi profil.
+        desc: Sekalian saja, lengkapi semuanya.
+        github: Hubungkan juga akun github Anda untuk melengkapi identitas Anda.
+        twitter: Hubungkan juga akun twitter Anda untuk melengkapi identitas Anda.
+      custom:
+        adjacent: Izinkan Sponsor Eksternal di Dekatnya (Saat menerbitkan)
+        announce: Pengumuman
+        announce_desc: Pengumuman memberi Anda informasi penting di seluruh situs, seperti pembaruan dan acara.
+        announce_field: Tampilkan Pengumuman (Saat menjelajah)
+        appearance: Tampilan
+        basic: Markdown dasar
+        content: Konten
+        editor: Versi Editor
+        fixed: Tetap di jendela
+        font: Font Bacaan Dasar
+        level: Berapa perkiraan tingkat pengalaman Anda (1-5)?
+        level_desc: Ini tidak akan ditampilkan di profil Anda atau di mana pun secara publik. Ini membantu menentukan konten yang ditampilkan kepada Anda bersama tag yang Anda ikuti, dll.
+        feed_ai_preference: Konten AI di Beranda
+        feed_ai_preference_desc: "Pilih bagaimana konten yang diungkapkan sebagai AI tampil di beranda Anda."
+        feed_ai_options:
+          show_all: Standar (tampilkan semua konten)
+          minimize_ai: Minimalkan konten berbantuan AI & otonom
+          hide_fully_autonomous: Sembunyikan konten AI yang sepenuhnya otonom
+        navbar: Bilah Navigasi Situs
+        rich: Rich + markdown
+        save: Simpan
+        sponsor: Sponsor
+        sponsor_desc_html: Anda dapat menonaktifkan billboard dari sponsor eksternal. Mitra kami yang luar biasa membantu menopang platform ini, dan kami berupaya memastikan kehadiran mereka konstruktif dan bermanfaat bagi komunitas, tetapi Anda bebas menggunakan pengaturan ini jika mau. Detail lebih lanjut ada di <a href="/billboards">FAQ billboard</a> kami.
+        sponsor_field: Tampilkan Sponsor Eksternal (Saat menjelajah)
+        static: Statis di bagian atas halaman
+        subforem_reassignment: Pemindahan Konten
+        subforem_reassignment_desc: Saat konten Anda ditandai di luar topik untuk subforem saat ini, konten dapat dipindahkan otomatis ke subforem yang lebih sesuai. Anda dapat menonaktifkan pemindahan otomatis ini jika ingin konten tetap di lokasi aslinya.
+        subforem_reassignment_field: Nonaktifkan pemindahan otomatis konten saya ke subforem lain
+        theme: Tema Situs
+        themes:
+          dark_theme: Tema Gelap
+          light_theme: Tema Terang
+          system_theme: Tema Sistem
+        writing: Menulis
+      danger: Zona Bahaya
+      destroy:
+        heading: Hapus akun Anda
+        desc: 'Menghapus akun Anda akan:'
+        desc_1_html: menghapus profil Anda beserta asosiasi Twitter dan/atau GitHub Anda. Ini tidak mencakup izin aplikasi. Anda harus mencabutnya sendiri di %{twitter} dan %{github}.
+        desc_2: menghapus semua konten yang Anda miliki, seperti artikel, komentar, atau daftar bacaan Anda.
+        desc_3: membuat nama pengguna Anda tersedia bagi siapa pun.
+        click: klik di sini
+        confirm_html: 'Sebagai konfirmasi, ketik kata berikut: <code>%{word}</code>'
+        ghost_html: Jika Anda ingin mempertahankan konten Anda di bawah akun %{ghost}, silakan %{click}
+        github: Pengaturan profil GitHub
+        submit: Hapus akun
+        to_delete: 'Untuk menghapus akun Anda:'
+        twitter: Pengaturan profil Twitter
+        type: Ketik nama pengguna Anda
+        username: nama pengguna
+        word: hapus akun saya
+      email: Verifikasi email.
+      errors:
+        org:
+          one: '1 kesalahan mencegah profil organisasi Anda disimpan:'
+          other: "%{count} kesalahan mencegah profil organisasi Anda disimpan:"
+        profile:
+          one: '1 kesalahan mencegah profil Anda disimpan:'
+          other: "%{count} kesalahan mencegah profil Anda disimpan:"
+      extensions:
+        rss_moved_html: 'Pengaturan umpan RSS telah dipindahkan! Kelola umpan Anda di <a href="%{link}" class="crayons-link">dasbor Impor Umpan</a>.'
+        api:
+          heading: "Kunci API %{community}"
+          desc_html: Anda dapat membuat kunci API pribadi untuk autentikasi dengan API %{community}.  API ini masih dalam tahap beta. %{doc} berisi informasi lebih lanjut.
+          active:
+            heading: Kunci API aktif (jangan pernah bagikan!)
+            created: 'Dibuat: %{time}'
+          doc: dokumentasi
+          gen:
+            heading: Buat Kunci Baru
+            label: Deskripsi
+            text: Untuk apa kunci API ini?
+            placeholder: Nama Proyek Saya
+            submit: Buat Kunci API
+          revoke: Cabut
+        comment:
+          heading: Templat komentar
+          desc_html: Buat dan simpan <strong>templat komentar</strong> yang dapat Anda gunakan kembali.
+          add: Tambah templat komentar baru
+          confirm: 'Yakin ingin menghapus: %{template}?'
+          create: Buat templat respons baru
+          cue: Petunjuk yang mudah diingat untuk templat
+          edit: Ubah
+          edit_template: Ubah templat komentar
+          remove: Hapus
+          save: Simpan templat
+          saved: Templat tersimpan
+          trusted: Templat pengguna tepercaya
+        github:
+          heading: GitHub
+          desc1: Sematkan repositori GitHub Anda ke profil Anda.
+          desc2: Repositori akan hilang dari profil Anda jika Anda menghapus asosiasi OAuth dengan GitHub.
+      finalize_html: Anda meminta perubahan ke %{email}. Periksa kotak masuk Anda untuk tautan verifikasi guna menyelesaikan perubahan.
+      for_html: Pengaturan untuk %{name}
+      group:
+        user: Pengguna
+        Basic: Dasar
+        Branding: Merek
+        Coding: Pemrograman
+        Work: Pekerjaan
+      new_org: Buat atau Gabung Organisasi
+      notifications:
+        email: Notifikasi email
+        general: Notifikasi umum
+        general_desc_html: Notifikasi yang hanya muncul di %{page}.
+        mobile: Notifikasi seluler
+        moderator: Notifikasi moderator
+        page: halaman notifikasi
+        save: Simpan
+      org:
+        admin:
+          admin: Admin
+          copy:
+            button:
+              aria_label: Salin kode rahasia organisasi ke papan klip
+              text: Salin
+            icon: Salin ke papan klip
+            input:
+              aria_label: Rahasia organisasi (diganti secara berkala)
+            text: Disalin ke papan klip!
+          cta: CTA Tulisan
+          cta_desc: Kotak ajakan bertindak yang ditampilkan di samping setiap tulisan yang diterbitkan organisasi Anda.
+          delete:
+            heading: Hapus Organisasi
+            confirm: 'Yakin sepenuhnya ingin menghapus organisasi Anda: %{name}?'
+            desc_html: |-
+              Anda dapat menghapus organisasi Anda jika:
+              <ul>
+                <li>Anda satu-satunya anggota organisasi</li>
+                <li>Anda adalah admin organisasi</li>
+                <li>organisasi tidak memiliki tulisan</li>
+                <li>dan organisasi tidak memiliki kredit</li>
+              </ul>
+            submit: Hapus "%{name}"
+            questions_html: Ada pertanyaan? Kirim email ke %{email} untuk bantuan.
+            unmet: Organisasi Anda saat ini belum memenuhi persyaratan di atas. Silakan hapus semua anggota lain dan tulisan organisasi terlebih dahulu.
+          details: Rincian organisasi
+          form:
+            slug: 'URL organisasi Anda adalah: %{slug}'
+            tag_line: Maksimal 60 karakter
+            summary: Maksimal 250 karakter
+            location: Maksimal 64 karakter
+            email: Maksimal 64 karakter
+            company_size: Masukkan angka
+            story: Maksimal 640 karakter
+            tech_stack: Maksimal 640 karakter
+            cta_body_markdown: 'Markdown terbatas: _miring_ dan **tebal** diperbolehkan. Tautan, judul, dll. tidak akan tampil. Batas 256 karakter.'
+            cta_button_text: Maksimal 20 karakter
+            submit: Simpan
+          gen:
+            confirm: Yakin ingin membuat rahasia baru? Semua rahasia yang ada akan tidak berlaku.
+            text: Anda sebaiknya menggantinya secara berkala!
+            submit: Buat rahasia baru
+          grow: Kembangkan tim
+          grow_description: Undang anggota baru ke organisasi Anda dengan salah satu metode di bawah.
+          invite: 'Undang rekan tim dengan mengirimkan rahasia dan petunjuk berikut:'
+          inst1_html: Daftar di %{url}
+          inst2_html: Buka %{url}
+          inst3_html: Tempel kode rahasia di bawah dan klik <b>Gabung Organisasi</b>
+          secret_instructions: "Bagikan petunjuk ini kepada rekan tim Anda:"
+          invite_methods:
+            username:
+              title: Undang Berdasarkan Nama Pengguna
+              description: Undang pengguna tertentu melalui nama penggunanya. Mereka akan menerima undangan bergabung lewat email.
+              icon: Ikon pengguna
+              fully_trusted:
+                title: Tambah Berdasarkan Nama Pengguna
+                description: Tambahkan pengguna tertentu melalui nama penggunanya. Mereka akan menerima notifikasi email bahwa mereka telah ditambahkan ke organisasi. Karena organisasi ini sepenuhnya tepercaya, verifikasi dilewati dan mereka langsung ditambahkan.
+                icon: Ikon pengguna
+            secret:
+              title: Bagikan Kode Rahasia
+              description: Bagikan kode rahasia organisasi Anda. Siapa pun yang memiliki kode dapat bergabung dengan organisasi Anda.
+              icon: Ikon kunci
+          fully_trusted_warning:
+            title: Organisasi Sepenuhnya Tepercaya
+            description: Organisasi Anda memiliki hak istimewa. Saat menambahkan berdasarkan nama pengguna, anggota langsung ditambahkan tanpa konfirmasi. Mereka akan menerima notifikasi email bahwa mereka telah ditambahkan. Karena organisasi Anda sepenuhnya tepercaya, verifikasi dilewati di sisi mereka. Pastikan nama pengguna 100% benar sebelum mengirim.
+            icon: Ikon peringatan
+          make:
+            confirm: Yakin ingin memberikan status admin kepada %{user}?
+            title: Jadikan admin
+            text: Jadikan admin
+          members: Anggota Organisasi
+          active_members: Anggota Aktif
+          pending_members: Undangan Tertunda
+          pending: Tertunda
+          invite_member: Undang Anggota
+          invite_member_description: Undang pengguna untuk bergabung dengan organisasi Anda melalui nama penggunanya. Mereka akan menerima undangan lewat email.
+          username_label: Nama pengguna
+          username_placeholder: "Masukkan nama pengguna (mis., budisantoso)"
+          username_description: Masukkan nama pengguna yang ingin Anda undang (tanpa simbol @).
+          username_description_fully_trusted: Masukkan nama pengguna yang ingin Anda tambahkan (tanpa simbol @). Mereka akan menerima notifikasi email dan langsung ditambahkan tanpa verifikasi.
+          invite_button: Kirim Undangan
+          add_button: Tambah Anggota
+          cancel_invite:
+            title: Batalkan undangan
+            text: Batalkan Undangan
+          remove:
+            confirm: Yakin ingin mengeluarkan %{user} dari organisasi?
+            title: Keluarkan dari organisasi
+            text: Keluarkan dari organisasi
+          revoke:
+            confirm: Yakin ingin mencabut status admin dari %{user}?
+            title: Cabut status admin
+            text: Cabut status admin
+          secret_code: 'Kode rahasia Anda adalah:'
+          you: Anda
+        list:
+          heading: Organisasi Anda
+          manage: Pengaturan
+          view_page: Lihat Halaman
+        create:
+          heading: Buat Organisasi
+          notice: Anda harus mendapat izin organisasi Anda untuk mengirim formulir ini. Ketidakjujuran dapat mengakibatkan penangguhan permanen.
+          proof: Ini hanya keterangan singkat atau tautan yang menunjukkan bahwa Anda jelas terkait dengan organisasi ini.
+          required: Kolom bertanda bintang wajib diisi
+          slug: URL organisasi Anda akan menjadi %{url}/{username}
+          submit: Buat Organisasi
+        join:
+          heading: Gabung ke Organisasi
+          desc: Diberikan kepada Anda oleh admin organisasi
+          label: Kode rahasia
+          placeholder: "..."
+          submit: Gabung Organisasi
+        leave:
+          confirm: Yakin ingin keluar dari organisasi ini?
+          submit: Keluar dari Organisasi
+        divider: ATAU
+      password:
+        heading: Setel kata sandi baru
+        desc_html: |-
+          Jika akun Anda dibuat menggunakan autentikasi akun sosial, Anda mungkin ingin menambahkan
+          login email. Jika Anda mendaftar dengan akun media sosial, <a href="%{path}">
+          silakan setel ulang kata sandi</a> untuk alamat email utama Anda (%{email}) agar
+          dapat mengaktifkannya. Perlu diingat bahwa login email merupakan tambahan dari login sosial, bukan
+          penggantinya, sehingga akun sosial Anda yang terautentikasi akan tetap terhubung ke
+          akun Anda.
+        current: Kata sandi saat ini
+        confirm: Konfirmasi kata sandi baru
+        new: Kata sandi
+        submit: Setel Kata Sandi Baru
+      previous: Sudah ada akun yang diotorisasi dengan akun sosial tersebut.
+      profile_image:
+        remove: Hapus foto profil
+        remove_description: Profil Anda akan kembali memakai avatar bawaan.
+      tab:
+        Profile: Profil
+        Customization: Kustomisasi
+        Notifications: Notifikasi
+        Account: Akun
+        Billing: Penagihan
+        Organization: Organisasi
+        Extensions: Ekstensi
+      save_profile: Simpan Informasi Profil

@@ -1,0 +1,7 @@
+---
+id:
+  views:
+    survey:
+      enter_response: Masukkan jawaban Anda di sini...
+      thank_you_response: Terima kasih atas jawaban Anda.
+      thank_you_completing: Terima kasih telah menyelesaikan survei!

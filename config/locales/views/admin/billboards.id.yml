@@ -1,0 +1,154 @@
+id:
+  views:
+    admin:
+      billboards:
+        title: Billboard
+        subtitle: Kelola unit promosi, aturan penargetan, batas penayangan, dan kinerja penempatan langsung.
+        new: Billboard baru
+        confirm_destroy: Konfirmasi perubahan
+        empty_title: Tidak ada billboard yang cocok dengan filter ini
+        empty_description: Coba ubah atau hapus filter Anda, atau buat billboard baru.
+        yes_label: "Ya"
+        no_label: "Tidak"
+        subnav:
+          aria_label: Bagian admin billboard
+          billboards: Billboard
+          placement_configs: Area Penempatan
+        kpis:
+          aria_label: Metrik ringkasan billboard
+          live: Billboard tayang
+          prioritized_count: "%{count} diprioritaskan"
+          expiring_soon: "%{count} berakhir <48 jam"
+          inactive: Draf / dijeda
+          expired_count: "%{count} kedaluwarsa"
+          capped_count: "%{count} mencapai batas"
+          active_campaigns: Kampanye aktif
+          manage_campaigns: Kelola kampanye →
+          live_delivery: Tayangan langsung
+          clicks_short: "%{count} klik"
+          ctr_short: "%{ctr} CTR"
+          all_time_short: "%{count} sepanjang waktu"
+          overview_timeout: Metrik ringkasan melewati batas waktu pada replika baca. Daftar billboard di bawah tetap tersedia.
+          unavailable: Sementara tidak tersedia
+        status:
+          live: Tayang
+          draft: Draf
+          unapproved: Belum disetujui
+          draft_or_paused: Draf / Dijeda
+          expired: Kedaluwarsa
+          capped: Mencapai batas
+        badges:
+          priority: Prioritas
+          raw: HTML mentah
+          isolated_raw: Mentah terisolasi
+        caps:
+          impressions_short: Batas tayangan
+          clicks_short: Batas klik
+          uncapped: Tanpa batas
+          uncapped_imp: tayangan (tanpa batas)
+          of_cap: "dari batas %{cap}"
+          reached: Batas tercapai
+          remaining: "%{count} tersisa"
+        schedule:
+          ends_in: "Berakhir dalam %{time}"
+          expired_ago: "Kedaluwarsa %{time} lalu"
+          no_end_date: Tanpa tanggal berakhir
+        filters:
+          aria_label: Saring dan cari billboard
+          search: Cari
+          search_placeholder: "Nama, #ID, tag, penempatan, atau HTML..."
+          status: Status
+          all_statuses: Semua status
+          campaign: Kampanye
+          all_campaigns: Semua kampanye
+          standalone: Mandiri (tanpa kampanye)
+          placement: Area penempatan
+          all_placements: Semua penempatan
+          sort: Urutkan menurut
+          apply: Saring
+          reset: Bersihkan
+          more_filters: Filter lainnya (tipe, audiens, prioritas, mode render, tag, organisasi)
+          any: Apa saja
+          type: Tipe
+          audience: Audiens
+          priority: Prioritas
+          prioritized_only: Hanya yang diprioritaskan
+          non_prioritized: Tidak diprioritaskan
+          render_mode: Mode render
+          tag: Tag
+          org_id: ID organisasi
+          remove_chip: "Hapus filter %{filter}"
+          types:
+            in_house: Internal
+            community: Komunitas
+            external: Eksternal
+          audiences:
+            all: Semua pengguna
+            logged_in: Sudah masuk
+            logged_out: Belum masuk
+          render_modes:
+            forem_markdown: Forem Markdown
+            raw: HTML mentah
+            isolated: Mentah terisolasi (Shadow DOM)
+        sort:
+          newest: Terbaru (ID ↓)
+          impressions: Tayangan terbanyak
+          clicks: Klik terbanyak
+          success_rate: Tingkat keberhasilan tertinggi
+          weight: Bobot tertinggi
+          expiring_soon: Segera berakhir
+          updated: Baru diperbarui
+        table:
+          billboard: Billboard
+          status_campaign: Status & kampanye
+          placement_audience: Penempatan & audiens
+          delivery: Penayangan
+          performance: Kinerja
+          actions: Aksi
+          imp_abbr: tayangan
+          clicks_abbr: klik
+          score_short: "Skor %{score}"
+          visible_short: "Rata-rata terlihat %{time}"
+          weight_short: "Bobot %{weight}"
+        actions:
+          details: Detail
+          edit: Ubah
+          preview: Pratinjau
+          destroy: Hapus
+        form:
+          weight: "Bobot (0–10.000):"
+          weight_help: Bobot pemilihan relatif dalam strategi new_and_priority (juga diatur otomatis oleh laju kampanye).
+          dismissal_sku: "SKU penutupan:"
+        show:
+          created_by: "Dibuat oleh %{name}"
+          metrics_aria: Metrik kinerja billboard
+          impressions: Tayangan
+          clicks_ctr: Klik & CTR
+          success_rate: Tingkat keberhasilan
+          visibility: Rata-rata keterlihatan
+          total_seconds: "total %{count} detik"
+          delivery_limits_heading: Batas penayangan & jadwal
+          open_campaign: Buka kampanye →
+          expires_at: Kedaluwarsa pada
+          config_heading: Konfigurasi & penargetan
+          published: Diterbitkan
+          approved: Disetujui
+          display_to: Tampilkan kepada
+          placement_area: Area penempatan
+          render_mode: Mode render
+          template: Templat
+          organization: Organisasi
+          custom_display_label: Label tampilan kustom
+          tags: Tag yang ditargetkan
+          all_tags: Semua tag
+          dismissal_sku: SKU penutupan
+          target_geolocations: Geolokasi target
+          target_roles: Peran target
+          exclude_roles: Peran yang dikecualikan
+          recent_events_heading: Interaksi terbaru (30 hari terakhir)
+          event_category: Peristiwa
+          event_user: Anggota
+          event_time: Waktu
+          no_recent_events: Tidak ada peristiwa klik atau konversi dari pengguna yang masuk dalam 30 hari terakhir.
+          preview_heading: Pratinjau tampilan
+          view_source: Lihat sumber markdown / HTML mentah

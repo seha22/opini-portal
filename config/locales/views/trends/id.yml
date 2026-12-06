@@ -1,0 +1,22 @@
+id:
+  trends:
+    index:
+      title: "Tren"
+      meta_description: "Menjelajahi hal yang paling penting bagi %{community_name} saat ini"
+      header_title: "Tren yang Muncul"
+      description: "Apa yang sedang dibicarakan komunitas saat ini."
+      empty_state: "Tidak ada tren aktif dalam 7 hari terakhir. Kembali lagi nanti!"
+      explore_trend: "Jelajahi Tren →"
+      active_ago: "Aktif %{time} yang lalu"
+      active_recently: "Aktif baru-baru ini"
+      all_trends: "Semua Tren"
+      tag_filters_nav_label: "Saring tren berdasarkan tag"
+      posts_count:
+        one: "1 tulisan dalam 7 hari terakhir"
+        other: "%{count} tulisan dalam 7 hari terakhir"
+    show:
+      posts_count:
+        one: "1 tulisan dalam tren ini dalam 7 hari terakhir"
+        other: "%{count} tulisan dalam tren ini dalam 7 hari terakhir"
+      about_trend: "Tentang tren ini"
+      about_trend_description: "Tren ini mengelompokkan tulisan dalam 7 hari terakhir yang membahas konsep, teknologi, atau gagasan serupa."

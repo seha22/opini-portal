@@ -1,0 +1,36 @@
+---
+id:
+  views:
+    calendar:
+      meta:
+        title: Kalender
+      heading: Kalender
+      range:
+        from: Dari
+        to: Sampai
+        apply: Terapkan
+      nav:
+        previous_month: Bulan sebelumnya
+        next_month: Bulan berikutnya
+      weekdays:
+        - Mg
+        - Sn
+        - Sl
+        - Rb
+        - Km
+        - Jm
+        - Sb
+      hint: Klik hari mulai, lalu hari akhir untuk menentukan rentang.
+      legend:
+        selected: Dipilih
+        today: Hari ini
+        has_events: Ada acara
+      today: Hari ini
+      empty: Tidak ada acara pada rentang ini. Coba bulan lain!
+      event:
+        attending: Hadir
+        view: Lihat acara
+      pagination:
+        label: Halaman acara
+        previous: Halaman sebelumnya
+        next: Halaman berikutnya

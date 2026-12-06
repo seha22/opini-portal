@@ -1,0 +1,9 @@
+---
+id:
+  views:
+    article_form:
+      save_changes: Simpan perubahan
+      schedule: Jadwalkan
+      publish: Terbitkan
+      loading_preview: Memuat pratinjau
+      preview_loaded: Pratinjau dimuat

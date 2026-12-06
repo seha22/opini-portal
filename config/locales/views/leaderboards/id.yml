@@ -1,0 +1,13 @@
+---
+id:
+  views:
+    leaderboards:
+      index:
+        title: "Papan Peringkat"
+        heading: "Papan Peringkat"
+        subtitle: "%{count} pemegang lencana teratas di %{community_name}"
+        rank: "Peringkat"
+        user: "Anggota"
+        recent_badges: "Lencana Terbaru"
+        badges: "Lencana"
+        no_users: "Belum ada pengguna di papan peringkat."

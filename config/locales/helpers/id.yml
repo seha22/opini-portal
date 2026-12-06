@@ -1,0 +1,555 @@
+---
+id:
+  helpers:
+    label:
+      listing:
+        body_markdown: Isi Markdown
+        expires_at: Tanggal Kedaluwarsa Kustom
+        location: Lokasi
+        organization_id: Tulis atas nama organisasi
+        tag_list: Tag
+        title: Judul
+      organization:
+        name: Nama
+        slug: Nama pengguna
+        profile_image: Gambar profil
+        twitter_username: Nama pengguna Twitter
+        github_username: Nama pengguna GitHub
+        url: URL situs web
+        tag_line: Slogan
+        summary: Ringkasan
+        location: Lokasi
+        email: Email dukungan
+        company_size: Ukuran organisasi
+        story: Cerita kami
+        tech_stack: Teknologi kami
+        cta_body_markdown: Teks isi
+        cta_button_text: Teks tautan
+        cta_button_url: URL tautan
+        proof: Bukti
+      podcast:
+        android_url: URL Android
+        description: Deskripsi
+        feed_url: URL umpan
+        image: Gambar
+        itunes_url: URL iTunes
+        main_color_hex: Hex warna utama
+        overcast_url: URL Overcast
+        pattern_image: Gambar pola
+        slug: Slug
+        soundcloud_url: URL SoundCloud
+        title: Judul
+        twitter_username: Nama pengguna Twitter
+        website_url: URL situs web
+      response_template:
+        title: Judul
+        content: Isi komentar (Markdown)
+      user:
+        name: Nama
+        email: Email
+        username: Nama pengguna
+        profile_image: Gambar profil
+      users_notification_setting:
+        email_newsletter: Kirimi saya email buletin mingguan
+        email_digest_periodic: Kirimi saya rangkuman berkala tulisan teratas dari tag saya
+        email_tag_mod_newsletter: Kirimi saya email buletin moderator tag
+        email_community_mod_newsletter: Kirimi saya email buletin moderator komunitas
+        email_comment_notifications: Kirimi saya email saat seseorang membalas saya di utas komentar
+        email_follower_notifications: Kirimi saya email saat ada yang baru mengikuti saya
+        email_mention_notifications: Kirimi saya email saat seseorang menyebut saya
+        email_badge_notifications: Kirimi saya email saat saya menerima lencana
+        email_unread_notifications: Kirimi saya pengingat sesekali bahwa ada notifikasi belum dibaca di %{community}
+        mobile_mention_notifications: Kirimi saya notifikasi push saat seseorang menyebut saya
+        mobile_comment_notifications: Kirimi saya notifikasi push saat seseorang membalas saya di utas komentar
+        welcome_notifications: Kirimi saya tips sesekali untuk meningkatkan pengalaman saya di %{community}
+        email_community_broadcast: Kirimi saya email siaran komunitas
+        mobile_new_follower_notifications: Kirimi saya notifikasi push saat ada yang baru mengikuti saya
+        mobile_unread_notifications: Kirimi saya notifikasi push saat ada notifikasi belum dibaca di %{community}
+        mod_team_notifications: Kirimi saya notifikasi tim moderator
+        reaction_notifications: Kirim notifikasi saat seseorang bereaksi pada konten saya, seperti komentar atau tulisan
+        mod_roundrobin_notifications: Kirimi saya notifikasi tentang aktivitas anggota baru
+      users_setting:
+        feed_url: URL Umpan RSS
+        email_community_broadcast: Kirimi saya email siaran komunitas
+        mobile_new_follower_notifications: Kirimi saya notifikasi push saat ada yang baru mengikuti saya
+        mobile_unread_notifications: Kirimi saya notifikasi push saat ada notifikasi belum dibaca di %{community}
+        mod_team_notifications: Kirimi saya notifikasi tim moderator
+        reaction_notifications: Kirim notifikasi saat seseorang bereaksi pada konten saya, seperti komentar atau tulisan
+      placeholder:
+        user:
+          name: Budi Santoso
+          email: budi.santoso@example.com
+          username: budisantoso
+          feed_url: https://situsanda.com/feed
+        organization:
+          name: PT Contoh Maju
+          slug: contohmaju
+          url: https://situsanda.com
+          location: Yogyakarta, Indonesia
+          email: surel@example.com
+          company_size: "..."
+          story: "..."
+          tech_stack: "..."
+          cta_body_markdown: "..."
+          cta_button_text: Kunjungi Situs Contoh
+          cta_button_url: https://example.com
+          proof: "..."
+        response_template:
+          title: "..."
+      page_entries_info:
+        more_pages:
+          display_entries: Menampilkan %{entry_name} %{from}-%{to} dari total %{count}
+      listing_helper:
+        option:
+          one: "%{count} opsi"
+          other: "%{count} opsi"
+      video:
+        title: Judul
+        description: Deskripsi
+        video_url: URL video
+        video_source_url_key: Kunci URL sumber video
+        video_thumbnail_url: URL gambar mini video
+        video_closed_caption_track_url: URL trek teks keterangan video
+        video_source_url: URL sumber video
+        video_code: Kode video
+        video_source: Sumber video
+        video_embed: Sematan video
+        video_embed_html: HTML sematan video
+        video_embed_html_5: HTML5 sematan video
+        video_embed_html_5_with_caption: Sematan video HTML5 dengan keterangan
+        video_embed_html_5_with_caption_and_autoplay: Sematan video HTML5 dengan keterangan dan putar otomatis
+        video_embed_html_5_with_autoplay: Sematan video HTML5 dengan putar otomatis
+        video_embed_html_5_with_caption_and_autoplay_and_loop: Sematan video HTML5 dengan keterangan, putar otomatis, dan ulang
+        video_embed_html_5_with_autoplay_and_loop: Sematan video HTML5 dengan putar otomatis dan ulang
+        video_embed_html_5_with_caption_and_loop: Sematan video HTML5 dengan keterangan dan ulang
+        video_embed_html_5_with_loop: Sematan video HTML5 dengan ulang
+        video_embed_html_5_with_caption_and_autoplay_and_loop_and_muted: Sematan video HTML5 dengan keterangan, putar otomatis, ulang, dan bisu
+        video_embed_html_5_with_autoplay_and_loop_and_muted: Sematan video HTML5 dengan putar otomatis, ulang, dan bisu
+        video_embed_html_5_with_caption_and_loop_and_muted: Sematan video HTML5 dengan keterangan, ulang, dan bisu
+        video_embed_html_5_with_loop_and_muted: Sematan video HTML5 dengan ulang dan bisu
+        video_embed_html_5_with_caption_and_autoplay_and_muted: Sematan video HTML5 dengan keterangan, putar otomatis, dan bisu
+        video_embed_html_5_with_autoplay_and_muted: Sematan video HTML5 dengan putar otomatis dan bisu
+        video_embed_html_5_with_caption_and_muted: Sematan video HTML5 dengan keterangan dan bisu
+        video_embed_html_5_with_muted: Sematan video HTML5 dengan bisu
+        video_embed_html_5_with_caption_and_autoplay_and_loop_and_muted_and_controls: Sematan video HTML5 dengan keterangan, putar otomatis, ulang, bisu, dan kontrol
+        video_embed_html_5_with_autoplay_and_loop_and_muted_and_controls: Sematan video HTML5 dengan putar otomatis, ulang, bisu, dan kontrol
+        video_embed_html_5_with_caption_and_loop_and_muted_and_controls: Sematan video HTML5 dengan keterangan, ulang, bisu, dan kontrol
+        video_embed_html_5_with_loop_and_muted_and_controls: Sematan video HTML5 dengan ulang, bisu, dan kontrol
+        video_embed_html_5_with_caption_and_autoplay_and_muted_and_controls: Sematan video HTML5 dengan keterangan, putar otomatis, bisu, dan kontrol
+        video_embed_html_5_with_autoplay_and_muted_and_controls: Sematan video HTML5 dengan putar otomatis, bisu, dan kontrol
+        video_embed_html_5_with_caption_and_muted_and_controls: Sematan video HTML5 dengan keterangan, bisu, dan kontrol
+        video_embed_html_5_with_muted_and_controls: Sematan video HTML5 dengan bisu dan kontrol
+        video_embed_html_5_with_caption_and_autoplay_and_controls: Sematan video HTML5 dengan keterangan, putar otomatis, dan kontrol
+        video_embed_html_5_with_autoplay_and_controls: Sematan video HTML5 dengan putar otomatis dan kontrol
+        video_embed_html_5_with_caption_and_controls: Sematan video HTML5 dengan keterangan dan kontrol
+        video_embed_html_5_with_controls: Sematan video HTML5 dengan kontrol
+        video_embed_html_5_with_caption_and_autoplay_and_loop_and_controls: Sematan video HTML5 dengan keterangan, putar otomatis, ulang, dan kontrol
+        video_embed_html_5_with_autoplay_and_loop_and_controls: Sematan video HTML5 dengan putar otomatis, ulang, dan kontrol
+        video_embed_html_5_with_caption_and_loop_and_controls: Sematan video HTML5 dengan keterangan, ulang, dan kontrol
+        video_embed_html_5_with_loop_and_controls: Sematan video HTML5 dengan ulang dan kontrol
+        video_embed_html_5_with_caption_and_autoplay_and_loop_and_muted_and_controls_and_playsinline: Sematan video HTML5 dengan keterangan, putar otomatis, ulang, bisu, kontrol, dan playsinline
+        video_embed_html_5_with_autoplay_and_loop_and_muted_and_controls_and_playsinline: Sematan video HTML5 dengan putar otomatis, ulang, bisu, kontrol, dan playsinline
+        video_embed_html_5_with_caption_and_loop_and_muted_and_controls_and_playsinline: Sematan video HTML5 dengan keterangan, ulang, bisu, kontrol, dan playsinline
+        video_embed_html_5_with_loop_and_muted_and_controls_and_playsinline: Sematan video HTML5 dengan ulang, bisu, kontrol, dan playsinline
+        video_embed_html_5_with_caption_and_autoplay_and_muted_and_controls_and_playsinline: Sematan video HTML5 dengan keterangan, putar otomatis, bisu, kontrol, dan playsinline
+        video_embed_html_5_with_autoplay_and_muted_and_controls_and_playsinline: Sematan video HTML5 dengan putar otomatis, bisu, kontrol, dan playsinline
+        video_embed_html_5_with_caption_and_muted_and_controls_and_playsinline: Sematan video HTML5 dengan keterangan, bisu, kontrol, dan playsinline
+        video_embed_html_5_with_muted_and_controls_and_playsinline: Sematan video HTML5 dengan bisu, kontrol, dan playsinline
+        video_embed_html_5_with_caption_and_autoplay_and_controls_and_playsinline: Sematan video HTML5 dengan keterangan, putar otomatis, kontrol, dan playsinline
+        video_embed_html_5_with_autoplay_and_controls_and_playsinline: Sematan video HTML5 dengan putar otomatis, kontrol, dan playsinline
+        video_embed_html_5_with_caption_and_controls_and_playsinline: Sematan video HTML5 dengan keterangan, kontrol, dan playsinline
+        video_embed_html_5_with_controls_and_playsinline: Sematan video HTML5 dengan kontrol dan playsinline
+        video_embed_html_5_with_caption_and_autoplay_and_loop_and_controls_and_playsinline: Sematan video HTML5 dengan keterangan, putar otomatis, ulang, kontrol, dan playsinline
+        video_embed_html_5_with_autoplay_and_loop_and_controls_and_playsinline: Sematan video HTML5 dengan putar otomatis, ulang, kontrol, dan playsinline
+        video_embed_html_5_with_caption_and_loop_and_controls_and_playsinline: Sematan video HTML5 dengan keterangan, ulang, kontrol, dan playsinline
+        video_embed_html_5_with_loop_and_controls_and_playsinline: Sematan video HTML5 dengan ulang, kontrol, dan playsinline
+        video_embed_html_5_with_caption_and_autoplay_and_loop_and_muted_and_playsinline: Sematan video HTML5 dengan keterangan, putar otomatis, ulang, bisu, dan playsinline
+        video_embed_html_5_with_autoplay_and_loop_and_muted_and_playsinline: Sematan video HTML5 dengan putar otomatis, ulang, bisu, dan playsinline
+        video_embed_html_5_with_caption_and_loop_and_muted_and_playsinline: Sematan video HTML5 dengan keterangan, ulang, bisu, dan playsinline
+        video_embed_html_5_with_loop_and_muted_and_playsinline: Sematan video HTML5 dengan ulang, bisu, dan playsinline
+        video_embed_html_5_with_caption_and_autoplay_and_muted_and_playsinline: Sematan video HTML5 dengan keterangan, putar otomatis, bisu, dan playsinline
+        video_embed_html_5_with_autoplay_and_muted_and_playsinline: Sematan video HTML5 dengan putar otomatis, bisu, dan playsinline
+        video_embed_html_5_with_caption_and_muted_and_playsinline: Sematan video HTML5 dengan keterangan, bisu, dan playsinline
+        video_embed_html_5_with_muted_and_playsinline: Sematan video HTML5 dengan bisu dan playsinline
+        video_embed_html_5_with_caption_and_autoplay_and_playsinline: Sematan video HTML5 dengan keterangan, putar otomatis, dan playsinline
+        video_embed_html_5_with_autoplay_and_playsinline: Sematan video HTML5 dengan putar otomatis dan playsinline
+        video_embed_html_5_with_caption_and_playsinline: Sematan video HTML5 dengan keterangan dan playsinline
+        video_embed_html_5_with_playsinline: Sematan video HTML5 dengan playsinline
+        video_embed_html_5_with_caption_and_autoplay_and_loop_and_playsinline: Sematan video HTML5 dengan keterangan, putar otomatis, ulang, dan playsinline
+        video_embed_html_5_with_autoplay_and_loop_and_playsinline: Sematan video HTML5 dengan putar otomatis, ulang, dan playsinline
+        video_embed_html_5_with_caption_and_loop_and_playsinline: Sematan video HTML5 dengan keterangan, ulang, dan playsinline
+        video_embed_html_5_with_loop_and_playsinline: Sematan video HTML5 dengan ulang dan playsinline
+        video_embed_html_5_with_caption_and_autoplay_and_loop_and_muted_and_controls_and_playsinline_and_poster: Sematan video HTML5 dengan keterangan, putar otomatis, ulang, bisu, kontrol, playsinline, dan poster
+        video_embed_html_5_with_autoplay_and_loop_and_muted_and_controls_and_playsinline_and_poster: Sematan video HTML5 dengan putar otomatis, ulang, bisu, kontrol, playsinline, dan poster
+        video_embed_html_5_with_caption_and_loop_and_muted_and_controls_and_playsinline_and_poster: Sematan video HTML5 dengan keterangan, ulang, bisu, kontrol, playsinline, dan poster
+        video_embed_html_5_with_loop_and_muted_and_controls_and_playsinline_and_poster: Sematan video HTML5 dengan ulang, bisu, kontrol, playsinline, dan poster
+        video_embed_html_5_with_caption_and_autoplay_and_muted_and_controls_and_playsinline_and_poster: Sematan video HTML5 dengan keterangan, putar otomatis, bisu, kontrol, playsinline, dan poster
+        video_embed_html_5_with_autoplay_and_muted_and_controls_and_playsinline_and_poster: Sematan video HTML5 dengan putar otomatis, bisu, kontrol, playsinline, dan poster
+        video_embed_html_5_with_caption_and_muted_and_controls_and_playsinline_and_poster: Sematan video HTML5 dengan keterangan, bisu, kontrol, playsinline, dan poster
+        video_embed_html_5_with_muted_and_controls_and_playsinline_and_poster: Sematan video HTML5 dengan bisu, kontrol, playsinline, dan poster
+        video_embed_html_5_with_caption_and_autoplay_and_controls_and_playsinline_and_poster: Sematan video HTML5 dengan keterangan, putar otomatis, kontrol, playsinline, dan poster
+        video_embed_html_5_with_autoplay_and_controls_and_playsinline_and_poster: Sematan video HTML5 dengan putar otomatis, kontrol, playsinline, dan poster
+        video_embed_html_5_with_caption_and_controls_and_playsinline_and_poster: Sematan video HTML5 dengan keterangan, kontrol, playsinline, dan poster
+        video_embed_html_5_with_controls_and_playsinline_and_poster: Sematan video HTML5 dengan kontrol, playsinline, dan poster
+        video_embed_html_5_with_caption_and_autoplay_and_loop_and_controls_and_playsinline_and_poster: Sematan video HTML5 dengan keterangan, putar otomatis, ulang, kontrol, playsinline, dan poster
+        video_embed_html_5_with_autoplay_and_loop_and_controls_and_playsinline_and_poster: Sematan video HTML5 dengan putar otomatis, ulang, kontrol, playsinline, dan poster
+        video_embed_html_5_with_caption_and_loop_and_controls_and_playsinline_and_poster: Sematan video HTML5 dengan keterangan, ulang, kontrol, playsinline, dan poster
+        video_embed_html_5_with_loop_and_controls_and_playsinline_and_poster: Sematan video HTML5 dengan ulang, kontrol, playsinline, dan poster
+        video_embed_html_5_with_caption_and_autoplay_and_loop_and_muted_and_playsinline_and_poster: Sematan video HTML5 dengan keterangan, putar otomatis, ulang, bisu, playsinline, dan poster
+        video_embed_html_5_with_autoplay_and_loop_and_muted_and_playsinline_and_poster: Sematan video HTML5 dengan putar otomatis, ulang, bisu, playsinline, dan poster
+        video_embed_html_5_with_caption_and_loop_and_muted_and_playsinline_and_poster: Sematan video HTML5 dengan keterangan, ulang, bisu, playsinline, dan poster
+        video_embed_html_5_with_loop_and_muted_and_playsinline_and_poster: Sematan video HTML5 dengan ulang, bisu, playsinline, dan poster
+        video_embed_html_5_with_caption_and_autoplay_and_muted_and_playsinline_and_poster: Sematan video HTML5 dengan keterangan, putar otomatis, bisu, playsinline, dan poster
+        video_embed_html_5_with_autoplay_and_muted_and_playsinline_and_poster: Sematan video HTML5 dengan putar otomatis, bisu, playsinline, dan poster
+        video_embed_html_5_with_caption_and_muted_and_playsinline_and_poster: Sematan video HTML5 dengan keterangan, bisu, playsinline, dan poster
+        video_embed_html_5_with_muted_and_playsinline_and_poster: Sematan video HTML5 dengan bisu, playsinline, dan poster
+        video_embed_html_5_with_caption_and_autoplay_and_playsinline_and_poster: Sematan video HTML5 dengan keterangan, putar otomatis, playsinline, dan poster
+        video_embed_html_5_with_autoplay_and_playsinline_and_poster: Sematan video HTML5 dengan putar otomatis, playsinline, dan poster
+        video_embed_html_5_with_caption_and_playsinline_and_poster: Sematan video HTML5 dengan keterangan, playsinline, dan poster
+        video_embed_html_5_with_playsinline_and_poster: Sematan video HTML5 dengan playsinline dan poster
+        video_embed_html_5_with_caption_and_autoplay_and_loop_and_playsinline_and_poster: Sematan video HTML5 dengan keterangan, putar otomatis, ulang, playsinline, dan poster
+        video_embed_html_5_with_autoplay_and_loop_and_playsinline_and_poster: Sematan video HTML5 dengan putar otomatis, ulang, playsinline, dan poster
+        video_embed_html_5_with_caption_and_loop_and_playsinline_and_poster: Sematan video HTML5 dengan keterangan, ulang, playsinline, dan poster
+        video_embed_html_5_with_loop_and_playsinline_and_poster: Sematan video HTML5 dengan ulang, playsinline, dan poster
+      admin:
+        user_helper:
+          today: Hari ini
+          yesterday: Kemarin
+          org_join: Bergabung dengan organisasi
+          org_overflow:
+            one: "%{count} lainnya"
+            other: "%{count} lainnya"
+      application_helper:
+        subtitle:
+          week: minggu
+          month: bulan
+          year: tahun
+          infinity: tak terbatas
+          latest: terbaru
+        title_text: Judul
+        follow:
+          text:
+            default: Ikuti
+            Organization: Ikuti
+            Tag: Ikuti
+            User: Ikuti
+          aria_label:
+            default: 'Ikuti %{type}: %{name}'
+            Organization: 'Ikuti organisasi: %{name}'
+            Tag: 'Ikuti tag: %{name}'
+            User: 'Ikuti pengguna: %{name}'
+        app_logo: Logo aplikasi
+        required: wajib diisi
+      articles_helper:
+        recently_created: Baru dibuat
+        recently_published: Baru diterbitkan
+        most_views: Paling banyak dilihat
+        most_reactions: Paling banyak reaksi
+        most_comments: Paling banyak komentar
+        logo: Logo
+      authentication_helper:
+        email_password: Email atau kata sandi
+        any_of_those: salah satunya
+        that: itu
+        reminder: Pengingat
+        invite_only: Khusus undangan
+      comments_helper:
+        ama: AMA
+        ask_me_anything: Tanya apa saja
+        author: Penulis
+        nbsp_likes_html:
+          one: "&nbsp;%{count} suka"
+          other: "&nbsp;%{count} suka"
+      feedback_messages_helper:
+        offender:
+          body: Isi pesan untuk pelanggar
+          subject: Subjek pesan untuk pelanggar
+        reporter:
+          body: Isi pesan untuk pelapor
+          subject: Subjek pesan untuk pelapor
+        affected:
+          body: Isi pesan untuk pihak terdampak
+          subject: Subjek pesan untuk pihak terdampak
+      organization_helper:
+        option: Opsi
+      rate_limit_checker_helper:
+        day:
+          one: "%{count} hari"
+          other: "%{count} hari"
+        general: Umum
+        published:
+          title: Judul terbit
+          description: Deskripsi terbit
+        antispam:
+          title: Judul antispam
+        thing:
+          posts: tulisan
+          comments: komentar
+        update:
+          title: Judul pembaruan
+          description: Deskripsi pembaruan
+        upload:
+          title: Judul unggahan
+          description: Deskripsi unggahan
+        user:
+          title: Judul pengguna
+          description: Deskripsi pengguna
+        follow:
+          title: Judul ikuti
+          description: Deskripsi ikuti
+        reaction:
+          title: Judul reaksi
+          description: Deskripsi reaksi
+        feedback:
+          title: Judul masukan
+          description: Deskripsi masukan
+        comment:
+          title: Judul komentar
+          description: Deskripsi komentar
+        comment_antispam:
+          title: Judul antispam komentar
+        mention:
+          title: Judul sebutan
+          description: Deskripsi sebutan
+        mention_antispam:
+          title: Judul antispam sebutan
+          description: Deskripsi antispam sebutan
+        mention_hourly:
+          title: Judul sebutan per jam
+          description: Deskripsi sebutan per jam
+        mention_antispam_hourly:
+          title: Judul antispam sebutan per jam
+          description: Deskripsi antispam sebutan per jam
+        organization:
+          title: Judul organisasi
+          description: Deskripsi organisasi
+        subscription:
+          title: Judul langganan
+          description: Deskripsi langganan
+        recipient:
+          title: Judul penerima
+          description: Deskripsi penerima
+        confirmation:
+          title: Judul konfirmasi
+          description: Deskripsi konfirmasi
+        listing:
+          title: Judul listing
+          description: Deskripsi listing
+      settings_helper:
+        novice: Pemula
+        beginner: Dasar
+        mid_level: Menengah
+        advanced: Mahir
+        expert: Ahli
+      social_link_helper:
+        n_a: T/A
+    social_link_helper:
+      n_a: T/A
+    placeholder:
+      organization:
+        name: PT Contoh Maju
+        slug: contohmaju
+        url: https://situsanda.com
+        location: Yogyakarta, Indonesia
+        email: surel@example.com
+        company_size: "..."
+        story: "..."
+        tech_stack: "..."
+        cta_body_markdown: "..."
+        cta_button_text: Kunjungi Situs Contoh
+        cta_button_url: https://example.com
+        proof: "..."
+      response_template:
+        title: "..."
+      user:
+        name: Budi Santoso
+        email: budi.santoso@example.com
+        username: budisantoso
+        feed_url: https://situsanda.com/feed
+    application_helper:
+      app_logo: Logo aplikasi
+      follow:
+        aria_label:
+          Organization: 'Ikuti organisasi: %{name}'
+          Tag: 'Ikuti tag: %{name}'
+          User: 'Ikuti pengguna: %{name}'
+          default: 'Ikuti %{type}: %{name}'
+        text:
+          Organization: Ikuti
+          Tag: Ikuti
+          User: Ikuti
+          default: Ikuti
+      required: Wajib
+      subtitle:
+        week: Tulisan teratas minggu ini
+        month: Tulisan teratas bulan ini
+        year: Tulisan teratas tahun ini
+        infinity: Semua tulisan
+        latest: Tulisan terbaru
+      title_text: "%{title} - %{timeframe}"
+    articles_helper:
+      logo: "Logo %{service_name}"
+      most_comments: Komentar Terbanyak
+      most_reactions: Reaksi Terbanyak
+      most_views: Dilihat Terbanyak
+      recently_created: Baru Dibuat
+      recently_published: Baru Diterbitkan
+    authentication_helper:
+      any_of_those: salah satunya
+      email_password: Email & Kata Sandi
+      reminder: Anda awalnya memakai %{method} untuk mengautentikasi akun Anda, jadi Anda dapat memakai %{dem} — atau kirimi diri sendiri <a href="%{link}" style="color:black">tautan ajaib</a>.
+      that: itu untuk masuk kembali ke %{community}
+      invite_only: Anda tidak dapat melakukan ini sampai Anda menonaktifkan Mode Khusus Undangan
+    comments_helper:
+      ama: ama
+      ask_me_anything: Tanya Apa Saja
+      author: Penulis
+      nbsp_likes_html:
+        one: "&nbsp;suka"
+        other: "&nbsp;suka"
+    feedback_messages_helper:
+      offender:
+        body: |
+          Halo,
+
+          Kami mendapat laporan bahwa Anda telah melanggar Kode Etik dan/atau Ketentuan Penggunaan %{community}.
+
+          Jika perilaku ini berlanjut, kami mungkin perlu menangguhkan akun %{community} Anda.
+
+          Jika Anda merasa ada kekeliruan, silakan balas email ini dan kami akan meninjaunya kembali.
+
+          Tim %{community}
+        subject: "Pelanggaran Kode Etik %{community}"
+      reporter:
+        body: |
+          Halo,
+          Terima kasih telah melaporkan konten yang mungkin melanggar Kode Etik dan/atau Ketentuan Penggunaan %{community}. Kami sedang menelaah laporan Anda dan akan mengambil tindakan yang sesuai.
+          Kami menghargai bantuan Anda dalam upaya kami membangun lingkungan yang positif dan inklusif bagi semua!
+          Tim %{community}
+        subject: "Laporan %{community}"
+      affected:
+        body: |
+          Halo,
+
+          Kami melihat beberapa komentar (dari pengguna lain) pada tulisan Anda yang melanggar Kode Etik dan/atau Ketentuan Penggunaan %{community}. Kami tidak menoleransi perilaku semacam itu dan sedang mengambil tindakan yang sesuai.
+
+          Terima kasih telah menjadi bagian yang luar biasa, dan jangan ragu mengirim email kepada kami jika ada pertanyaan! Kami menyambut semua masukan dan gagasan dalam upaya kami membangun komunitas yang terbuka dan inklusif.
+
+          Tim %{community}
+        subject: Pemberitahuan dari %{community}
+    listing_helper:
+      option:
+        one: "%{cl_name} (%{count} Kredit)"
+        other: "%{cl_name} (%{count} Kredit)"
+    organization_helper:
+      option: "%{org_name} (%{unspent})"
+    rate_limit_checker_helper:
+      day:
+        one: hari
+        other: hari
+      general: Berapa banyak %{thing} yang dapat dibuat anggota baru (%{timeframe} atau kurang) dalam jendela pembuatan anggota baru?
+      published:
+        title: Batasi jumlah tulisan yang dibuat
+        description: "Berapa banyak tulisan yang dapat dibuat seseorang dalam jendela pembuatan tulisan?"
+      antispam:
+        title: Batasi jumlah tulisan yang dibuat oleh anggota baru
+      published_window:
+        title: "Jendela pembuatan tulisan (detik)"
+        description: "Lama jendela, dalam detik, tempat batas pembuatan tulisan dihitung (bawaan 30). Maksimum 86400 (24 jam)."
+      antispam_window:
+        title: "Jendela pembuatan tulisan anggota baru (detik)"
+        description: "Lama jendela, dalam detik, tempat batas tulisan anggota baru dihitung (bawaan 300). Maksimum 86400 (24 jam)."
+      update:
+        title: Batasi jumlah pembaruan pada sebuah tulisan
+        description: Berapa banyak pembaruan yang dapat dilakukan seseorang dalam periode 30 detik mana pun? Perbarui dokumentasi API saat diubah.
+      upload:
+        title: Batasi jumlah gambar yang diunggah
+        description: Berapa banyak gambar yang dapat diunggah seseorang dalam periode 30 detik mana pun?
+      api_upload:
+        title: Batasi jumlah gambar yang diunggah melalui API
+        description: Berapa banyak gambar yang dapat diunggah seseorang melalui API dalam jendela unggah gambar API? Atur ke 0 untuk menonaktifkan unggahan gambar API.
+      api_upload_window:
+        title: Jendela unggah gambar API (detik)
+        description: Lama jendela, dalam detik, untuk batas unggah gambar API (mis. 3600 untuk satu jam).
+      api_generation:
+        title: Batasi jumlah gambar AI yang dihasilkan melalui API
+        description: Berapa banyak gambar AI yang dapat dihasilkan seseorang melalui API dalam jendela pembuatan gambar API? Percobaan yang gagal juga dihitung. Atur ke 0 untuk menonaktifkan pembuatan gambar API.
+      api_generation_window:
+        title: Jendela pembuatan gambar AI API (detik)
+        description: Lama jendela, dalam detik, untuk batas pembuatan gambar AI API (mis. 86400 untuk satu hari).
+      agent_session_presign:
+        title: Batasi jumlah URL unggah sesi agen
+        description: Berapa banyak URL unggah sesi agen yang telah ditandatangani dapat diminta seseorang dalam jendela unggah sesi agen? Atur ke 0 untuk menonaktifkan unggahan transkrip mentah.
+      agent_session_presign_window:
+        title: Jendela unggah sesi agen (detik)
+        description: Lama jendela, dalam detik, untuk batas URL unggah sesi agen (mis. 3600 untuk satu jam).
+      user:
+        title: Batasi jumlah perubahan yang dapat dilakukan seseorang pada akunnya
+        description: Berapa banyak perubahan yang dapat dilakukan seseorang pada akun penggunanya dalam periode 30 detik mana pun?
+      follow:
+        title: Batasi jumlah orang yang dapat diikuti seseorang setiap hari
+        description: Berapa banyak orang yang dapat diikuti seseorang dalam sehari?
+      reaction:
+        title: Batasi jumlah reaksi pada tulisan atau komentar
+        description: Berapa kali seseorang dapat bereaksi pada tulisan atau komentar dalam periode 30 detik mana pun?
+      feedback:
+        title: Batasi berapa kali seseorang dapat melaporkan penyalahgunaan
+        description: Berapa kali seseorang dapat melaporkan penyalahgunaan dalam periode 5 menit mana pun?
+      flag_appeal:
+        title: Batasi jumlah banding moderasi yang dapat diajukan seseorang
+        description: Berapa banyak banding penandaan moderasi yang dapat diajukan seseorang dalam periode 5 menit mana pun?
+      comment:
+        title: Batasi jumlah komentar yang dibuat
+        description: "Berapa banyak komentar yang dapat dibuat seseorang dalam jendela pembuatan komentar?"
+      comment_antispam:
+        title: Batasi jumlah komentar yang dibuat oleh anggota baru
+      comment_window:
+        title: "Jendela pembuatan komentar (detik)"
+        description: "Lama jendela, dalam detik, tempat batas pembuatan komentar dihitung (bawaan 30). Maksimum 86400 (24 jam)."
+      comment_antispam_window:
+        title: "Jendela pembuatan komentar anggota baru (detik)"
+        description: "Lama jendela, dalam detik, tempat batas komentar anggota baru dihitung (bawaan 300). Maksimum 86400 (24 jam)."
+      mention:
+        title: Batasi jumlah sebutan @ dalam tulisan atau komentar
+        description: Berapa kali seseorang dapat menyebut pengguna lain dengan @ dalam sebuah tulisan atau komentar?
+      mention_antispam:
+        title: Batasi jumlah sebutan @ dalam tulisan atau komentar oleh anggota baru atau berkepercayaan rendah
+        description: Berapa banyak pengguna lain yang dapat disebut dengan @ oleh anggota baru atau berkepercayaan rendah dalam satu tulisan atau komentar?
+      mention_hourly:
+        title: Batasi jumlah sebutan @ per jam
+        description: Berapa banyak pengguna lain yang dapat disebut dengan @ oleh anggota mapan dalam periode 1 jam mana pun?
+      mention_antispam_hourly:
+        title: Batasi jumlah sebutan @ per jam oleh anggota baru atau berkepercayaan rendah
+        description: Berapa banyak pengguna lain yang dapat disebut dengan @ oleh anggota baru atau berkepercayaan rendah dalam periode 1 jam mana pun?
+      listing:
+        title: Batasi jumlah listing yang dibuat
+        description: Berapa banyak listing yang dapat dibuat seseorang dalam periode 1 menit mana pun?
+      organization:
+        title: Batasi jumlah organisasi yang dibuat
+        description: Berapa banyak organisasi yang dapat dibuat seseorang dalam periode 5 menit mana pun?
+      subscription:
+        title: Batasi berapa kali seseorang dapat berlangganan melalui liquid tag milis
+        description: Berapa kali seseorang dapat berlangganan milis dalam periode 30 detik mana pun?
+      recipient:
+        title: Batasi jumlah email umum yang kami kirim
+        description: Berapa banyak email yang dapat kami kirim kepada seseorang dalam periode 2 menit mana pun?
+      confirmation:
+        title: Batasi jumlah email konfirmasi yang kami kirim
+        description: Berapa kali kami dapat mengirim email konfirmasi kepada seseorang dalam periode 2 menit?
+      thing:
+        posts: tulisan
+        comments: komentar
+    settings_helper:
+      advanced: Mahir
+      beginner: Dasar
+      expert: Ahli
+      mid_level: Menengah
+      novice: Pemula
+    admin:
+      user_helper:
+        today: Hari ini, %{date}
+        yesterday: Kemarin, %{date}
+        org_join: ", "
+        org_overflow:
+          one: "%{orgs} & %{count} lainnya"
+          other: "%{orgs} & %{count} lainnya"

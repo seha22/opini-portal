@@ -1,0 +1,97 @@
+id:
+  views:
+    admin:
+      billboard_campaigns:
+        title: Kampanye billboard
+        subtitle: Kelompokkan billboard dengan tanggal berakhir bersama, batas tayangan/klik, dan pengaturan laju harian otomatis.
+        new: Kampanye baru
+        edit: "Ubah kampanye: %{name}"
+        back_to_billboards: Kembali ke billboard
+        empty: Kampanye billboard tidak ditemukan.
+        empty_description: Buat kampanye untuk mengelola batas bersama, tanggal kedaluwarsa, dan laju tayang di beberapa billboard sekaligus.
+        id: ID kampanye
+        campaign: Kampanye
+        name: Nama kampanye
+        organization_id: ID organisasi (opsional)
+        organization_id_placeholder: "mis. 1234"
+        expires_at: Tanggal berakhir kampanye
+        max_impressions_count: Batas tayangan
+        max_clicks_count: Batas klik
+        ideal_daily_impressions: Target tayangan harian
+        campaign_limits: Batas berlaku gabungan untuk semua billboard dalam kampanye. Isi 0 untuk tanpa batas atau untuk mematikan target harian. Menyimpan tanggal berakhir yang sudah lewat atau batas yang sudah tercapai akan langsung menurunkan billboard kampanye; batas dan masa berlaku yang sedang berjalan diberlakukan setiap 5 menit di latar belakang.
+        billboard_limits: Batas ini hanya berlaku untuk billboard ini. Isi 0 untuk tanpa batas.
+        delivery_controls: Pengaturan penayangan
+        membership_help_html: Kosongkan jika tanpa kampanye. Kelola kampanye di %{campaigns}.
+        save: Simpan kampanye
+        saved: Kampanye disimpan.
+        status:
+          active: Aktif
+          throttled: Dibatasi
+          idle: Menganggur
+          expired: Kedaluwarsa
+          capped: Mencapai batas
+        kpis:
+          aria_label: Metrik ringkasan kampanye
+          active: Kampanye aktif
+          live_billboards: "%{count} billboard tayang"
+          paced: Kampanye dengan laju harian
+          throttled_count: "%{count} dibatasi"
+          none_throttled: Tidak ada yang sedang dibatasi
+          ended: Berakhir / mencapai batas
+          total_delivery: Tayangan kampanye
+        filters:
+          aria_label: Saring kampanye
+          search_placeholder: "Cari berdasarkan nama kampanye atau #ID..."
+          paced: Laju harian
+        sort:
+          daily_target: Target harian tertinggi
+          name: Nama (A–Z)
+        table:
+          campaign: Kampanye
+          status_schedule: Status & jadwal
+          cap_progress: Progres batas
+          pacing: Laju harian
+          performance: Kinerja
+          live_of_total: "%{live} / %{total} tayang"
+          day: hari
+          pass_through: "%{pct}% diloloskan"
+          full_rate: 100% diloloskan
+          pacing_off: Laju nonaktif
+        actions:
+          dashboard: Dasbor
+          edit_campaign: Ubah kampanye
+          add_billboard: "+ Tambah billboard"
+        show:
+          back_to_campaigns: Kembali ke kampanye
+          created_at: "Dibuat %{date}"
+          filter_in_billboards: Saring di billboard
+          kpis_aria: Metrik kampanye
+          past_24h_pacing: Penayangan 24 jam terakhir
+          past_24h_unavailable: Sementara tidak tersedia
+          target_daily: "Target %{target}/hari"
+          creatives: Materi tayang
+          weight_range: "Bobot %{min}–%{max}"
+          progress_heading: Batas penayangan & jadwal
+          progress_subtitle: Batas bersama yang dijumlahkan dari semua billboard dalam kampanye ini.
+          pacing_heading: Laju harian ideal
+          pacing_subtitle: Penyesuaian otomatis setiap 10 menit untuk bobot, prioritas, dan gerbang peloloson.
+          past_24h_vs_target: 24 jam terakhir vs. target harian
+          pacing_24h_timeout: Penghitungan tayangan 24 jam terakhir melewati batas waktu pada replika baca; gerbang peloloson saat ini di bawah tetap berjalan.
+          throttle_gate: Tingkat peloloson penayangan
+          throttle_help: Di bawah 100% berarti gerbang penerimaan sedang membatasi kelebihan penayangan.
+          pacing_disabled_help: Laju harian dinonaktifkan (tayangan harian ideal bernilai 0). Atur target positif untuk mengaktifkan penyesuaian otomatis setiap 10 menit.
+          configure_pacing: Atur laju
+          daily_chart_heading: Penayangan harian (14 hari terakhir, UTC)
+          daily_chart_summary: "%{impressions} tayangan · %{clicks} klik · %{conversions} konversi"
+          daily_chart_tooltip: "%{date}: %{impressions} tayangan, %{clicks} klik (%{ctr})"
+          daily_chart_timeout: Rincian peristiwa harian melewati batas waktu pada replika baca. Total kampanye keseluruhan di atas tetap mutakhir.
+          daily_chart_empty: Tidak ada peristiwa billboard yang tercatat dalam 14 hari terakhir.
+          target_short: "Target %{target}"
+          placements_heading: Rincian penempatan
+          placements_subtitle: Porsi tayangan dan CTR menurut area penempatan.
+          members_heading: "Billboard kampanye (%{count})"
+          members_subtitle: Materi yang sedang tayang ditampilkan lebih dulu, diurutkan menurut tayangan.
+          no_billboards: Belum ada billboard yang ditetapkan ke kampanye ini.
+          no_billboards_help: Tambahkan billboard untuk mulai tayang di bawah batas bersama kampanye ini.
+          weight_share: Bobot & porsi
+          share_abbr: porsi

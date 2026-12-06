@@ -1,0 +1,112 @@
+---
+id:
+  views:
+    main:
+      aria_home: "Beranda %{community}"
+      header:
+        create_account: Buat akun
+        login: Masuk
+        nav:
+          aria_label: Menu navigasi
+        moderation:
+          aria_label: Moderasi
+          icon: Moderasi
+        manage:
+          aria_label: Kelola Subforem
+          icon: Kelola Subforem
+        notifications:
+          aria_label: Notifikasi
+          icon: Notifikasi
+        skip: Lewati ke konten
+      modal:
+        create_account:
+          aria_label: Buat akun baru
+          text: Buat akun
+        login:
+          aria_label: Masuk
+          text: Masuk
+      nav:
+        admin: Admin
+        manage_subforem: Kelola Subforem
+        agent_sessions: Sesi Agen
+        dashboard: Dasbor
+        placeholder: "..."
+        list: Daftar bacaan
+        moderator_center: Pusat Moderator
+        leadership: Kurasi Komunitas
+        other: Lainnya
+        settings: Pengaturan
+        account: Akun
+      nav_name:
+        About: Tentang
+        Code of Conduct: Kode Etik
+        Contact: Kontak
+        FAQ: FAQ
+        Home: Beranda
+        Listings: Listing
+        Podcasts: Podcast
+        Privacy Policy: Kebijakan Privasi
+        Reading List: Daftar Bacaan
+        Tags: Tag
+        trends: Tren
+        Terms of use: Ketentuan Penggunaan
+        Videos: Video
+      side:
+        active_discussions: "Diskusi aktif"
+        upcoming_events: "Acara Mendatang"
+        events:
+          headings:
+            upcoming_events: "Acara Mendatang"
+            live_events: "Acara Langsung"
+            live_and_upcoming_events: "Acara Langsung dan Mendatang"
+            upcoming_challenges: "Tantangan Mendatang"
+            live_challenges: "Tantangan Berlangsung"
+            live_and_upcoming_challenges: "Tantangan Berlangsung dan Mendatang"
+            upcoming_livestreams: "Siaran Langsung Mendatang"
+            live_livestreams: "Siaran Langsung Berlangsung"
+            live_and_upcoming_livestreams: "Siaran Langsung Berlangsung dan Mendatang"
+            upcoming_takeovers: "Takeover Mendatang"
+            live_takeovers: "Takeover Berlangsung"
+            live_and_upcoming_takeovers: "Takeover Berlangsung dan Mendatang"
+            upcoming_meetups: "Meetup Mendatang"
+            live_meetups: "Meetup Berlangsung"
+            live_and_upcoming_meetups: "Meetup Berlangsung dan Mendatang"
+            upcoming_conferences: "Konferensi Mendatang"
+            live_conferences: "Konferensi Berlangsung"
+            live_and_upcoming_conferences: "Konferensi Berlangsung dan Mendatang"
+          types:
+            challenge: "Tantangan"
+            live_stream: "Siaran Langsung"
+            takeover: "Takeover"
+            meetup: "Meetup"
+            conference: "Konferensi"
+            other: "Acara"
+          live_badge: "LANGSUNG"
+          hosted_by: "Diselenggarakan oleh %{name}"
+          watch_full_stream: "Ikuti siaran penuh"
+          view_all: "Lihat semua acara"
+        listings:
+          heading: Listing
+          all: Lihat semua
+          new: Buat Listing
+        trend: panduan/sumber daya yang sedang tren
+        recent: baru saja dicari
+      tags:
+        aria_label: Atur prioritas tag
+        follow: Ikuti
+        my_tags: Tag Saya
+        popular_tags: Tag Populer
+      footer:
+        built:
+          text_html: Dibangun di atas %{forem} — perangkat lunak %{opensource} yang menjalankan %{dev} dan komunitas inklusif lainnya.
+          forem: Forem
+          opensource: sumber terbuka
+          dev: DEV
+        desc_html: "%{community} — %{desc}"
+        logo: Logo Forem
+        powered:
+          text_html: Dibuat dengan penuh cinta dan %{rails}. %{community} <span title="copyright">&copy;</span> %{copyright}.
+          rails: Ruby on Rails
+        sidebar_desc_html: "%{community}\n%{desc}"
+      create_post: Buat Tulisan
+      signout: Keluar

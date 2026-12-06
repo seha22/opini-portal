@@ -1,0 +1,39 @@
+---
+id:
+  api:
+    v0:
+      analytics_controller:
+        invalid_date_format: Parameter tanggal 'start' atau 'end' harus berformat 'yyyy-mm-dd'
+        start_missing: Parameter 'start' yang wajib tidak ada
+      articles_controller:
+        must_be_json: parameter article harus berupa objek JSON. Anda memberikan article sebagai %{type}
+        offset_limit_exceeded: Offset paginasi dibatasi hingga 30000 tanpa kunci API
+        page_limit_exceeded: Kedalaman halaman dibatasi hingga 1000 tanpa kunci API
+      follows_controller:
+        followed:
+          one: mengikuti %{count} pengguna
+          other: mengikuti %{count} pengguna
+      health_checks_controller:
+        app_is_up: Aplikasi aktif!
+        database_connected: Basis data terhubung
+        database_not_connected: Basis data TIDAK terhubung!
+        redis_connected: Redis terhubung
+        redis_not_connected: Redis TIDAK terhubung!
+      listings_controller:
+        no_credit: Kredit yang tersedia tidak cukup
+      mobile_auth_controller:
+        email_not_verified: Alamat email belum diverifikasi
+    v1:
+      images_controller:
+        image_required: Berkas 'image' wajib disertakan (multipart/form-data)
+        prompt_required: "'prompt' wajib diisi"
+        prompt_too_long: "'prompt' maksimal %{max} karakter"
+        invalid_aspect_ratio: "'aspect_ratio' harus salah satu dari: %{valid}"
+        generation_unavailable: Pembuatan gambar AI tidak tersedia di Forem ini
+      organization_article_analytics_controller:
+        end_before_start: Parameter tanggal 'end' tidak boleh sebelum 'start'
+        range_too_long: Rentang tanggal tidak boleh melebihi %{max} hari
+        start_and_end_required: Parameter tanggal 'start' dan 'end' harus diberikan bersamaan
+      organization_article_reactions_controller:
+        invalid_article_id: "'article_id' harus berupa bilangan bulat positif"
+        invalid_since: "'since' harus berupa stempel waktu RFC 3339 dengan offset UTC"

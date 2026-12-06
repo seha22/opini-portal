@@ -13,13 +13,14 @@ Dicatat 6 Des 2026 (keputusan user):
 | Fase | Status |
 | :--- | :--- |
 | F0 Setup repo & dev env | Selesai (lihat `docs/HANDOFF.md`) |
-| F1 – F7 | Belum dimulai |
+| F1 Fondasi konfigurasi | **Selesai** ✅ (lihat `docs/HANDOFF.md`) |
+| F2 – F7 | Belum dimulai |
 
 ## F0 — Setup repo & dev env (selesai)
 Fork `seha22/opini-portal`, branch `staging`, lingkungan dev (Ruby 3.3.14, Node 22.23.4, PostgreSQL 17 + pgvector, Redis), `db:prepare` + seed, smoke test RSpec, `AGENTS.md`/`CLAUDE.md`, dokumen proyek.
 Acceptance: server dev HTTP 200, spesifikasi RSpec kecil lulus.
 
-## F1 — Fondasi konfigurasi tanpa ubah kode inti
+## F1 — Fondasi konfigurasi tanpa ubah kode inti ✅ (selesai 6 Des 2026)
 Spec bag. 1.1 (daftar kanal), 3.4 (halaman tata kelola).
 - Nama/branding portal ("Opini Portal", sementara) lewat Settings admin: nama komunitas, deskripsi, logo, warna.
 - Locale default bahasa Indonesia; tambah file locale `id` bila belum ada (cek `config/locales`).

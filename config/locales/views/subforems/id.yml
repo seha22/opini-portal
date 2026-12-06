@@ -1,0 +1,255 @@
+---
+id:
+  views:
+    subforems:
+      meta:
+        title: Subforem
+        description: Subforem untuk diikuti di %{community}
+        og:
+          description: "%{community} itu keren!"
+      heading:
+        default: Subforem
+        search_results: Hasil pencarian untuk %{q}
+      search:
+        aria_labels:
+          search_input: Kata kunci pencarian tag
+          submit: Cari subforem
+        placeholder: Cari subforem
+      edit:
+        meta:
+          title: Sunting %{subforem}
+        heading: Kelola %{subforem}
+        beta_badge: BETA
+        back_link: Kembali ke Subforem
+        admin: "Admin"
+        help: "Bantuan"
+        view: "Lihat"
+        messages:
+          updated: Subforem berhasil diperbarui!
+        sections:
+          basic_information: Informasi Dasar
+          discoverability: Keterlacakan
+          community_settings: Pengaturan Komunitas
+          feed_settings: Pengaturan Umpan & Konten
+          branding: Merek
+        form:
+          community_name:
+            label: Nama Komunitas
+            placeholder: Masukkan nama komunitas
+            description: Nama komunitas Anda sebagaimana tampil di seluruh situs.
+          discoverable:
+            label: Dapat Ditemukan di Direktori
+            description: Izinkan komunitas ini muncul di direktori subforem.
+          community_description:
+            label: Deskripsi Komunitas
+            placeholder: Jelaskan komunitas Anda...
+            description: Deskripsi singkat tentang komunitas Anda.
+          tagline:
+            label: Slogan
+            placeholder: Slogan singkat untuk komunitas Anda...
+            description: Satu kalimat menarik yang merangkum komunitas Anda.
+          member_label:
+            label: Sebutan Anggota
+            placeholder: pengguna
+            description: Sebutan untuk anggota komunitas Anda (mis., "pengguna", "anggota", "pengembang").
+          feed_style:
+            label: Gaya Umpan
+            description: Pilih bagaimana artikel ditampilkan di umpan.
+            options:
+              basic: Dasar
+              rich: Kaya (dengan gambar sampul)
+              compact: Ringkas
+          feed_lookback_days:
+            label: Rentang Hari Umpan
+            placeholder: "10"
+            description: Jumlah hari ke belakang saat mengambil konten umpan (1-365).
+          internal_content_spec:
+            label: Spesifikasi Deskripsi Konten Internal
+            placeholder: Jelaskan spesifikasi deskripsi konten internal...
+            description: Jelaskan jenis konten yang harus ditampilkan atau diprioritaskan di umpan. Ini membantu AI memilah apa yang boleh dan tidak boleh muncul di umpan ini untuk menangani spam.
+          expanded_advisement_spec:
+            label: Spesifikasi Saran Konten Lanjutan
+            placeholder: Masukkan pedoman dan saran lengkap untuk mesin editor AI...
+            description: Berikan pedoman menyeluruh tentang bagaimana pengguna sebaiknya menulis secara struktur dan budaya jika AI diminta saran lebih dalam untuk menulis tulisan yang sukses.
+          sidebar_tags:
+            label: Tag Bilah Samping
+            placeholder: "help,discuss,explainlikeimfive,meta"
+            description: Daftar tag yang dipisahkan koma untuk ditampilkan di bilah samping beranda (huruf kecil, tanpa spasi).
+          primary_color:
+            label: Warna Merek Utama
+            placeholder: "#3b49df"
+            description: Warna utama untuk merek komunitas Anda (format hex).
+          cover_image_aesthetic:
+            label: Instruksi Estetika Gambar Sampul
+            placeholder: "mis., semarak dan modern, minimalis dan bersih, hangat dan ramah..."
+            description: Instruksi opsional untuk gambar sampul buatan AI. Ini akan ditambahkan ke perintah pengguna agar estetika komunitas Anda tetap konsisten.
+          main_logo:
+            label: Logo Persegi Utama
+            description: Unggah logo persegi (128x128px) untuk merek utama. PNG atau JPEG, maks 8MB.
+          nav_logo:
+            label: Logo Bilah Navigasi
+            description: Unggah logo yang lebih kecil (80x80px) untuk bilah navigasi. PNG atau JPEG, maks 8MB.
+          social_card:
+            label: Gambar Kartu Sosial
+            description: Unggah gambar kartu media sosial (1200x630px) untuk dibagikan. PNG atau JPEG, maks 8MB.
+          submit_button: Perbarui Subforem
+          pretty_name:
+            label: Nama tampilan
+            placeholder: Ini adalah nama di bagian atas halaman.
+          bg_color_hex:
+            label: Warna tag
+          short_summary:
+            label: Ringkasan singkat
+            placeholder: Gambaran singkat tentang subforem ini.
+          wiki_body_markdown:
+            label: Isi wiki (markdown)
+            placeholder: Ini adalah bagian 'tentang'. Silakan tambahkan FAQ, sumber daya tambahan, dsb.
+          rules_markdown:
+            label: Aturan (markdown)
+            placeholder: Opsional - Dapat digunakan untuk tantangan, mis. panduan pengiriman.
+          submit: Simpan
+        tags:
+          supported_heading: Tag yang Didukung
+          unsupported_heading: Tag Teratas yang Belum Didukung
+          posts_count:
+            one: "%{count} tulisan"
+            other: "%{count} tulisan"
+          remove_button: Hapus
+          add_button: Tambah
+          no_tags: Belum ada tag yang didukung.
+          no_unsupported_tags: Tidak ditemukan tag yang belum didukung.
+        pages:
+          heading: Halaman Khusus
+          subheading_html: "Anda dapat membuat halaman markdown dasar untuk subforem ini. <strong>Catatan:</strong> Fitur halaman lanjutan (HTML, templat khusus) mungkin ditambahkan di masa mendatang."
+          create_button: Buat Halaman
+          view_button: Lihat
+          edit_button: Sunting
+          delete_button: Hapus
+          delete_confirm: Yakin ingin menghapus halaman ini?
+          top_level_badge: Tingkat Atas
+          slug_label: Slug
+          path_label: Jalur
+          no_pages: Tidak ditemukan halaman khusus untuk subforem ini.
+        navigation_links:
+          heading: Tautan Navigasi
+          add_button: Tambah Tautan Navigasi
+          section_label: Bagian
+          display_label: Tampilan
+          position_label: Posisi
+          edit_button: Sunting
+          delete_button: Hapus
+          delete_confirm: Yakin ingin menghapus tautan navigasi ini?
+          no_links: Tidak ditemukan tautan navigasi untuk subforem ini. Klik "Tambah Tautan Navigasi" untuk membuatnya.
+          messages:
+            created: Tautan navigasi berhasil dibuat!
+            updated: Tautan navigasi berhasil diperbarui!
+            deleted: Tautan navigasi berhasil dihapus!
+            not_found: Tautan navigasi tidak ditemukan
+          form:
+            name:
+              label: Nama
+              placeholder: Daftar Bacaan
+            url:
+              label: URL
+              placeholder: /readinglist
+            image:
+              label: Gambar Ikon (PNG, JPG, JPEG)
+              description: Unggah berkas gambar untuk ikon tautan navigasi. Gambar akan dioptimalkan otomatis untuk tampilan.
+              description_edit: Unggah gambar baru untuk mengganti ikon saat ini.
+              current: Gambar saat ini
+            icon:
+              label: Ikon SVG
+              placeholder: '<svg ...>'
+              description: Tempel kode SVG lengkap untuk ikon.
+              alternative: Gunakan ikon SVG sebagai ganti gambar
+            section:
+              label: Bagian
+              options:
+                default: Bawaan
+                other: Lainnya
+            display_to:
+              label: Tampilkan Kepada
+              options:
+                all: Semua
+                logged_in: Sudah Masuk
+                logged_out: Belum Masuk
+            position:
+              label: Posisi
+            create_button: Buat Tautan
+            update_button: Perbarui Tautan
+            cancel_button: Batal
+        community_bots:
+          heading: Bot Komunitas
+          manage_button: Kelola Bot
+          moderator_notice_html: "<strong>Catatan:</strong> Pengelolaan bot komunitas saat ini hanya tersedia bagi admin situs. Fitur ini akan segera hadir untuk kurator komunitas."
+          created_label: Dibuat
+          api_secrets_label: Rahasia API
+          view_button: Lihat
+          no_bots: Tidak ditemukan bot komunitas untuk subforem ini.
+      pages:
+        created: Halaman berhasil dibuat!
+        updated: Halaman berhasil diperbarui!
+        deleted: Halaman berhasil dihapus!
+        not_found: Halaman tidak ditemukan
+        cannot_delete: Halaman ini tidak dapat dihapus
+        back: Kembali ke Pengaturan Subforem
+        new:
+          title: Halaman Baru - %{subforem}
+          heading: Buat Halaman Baru untuk %{subforem}
+          markdown_only_notice_html: "<strong>Catatan:</strong> Anda hanya dapat membuat halaman markdown. HTML dan format lanjutan lainnya tidak tersedia bagi moderator subforem."
+        edit:
+          title: Sunting %{page_title}
+          heading: Sunting %{page_title}
+          top_level_notice_html: "<strong>Catatan:</strong> Ini adalah halaman tingkat atas. Anda hanya dapat menyunting judul, deskripsi, dan gambar sosial."
+          markdown_only_notice_html: "<strong>Catatan:</strong> Anda hanya dapat menyunting konten markdown. HTML dan format lanjutan lainnya tidak tersedia bagi moderator subforem."
+        form:
+          title:
+            label: Judul
+            placeholder: Tentang Kami
+          slug:
+            label: Slug
+            placeholder: tentang-kami
+            description: Pengenal yang aman untuk URL (hanya huruf kecil, angka, dan tanda hubung).
+            description_with_prefix_html: "Pengenal yang aman untuk URL (hanya huruf kecil, angka, dan tanda hubung). Halaman Anda akan dapat diakses di <code>/page/your-slug</code> (kemampuan membuat halaman tingkat atas akan hadir di masa mendatang)."
+          description:
+            label: Deskripsi
+            placeholder: Deskripsi singkat halaman ini...
+            description: Untuk keperluan internal dan SEO.
+          body_markdown:
+            label: Konten (Markdown)
+            placeholder: "# Selamat Datang\n\nTulis konten Anda di sini menggunakan Markdown..."
+            description: Gunakan sintaks Markdown untuk memformat konten Anda.
+          social_image:
+            label: Gambar Sosial
+            description: "Gambar opsional untuk berbagi di media sosial (disarankan: 1200x630px)."
+            current_image: Gambar sosial saat ini
+            remove: Hapus gambar sosial
+          create_button: Buat Halaman
+          update_button: Perbarui Halaman
+          cancel_button: Batal
+      follow: Ikuti
+      hide: Sembunyikan
+      aria_labels:
+        follow: "Ikuti subforem: %{subforem_name}"
+        hide: "Sembunyikan subforem: %{subforem_name}"
+      following_subforems: Subforem yang diikuti
+      hidden_subforems: Subforem yang disembunyikan
+      moderator:
+        text_html: "dipisahkan koma, spasi opsional. Contoh: %{code}"
+        code: 123
+        placeholder: "dipisahkan koma, spasi opsional. Contoh: 1,2,3"
+      published:
+        one: 1 tulisan
+        other: "%{count} tulisan"
+      sidebar:
+        about: 'tentang #%{subforem}'
+        admin: Admin
+        edit: Sunting
+        guidelines: panduan pengiriman
+        moderate: Moderasi
+        mods: moderator subforem
+        new: Buat Tulisan
+        older: 'Tulisan #%{subforem} yang lebih lama'
+        published:
+          one: 1 Tulisan Diterbitkan
+          other: "%{count} Tulisan Diterbitkan"

@@ -1,0 +1,142 @@
+---
+id:
+  views:
+    auth:
+      welcome_to_subforem: "Selamat datang di %{community_name} — bagian dari jaringan Forem!"
+      create:
+        text: Buat akun
+        aria_label: Buat akun baru
+      login:
+        text: Masuk
+        aria_label: Masuk
+    badges:
+      meta:
+        title: Lencana
+      all:
+        one: Tampilkan satu lencana
+        other: Tampilkan semua %{count} lencana
+      heading: Lencana
+      desc: Dapatkan lencana karena keren! Klik lencana untuk melihat cara mendapatkannya.
+      icon_close: Tutup
+      gotit: Mengerti
+      indicator: "%{user} meraih lencana ini sebanyak %{number} kali."
+    campaign:
+      subtitle: Cerita (%{count})
+      view: Lihat semua tulisan
+    deep_links:
+      subtitle: Membuka aplikasi seluler...
+      alert:
+        subtitle: Ups! Apakah Anda tersangkut saat mencoba membuka aplikasi seluler?
+        desc_html: Pastikan aplikasi sudah terpasang dan coba lagi. Jika masalah berlanjut, hubungi %{email}
+        back: Kembali
+        again: Coba lagi
+        install: Pasang aplikasi
+    email_subscriptions:
+      unsubscribe:
+        heading: "Anda telah berhenti berlangganan %{type}. 😔"
+        description_html: Anda tidak akan lagi menerima email seperti ini. Jika ingin berlangganan kembali atau mengelola seluruh preferensi email Anda, silakan %{link}.
+        link: klik di sini
+      invalid:
+        heading: Token kedaluwarsa atau tidak valid
+        description_html: Silakan %{signin} untuk mengelola preferensi email Anda.
+        signin: masuk
+    hamburger:
+      icon: Menu navigasi
+      icon_close: Tutup
+      icon_left: Menu kiri
+      icon_right: Menu kanan
+    logo:
+      color_1:
+        label: Warna merek 1
+        description: Digunakan untuk latar belakang, bingkai, dll.
+      color_2:
+        label: Warna merek 2
+        description_html: Digunakan untuk teks (biasanya diletakkan di atas <em>Warna merek 1</em>).
+      preview:
+        icon: Logo aplikasi
+        text: 'Pratinjau:'
+    mailers:
+      contact_mailto_html: Hubungi kami di <a href="mailto:%{contact_email}">%{contact_email}</a> jika ada hal lain yang bisa kami bantu.
+    onboardings:
+      meta:
+        title: Selamat datang di %{community}
+      heading: Kini Anda bagian dari komunitas!
+      subtitle: HAL YANG DAPAT ANDA LAKUKAN
+      close: Tutup Pesan Selamat Datang
+      settings_html: "<span class=\"emoji\">💅🏼</span>Sesuaikan profil Anda"
+      welcome_html: "<span class=\"emoji\">😊</span>Ikut utas Selamat Datang"
+      write_html: "<span class=\"emoji\">✍🏾</span>Tulis tulisan %{community} pertama Anda"
+      join_subscription_html: "<span class=\"emoji\">🚀</span>Gabung DEV++"
+    pins:
+      article: Disematkan
+      pinned: "📌 Disematkan! (tulisan tersemat tampil berurutan waktu, maks. 5)"
+      removed: "🗑 Sematan dilepas"
+      error: Anda hanya dapat memiliki lima sematan
+    profile:
+      color:
+        label: Warna merek
+        description: Digunakan untuk latar belakang, bingkai, dll.
+    reading_list:
+      meta:
+        title: Daftar Bacaan
+        description: Tulisan tersimpan saya.
+        og:
+          title: Daftar Bacaan - %{community}
+
+    series:
+      meta:
+        description: Lihat %{title} di %{site}
+      heading: "Seri milik %{user}"
+      empty: Pengguna ini belum memiliki seri
+      list:
+        heading: "Artikel dalam Seri %{series}"
+        back: Kembali ke Seri milik %{user}
+        empty: Seri ini belum memiliki artikel
+    stats:
+      meta:
+        title: Statistik Artikel Anda
+      heading_html: Statistik untuk "%{article}"
+      period:
+        aria_label: Periode analitik
+        week: Minggu
+        month: Bulan
+        infinity: Tak terbatas
+      readers: Pembaca
+      readers_description: "Tayangan halaman dari semua pengunjung (tayangan anonim diperkirakan). Waktu baca hanya dilacak untuk pembaca yang masuk."
+      followers: Pengikut Baru
+      reactions: "Reaksi"
+      comments: "Komentar"
+      traffic:
+        text: "Sumber Lalu Lintas"
+        source: Sumber
+        views: Tayangan
+      reactions_history: "Riwayat Reaksi"
+      by: oleh
+      gem: Permata
+      top_contributors:
+        heading: Peserta Paling Aktif
+      status:
+        unpublished: Belum diterbitkan
+      unpublished_description: "Tulisan ini saat ini belum diterbitkan. Menampilkan aktivitas historis saat tulisan ini tayang."
+      never_published:
+        draft_heading: "Tulisan ini belum pernah diterbitkan"
+        scheduled_heading: "Tulisan ini belum diterbitkan"
+        description: "Analitik akan muncul di sini setelah tulisan ini tayang."
+    sticky:
+      joined: Bergabung
+      default_cta: Pelajari lebih lanjut
+      email: Email
+      hot: Hangat
+      location: Lokasi
+      more_from_html: Lainnya dari %{actor}
+      no_summary: Tulisan dalam tag ini
+      trending_html: Sedang tren di %{app}
+    videos:
+      meta:
+        title: Video
+        og:
+          description: Semua video di %{community}
+      heading: "%{community} dalam Video"
+      beta_html: "<strong>Video masih beta:</strong> %{contact}"
+      upload: "🎥 Unggah Berkas Video 🙌"
+      max_file_size: "Ukuran berkas maksimum: %{size}."

@@ -1,0 +1,67 @@
+id:
+  views:
+    admin:
+      flag_appeals:
+        title: Antrean Banding Penandaan
+        tabs:
+          pending: Menunggu
+          approved: Disetujui
+          rejected: Ditolak
+        expand_all: Buka Semua
+        collapse_all: Tutup Semua
+        empty: Tidak ditemukan banding penandaan dengan status ini.
+        back_to_queue: "← Kembali ke Antrean Banding"
+        appeal_number: "Banding Penandaan #%{id}"
+        submitted_html: "Diajukan %{time} lalu oleh %{user} (@%{username})"
+        link_to_appeal: Tautan ke Banding
+        not_available: T/A
+        system: Sistem
+        status:
+          open: Terbuka
+          ai_reviewed: Ditinjau AI
+          approved: Disetujui
+          rejected: Ditolak
+        recommendation:
+          auto_unflag: Cabut tanda otomatis
+          human_review: Tinjauan manusia
+          confirm_flag: Konfirmasi tanda
+        target:
+          comment: Komentar pada "%{title}"
+          article: 'Artikel: "%{title}"'
+          user: "Akun: @%{username}"
+          other: "%{type} #%{id}"
+        types:
+          Article: Artikel
+          Comment: Komentar
+          User: Pengguna
+        post_fallback: Tulisan
+        discussion_fallback: Diskusi
+        appealing_user: Pengguna yang Mengajukan Banding
+        user_id: "ID: %{id}"
+        user_score: "Skor Pengguna: %{score}"
+        account_flagged: Ditangguhkan / Ditandai Spam
+        account_active: Aktif
+        flagged_item: "Item yang Ditandai (%{type})"
+        comment_on: "Komentar pada:"
+        open_comment: Buka Komentar di Situs ↗
+        comment_score_html: "Skor Komentar: <strong>%{score}</strong>"
+        article_score_html: "Skor Artikel: <strong>%{score}</strong>"
+        deleted: "%{type} #%{id} (Dihapus dari basis data)"
+        flagged_content_text: "Teks Konten yang Ditandai:"
+        empty_comment: "(Komentar kosong)"
+        account_moderation: "Moderasi akun untuk @%{username}"
+        user_statement: "Pernyataan Banding Pengguna:"
+        ai:
+          badge: "AI: %{recommendation} (%{score})"
+          heading: Evaluasi Penilaian Ulang AI
+          recommendation: "Rekomendasi: %{recommendation}"
+          confidence: Skor Keyakinan
+          summary: Ringkasan AI
+          pending: Menunggu evaluasi AI di latar belakang...
+        approve_button: Setujui & Cabut Tanda
+        reject_button: Tolak Banding
+        confirm_approve_article: "Ini akan menyetujui Banding #%{id}, memulihkan akun @%{username} (menghapus status ditangguhkan/spam), menghapus tanda automod pada Artikel #%{target_id} (menerbitkannya kembali jika belum terbit), dan menghapus reaksi maskot spam. Yakin ingin melanjutkan?"
+        confirm_approve_comment: "Ini akan menyetujui Banding #%{id}, memulihkan akun @%{username}, menghapus reaksi maskot spam pada Komentar #%{target_id}, dan menghitung ulang skor komentar. Yakin ingin melanjutkan?"
+        confirm_approve_user: "Ini akan menyetujui Banding #%{id} dan memulihkan akun @%{username} (menghapus status ditangguhkan/spam dan menerbitkan kembali tulisan yang disembunyikan oleh penangguhan otomatis). Yakin ingin melanjutkan?"
+        confirm_reject: "Ini akan menolak Banding #%{id} dan mempertahankan semua pembatasan aktif pada akun @%{username}. Yakin ingin melanjutkan?"
+        resolved_by_html: "Diselesaikan oleh: <strong>%{name}</strong> pada %{date}"

@@ -1,0 +1,10 @@
+---
+id:
+  views:
+    pagination:
+      aria_next: "Halaman berikutnya"
+      aria_previous: "Halaman sebelumnya"
+  helpers:
+    page_entries_info:
+      more_pages:
+        display_entries: "%{first}&nbsp;-&nbsp;%{last} dari %{total}"

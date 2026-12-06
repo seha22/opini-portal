@@ -1,4 +1,55 @@
-# Forem AI Context & Rules
+# Opini Portal — Konteks & Aturan Agent
+
+Fork Forem (`forem/forem`) untuk portal opini & jurnalisme warga multi-penulis bergaya Kompasiana, milik Rumah Ketan. Nama sementara: **Opini Portal** (branding harus bisa diganti lewat konfigurasi, bukan hardcode).
+Bagian "Proyek Opini Portal" ini khusus fork ini. Aturan bawaan Forem dipertahankan utuh di bagian "Aturan Bawaan Forem" di bawahnya.
+
+## Proyek Opini Portal
+
+### Dokumen rujukan (baca dulu)
+- `docs/spesifikasi-modifikasi.md` — spesifikasi modifikasi (acuan utama, bagian 1–5 + acceptance criteria).
+- `docs/rencana.md` — fase kerja F0–F7, keputusan user, status.
+- `docs/HANDOFF.md` — status terkini, keputusan, langkah berikutnya. Perbarui setiap selesai sesi kerja.
+
+### Konvensi kerja
+1. **Urutan preferensi perubahan**: fitur bawaan Forem → konfigurasi admin (Settings, Pages, tag terkurasi, navigation links, Feature Flags) → Liquid/template/CSS tema → i18n `id` → baru terakhir ubah kode inti (view/controller/model/Preact). Setiap perubahan kode inti harus dibenarkan di `docs/HANDOFF.md` (berkas, tujuan, dampak ke merge upstream/aset).
+2. **Branch**: kerja di `staging` (atau cabang fitur dari `staging`). `main` hanya diubah lewat PR; jangan push langsung ke `main`. `origin` = `seha22/opini-portal`, `upstream` = `forem/forem`.
+3. **Branding tidak hardcode**: nama portal, logo, deskripsi, domain lewat Settings admin / ENV (`APP_DOMAIN`, `COMMUNITY_NAME`, dst).
+4. **Rahasia**: jangan commit kredensial (R2/S3, SMTP, secret). Semua lewat ENV / Coolify. `.env` sudah di-gitignore.
+5. **Keamanan**: patuhi Pundit policy, sanitasi HTML; proses berat via Sidekiq (lihat spesifikasi bag. 0).
+6. **Lisensi**: Forem berlisensi **AGPL-3.0** (`LICENSE.md`). Jangan hapus berkas lisensi, header, atau atribusi Forem; sediakan akses kode sumber fork bagi pengguna layanan (kewajiban AGPL jaringan). Pertahankan tautan/atribusi "Powered by Forem" kecuali sudah ditinjau.
+7. **Bahasa**: UI dan dokumen proyek berbahasa Indonesia; locale `id` harus lengkap sebelum fitur dianggap selesai (lihat bagian i18n bawaan Forem: update semua locale yang dipakai).
+8. **Cadangan keputusan**: moderasi memakai fitur bawaan Forem dulu; antrean tinjauan pra-terbit + status "Perlu Revisi" ditunda ke F7.
+
+### Perintah (lingkungan box Linux; Ruby & Node via mise)
+```bash
+# Aktifkan toolchain (Ruby 3.3.14, Node 22.23.4 dari mise)
+. /workspace/opini-env.sh   # atau: eval "$(~/.local/bin/mise activate bash)"
+# Layanan
+sudo pg_ctlcluster 17 main start && sudo service redis-server start
+# Setup awal / pembaruan
+bin/setup                    # bundle, yarn, .env, db:prepare + seed
+# Aset JS
+yarn build                   # sekali;  yarn build --watch  saat dev
+# Server dev (port 3000)
+bin/rails s -p 3000 -b 0.0.0.0     # atau: bin/startup (Procfile.dev: web+sidekiq+js)
+bundle exec sidekiq                # background job
+# Tes
+RAILS_ENV=test bin/rails db:create db:schema:load   # sekali
+bundle exec rspec spec/models/tag_spec.rb           # contoh; jangan jalankan full suite tanpa perlu
+yarn test                                           # Jest (frontend)
+# Lint
+bundle exec rubocop <berkas>       # Ruby
+yarn lint:frontend                 # ESLint
+bundle exec erblint <berkas>       # ERB (bila dipakai)
+```
+Catatan: `bin/setup` menjalankan `bundle config cache_all true` yang mengubah `vendor/cache`; jangan commit perubahan `vendor/cache` (`git checkout -- vendor/cache`).
+PostgreSQL 17 + ekstensi `pgvector` wajib; Redis lokal di `localhost:6379`.
+
+---
+
+# Aturan Bawaan Forem (dipertahankan dari upstream)
+
+## Forem AI Context & Rules
 
 This file contains instructions for AI coding assistants working on the Forem codebase (the platform that powers dev.to).
 Follow these rules and patterns to ensure high-quality contributions.

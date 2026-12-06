@@ -1,0 +1,146 @@
+---
+id:
+  services:
+    analytics_service:
+      no_stats: Anda tidak dapat melihat statistik artikel ini
+    appeals:
+      resolver:
+        approved_note: "Banding tanda #%{id} disetujui oleh %{resolver}."
+        automatic: "tinjauan AI otomatis"
+    article_with_video_creation_service:
+      unpublished_video: Video Belum Terbit ~ %{rand}
+    authentication:
+      authenticator:
+        not_allowed: Maaf, domain alamat email Anda tidak diizinkan. Forem ini mungkin membatasi pendaftaran hanya untuk domain email tertentu atau memblokir domain ini.
+        account_not_eligible: Maaf, akun ini tidak memenuhi syarat untuk masuk. Silakan hubungi staf komunitas jika Anda merasa ini keliru.
+      providers:
+        apple:
+          name: "%{first} %{last}"
+        not_available: Penyedia %{name} tidak tersedia!
+        not_enabled: Penyedia %{name} tidak diaktifkan!
+    badges:
+      award_community_favorite:
+        article_first_gem_notification: "Kurator komunitas memilih tulisan Anda, [%{title}](%{url}), sebagai permata! Jika Anda mendapat dua permata, Anda akan menerima lencana baru di profil."
+        comment_first_gem_notification: "Kurator komunitas memilih komentar Anda pada [%{title}](%{url}) sebagai permata! Jika Anda mendapat dua permata, Anda akan menerima lencana baru di profil."
+        article_progress_notification: "Kurator komunitas memilih tulisan Anda, [%{title}](%{url}), sebagai permata! Anda telah dipilih sebanyak %{count} kali — lencana berikutnya didapat saat Anda dipilih sebanyak %{next_count} kali."
+        comment_progress_notification: "Kurator komunitas memilih komentar Anda pada [%{title}](%{url}) sebagai permata! Anda telah dipilih sebanyak %{count} kali — lencana berikutnya didapat saat Anda dipilih sebanyak %{next_count} kali."
+        article_max_progress_notification: "Kurator komunitas memilih tulisan Anda, [%{title}](%{url}), sebagai permata! Anda telah dipilih sebanyak %{count} kali."
+        comment_max_progress_notification: "Kurator komunitas memilih komentar Anda pada [%{title}](%{url}) sebagai permata! Anda telah dipilih sebanyak %{count} kali."
+        article_milestone_message: "Kerja bagus! Kurator komunitas memilih tulisan Anda, [%{title}](%{url}), sebagai permata. Anda meraih lencana %{count} Permata! Lencana berikutnya didapat saat Anda dipilih sebanyak %{next_count} kali."
+        comment_milestone_message: "Kerja bagus! Kurator komunitas memilih komentar Anda pada [%{title}](%{url}) sebagai permata. Anda meraih lencana %{count} Permata! Lencana berikutnya didapat saat Anda dipilih sebanyak %{next_count} kali."
+        article_max_milestone_message: "Luar biasa! Kurator komunitas memilih tulisan Anda, [%{title}](%{url}), sebagai permata. Anda meraih lencana %{count} Permata — tonggak tertinggi!"
+        comment_max_milestone_message: "Luar biasa! Kurator komunitas memilih komentar Anda pada [%{title}](%{url}) sebagai permata. Anda meraih lencana %{count} Permata — tonggak tertinggi!"
+      award_beloved_comment:
+        message: "Anda terkenal! [Ini komentar](%{comment}) yang membuat Anda mendapat penghargaan. 😄"
+      award_streak:
+        longest: 16 minggu! Anda mencapai rangkaian menulis terpanjang yang mungkin. Teruslah berkontribusi luar biasa untuk komunitas kami!
+        message:
+          one: "Selamat atas rangkaian ini! Menulis secara konsisten itu tidak mudah. Lencana rangkaian berikutnya yang bisa Anda raih adalah Lencana %{count} Minggu. 😉"
+          other: "Selamat atas rangkaian ini! Menulis secara konsisten itu tidak mudah. Lencana rangkaian berikutnya yang bisa Anda raih adalah Lencana %{count} Minggu. 😉"
+      award_yearly_club:
+        message:
+          one: Selamat ulang tahun %{community}! Tak terasa sudah %{count} tahun!
+          other: Selamat ulang tahun %{community}! Tak terasa sudah %{count} tahun!
+      congrats: Selamat atas pencapaian Anda! 🎉 Dan terima kasih telah menjadi bagian penting dari %{community}!
+      thank_you: Terima kasih banyak atas kontribusi Anda!
+      community_wellness:
+        first: Terima kasih telah ikut serta dalam percakapan yang konstruktif! Anda menulis dua komentar atau lebih minggu ini. Teruskan untuk melanjutkan rangkaian!
+        longest: 32 minggu! Anda mencapai rangkaian terpanjang yang mungkin untuk lencana Kesehatan Komunitas. Kerja luar biasa dalam berinteraksi di komunitas. Teruslah berkontribusi luar biasa untuk komunitas kami!
+        other: Selamat atas rangkaian %{weeks} minggu untuk Lencana Kesehatan Komunitas! Teruslah memberi komentar yang konstruktif untuk melanjutkan rangkaian!
+      thumbs_up: Terima kasih atas upaya Anda meninjau tulisan dan mencapai %{count} reaksi jempol!
+    broadcasts:
+      welcome_notification:
+        generator:
+          welcome: 'Notifikasi Selamat Datang: %{key}'
+    error_messages:
+      clean:
+        parse_error: Terjadi masalah saat mengurai YAML front-matter. Mungkin Anda perlu meng-escape tanda kutip atau titik dua. Kirim email ke %{email} jika Anda mengalami kesulitan.
+    html:
+      parser:
+        alerts:
+          caution: Perhatian
+          important: Penting
+          note: Catatan
+          tip: Tips
+          warning: Peringatan
+        enter_fullscreen_mode: Masuk ke mode layar penuh
+        exit_fullscreen_mode: Keluar dari mode layar penuh
+        reload_embed: Muat ulang widget
+    markdown_processor:
+      parser:
+        invalid_markdown_detected: Markdown tidak valid terdeteksi!
+    moderator:
+      banish_user:
+        spam_account: akun spam
+      manage_activity_and_roles:
+        need_super: Anda memerlukan status super admin untuk melakukan tindakan ini
+      merge_user:
+        duplicate: Pengguna memiliki metode autentikasi ganda pada kedua akun. Silakan periksa kembali dan hapus identitas yang sudah tidak dipakai pengguna. Biasanya ini adalah akun sosial yang sudah dihapus, atau metode autentikasi yang terkait dengan pengguna yang akan dihapus.
+        multiple: Pengguna yang akan dihapus sudah memiliki dua atau lebih metode autentikasi. Yakin ini pengguna yang tepat untuk dihapus? Jika ya, demi keamanan, super admin perlu melakukannya dari konsol.
+        same_user: Anda tidak dapat menggabungkan dua ID pengguna yang sama
+    notifications:
+      new_comment:
+        new: "💬 Komentar Baru"
+      new_mention:
+        new: "🗣️ Sebutan Baru"
+    pages:
+      embed_html_wrapper:
+        complexity_fallback: "Widget sematan ini melebihi batas aman kompleksitas HTML dan tidak dapat ditampilkan."
+    payments:
+      customer:
+        usd: usd
+      errors:
+        select_payment_method: "Silakan pilih metode pembayaran"
+      process_credit_purchase:
+        charge:
+          one: Pembelian %{count} kredit.
+          other: Pembelian %{count} kredit.
+    rate_limit_checker:
+      invalid_key: 'Kunci Cache Tidak Valid: tidak ada komponen unik'
+      limit_reached:
+        one: Batas laju tercapai, coba lagi dalam %{count} detik
+        other: Batas laju tercapai, coba lagi dalam %{count} detik
+    slack:
+      messengers:
+        article_fetched_feed:
+          body: |
+            Artikel Baru Diambil via RSS: %{title}
+            %{url}
+        article_published:
+          body: |
+            Artikel Baru Diterbitkan: %{title}
+            %{url}
+        feedback:
+          anonymous_report: "*Laporan anonim:"
+          final_message: |-
+            %{user_detail}
+            Kategori: %{category}
+            Laporan Internal: %{reports_url}
+            *_ URL yang Dilaporkan: %{reported_url} _*
+            -----
+            *Pesan:* %{message}
+          body: |
+            *Pengguna masuk:*
+            pelapor: %{username} - %{url}
+            email: <mailto:%{email}|%{email}>
+        potential_spammer:
+          body: 'Calon pengguna spam! %{url}
+
+            '
+    spam:
+      article_handler:
+        suspended_too_many: Pengguna ditangguhkan karena terlalu banyak artikel spam, dipicu oleh autovomit.
+        marked_spam_repeat_auto_flags: Pengguna ditandai sebagai spam setelah %{count} artikelnya dalam sebulan terakhir ditandai otomatis sebagai spam atau pelanggaran jelas, dipicu oleh autovomit.
+      comment_handler:
+        marked_spam_repeat_auto_flags: Pengguna ditandai sebagai spam setelah %{count} komentarnya dalam sebulan terakhir ditandai otomatis sebagai spam, dipicu oleh autovomit.
+        marked_spam_comment_flood: Akun baru ditandai sebagai spam setelah berkomentar di %{count} tulisan dalam sehari, dipicu oleh autovomit.
+      phishing_or_signup:
+        marked_spam: Akun berkepercayaan rendah ditandai sebagai spam karena menyamar sebagai platform, phishing, atau permintaan pendaftaran yang menipu, dipicu oleh autovomit.
+    user_subscriptions:
+      create_from_controller_params:
+        source_not_found: Sumber tidak ditemukan.
+        email_mismatch: Email pelanggan tidak cocok.
+    users:
+      remove_role:
+        remove_self: Admin tidak dapat menghapus peran dari diri sendiri.
+        error: Terjadi masalah saat menghapus peran ini. %{e_message}

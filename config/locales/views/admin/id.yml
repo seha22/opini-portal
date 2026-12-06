@@ -1,0 +1,961 @@
+---
+id:
+  views:
+    admin:
+      articles:
+        flags:
+          score: Skor yang dipengaruhi oleh laporan tertentu
+        priviliged_actions:
+          description: Semua tindakan moderator memengaruhi skor. Skor keseluruhan merupakan gabungan tindakan moderator dan reaksi publik.
+          no_flags: Artikel ini belum memiliki laporan.
+          no_quality_reactions: Artikel ini belum memiliki reaksi kualitas dari pengguna tepercaya.
+          title: Tindakan moderator
+        noindex:
+          reason: "Tidak diindeks oleh mesin pencari: "
+          reasons:
+            unpublished: Belum diterbitkan
+            below_minimum_score: Di bawah skor minimum pengindeksan dan tidak ditampilkan sebagai unggulan
+            below_minimum_date: Diterbitkan sebelum tanggal minimum pengindeksan
+            negative_score: Skor negatif
+            marked_as_spam: "Ditandai sebagai spam"
+            unknown: Tidak diketahui
+      comments:
+        flags:
+          score: Skor yang dipengaruhi oleh laporan tertentu
+        priviliged_actions:
+          description: Semua tindakan moderator memengaruhi skor. Skor keseluruhan merupakan gabungan tindakan moderator dan reaksi publik.
+          no_flags: Komentar ini belum memiliki laporan.
+          no_quality_reactions: Komentar ini belum memiliki reaksi kualitas dari pengguna tepercaya.
+          title: Tindakan moderator
+      shared:
+        flags:
+          actions:
+            mark_as_invalid: Tandai Tidak Valid
+            mark_as_valid: Tandai Valid
+          invalid:
+            title: Laporan ditandai tidak valid oleh admin
+            value: Tidak valid
+          open:
+            title: Laporan Terbuka
+            value: Terbuka
+          unidentified:
+            title: Belum teridentifikasi
+            value: Belum teridentifikasi
+          valid:
+            title: Laporan ditandai valid oleh admin
+            value: Valid
+      users:
+        heading: Anggota
+        aria_paginate: Halaman pengguna
+        table:
+          compact_subtitle: Anggota
+          joined_on: Bergabung pada
+          last_activity: Aktivitas terakhir
+          heading:
+            member: Anggota
+            status: Status
+            last_joined: Aktivitas terakhir & Tanggal bergabung
+            orgs: Organisasi
+            actions: Tindakan
+        empty:
+          text1: Tidak ada anggota yang cocok dengan filter ini.
+          text2: Coba perluas atau hapus filter.
+        download:
+          aria_label: Unduh data anggota
+          heading: Unduh data anggota
+          desc1: Data Anda akan diunduh sebagai berkas Comma Separated Values (.csv).
+          desc2: Nilai yang tercantum adalah Nama, Nama pengguna, Alamat email, Status, Tanggal bergabung, Aktivitas terakhir, dan Organisasi.
+          submit: Unduh
+          cancel: Batal
+          name: Nama
+          username: Nama pengguna
+          email: Alamat email
+          status: Status
+          join: Tanggal bergabung
+          last_activity: Aktivitas terakhir
+          orgs: Organisasi
+        search:
+          aria_expand: Perluas pencarian
+          aria_field: Cari anggota berdasarkan nama, nama pengguna, atau email
+          aria_label: Cari
+          icon: cari
+          placeholder: Cari anggota...
+        filters:
+          aria_clear: Hapus semua filter
+          aria_label: Filter
+          aria_remove: "Hapus filter: %{value}"
+          aria_more_roles: Lihat peran lainnya
+          heading: Filter
+          applied: Filter yang diterapkan
+          join: Tanggal bergabung
+          creation: Pembuatan komunitas
+          today: Hari ini
+          clear: Hapus semua
+          clear_filter:
+            aria_roles: Hapus filter peran anggota
+            aria_status: Hapus filter status
+            aria_orgs: Hapus filter organisasi
+            text: Hapus filter
+          clear_filters: Hapus filter
+          desc: Anggota yang cocok dengan salah satu filter terpilih akan ditampilkan
+          summary:
+            roles: Peran anggota
+            status: Status
+            join: Tanggal bergabung
+            orgs: Organisasi
+          legend:
+            roles: Peran anggota
+            status: Status
+            orgs: Organisasi
+          more_roles: Lihat peran lainnya
+          submit: Terapkan filter
+          cancel: Batal
+        invite:
+          aria_email: "Tindakan undangan: %{email}"
+          resend: Kirim ulang undangan
+          cancel: Batalkan undangan
+        actions:
+          assign_role:
+            text: Tetapkan peran
+            heading: Tambah peran
+            role: Peran
+            select: Pilih peran
+            note: "Tambahkan catatan untuk tindakan ini:"
+            submit: Tambah
+            warning: "Dipisahkan koma, semua huruf kecil, tanpa perlu simbol @ di depan nama pengguna. Peringatan: nama pengguna peka huruf besar-kecil dan harus semuanya huruf kecil! Tugas ini akan gagal tanpa pemberitahuan bila nama pengguna yang dimasukkan salah."
+          add_org:
+            text: Tambah organisasi
+            heading: Tambah organisasi
+            add: Tambahkan %{user} ke organisasi
+            edit: Ubah peran %{user} di organisasi
+            id: ID Organisasi
+            role: Peran
+            role_desc_html: Anda dapat menetapkan %{user} sebagai Admin atau anggota biasa.
+            admin: admin
+            member: anggota
+            submit: Tambah organisasi
+          adjust_credit:
+            text: Sesuaikan saldo kredit
+            heading: Sesuaikan saldo
+            desc_html: "%{user} saat ini memiliki %{credits}."
+            credits_html: "%{amount} kredit"
+            adjust: Sesuaikan saldo
+            selector_html: "%{action}%{amount}%{credits}"
+            add: Tambah
+            unit: kredit
+            aria_credits: Jumlah kredit yang ditambah atau dikurangi
+            note: "Tambahkan catatan untuk tindakan ini:"
+            submit: Sesuaikan saldo
+          bulk_assign_role:
+            text: Tetapkan Peran Massal
+          copy_email: Salin alamat email
+        danger:
+          desc1: Tindakan ini tidak dapat dibatalkan.
+          desc3: Berhati-hatilah dengan tindakan ini.
+        banish:
+          heading: Blokir permanen %{user}
+          desc2_html: Setelah diblokir permanen, kami akan menghapus semua konten yang dibuat oleh %{user} dan mengubah nama penggunanya menjadi @spam_###.
+          notice_html: Ini bukan pengguna baru. Hanya Super Admin atau Support Admin yang diizinkan memblokir permanen %{user}.
+          submit_html: Blokir permanen %{user}
+        delete:
+          heading: Hapus akun %{user}
+          onsubmit: Anda yakin? Tindakan ini tidak dapat dibatalkan.
+          desc2: Setelah dihapus, semua data terkait %{user} akan dihapus dari basis data kami.
+          notice: Hanya admin yang diizinkan menghapus pengguna.
+          activity_threshold_notice: Hanya Super Admin yang diizinkan menghapus pengguna dengan %{count} atau lebih tulisan dan komentar yang diterbitkan.
+          super_admin_notice: Hanya Super Admin yang diizinkan menghapus akun admin.
+          self_delete_notice: Anda tidak dapat menghapus akun Anda sendiri dari panel admin.
+          submit: Hapus sekarang
+        update_email:
+          heading: Perbarui Email Pengguna
+          desc_html: Email pengguna saat ini adalah %{email}.
+          new_email: Email baru
+          submit: Perbarui email
+          success: Email berhasil diperbarui.
+          error: Gagal memperbarui email.
+        export:
+          heading: Ekspor data %{user}
+          desc1_html: Pilih antara mengirim data yang diekspor ke email kontak Admin Anda, %{contact}, atau langsung ke %{user_email} milik %{user}.
+          desc2: Data yang diekspor mencakup tulisan dan komentar pengguna.
+          user_email: email pengguna
+          to_admin: Ekspor ke Admin
+          to_user: Ekspor ke Pengguna
+          confirm: Anda yakin ingin mengekspor konten pengguna ini ke %{email}?
+        merge:
+          heading: Gabungkan pengguna
+          onsubmit: Anda yakin? Tindakan ini sangat destruktif dan tidak dapat dibatalkan. Penggabungan akan menghapus semua konten pengguna lain dan menggabungkannya dengan pengguna ini
+          desc2_html: Pastikan Anda sedang berada di halaman pengguna yang ingin <strong>dipertahankan</strong>. Setelah digabungkan, akun yang dimasukkan di bawah akan digabungkan dan dihapus.
+          id: ID Pengguna
+          submit: Gabungkan dan hapus
+        social:
+          heading: Hapus akun sosial
+          desc_html: |
+            <p>Terkadang pengguna mengalami masalah saat masuk ketika mereka....</p>
+            <ol>
+              <li>membuat akun di %{community} dengan akun sosial, dan</li>
+              <li>menghapus akun sosial aslinya, dan</li>
+              <li>mencoba masuk lagi menggunakan akun sosial yang sama yang sudah dihapus.</li>
+            </ol>
+            <p>Jika demikian, menghapus akun sosial di bawah dapat membantu memulihkan akun sosial mereka. Untuk memastikannya, ikuti langkah 1 dan 2 di bawah. Jika terbukti, ikuti semua langkah untuk memulihkan akun sosial mereka.</p>
+          howto:
+            subtitle: Cara memulihkan akun sosial
+            first_html: "Periksa UID akun sosial mereka melalui alat pihak ketiga berikut: %{twitter_uid} dan %{github_uid}"
+            twitter_uid: UID Twitter
+            github_uid: UID GitHub
+            second: Periksa apakah cocok dengan UID terkait di bawah.
+            third: Hapus akun yang bersangkutan jika tidak cocok.
+            fourth: Minta pengguna mengotorisasi ulang akun sosial mereka melalui %{app}
+          onsubmit: Anda yakin? Ini hanya boleh dilakukan sebagai solusi untuk contoh yang tercantum.
+          uid: "UID:"
+          username: "Nama pengguna:"
+          no_data: Tidak ada data tersedia...
+          submit: Hapus
+        unpublish:
+          heading: Batalkan penerbitan semua tulisan
+          onsubmit: Anda yakin? Semua tulisan tidak akan tersedia bagi komunitas.
+          text1_html: Setelah penerbitan dibatalkan, semua tulisan oleh %{username} akan disembunyikan dan hanya dapat diakses oleh yang bersangkutan.
+          text2_html: Jika %{username} tidak ditangguhkan, mereka masih dapat menerbitkan ulang tulisan mereka dari dasbor.
+          note: "Catatan:"
+          note_placeholder: "Teks catatan"
+          submit: Batalkan penerbitan semua tulisan
+        emails:
+          confirm: Kirim ulang konfirmasi
+          empty1: Belum ada email sebelumnya untuk %{user}.
+          empty2: Email apa pun yang dikirim ke %{email} akan muncul di sini.
+          previous: Email sebelumnya (%{num})
+          send: Kirim email
+          to: "Kepada: %{user} (%{email})"
+          subject: Subjek
+          subject_placeholder: Apa yang ingin Anda tulis pada baris subjek?
+          body: Isi
+          body_placeholder: Apa yang ingin Anda sampaikan?
+          send_submit: Kirim email
+          not_confirmed:
+            subtitle: Email belum dikonfirmasi
+            desc: "Email %{user} belum dikonfirmasi."
+          pending_email:
+            subtitle: Perubahan email tertunda
+            desc: "%{user} meminta untuk mengubah emailnya menjadi %{email}."
+            confirm: Konfirmasi email baru
+            confirm_dialog: "Anda yakin ingin mengonfirmasi perubahan email ini menjadi %{email}?"
+          not_verified:
+            subtitle: Email belum diverifikasi
+            desc: "Email %{user} belum diverifikasi."
+          verify: Kirim email verifikasi baru
+          manually_verify: Verifikasi email secara manual
+          verified_html: Terakhir diverifikasi pada %{time}
+          reverify: Verifikasi ulang
+        flags:
+          empty1: Belum ada laporan terhadap %{user}.
+          empty2: Laporan apa pun terhadap %{user} akan muncul di sini.
+          type:
+            article: Tulisan "%{title}"
+            comment: Komentar pada "%{title}"
+            profile: Profil pengguna
+          origin_html: Dilaporkan oleh %{user}
+          score: Skor artikel dan komentar yang dipengaruhi oleh laporan tertentu
+          total_score: Skor artikel dan komentar yang dipengaruhi oleh laporan pengguna
+        notes:
+          empty1: Belum ada catatan sebelumnya untuk %{user}.
+          empty2: Catatan apa pun yang ditambahkan untuk %{user} akan muncul di sini.
+          previous: Catatan sebelumnya (%{num})
+          note_by: Catatan oleh %{author} pada %{time}
+          reason_by_html: "%{reason} %{by}"
+          by_html: oleh %{author}
+          write: Tulis catatan pengguna
+          note: Catatan
+          note_placeholder: Tambahkan catatan...
+          submit: Kirim
+          unknown_user: Pengguna tidak dikenal
+          unknown_user_html: |
+            <em>Pengguna tidak dikenal</em>
+        overview:
+          comments: Komentar
+          posts: Tulisan
+          reactions: Reaksi
+          followers: Pengikut
+          following: Mengikuti
+          badges: Lencana
+          learn: Pelajari lebih lanjut
+          credits:
+            subtitle: Kredit
+            aria_learn: Pelajari lebih lanjut tentang kredit
+            icon: Dompet
+            desc: "Berikan/hapus kredit untuk membeli iklan baris. "
+            button: Sesuaikan saldo
+          orgs:
+            subtitle: Organisasi
+            aria_edit: Ubah keanggotaan organisasi %{org}
+            aria_learn: Pelajari lebih lanjut tentang organisasi
+            aria_revoke: Cabut keanggotaan organisasi %{org}
+            icon: Organisasi
+            desc: "Tambahkan anggota ini ke organisasi di komunitas Anda. "
+            empty: Belum menjadi bagian dari organisasi mana pun.
+            button: Tambah organisasi
+            type:
+              admin: Admin
+              member: Anggota
+              guest: Tamu
+            revoke_confirm: Anda yakin ingin mengeluarkan %{user} dari %{org}?
+            submit: Kirim
+          roles:
+            subtitle: Peran
+            aria_learn: Pelajari lebih lanjut tentang peran
+            icon: Peran
+            desc: "Berikan izin kepada anggota ini dengan menetapkan peran. "
+            empty: Belum ada peran yang ditetapkan.
+            button: Tetapkan peran
+            locked: Anda tidak dapat menghapus peran ini.
+            remove: "Hapus peran:"
+            remove_confirm: Anda yakin?
+            remove_confirm_super_admin: Anda akan menghapus akses super admin dari akun ini. Lakukan dengan hati-hati dan selalu pastikan Anda masih memiliki akses ke satu atau lebih akun super admin
+            name:
+              admin: Admin
+              codeland_admin: Admin Codeland
+              comment_suspended: Komentar Ditangguhkan
+              limited: Terbatas
+              creator: Kreator
+              super_moderator: Super Moderator
+              podcast_admin: Admin Podcast
+              restricted_liquid_tag: Tag Liquid Terbatas
+              single_resource_admin: Admin Sumber Daya Tunggal
+              resource_admin_article: Admin Artikel
+              resource_admin_badge: Admin Lencana
+              resource_admin_badge_achievement: Admin Pencapaian Lencana
+              resource_admin_broadcast: Admin Siaran
+              resource_admin_comment: Admin Komentar
+              resource_admin_config: Admin Konfigurasi
+              resource_admin_billboard: Admin Billboard
+              resource_admin_data_update_script: Admin Skrip Pembaruan Data
+              resource_admin_feedback_message: Admin Pesan Masukan
+              resource_admin_flag_appeal: Admin Banding Laporan
+              resource_admin_html_variant: Admin Varian HTML
+              resource_admin_listing_category: Admin Kategori Iklan Baris
+              resource_admin_page: Admin Halaman
+              resource_admin_tag: Admin Tag
+              resource_admin_event: Admin Acara
+              resource_admin_survey: Admin Survei
+              resource_admin_organization: Admin Organisasi
+              resource_admin_organization_page_management: Admin Pengelolaan Halaman Organisasi
+              resource_admin_podcast: Admin Podcast
+              resource_admin_navigation_link: Admin Tautan Navigasi
+              resource_admin_request_redirect: Admin Pengalihan Permintaan
+              resource_admin_response_template: Admin Templat Balasan
+              resource_admin_subforem: Admin Subforem
+              resource_admin_space: Admin Ruang
+              resource_admin_profile_field: Admin Kolom Profil
+              resource_admin_profile_field_group: Admin Grup Kolom Profil
+              super_admin: Super Admin
+              support_admin: Admin Dukungan
+              suspended: Ditangguhkan
+              tag_moderator: Moderator Tag
+              tech_admin: Admin Teknis
+              trusted: Tepercaya
+              warned: Diperingatkan
+              community_leader_level_1: Pemimpin Komunitas Level 1
+              community_leader_level_2: Pemimpin Komunitas Level 2
+          tag_mod:
+            subtitle: Tag
+            aria_learn: Pelajari lebih lanjut tentang moderasi tag
+            icon: Mod
+            desc: "Tambahkan tag yang dapat dimoderasi anggota ini. "
+            remove: "Hapus tag:"
+            notice_html: Menambahkan tag untuk moderasi juga dapat dilakukan melalui %{tag_page} tertentu, dengan memasukkan nama pengguna (%{username}).
+            tag_page: halaman tag
+        priviliged_actions:
+          description: Laporan pengguna memengaruhi skor artikel dan komentar. Setiap laporan pengguna yang valid atau terbuka akan semakin menurunkan skor artikel dan komentar.
+          no_flags: Pengguna ini belum menerima laporan.
+          title: Laporan yang diterima
+        content_flags:
+          description: Laporan pada tulisan dan komentar anggota ini, termasuk laporan yang dibuat otomatis oleh moderasi. Menandainya tidak valid akan memulihkan skor konten.
+          no_flags: Tulisan dan komentar pengguna ini belum menerima laporan.
+          title: Laporan pada tulisan dan komentar
+        profile:
+          locked:
+            icon: Akses terkunci
+            text: Pengguna ini telah mengunci akses.
+            unlock: Buka kunci akses
+          id: ID %{userid}
+          since_html: Anggota sejak %{time}
+          not_member: Pengguna belum menerima undangannya.
+          email: Email
+          primary_email: "Email utama"
+          oauth_email: "Email %{provider}"
+          github: GitHub
+          twitter: Twitter
+          visit: Kunjungi profil
+          options:
+            icon: Opsi
+            edit_profile: Ubah profil
+            update_email: Perbarui Email Pengguna
+            export: Ekspor data
+            merge: Gabungkan pengguna
+            unpublish: Semua tulisan dibatalkan penerbitannya
+            remove_social: Hapus akun sosial
+            banish: Blokir permanen pengguna
+            delete: Hapus pengguna
+        password:
+          title: Akses kata sandi
+          description: Atur kata sandi baru secara langsung atau kirim email pengaturan ulang kata sandi kepada pengguna dengan keterangan bahwa hal ini dipicu oleh admin.
+          new_password: Kata sandi baru
+          password_confirmation: Konfirmasi kata sandi baru
+          submit: Perbarui kata sandi
+          success: Kata sandi berhasil diperbarui.
+          reset_title: Kirim email pengaturan ulang kata sandi
+          reset_description: Kirim tautan pengaturan ulang kepada pengguna yang menjelaskan bahwa hal ini dimulai oleh admin demi kepentingan mereka.
+          reset_submit: Kirim email pengaturan ulang kata sandi
+          reset_sent: Email pengaturan ulang kata sandi berhasil dikirim.
+          reset_error: Gagal mengirim email pengaturan ulang kata sandi.
+        edit_profile:
+          heading: Ubah profil %{user}
+          desc_html: Perubahan yang Anda buat di sini langsung tampil secara publik di profil pengguna.
+          notice: Berhati-hatilah. Pembaruan ini tampil secara publik dan memengaruhi akun pengguna.
+          name: Nama
+          username: Nama pengguna
+          summary: Ringkasan
+          location: Lokasi
+          website_url: URL situs web
+          submit: Simpan perubahan profil
+          success: Profil berhasil diperbarui.
+        reports:
+          subtitle: Laporan yang dikirim oleh %{user} (%{num})
+          for_html: Untuk %{url}
+          empty1: Belum ada komentar atau tulisan yang dilaporkan.
+          empty2: Komentar atau tulisan apa pun yang dilaporkan oleh %{user} akan muncul di sini.
+          category:
+            rude or vulgar: Kasar atau vulgar
+            harrassment: Pelecehan
+            spam: Spam
+            listings: Iklan baris
+            other: Lainnya
+          status:
+            Open: Terbuka
+            Resolved: Terselesaikan
+            Invalid: Tidak valid
+        reputation:
+          change: Ubah pengubah reputasi
+          change_note: Alasan perubahan
+          desc_html: Ini mengubah poin yang diberikan pada reaksi yang diberikan pengguna, sehingga menambah atau mengurangi pengaruhnya terhadap skor artikel dan komentar. Pengubah reputasi pengguna saat ini adalah <strong>%{reputation_modifier}</strong>.
+          heading: Ubah pengubah reputasi
+          reputation_modifier: Pengubah reputasi baru
+          submit: Ubah pengubah reputasi
+          success: Berhasil mengubah pengubah reputasi pengguna menjadi %{reputation_modifier}.
+          error: Gagal mengubah pengubah reputasi pengguna (pilih antara 0 dan 5)
+        max_score:
+          change: Ubah skor maksimum
+          change_note: Alasan perubahan
+          desc_html: Ini mengubah skor maksimum yang dapat dicapai pengguna. 0 berarti tanpa batas. Skor maksimum pengguna saat ini adalah <strong>%{max_score}</strong>.
+          heading: Ubah skor maksimum
+          max_score: Skor maksimum baru
+          submit: Ubah skor maksimum
+          success: Berhasil mengubah skor maksimum pengguna menjadi %{max_score}.
+          error: Gagal mengubah skor maksimum pengguna (pilih antara 0 dan 100)
+        audit_log:
+          title: Log Audit
+          filter_by_user: Tindakan oleh pengguna
+          filter_on_user: Tindakan terhadap pengguna
+          empty: Tidak ada entri log audit untuk pengguna ini.
+          table:
+            heading:
+              id: ID
+              user: Pengguna
+              action: Tindakan
+              data: Data
+              date: Tanggal
+        unpublish_logs:
+          subtitle_html: Dibatalkan penerbitannya oleh %{user} pada %{time}
+          posts: "Tulisan:"
+          edit: Ubah
+          republished: (telah diterbitkan ulang)
+          comments: "Komentar:"
+          commentable: dapat dikomentari
+          created: "Dibuat pada: %{time}"
+        tabs:
+          overview: Ringkasan
+          notes: Catatan
+          emails: Email
+          security: Keamanan
+          reports: Laporan
+          flags: Laporan Konten
+          articles: Artikel
+          comments: Komentar
+          identities: Identitas Autentikasi
+          badges: Lencana
+          reactions: Reaksi
+          agent_sessions: Sesi Agen
+          collections: Seri
+          follows: Ikuti
+          blocks: Blokir
+          audit_log: Log Audit
+          unpublish_logs: Riwayat Pembatalan Penerbitan Semua
+          more_details: Detail Lainnya
+        status_title: Status saat ini
+        status_reader: "Status saat ini:"
+        more_orgs:
+          one: + %{count}
+          other: + %{count}
+        roles:
+          Admin: Admin
+          Tech Admin: Admin Teknis
+          Super Admin: Super Admin
+          Resource Admin: Admin Sumber Daya
+          "Resource Admin: Article": "Admin Sumber Daya: Article"
+          "Resource Admin: Badge": "Admin Sumber Daya: Badge"
+          "Resource Admin: BadgeAchievement": "Admin Sumber Daya: BadgeAchievement"
+          "Resource Admin: Broadcast": "Admin Sumber Daya: Broadcast"
+          "Resource Admin: Comment": "Admin Sumber Daya: Comment"
+          "Resource Admin: Config": "Admin Sumber Daya: Config"
+          "Resource Admin: Billboard": "Admin Sumber Daya: Billboard"
+          "Resource Admin: DataUpdateScript": "Admin Sumber Daya: DataUpdateScript"
+          "Resource Admin: FeedbackMessage": "Admin Sumber Daya: FeedbackMessage"
+          "Resource Admin: FlagAppeal": "Admin Sumber Daya: FlagAppeal"
+          "Resource Admin: HtmlVariant": "Admin Sumber Daya: HtmlVariant"
+          "Resource Admin: ListingCategory": "Admin Sumber Daya: ListingCategory"
+          "Resource Admin: Page": "Admin Sumber Daya: Page"
+          "Resource Admin: Tag": "Admin Sumber Daya: Tag"
+          "Resource Admin: Event": "Admin Sumber Daya: Event"
+          "Resource Admin: Survey": "Admin Sumber Daya: Survey"
+          "Resource Admin: Organization": "Admin Sumber Daya: Organization"
+          "Resource Admin: OrganizationPageManagement": "Admin Sumber Daya: OrganizationPageManagement"
+          "Resource Admin: Podcast": "Admin Sumber Daya: Podcast"
+          "Resource Admin: NavigationLink": "Admin Sumber Daya: NavigationLink"
+          "Resource Admin: RequestRedirect": "Admin Sumber Daya: RequestRedirect"
+          "Resource Admin: ResponseTemplate": "Admin Sumber Daya: ResponseTemplate"
+          "Resource Admin: Subforem": "Admin Sumber Daya: Subforem"
+          "Resource Admin: Space": "Admin Sumber Daya: Space"
+          "Resource Admin: ProfileField": "Admin Sumber Daya: ProfileField"
+          "Resource Admin: ProfileFieldGroup": "Admin Sumber Daya: ProfileFieldGroup"
+          Super Moderator: Super Moderator
+          Community Leader Level 1: Kurator Komunitas Level 1
+          Community Leader Level 2: Kurator Komunitas Level 2
+        statuses:
+          Warned: Diperingatkan
+          Comment Suspended: Komentar Ditangguhkan
+          Limited: Terbatas
+          Suspended: Ditangguhkan
+          Spam: Spam
+          Good Standing: Reputasi Baik
+          Good standing: Reputasi baik
+          Trusted: Tepercaya
+          Base Subscriber: Pelanggan Dasar
+        max_score_title: Skor maksimum
+        max_score_reader: "Skor maksimum:"
+        identities:
+          facebook: Facebook
+          github: GitHub
+          twitter: Twitter
+        identities_tab:
+          title: Identitas Autentikasi Terhubung
+          empty: Tidak ada identitas autentikasi yang terkait dengan pengguna ini.
+          remove: Hapus Identitas Autentikasi
+          table:
+            provider: Penyedia
+            uid: UID
+            username: Nama pengguna / Nama
+            email: Email
+            created_at: Ditautkan Pada
+            actions: Tindakan
+        collections_tab:
+          title: Seri & Koleksi
+          empty: Tidak ada seri atau koleksi untuk pengguna ini.
+          table:
+            title: Judul
+            description: Deskripsi
+            articles_count: Artikel
+            created_at: Dibuat Pada
+        follows_tab:
+          title: Mengikuti & Pengikut
+          followers: Pengikut
+          following: Mengikuti
+          empty: Tidak ada yang diikuti.
+          table:
+            user: Pengguna
+            username: Nama pengguna
+            followed_at: Diikuti Pada
+        blocks_tab:
+          title: Blokir Pengguna
+          blocking: Memblokir
+          blocked_by: Diblokir Oleh
+          empty: Tidak ada blokir pengguna.
+          table:
+            user: Pengguna
+            username: Nama pengguna
+            blocked_at: Diblokir Pada
+        badges_tab:
+          title: Lencana & Pencapaian
+          empty: Belum ada lencana yang diperoleh atau diberikan.
+          manage_badges: Kelola Lencana
+          system: Diberikan Sistem
+          table:
+            badge: Lencana
+            description: Deskripsi
+            awarded_by: Diberikan Oleh
+            awarded_at: Diberikan Pada
+        reactions_tab:
+          title: Reaksi Pengguna
+          empty: Tidak ada reaksi untuk pengguna ini.
+          deleted_target: Konten Terhapus
+          table:
+            category: Kategori
+            target_type: Jenis
+            target: Konten
+            status: Status
+            created_at: Dibuat Pada
+        agent_sessions_tab:
+          title: Sesi Agen
+          empty: Tidak ada sesi agen untuk pengguna ini.
+          published: Diterbitkan
+          draft: Draf
+          view: Lihat
+          curate: Kurasi
+          table:
+            title: Judul
+            tool: Alat
+            status: Status
+            messages: Pesan
+            created_at: Dibuat Pada
+            actions: Tindakan
+      organizations:
+        name:
+          heading: Nama Organisasi
+          description: Perbarui nama tampilan organisasi ini.
+          label: Nama organisasi
+          submit: Perbarui Nama
+        profile:
+          id: ID %{organizationid}
+          since_html: Organisasi sejak %{time}
+          email: Email
+          github: GitHub
+          twitter: Twitter
+          visit: Kunjungi organisasi
+          total_members: "%{count} anggota"
+        delete:
+          heading: Hapus %{organization}
+          onsubmit: Anda yakin? Tindakan ini tidak dapat dibatalkan.
+          desc2: "Catatan: Menghapus organisasi, %{organization}, akan melepaskan keterkaitan anggota dan artikel yang ada dari organisasi tetapi tidak menghapusnya."
+          role_notice: Hanya Super Admin yang diizinkan menghapus organisasi.
+          credits_notice: Anda tidak dapat menghapus organisasi yang masih memiliki kredit terkait.
+          submit: Hapus organisasi sekarang
+        options:
+          delete: Hapus organisasi
+          icon: Opsi
+        verified:
+          heading: Verifikasi
+          label: Organisasi Terverifikasi
+          description: Verifikasi atau batalkan verifikasi organisasi ini secara manual. Organisasi terverifikasi menampilkan lencana verifikasi di profilnya.
+          verify: Verifikasi Organisasi
+          revoke: Cabut Verifikasi
+          verified_notice: "Organisasi ini terverifikasi (sejak %{date})."
+          verification_url: URL Verifikasi
+        fully_trusted:
+          label: Organisasi Sepenuhnya Tepercaya
+          description: Bila diaktifkan, organisasi ini dapat menambahkan anggota secara langsung tanpa memerlukan konfirmasi. Anggota akan menerima email pemberitahuan, bukan undangan.
+          enable: Aktifkan Sepenuhnya Tepercaya
+          disable: Nonaktifkan Sepenuhnya Tepercaya
+          enabled_notice: Organisasi ini sepenuhnya tepercaya. Anggota dapat ditambahkan langsung tanpa konfirmasi.
+        org_features:
+          heading: Fitur Organisasi
+          readme:
+            label: Halaman Readme
+            description: Bila diaktifkan, organisasi ini dapat membuat dan menampilkan halaman readme khusus di profilnya.
+            enable: Aktifkan Readme
+            disable: Nonaktifkan Readme
+            enabled_notice: Fitur halaman Readme aktif untuk organisasi ini.
+          lead_forms:
+            label: Formulir Prospek
+            description: Bila diaktifkan, organisasi ini dapat membuat dan mengelola formulir pengumpulan prospek untuk disematkan di artikelnya.
+            enable: Aktifkan Formulir Prospek
+            disable: Nonaktifkan Formulir Prospek
+            enabled_notice: Fitur formulir prospek aktif untuk organisasi ini.
+          dofollow_links:
+            label: Tautan Dofollow
+            description: Bila diaktifkan, tautan di halaman readme organisasi ini meneruskan otoritas SEO (dofollow). Bila dinonaktifkan, semua tautan eksternal bersifat nofollow.
+            enable: Aktifkan Dofollow
+            disable: Nonaktifkan Dofollow
+            enabled_notice: Tautan dofollow aktif untuk halaman readme organisasi ini.
+          related_articles:
+            label: API Artikel Terkait
+            description: Bila diaktifkan, anggota organisasi ini dapat memanggil API artikel terkait untuk menemukan tulisan publik di komunitas tentang teknologi mereka.
+            enable: Aktifkan Artikel Terkait
+            disable: Nonaktifkan Artikel Terkait
+            enabled_notice: API artikel terkait aktif untuk organisasi ini.
+          article_analytics:
+            label: API Analitik Artikel
+            description: Bila diaktifkan, anggota organisasi ini dapat mengekspor performa artikel mereka sendiri melalui API analitik.
+            enable: Aktifkan Analitik Artikel
+            disable: Nonaktifkan Analitik Artikel
+            enabled_notice: API analitik artikel aktif untuk organisasi ini.
+        bulk_add_users:
+          heading: Tambah Anggota Massal
+          description: "Tambahkan beberapa pengguna ke organisasi ini sekaligus. Masukkan daftar nama pengguna yang dipisahkan koma (dengan atau tanpa @ dan spasi). Anggota yang sudah ada akan dilewati."
+          usernames_label: Nama pengguna
+          usernames_placeholder: "username1, @username2, username3"
+          role_label: Peran
+          roles:
+            member: Anggota
+            admin: Admin
+          submit: Tambah Anggota Massal
+      favorites:
+        leaderboard:
+          heading: Papan Peringkat Dampak
+          description: Peringkat pengguna berdasarkan keterlibatan hilir atas konten permata mereka.
+          empty: Belum ada konten permata.
+          rank: Peringkat
+          leader: Kurator
+          favorites: Permata
+          articles: Artikel
+          comments: Komentar
+          impact: Dampak
+      org_features:
+        heading: Fitur Organisasi
+        description: Kelola feature flag organisasi secara global atau per organisasi.
+        enable_global: Aktifkan untuk Semua Organisasi
+        disable_global: Nonaktifkan Akses Global
+        globally_enabled_notice: Fitur ini aktif untuk semua organisasi.
+        individually_enabled:
+          one: "Diaktifkan secara individual untuk %{count} organisasi:"
+          other: "Diaktifkan secara individual untuk %{count} organisasi:"
+        no_orgs_enabled: Belum ada organisasi yang mengaktifkan fitur ini secara individual. Gunakan halaman admin masing-masing organisasi untuk mengaktifkannya.
+        table:
+          name: Organisasi
+          slug: Slug
+          actions: ""
+          manage: Kelola
+        cta_config:
+          heading: Pengaturan CTA Peningkatan
+          description: Atur ajakan bertindak yang ditampilkan kepada organisasi yang tidak memiliki akses ke suatu fitur. Ini muncul menggantikan fitur yang dibatasi.
+          text_label: Teks CTA
+          url_label: URL CTA
+          save: Simpan Pengaturan CTA
+      concepts:
+        show:
+          back_to_concepts: "Kembali ke Konsep Semantik"
+          edit_concept: "Ubah Konsep"
+          delete_concept: "Hapus Konsep"
+          delete_confirm: "Anda yakin ingin menghapus konsep ini?"
+          details_title: "Detail Konsep"
+          parent: "Konsep Induk"
+          total_records: "Total Rekaman yang Dipetakan"
+          description: "Deskripsi"
+          created_at: "Dibuat Pada"
+          metrics_title: "Metrik Aktivitas Harian (30 Hari Terakhir)"
+          recent_records_title: "Rekaman Terbaru yang Dipetakan"
+          type: "Jenis"
+          record: "Rekaman"
+          distance: "Jarak"
+          mapped_at: "Dipetakan Pada"
+          no_records: "Belum ada rekaman yang dipetakan ke konsep ini."
+          max_lookback_days: "Cakupan Penelusuran Mundur Terjauh (Hari)"
+          max_lookback_days_none: "Tidak ada"
+          lookback_title: "Picu Penelusuran Mundur"
+          lookback_desc: "Memindai artikel dan komentar lama. Jika penelusuran mundur sebelumnya sudah ada, hanya periode baru yang dipindai (mis. 40 hingga 70 hari lalu) dengan sedikit tumpang tindih zona waktu."
+          lookback_days: "Jumlah hari penelusuran mundur"
+          lookback_button: "Picu Penelusuran Mundur"
+          similarity_threshold: "Ambang Kemiripan"
+        form:
+          score: "Skor Konsep"
+          score_placeholder: "mis. 1.0 (opsional)"
+          score_help: "Penyesuaian skor/bobot manual yang digunakan untuk pemeringkatan."
+          similarity_threshold: "Ambang Kemiripan"
+          similarity_threshold_placeholder: "mis. 0.25 (opsional)"
+          similarity_threshold_help: "Opsional. Bilangan desimal antara 0.0 dan 1.0. Jika dikosongkan, nilai bawaan sistem (0.28) digunakan."
+        index:
+          threshold: "Ambang"
+          default: "bawaan"
+      events:
+        fork: "Fork"
+        fork_event: "Fork Acara"
+        status:
+          published: "Diterbitkan"
+          draft: "Draf"
+        index:
+          subtitle: "Kelola konferensi, siaran langsung, tantangan, dan sub-acara bersarang."
+          total_events: "total acara"
+          matching_events: "acara yang cocok"
+          top_level_events: "acara tingkat atas"
+          hierarchy_links: "tautan induk–anak"
+          search_placeholder: "Cari judul atau slug..."
+          search_label: "Cari acara berdasarkan judul atau slug"
+          filter_by_type: "Filter acara berdasarkan jenis"
+          filter_by_status: "Filter acara berdasarkan status"
+          all_types: "Semua jenis"
+          all_statuses: "Semua status"
+          filter: "Filter"
+          reset: "Atur ulang"
+          collapse_all: "Ciutkan Semua"
+          expand_all: "Perluas Semua"
+          hierarchy_view: "Hierarki"
+          flat_view: "Datar"
+          no_matching_events: "Tidak ada acara yang cocok dengan filter saat ini."
+          toggle_sub_events: "Tampilkan/sembunyikan sub-acara untuk %{title}"
+          sub_event_live: "Sub-acara LANGSUNG"
+          sub_events_count:
+            one: "1 sub-acara"
+            other: "%{count} sub-acara"
+          nested_collapsed:
+            one: "+1 bersarang (lihat acara)"
+            other: "+%{count} bersarang (lihat acara)"
+          featured: "Unggulan"
+          priority_elevated: "Prioritas Ditinggikan"
+          shared_parents:
+            one: "Di 1 induk"
+            other: "Dibagikan di %{count} induk"
+          sub_event_badge: "Sub-acara"
+          pages_count:
+            one: "1 halaman"
+            other: "%{count} halaman"
+          add_sub_event: "+ Sub-acara"
+          manage: "Kelola"
+          more_actions: "Tindakan lainnya"
+        form:
+          back_to_events: "Semua Acara"
+          back_to_event: "Kembali ke Acara"
+          public_url_label: "URL Publik"
+          host_organization: "ID Organisasi Penyelenggara"
+          host_organization_description: "ID organisasi penyelenggara acara ini (opsional; menaut ke /<org_slug> di halaman acara)."
+          host_organization_placeholder: "ID Organisasi (mis. 42)"
+          current_organization: "Saat ini tertaut: %{name} (/%{slug})"
+          allow_articles: "Izinkan Artikel"
+          allow_articles_description: "Izinkan artikel ditandai langsung ke acara ini dan ditampilkan di halaman acara setelah acara dimulai."
+          priority_elevation: "Peninggian Prioritas"
+          priority_elevation_description: "Menjamin acara ini mendapat tempat di bilah samping beranda yang ditinggikan, yang mendaftar acara secara kronologis (terdekat lebih dulu). Otomatis mengaktifkan Ditinggikan."
+          time_zone: "Zona Waktu Tampilan"
+          time_zone_description: "Zona IANA opsional (mis. 'America/New_York', 'UTC')."
+          registration_url: "URL Pendaftaran Eksternal"
+          registration_url_description: "Tautan opsional untuk pendaftaran konferensi/pertemuan."
+          website_url: "URL Situs Web Acara"
+          website_url_description: "Tautan situs web eksternal opsional."
+          banner_image: "Gambar Spanduk Halaman Lebar"
+          banner_image_description: "Gambar header hero ultra-lebar untuk halaman konferensi/acara (1600×320, rasio aspek 5:1). Berbeda dari kartu berbagi sosial."
+          banner_image_preview_alt: "Pratinjau spanduk halaman lebar"
+          banner_image_empty: "Belum ada spanduk lebar yang diunggah — halaman acara akan memakai header polos yang bersih"
+          remove_banner_image: "Hapus gambar spanduk saat ini"
+          banner_image_url_fallback: "URL Gambar Spanduk Eksternal (opsional, cadangan)"
+          external_banner_configured: "URL spanduk eksternal dikonfigurasi:"
+          social_image: "Gambar Sosial & Kartu"
+          social_image_description: "Kartu sosial OpenGraph standar (og:image) dan gambar mini direktori /events (1200×630, rasio aspek 1.91:1)."
+          social_image_preview_alt: "Pratinjau gambar sosial dan kartu"
+          social_image_empty: "Belum ada gambar sosial yang diunggah"
+          remove_social_image: "Hapus gambar sosial saat ini"
+          brand_accent_color: "Warna Aksen Merek"
+          brand_accent_color_description: "Warna heksadesimal 6 digit yang digunakan untuk garis merek di atas, titik navigasi, dan gaya kartu cadangan."
+          brand_color_picker_aria: "Pemilih warna merek"
+          brand_color_preset_aria: "Atur warna merek ke %{color}"
+          parent_events: "Acara Induk (Opsional)"
+          parent_events_description: "Jadikan acara ini sub-acara dari satu atau lebih acara induk (mis. sesi siaran langsung yang bagian dari sebuah konferensi)."
+          search_parent_events: "Filter acara induk yang tersedia..."
+          no_parent_events_available: "Belum ada acara induk yang memenuhi syarat."
+          selected_parents_count: "Terpilih (%{count})"
+          selected_parents_label: "Terpilih"
+          top_level_hint: "Tidak ada — acara tingkat atas yang berdiri sendiri"
+          advanced_delegation: "Lanjutan: Delegasi Halaman"
+          cancel: "Batal"
+          sections:
+            basics: "Dasar & Identitas"
+            basics_subtitle: "Judul, jenis acara, slug URL, organisasi penyelenggara, dan tag penemuan."
+            schedule: "Jadwal & Lokasi"
+            schedule_subtitle: "Waktu acara dalam UTC, zona waktu tampilan, tempat, dan tautan eksternal."
+            branding: "Branding Visual & Media"
+            branding_subtitle: "Atur spanduk halaman lebar (5:1) dan kartu berbagi sosial (1200×630) yang berbeda, serta warna aksen merek Anda."
+            content: "Konten Halaman & Konteks Agen"
+            content_subtitle: "Isi Markdown publik dan konteks teks lengkap opsional untuk integrasi API dan agen."
+            publishing: "Siaran Langsung, Penyiaran & Penerbitan"
+            publishing_subtitle: "URL pemutar siaran, perilaku siaran billboard seluruh situs, dan visibilitas penerbitan."
+        show:
+          back_to_events: "Semua Acara"
+          manage_button: "Kelola Dasbor"
+          media_heading: "Branding & Media"
+          edit_media: "Ubah Media"
+          banner_image: "Spanduk Halaman Lebar"
+          social_image: "Gambar Sosial & Kartu"
+          not_configured: "Belum dikonfigurasi"
+          using_site_default_social: "Belum dikonfigurasi (memakai gambar sosial bawaan situs)"
+          jump_overview: "Ringkasan"
+          jump_hierarchy: "Hierarki"
+          jump_pages: "Halaman"
+          jump_billboards: "Billboard"
+          jump_signups: "Pendaftaran"
+          allow_articles: "Izinkan Artikel"
+          sidebar_elevation: "Peninggian Bilah Samping"
+          priority_elevated: "Prioritas Ditinggikan"
+          elevated: "Ditinggikan"
+          enabled: "Aktif"
+          disabled: "Nonaktif"
+          tagged_articles_count:
+            one: "1 artikel bertag"
+            other: "%{count} artikel bertag"
+          signups_title: "Pendaftaran Acara"
+          no_signups: "Belum ada pendaftaran untuk acara ini."
+          headers:
+            user: "Pengguna"
+            signed_up_at: "Mendaftar Pada"
+            notifications: "Notifikasi Terkirim"
+          notifications:
+            day_before: "1 Hari Sebelumnya"
+            hour_before: "1 Jam Sebelumnya"
+            none: "Tidak ada"
+      event_memberships:
+        heading: "Hierarki Acara (Induk & Sub-Acara)"
+        subtitle: "Lampirkan sub-acara seperti siaran langsung, lokakarya, atau tantangan. Sub-acara yang sedang berlangsung otomatis dipromosikan di bagian hero."
+        create_sub_event: "+ Buat Sub-Acara Baru"
+        belongs_to_heading: "Bagian dari (Acara Induk)"
+        view_parent: "Lihat Induk"
+        sub_events_heading: "Sub-Acara Terjadwal"
+        detach: "Lepaskan"
+        detach_confirm: "Lepaskan sub-acara ini dari induknya? Kedua acara tetap utuh."
+        headers:
+          order: "Urutan"
+          sub_event: "Sub-Acara"
+          schedule: "Jadwal"
+          membership_settings: "Trek / Peran & Unggulan"
+          actions: "Tindakan"
+        move_up: "Pindah ke atas"
+        move_down: "Pindah ke bawah"
+        role_placeholder: "mis. Keynote, Trek A"
+        save: "Simpan"
+        no_sub_events: "Belum ada sub-acara yang dilampirkan. Lampirkan acara yang sudah ada di bawah atau buat sub-acara baru."
+        attach_existing: "Lampirkan Acara yang Ada sebagai Sub-Acara"
+        filter_candidates_placeholder: "Filter acara untuk dilampirkan..."
+        select_event: "Acara"
+        choose_event_prompt: "Pilih acara..."
+        role_label: "Trek / Peran (Opsional)"
+        attach_button: "Lampirkan Sub-Acara"
+        child_not_found: "Sub-acara yang dipilih tidak ditemukan."
+        created: "'%{title}' dilampirkan sebagai sub-acara."
+        updated: "Keanggotaan sub-acara diperbarui."
+        destroyed: "'%{title}' dilepaskan dari acara induk."
+        reordered: "Urutan sub-acara diperbarui."
+      event_pages:
+        heading: Halaman Acara
+        manage_pages: Kelola Halaman
+        pages_button: Halaman
+        back_to_event: Kembali ke acara
+        new_page: Buat halaman baru
+        new_showcase: Buat Showcase / README
+        your_pages: Halaman Anda
+        order_help: Gunakan tanda panah untuk mengatur urutan tab acara kustom. Jika ada halaman Showcase / README, halaman itu tetap disematkan di urutan pertama.
+        showcase: Showcase
+        showcase_slug_help: Halaman Showcase / README memakai slug readme dan ditampilkan sebagai tampilan awal acara ini, sementara tampilan acara standar tetap dapat diakses sebagai tab.
+        show_in_navigation: Tampilkan di tab navigasi acara
+        navigation_hint: Halaman yang disembunyikan tetap dapat diakses lewat URL langsungnya.
+        no_pages: Belum ada halaman yang dibuat untuk acara ini.
+        embed_section_description: Buat widget HTML dan sematan interaktif dalam sandbox yang dicakup untuk acara ini. Dapat disematkan ke halaman acara atau artikel mana pun menggunakan tag Liquid embed.
+        markdown_placeholder: "Gunakan tag Markdown dan Liquid untuk menyusun halaman acara Anda.\n\nContoh:\n## Jadwal\n\n- 10:00 — Keynote Pembukaan\n\n{% embed https://example.com/events/my-event/2026/embed/schedule %}"
+        created: Halaman acara berhasil dibuat.
+        updated: Halaman acara berhasil diperbarui.
+        deleted: Halaman acara berhasil dihapus.
+        reordered: Urutan halaman acara diperbarui.
+      billboard_placement_area_configs:
+        index:
+          subtitle: Atur laju penayangan, caching, visibilitas, dan bobot strategi pemilihan untuk setiap slot penempatan.
+          visibility: Visibilitas
+          hidden_by_default: Tersembunyi secara bawaan
+          visible: Terlihat
+          caching: Caching
+          fully_cached: Di-cache penuh
+          standard_caching: Standar
+        edit:
+          hidden_by_default: Tersembunyi secara bawaan
+          hidden_by_default_desc_html: Billboard tetap dikirim ke area penempatan ini tetapi dirender tersembunyi, dan tidak mencatat tayangan, sampai logika frontend menampilkannya dengan %{reveal_call}. Billboard yang dirender membawa %{placement_attribute}.
+          fully_cached: Di-cache penuh
+          fully_cached_desc: Sajikan satu respons ter-cache per lokasi pengunjung untuk area penempatan ini, dibagikan ke setiap artikel dan halaman serta pengunjung yang sudah masuk, dengan masa berlaku cache di atas. Hanya billboard yang tidak menargetkan tag, artikel, halaman, segmen audiens, peran, penyelesaian survei, atau jenis peramban yang ditampilkan di sini. Artikel yang penulisnya memilih keluar dari sponsor terdekat tetap memakai perilaku standar. Hanya memengaruhi billboard yang dimuat terpisah dari halaman, bukan yang dirender di dalamnya (seperti bilah samping beranda).

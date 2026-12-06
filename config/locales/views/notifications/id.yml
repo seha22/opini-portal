@@ -1,0 +1,128 @@
+---
+id:
+  views:
+    notifications:
+      meta:
+        description: Kotak masuk notifikasi untuk %{community}
+        og:
+          title: Notifikasi - %{community}
+      heading: Notifikasi
+      article:
+        published_html: "%{user} menerbitkan %{title}"
+        mod_greeting: "Halo %{user} 👋"
+        welcome_html: "%{user} baru bergabung di komunitas. Silakan lihat tulisannya dan tinggalkan balasan yang ramah agar mereka merasa disambut!"
+        mod_opt_out: Tidak ingin menerima notifikasi ini?
+        change_settings: Ubah pengaturan
+      badge:
+        heading_html: Anda menerima lencana %{badge}
+        awarded_html: "Anda juga mendapatkan %{credits} untuk digunakan pada %{listings} jika ada yang ingin Anda promosikan. 🎉"
+        credits:
+          one: "%{count} kredit baru"
+          other: "%{count} kredit baru"
+        listings: listing komunitas
+        more: Informasi lebih lanjut tentang listing
+        profile: Kunjungi profil Anda
+      broadcast:
+        visit_html: Kunjungi %{settings} untuk mengelola notifikasi Anda.
+        settings: Pengaturan
+      event:
+        reminder_html: "Pengingat: %{event_link} dimulai dalam %{time}!"
+      co_author:
+        if_org_html: " di bawah %{org}"
+        verb_html: "%{user} menerbitkan tulisan yang mencantumkan Anda sebagai penulis%{if_org}"
+      co_author_invitation:
+        accept: Terima
+        accepted_html: "%{user} menerima undangan Anda untuk menjadi penulis bersama %{title}"
+        credited: Anda tercantum sebagai penulis bersama pada tulisan ini.
+        decline: Tolak
+        declined: Anda menolak undangan ini.
+        invited_html: "%{user} mengundang Anda menjadi penulis bersama %{title}"
+        pending: Jika Anda menerima, Anda akan tercantum sebagai penulis bersama pada tulisan ini.
+        remove: Hapus saya sebagai penulis bersama
+      comment:
+        commented_html: "%{user} berkomentar pada %{title}"
+        first_html: "%{user} menulis komentar pertamanya pada %{title}"
+        first_reply: "Berikan balasan pertama untuk mereka! 🎉"
+        left_html: "%{user} baru saja meninggalkan komentar pada %{title}."
+        replied_html: "%{user} membalas utas di %{title}"
+        mod_greeting: "Halo %{user} 👋"
+        welcome_html: "%{user} baru bergabung di komunitas. Silakan tinggalkan balasan yang ramah agar mereka merasa disambut."
+        mod_opt_out: Tidak ingin menerima notifikasi ini?
+        change_settings: Ubah pengaturan
+      error:
+        subtitle: Terjadi kesalahan!
+        desc: Hal ini telah dicatat dan sedang kami tangani.
+      follow:
+        and_html: "%{first} dan %{second} mengikuti Anda!"
+        and_other_html:
+          one: "%{first} dan %{others} mengikuti Anda!"
+          other: "%{first} dan %{others} mengikuti Anda!"
+        others:
+          one: "%{count} lainnya"
+          other: "%{count} lainnya"
+        single_html: "%{name} mengikuti Anda!"
+      load: Muat Lebih Banyak
+      mention:
+        article_html: "%{user} menyebut Anda dalam tulisan%{if_org}"
+        comment_html: "%{user} menyebut Anda dalam komentar"
+        article_mobile: "%{user} menyebut Anda dalam tulisan %{title}"
+        comment_mobile: "%{user} menyebut Anda dalam komentar pada %{title}"
+        if_org_html: " di bawah %{org}"
+      milestone:
+        heading_html: Tulisan Anda %{title} telah mencapai %{type}!
+        check: Lihat dasbor Anda
+        intro: "🎉🎉🎉🎉🎉🎉🎉🎉"
+        type:
+          View:
+            one: "%{count} tayangan"
+            other: "%{count} tayangan"
+          Reaction:
+            one: "%{count} reaksi"
+            other: "%{count} reaksi"
+      nav:
+        aria_label: Notifikasi
+        all: Semua
+        comments: Komentar
+        posts: Tulisan
+      new_post:
+        if_org_html: " di bawah %{org}"
+        verb_html: "%{user} membuat tulisan baru%{if_org}"
+      reacted:
+        and_html: "%{first} dan %{last}"
+        and_other_html:
+          one: "%{first} dan %{count} lainnya"
+          other: "%{first} dan %{count} lainnya"
+        verb_html:
+          one: "%{start}%{actors} bereaksi terhadap %{title} dengan%{end} %{reactions}"
+          other: "%{start}%{actors} bereaksi terhadap %{title} dengan%{end} %{reactions}"
+        your:
+          article: artikel Anda
+          comment: komentar Anda
+          unknown: Anda
+      organization:
+        deverification_heading: Verifikasi dicabut
+        deverification_html: "Verifikasi untuk %{org} telah dicabut karena kami tidak lagi menemukan tautan kembali ke halaman organisasi Anda pada URL yang sebelumnya terverifikasi."
+        reverify: Verifikasi ulang organisasi Anda
+      organization_invitation:
+        accept: Terima
+        decline: Tolak
+        invited_by_html: "%{user} mengundang Anda bergabung dengan organisasi %{org}"
+        invited_html: "Anda diundang bergabung dengan organisasi %{org}"
+        joined: Anda telah bergabung dengan organisasi ini.
+        pending: Jika Anda menerima, Anda akan menjadi anggota organisasi ini.
+      settings: Pengaturan
+      tag:
+        heading: "Halo 👋"
+        add_html: Moderator menambahkan tag <strong>%{tag}</strong> pada tulisan Anda %{title}. Moderator menilai tag ini sesuai dengan artikel Anda.
+        check_html: Lihat %{other} yang mungkin lebih sesuai
+        other: tag populer lainnya
+        reason: 'Alasan tindakan:'
+        remove_html: Moderator menghapus tag <strong>%{tag}</strong> dari tulisan Anda %{title}. Tag tertentu memiliki panduan pengiriman khusus, dan moderator perlu menyesuaikan tag agar paling sesuai dengan komunitas.
+        support_html: "Terima kasih telah menjadi bagian dari %{community}! %{email} 🤗"
+      subforem:
+        heading: "Tulisan Anda dipindahkan 👋"
+        change_html: Tulisan Anda %{title} dipindahkan secara otomatis dari %{old_community_link} ke %{new_community_link}.
+        reason: 'Alasan pemindahan:'
+        misc_explanation: Ini adalah ruang diskusi terbuka kami, tempat semua jenis konten diterima untuk percakapan umum dan interaksi komunitas yang mungkin tidak cocok di komunitas kami yang lain.
+        explanation_html: Hal ini membantu memastikan konten Anda menjangkau audiens yang paling sesuai di jaringan kami dan menjaga kualitas setiap komunitas.
+        support_html: "Terima kasih telah menjadi bagian dari %{community}! %{email} 🤗"

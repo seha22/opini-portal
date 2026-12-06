@@ -1,0 +1,39 @@
+id:
+  views:
+    leadership:
+      heading: Kurasi Komunitas
+      subtitle: Mengkurasi konten berkualitas, mengangkat kontributor terbaik, dan memantik diskusi yang bermakna.
+      icon:
+        leader_alt: Kurator Komunitas
+      nav:
+        aria_label: Bagian
+        community: Pilihan Komunitas (24 jam)
+        yours: Pilihan Anda
+      allowance:
+        remaining_html: "Anda memiliki <strong class=\"color-base-100\">%{count}</strong> pilihan permata tersisa."
+        replenish_note: "Permata terisi kembali saat pilihan Anda menghasilkan dampak bagi komunitas dan diskusi yang bermakna."
+        unlimited_html: "Anda memiliki pilihan permata <strong class=\"color-base-100\">tanpa batas</strong>."
+        unlimited_note: "Sebagai kurator admin, pilihan permata Anda tidak pernah dibatasi."
+      explainer:
+        heading: Cara Kerja Kurasi
+        human_touch_title: Kekuatan Kurasi Manusia
+        human_touch_body: "Algoritma mengukur klik, tetapi hanya pembaca manusia yang mampu mengenali wawasan, kepiawaian, dan kegunaan yang sejati. Sebagai Kurator Komunitas, pilihan Anda menyorot tulisan bernilai tinggi dan membantunya naik ke permukaan di seluruh platform."
+        spark_discussions_title: Pantik Diskusi
+        spark_discussions_body: "Tulisan yang bagus sering kali hanya butuh pemantik percakapan. Saat Anda memilih tulisan yang masih sedikit komentarnya, tinggalkan tanggapan yang bijak agar dialog bergulir."
+        principles_title: Pedoman Kurator
+        principles_body: "Fokuslah pada kedalaman, kegunaan, dan gagasan yang membangun. Carilah penulis baru yang menjanjikan di samping suara-suara yang sudah mapan."
+      sections:
+        community_heading: Permata Komunitas (24 Jam Terakhir)
+        community_empty: Belum ada permata yang dipilih dalam 24 jam terakhir. Jadilah yang pertama memilih!
+        yours_heading: Permata yang Anda Pilih
+        yours_empty: Anda belum memilih permata apa pun. Jelajahi komunitas dan pilih artikel atau komentar yang layak mendapat sorotan lebih.
+      cards:
+        picked_by_you: Dipilih oleh Anda
+        picked_by_user: "Dipilih oleh @%{username}"
+        comments_count:
+          one: "%{count} komentar"
+          other: "%{count} komentar"
+        start_discussion: Mulai diskusi
+        further_discussion: Lanjutkan diskusi
+        view_discussion: Lihat diskusi
+        comment_on: "Komentari “%{title}”"

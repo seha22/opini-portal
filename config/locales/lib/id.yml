@@ -1,0 +1,359 @@
+---
+id:
+  lib:
+    constants:
+      settings:
+        authentication:
+          allowed:
+            description: Batasi pendaftaran hanya untuk email tertentu? (daftar dipisahkan koma)
+            placeholder: dev.to, forem.com, codenewbie.org
+          apple_client:
+            description: Kode "App Bundle" untuk Authentication Service yang dikonfigurasi di Apple Developer Portal
+          apple_key:
+            description: 'Bagian "Key ID" dari Authentication Service yang dikonfigurasi di Apple Developer Portal'
+          apple_pem:
+            description: Kunci "PEM" dari Authentication Service yang dikonfigurasi di Apple Developer Portal
+          apple_team:
+            description: 'Bagian "Team ID" dari Akun Apple Developer Anda'
+          blocked:
+            description: Blokir pendaftaran dari domain tertentu?  (daftar dipisahkan koma)
+          display_list:
+            description: Apakah Anda ingin menampilkan daftar domain yang diizinkan, atau merahasiakannya?
+          facebook_key:
+            description: Bagian "App ID" pada bagian Basic Settings di halaman App pada Facebook Developer Portal
+          facebook_secret:
+            description: Bagian "App Secret" pada bagian Basic Settings di halaman App pada Facebook Developer Portal
+          forem_key:
+            description: Kunci Forem
+          forem_secret:
+            description: Rahasia Forem
+          github_key:
+            description: Bagian "Client ID" pada portal GitHub OAuth Apps
+          github_secret:
+            description: Bagian "Client Secret" pada portal GitHub OAuth Apps
+          google_key:
+            description: Bagian "Client ID" pada halaman OAuth 2.0 di portal Google Cloud Platform
+          google_secret:
+            description: Bagian "Client Secret" pada halaman OAuth 2.0 di portal Google Cloud Platform
+          google_ios_key:
+            description: Client ID iOS Native yang dikonfigurasi di portal Google Cloud Platform
+          google_android_key:
+            description: Client ID Android Native yang dikonfigurasi di portal Google Cloud Platform
+          invite_only:
+            description: Hanya pengguna yang diundang lewat email yang dapat bergabung dengan komunitas ini.
+          new_user_status:
+            description: Status apa yang ingin Anda terapkan pada pengguna baru?
+            placeholder: Reputasi baik
+          mlh_key:
+            description: Bagian "Application ID" pada portal aplikasi MyMLH
+          mlh_secret:
+            description: Bagian "Secret" pada portal aplikasi MyMLH
+          providers:
+            description: Bagaimana pengguna dapat masuk?
+          captcha_provider:
+            label: Penyedia CAPTCHA
+            description: Pilih penyedia untuk formulir pendaftaran email/kata sandi dan laporan penyalahgunaan. Hanya kunci dari penyedia yang dipilih yang digunakan.
+          recaptcha_secret:
+            description: Tambahkan kunci rahasia untuk Google reCAPTCHA, yang digunakan untuk melaporkan penyalahgunaan
+            placeholder: Apa kunci rahasia Google reCAPTCHA?
+          recaptcha_site:
+            description: Tambahkan kunci situs untuk Google reCAPTCHA, yang digunakan untuk melaporkan penyalahgunaan
+            placeholder: Apa kunci situs Google reCAPTCHA?
+          require_recaptcha:
+            label: Aktifkan CAPTCHA untuk pendaftaran dengan email dan kata sandi
+            description: Wajibkan CAPTCHA untuk pendaftaran email/kata sandi. Kotak centang ini tidak mengatur CAPTCHA pada formulir laporan penyalahgunaan.
+          turnstile_site:
+            label: Kunci situs Cloudflare Turnstile
+            description: Kunci situs publik untuk widget Cloudflare Turnstile Anda, digunakan pada formulir pendaftaran dan laporan penyalahgunaan saat Turnstile dipilih.
+            placeholder: Apa kunci situs Cloudflare Turnstile?
+          turnstile_secret:
+            label: Kunci rahasia Cloudflare Turnstile
+            description: Kunci rahasia privat yang digunakan untuk memverifikasi respons Cloudflare Turnstile di server.
+            placeholder: Apa kunci rahasia Cloudflare Turnstile?
+          hcaptcha_site:
+            label: Kunci situs hCaptcha
+            description: Kunci situs publik untuk widget hCaptcha terlihat Anda, digunakan pada formulir pendaftaran dan laporan penyalahgunaan saat hCaptcha dipilih.
+            placeholder: Apa kunci situs hCaptcha?
+          hcaptcha_secret:
+            label: Kunci rahasia hCaptcha
+            description: Kunci rahasia privat yang digunakan untuk memverifikasi respons hCaptcha di server.
+            placeholder: Apa kunci rahasia hCaptcha?
+          twitter_key:
+            description: Bagian "API key" dari kunci konsumen di portal pengembang Twitter.
+          twitter_secret:
+            description: Bagian "API secret key" dari kunci konsumen di portal pengembang Twitter.
+        campaign:
+          articles_approval:
+            placeholder: Tulisan kampanye tampil di bilah samping dengan persetujuan?
+          articles_expiry:
+            description: Menetapkan masa kedaluwarsa artikel (dalam minggu) yang ditampilkan di bilah samping kampanye
+          call_to_action:
+            description: Teks ini mengisi tombol ajakan bertindak pada bilah samping kampanye
+            placeholder: Bagikan proyek Anda
+          display_name:
+            description: Teks ini ditampilkan sebagai rujukan kampanye pada judul, dll.
+            placeholder: Kampanye hebat saya
+          featured:
+            description: Tulisan dengan tag mana yang akan ditampilkan di bilah samping kampanye (dipisahkan koma, hanya huruf)
+            placeholder: 'Daftar tag kampanye: dipisahkan koma, hanya huruf, mis. shecoded,theycoded'
+          hero_html:
+            description: Nama HtmlVariant hero
+          sidebar_enabled:
+            placeholder: Bilah samping kampanye aktif atau tidak
+          sidebar_image:
+            placeholder: Digunakan di bagian atas bilah samping kampanye
+          url:
+            description: https://url.com/lander
+            placeholder: URL tujuan tautan gambar bilah samping kampanye
+        community:
+          copyright:
+            description: Digunakan untuk menandai tahun forem ini dimulai.
+          description:
+            description: Digunakan pada tag meta description, dll.
+            placeholder: Komunitas luar biasa berisi orang-orang yang ramah dan terbuka.
+          emoji:
+            description: Digunakan pada tag judul di seluruh situs bersama nama komunitas
+          member:
+            description: Digunakan untuk menentukan sebutan anggota, mis. pengembang, penghobi, dll.
+            placeholder: pengguna
+          name:
+            description: Digunakan sebagai nama utama Forem Anda, mis. DEV, DEV Community, The DEV Community, dll.
+            placeholder: Forem Baru
+          staff:
+            description: Akun yang berperan sebagai 'staf' otomatis — terutama digunakan untuk utas sambutan.
+          tagline:
+            description: Digunakan pada modal pendaftaran.
+            placeholder: Kami adalah tempat para pembuat kode berbagi, tetap mengikuti perkembangan, dan mengembangkan karier.
+        general:
+          ahoy_tracking:
+            description: Lacak kunjungan dan peristiwa - data disimpan di basis data Anda. Diperlukan restart agar perubahan konfigurasi ini berlaku.
+          customerio_cdp_enabled:
+            description: Sakelar utama untuk mengirim peristiwa pendaftaran pengguna dan pembaruan profil ke Customer.io CDP (sinkronisasi DEV ke MLH Core). Peluncuran per akun diatur terpisah oleh feature flag dev_core_user_sync.
+          billboard_enabled_countries:
+            description: Negara yang dapat ditargetkan secara geografis oleh billboard. Klik negara yang dipilih untuk mengalihkan penargetan pada tingkat sub-negara.
+          contact_email:
+            description: Digunakan untuk tautan kontak. Berikan alamat email tempat pengguna dapat menghubungi Anda atau tim Anda.
+          credit:
+            large:
+              description: Harga pembelian kredit besar (100 - 999 kredit).
+            medium:
+              description: Harga pembelian kredit sedang (10 - 99 kredit).
+            small:
+              description: Harga pembelian kredit kecil (<10 kredit).
+            xlarge:
+              description: Harga pembelian kredit ekstra besar (1000 kredit atau lebih).
+          favicon:
+            description: Digunakan sebagai favicon situs
+          ga_tracking:
+            description: ID Pelacakan Google Universal Analytics, mis. UA-XXXXXXXX-1
+          ga_analytics_4:
+            description: ID Pengukuran Google Analytics 4, mis. G-XXXXXXXXX
+          cookie_banner_user_context:
+            description: Digunakan untuk menentukan apakah spanduk kuki ditampilkan berdasarkan konteks pengguna (yaitu masuk atau tidak)
+          coolie_banner_platform_context:
+            description: Digunakan untuk menentukan apakah spanduk kuki ditampilkan berdasarkan platform (yaitu web/seluler)
+          hashtag:
+            description: Digunakan sebagai tagar Twitter komunitas
+            placeholder: '#DEVCommunity'
+          health:
+            description: Digunakan untuk autentikasi ke endpoint pemeriksaan kesehatan Anda.
+            placeholder: token yang aman
+          logo_png:
+            description: Digunakan sebagai logo sekunder di tempat seperti modal masuk, orientasi, dan ikon sentuh Apple. Disarankan minimum 512x512px
+          logo_svg:
+            description: Ini adalah logo yang saat ini digunakan di pojok kiri atas Forem Anda. Namun, setelah rilis, logo ini akan ditinggalkan dan digantikan oleh Logo di atas.
+          mailchimp_api:
+            description: Kunci API untuk menghubungkan akun Mailchimp. Ditemukan di backend Mailchimp
+          mailchimp_mod:
+            description: ID Buletin Moderator Komunitas
+          mailchimp_news:
+            description: ID Buletin Utama, juga dikenal sebagai Audience ID
+          mailchimp_tag_mod:
+            description: ID Buletin Moderator Tag
+          main_social:
+            description: Digunakan sebagai gambar utama di jejaring sosial dan OpenGraph. Disarankan rasio aspek 16:9 (600x337px,1200x675px)
+          mascot_image:
+            description: Digunakan sebagai gambar maskot.
+          mascot_user:
+            description: Akun Maskot
+          meta_keywords:
+            description: 'Daftar kata kunci yang valid: dipisahkan koma, hanya huruf, mis. engineering, development'
+          onboarding_newsletter_content:
+            description: "Gunakan kolom ini untuk menetapkan judul dan subjudul langkah penawaran buletin Anda. Buat ringkas."
+            placeholder: "Anda dapat mengatur gambar, judul, dan subjudul lewat markdown"
+          onboarding_newsletter_opt_in_head:
+            description: "Judul kotak centang buletin"
+            placeholder: "Mis., Ya, berlangganankan saya buletin mingguan"
+          onboarding_newsletter_opt_in_subhead:
+            description: "Subjudul kotak centang buletin"
+            placeholder: "Mis., Tenang saja, kami menghormati privasi Anda. Email Anda hanya akan digunakan untuk buletin kami dan tidak dibagikan kepada pihak lain."
+          geos_with_allowed_anonymous_tracking:
+            description: 'Negara atau wilayah (mis. US, CA, US-CA) tempat pengunjung yang belum masuk diberi ID anonim di peramban mereka beserta catatan tag yang mereka baca, agar kami dapat menyajikan konten yang lebih baik. Cantumkan hanya tempat yang mengizinkan penyimpanan ini tanpa persetujuan sebelumnya (mis. bukan UE atau Inggris). Jika data ini digunakan untuk iklan, penggunaannya juga harus diizinkan untuk periklanan di sana dan/atau sesuai dengan spanduk kuki Anda. Kosongkan untuk menonaktifkannya di mana pun.'
+            placeholder: 'Kode negara atau wilayah dipisahkan koma, mis. US,CA'
+          geos_with_allowed_default_email_opt_in:
+            description: 'Daftar negara yang mengizinkan opt-in email bawaan oleh admin'
+            placeholder: 'Daftar negara yang valid: dipisahkan koma, hanya huruf, mis. US,CA'
+          payment:
+            description: 'Digunakan untuk monetisasi web di seluruh situs. Lihat: https://github.com/forem/forem/pull/6345'
+          periodic:
+            description: Menentukan seberapa sering rangkuman email berkala dikirim (dalam hari)
+          sidebar:
+            description: Menentukan tag mana yang ditampilkan di bilah samping kanan beranda
+            placeholder: Daftar tag valid dipisahkan koma, mis. help,discuss,explainlikeimfive,meta
+          stripe_api:
+            description: 'Kunci rahasia Stripe untuk menerima pembayaran. Lihat: https://stripe.com/docs/keys'
+          stripe_key:
+            description: 'Kunci publik Stripe untuk menerima pembayaran. Lihat: https://stripe.com/docs/keys'
+          tags:
+            description: Menentukan tag mana yang disarankan kepada pengguna baru saat orientasi (dipisahkan koma, hanya huruf)
+            placeholder: 'Daftar tag valid: dipisahkan koma, hanya huruf, mis. beginners,javascript,ruby,swift,kotlin'
+          display_sidebar_onboarding_checklist:
+            description: Tampilkan daftar periksa orientasi di bilah samping kanan untuk pengguna baru yang belum menyelesaikan semua langkah.
+          enable_agent_sessions:
+            description: Aktifkan fitur Sesi Agen untuk mengunggah dan menyematkan transkrip sesi agen pengodean.
+          enable_ai_disclosure:
+            description: Izinkan penulis mengungkapkan penggunaan alat AI saat menerbitkan atau menyunting tulisan.
+          limit_post_creation_to_admins:
+            description: Hanya admin yang dapat membuat tulisan baru (termasuk atas nama organisasi); draf yang ada tetap dapat disunting dan diterbitkan oleh penulisnya, dan anggota lain tetap dapat memberi reaksi dan berkomentar pada tulisan.
+            cache_expiry_note:
+              one: "Catatan: perubahan tampilan mungkin memerlukan hingga %{count} menit agar berlaku bagi semua anggota karena caching."
+              other: "Catatan: perubahan tampilan mungkin memerlukan hingga %{count} menit agar berlaku bagi semua anggota karena caching."
+          appeal_auto_unflag_threshold:
+            description: Skor keyakinan AI minimum (0,0 hingga 1,0) yang diperlukan untuk menyetujui banding secara otomatis ketika AI merekomendasikan auto_unflag (hanya berlaku untuk pembatasan otomatis, tidak pernah untuk pemblokiran oleh moderator manusia). Atur di atas 1,0 (mis. 1.01) untuk menonaktifkan pencabutan tanda otomatis dan mengarahkan setiap banding ke tinjauan manusia.
+          agent_pages_enabled:
+            description: Sakelar utama untuk menyajikan halaman agen Markdown atau HTML ramping kepada user-agent AI yang diaktifkan. Biarkan tidak dicentang agar semua lalu lintas agen langsung tidak tersentuh saat pengujian lewat ?agent_view=1.
+          agent_pages_preview_enabled:
+            description: Izinkan pratinjau versi agen dari halaman publik mana pun dengan menambahkan ?agent_view=1 (Markdown), ?agent_view=md, ?agent_view=html (HTML ramping), atau ?agent_view=auto. Respons pratinjau membawa noindex dan tidak pernah mencatat tayangan billboard.
+          agent_pages_enabled_user_agents:
+            description: Pilih token user-agent AI satu per satu untuk peluncuran bertahap. Hanya agen yang dicentang yang diarahkan ke halaman agen saat sakelar utama diaktifkan. Disinkronkan langsung ke Fastly forem_agent_routing Edge Dictionary saat disimpan.
+          agent_pages_custom_user_agents:
+            description: Token User-Agent kustom dipisahkan koma untuk pengujian atau agen baru yang tidak ada di daftar bawaan. Dicocokkan sebagai substring tidak peka huruf besar/kecil di Rails dan sebagai string User-Agent huruf kecil persis di Fastly Edge Dictionary.
+            placeholder: 'mis. MyTestAgent/1.0, custom-agent'
+          agent_pages_html_user_agents:
+            description: Token agen dipisahkan koma yang menerima HTML ramping alih-alih Markdown ketika mereka tidak secara eksplisit mengirim Accept text/markdown.
+            placeholder: 'mis. google-agent, google-notebooklm, google-gemini-app'
+          agent_pages_allowed_path_prefixes:
+            description: Awalan jalur URL opsional dipisahkan koma untuk membatasi peluncuran agen langsung pada sebagian situs (mis. /t/javascript, /ben/). Kosongkan untuk mengizinkan semua halaman publik yang didukung.
+            placeholder: 'mis. /t/, /ben/'
+          agent_pages_ad_mode:
+            description: Mengatur apakah halaman agen menyisipkan Billboard Agen Forem asli (agent_post / agent_page), memanggil penyedia keputusan eksternal opsional, menggabungkan keduanya dengan cadangan, atau ditampilkan tanpa iklan.
+          agent_pages_billboard_insert_after_paragraph:
+            description: Jumlah paragraf isi setelah billboard agen sebaris disisipkan (0 menyisipkan di bagian atas isi; jika halaman memiliki paragraf lebih sedikit, disisipkan di akhir isi).
+          agent_pages_external_decision_url:
+            description: Endpoint HTTPS opsional untuk API keputusan iklan agen eksternal yang netral vendor (POST JSON). Kosongkan jika hanya menggunakan Billboard Forem asli.
+          agent_pages_external_confirm_url:
+            description: Endpoint HTTPS opsional untuk konfirmasi pengiriman tayangan secara asinkron (POST {"impression_ids":[...]} lewat Sidekiq).
+          agent_pages_external_decision_timeout_ms:
+            description: Waktu maksimum dalam milidetik untuk menunggu respons API keputusan eksternal sebelum gagal terbuka (25-2000ms; disarankan 150ms).
+          agent_pages_external_provider_name:
+            description: Pengenal opsional yang dikirim di header respons X-Forem-Agent-Ad-Source ketika penyedia keputusan eksternal menayangkan iklan.
+          video:
+            description: Kunci rahasia untuk mengizinkan encoding video AWS lewat VideoStatesController
+        rate_limit:
+          new_days:
+            description: Jumlah hari seorang pengguna dianggap baru. Bawaannya 3 hari, tetapi Anda dapat menonaktifkannya sepenuhnya dengan memasukkan 0.
+          spam:
+            description: Frasa individual (tidak peka huruf besar/kecil) yang memicu peringatan spam, dipisahkan koma.
+            placeholder: mobil bekas dekat Anda, curang pokemon go
+          content_spec:
+            description: Deskripsi internal konten yang umumnya dianggap "sesuai topik" — buat sangat deskriptif agar dapat dibedakan dari komunitas lain..
+            placeholder: mis. "Tempat bagi pengembang untuk membagikan karya, bertanya, dan saling belajar.... Tetapi jauh lebih panjang dan lebih spesifik"
+          expanded_advisement_spec:
+            description: Panduan dan saran terperinci yang diberikan kepada Editor AI saat membantu pengguna mengenai konten yang sangat berhasil atau diinginkan.
+            placeholder: mis. "Dorong pengguna untuk membagikan cuplikan kode, membahas tantangan rekayasa mereka, dan jauhi konten promosi generik..."
+        smtp:
+          address:
+            description: Alamat server surat jarak jauh
+            placeholder: mis. smtp.gmail.com
+          authentication:
+            description: Jika server surat Anda memerlukan autentikasi, tentukan jenis autentikasi di sini
+            placeholder: mis. plain, login, atau cram_md5
+          domain:
+            description: Jika Anda perlu menentukan domain HELO, Anda dapat melakukannya di sini
+          password:
+            description: Jika server surat Anda memerlukan autentikasi, salin kata sandi dari server Anda
+          port:
+            description: Port tempat server surat Anda berjalan
+            placeholder: '25'
+          user_name:
+            description: Jika server surat Anda memerlukan autentikasi, salin nama pengguna dari server Anda
+          from_email:
+            description: Alamat email pengirim email
+          reply_to:
+            description: Alamat email tempat pengguna dapat membalas
+        user_experience:
+          default_font:
+            description: Menentukan font baca bawaan (pengguna terdaftar dapat mengubahnya di pengaturan UX mereka)
+          default_locale:
+            description: Menentukan bahasa dan lokalisasi bawaan untuk Forem (saat ini dalam beta eksperimental)
+          feed_strategy:
+            description: 'Menentukan pendekatan algoritma beranda utama yang digunakan aplikasi: basic atau large_forem_experimental (yang hanya boleh digunakan untuk komunitas dengan 10 ribu+ anggota)'
+            placeholder: basic
+          feed_style:
+            description: Menentukan beranda bawaan yang dilihat pengguna (konten kaya, lebih minimal, dll.)
+            placeholder: basic, rich, atau compact
+          cover_image_height:
+            description: Menentukan tinggi gambar sampul, relatif terhadap lebar 1000px
+            placeholder: '420'
+          cover_image_fit:
+            description: Menentukan strategi pemangkasan gambar sampul
+            placeholder: crop, limit
+          feed_lookback_days:
+            description: Menentukan seberapa jauh ke belakang beranda mencari tulisan baru (dalam hari)
+            placeholder: '10'
+          feed_config_sticky_hours:
+            label: Durasi beranda tetap (jam)
+            description: Berapa lama konfigurasi beranda ditetapkan untuk seorang anggota. Atur ke 0 untuk menonaktifkan beranda tetap.
+          feed_config_sticky_percentage:
+            label: Lalu lintas beranda tetap (%)
+            description: Persentase pemuatan beranda yang menggunakan konfigurasi yang ditetapkan. Pemuatan lainnya menggunakan pemilihan normal. Atur ke 0 untuk menonaktifkan beranda tetap.
+          feed_config_repeat_visit_minutes:
+            label: Interval kunjungan ulang beranda (menit)
+            description: Waktu minimum antar kunjungan terlihat yang dihitung ke beranda yang ditetapkan (maksimal 20 kunjungan ulang per penetapan). Setiap kunjungan kembali menambah 1 klik (1,5 untuk konfigurasi pengguna andal) pada skor keberhasilannya; kunjungan terlihat pertama tidak mendapat poin.
+          feed_repeat_visits:
+            label: Kunjungan ulang beranda
+          home_feed:
+            description: Skor minimum yang diperlukan agar tulisan tampil di beranda untuk pengunjung yang belum masuk.
+          index_minimum_date:
+            description: Tanggal minimum yang diperlukan agar tulisan diindeks oleh mesin pencari (Unix Timestamp).
+          index_minimum_score:
+            description: Skor minimum yang diperlukan agar tulisan diindeks oleh mesin pencari.
+          primary_hex:
+            description: Menentukan latar belakang/batas tombol, dll. Harus cukup gelap agar kontras dengan teks putih.
+          tag_feed:
+            description: Skor minimum yang diperlukan agar tulisan tampil di halaman tag bawaan.
+          head_content:
+            description: Konten yang akan ditambahkan ke bagian bawah tag head pada setiap halaman (PERINGATAN — ini akan di-cache secara tidak merata dalam permintaan halaman. Berhati-hatilah).
+            placeholder: 'Kosongkan jika Anda tidak ingin menambahkan apa pun.'
+          bottom_of_body_content:
+            description: Konten yang akan ditambahkan ke bagian bawah tag body pada setiap halaman (PERINGATAN — ini akan di-cache secara tidak merata dalam permintaan halaman. Berhati-hatilah).
+            placeholder: 'Kosongkan jika Anda tidak ingin menambahkan apa pun.'
+    sub_permissions:
+      admin:
+        full_access: Akses penuh
+        granted_restricted: Memberikan akses Admin %{resource} terbatas kepada %{username}
+        restricted: Terbatas
+        restricted_hint: Pemberian terbatas hanya dapat melakukan apa yang dicentang di bawah. Sub-izin baru yang ditambahkan nanti dimulai tanpa tercentang.
+        save: Simpan sub-izin
+        summary: Sub-izin
+        updated: Memperbarui sub-izin %{resource} untuk %{username}
+      baseline_hints:
+        billboard: Selalu diizinkan meskipun dibatasi — membuat dan menyunting draf yang belum disetujui, menghapus draf yang belum disetujui, serta membatalkan penerbitan atau persetujuan billboard yang tayang.
+      clause_descriptions:
+        billboard:
+          approve: Tandai billboard sebagai disetujui untuk ditampilkan.
+          modify_approved: Ubah atribut atau hapus billboard yang sudah disetujui.
+          publish: Tayangkan billboard agar tampil kepada anggota.
+      clauses:
+        billboard:
+          approve: menyetujui billboard
+          modify_approved: mengubah atau menghapus billboard yang disetujui dan billboard Acara
+          publish: menerbitkan billboard
+      errors:
+        malformed: Sub-izin %{resource} tidak dalam format yang dikenali.
+        missing: 'Akses admin %{resource} Anda tidak mencakup: %{clauses}.'
+        mode_required: Pilih Akses penuh atau Terbatas.
+        no_grant: Pengguna tidak memiliki akses admin %{resource} untuk dibatasi.
+        not_configurable: "Akses admin %{resource} tidak memiliki sub-izin."
+        unknown_clauses: 'Sub-izin %{resource} tidak dikenal: %{clauses}.'
+        unsupported_version: Sub-izin %{resource} menggunakan versi yang tidak didukung.

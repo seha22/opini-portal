@@ -1,0 +1,26 @@
+---
+id:
+  views:
+    sidebars:
+      gems_to_give:
+        icon: "Permata"
+        title: "Permata untuk diberikan"
+        count:
+          one: "1 tersisa"
+          other: "%{count} tersisa"
+        body: "Setiap permata yang Anda terima memberi Anda satu untuk diteruskan. Pilih ikon permata pada tulisan atau komentar yang layak mendapat lebih banyak apresiasi."
+        cta: "Lihat permata Anda"
+        curator:
+          count:
+            zero: "Tidak ada tersisa hari ini"
+            one: "1 tersisa hari ini"
+            other: "%{count} tersisa hari ini"
+          body_html: "Jatah %{link} Anda diperbarui setiap hari. Simpan pilihan Anda untuk tulisan dan komentar yang layak mendapat lebih banyak apresiasi."
+          link: "kurator komunitas"
+      onboarding_progress:
+        heading: "Daftar Periksa Pendaftaran"
+        subheading: "%{completed} dari %{total} selesai"
+        items:
+          fill_out_profile: "Lengkapi profil Anda"
+          comment_in_welcome: "Sapa semua orang di utas Selamat Datang"
+          made_first_post: "Tulis tulisan pertama Anda"

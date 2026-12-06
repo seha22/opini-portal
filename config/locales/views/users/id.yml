@@ -1,0 +1,99 @@
+---
+id:
+  views:
+    users:
+      meta:
+        og:
+          title: "%{user} — Profil %{community}"
+      comments_locked_cta:
+        title: Ingin terhubung dengan %{user}?
+        description: Buat akun untuk terhubung dengan %{user}. Jika sudah punya akun, Anda juga dapat masuk di bawah untuk melanjutkan.
+        create_account: Buat Akun
+        already_have_an_account: Sudah punya akun?
+        sign_in: Masuk
+      comments:
+        all:
+          one: Semua komentar
+          other: Semua komentar
+        last:
+          one: Komentar terbaru
+          other: Komentar terbaru
+        recent: Komentar terbaru
+        view: Lihat semua aktivitas
+        view_all:
+          one: Lihat semua komentar
+          other: Lihat semua komentar
+        view_last:
+          one: Lihat komentar terbaru
+          other: Lihat komentar terbaru
+      github:
+        heading: Repositori GitHub
+        fork: Fork
+        stars:
+          one: 1 bintang
+          other: "%{count} bintang"
+      pin_icon: Sematkan
+      pinned: Disematkan
+      profile_fields:
+        bio:
+          label: Bio
+          placeholder: Bio singkat...
+        display_email_on_profile: Tampilkan email di profil
+        location:
+          label: Lokasi
+          placeholder: Bandung, Jawa Barat
+        website:
+          label: URL Situs Web
+          placeholder: https://situsanda.com
+        education: Pendidikan
+        currently learning: Sedang dipelajari
+        currently hacking on: Sedang dikerjakan
+        available for: Tersedia untuk
+        skills/languages: Keahlian/Bahasa
+        work: Pekerjaan
+      side:
+        comment:
+          icon: Komentar
+          text:
+            one: 1 komentar ditulis
+            other: "%{count} komentar ditulis"
+        org: Organisasi
+        post:
+          icon: Tulisan
+          text:
+            one: 1 tulisan diterbitkan
+            other: "%{count} tulisan diterbitkan"
+        tag:
+          icon: Tag
+          text:
+            one: 1 tag diikuti
+            other: "%{count} tag diikuti"
+      signout:
+        meta:
+          title: Konfirmasi Keluar - %{community}
+        heading: Yakin ingin keluar?
+        'yes': Ya, keluar
+      block: Blokir @%{user}
+      details: "Rincian profil %{user}"
+      dropdown: Tindakan pengguna
+      email_icon: Alamat email
+      empty: 404 bio tidak ditemukan
+      flag: Tandai @%{user}
+      follow: Ikuti
+      joined:
+        icon: Bergabung
+        text_html: "Bergabung pada\_%{date}"
+      location_icon: Lokasi
+      logo: "Foto profil %{user}"
+      more: Info lebih lanjut tentang @%{user}
+      send_pm:
+        code: kode etik
+        notice_html: Semua interaksi pribadi <b>harus</b> mematuhi %{code}.
+        placeholder: Tulis pesan Anda di sini...
+        submit: Kirim
+      spam: Tandai @%{user} sebagai Spam
+      social: "Situs web %{service}"
+      unflag: Hapus tanda @%{user}
+      unspam: Setel @%{user} ke status Baik
+      view_admin_profile: Lihat Profil Admin
+      website: Situs web pribadi

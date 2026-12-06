@@ -1,0 +1,168 @@
+---
+id:
+  views:
+    events:
+      challenge:
+        upcoming: AKAN DATANG
+        starts_on: "Dimulai pada %{date}"
+      meta:
+        title: Acara Mendatang
+        description: Temukan acara virtual, tantangan, siaran langsung, dan hackathon yang akan datang.
+      view_on_calendar: Lihat di Kalender
+      no_events: Belum ada acara mendatang yang dijadwalkan. Silakan cek kembali nanti!
+      nav:
+        all_events: Semua Acara
+        meetups: Meetup
+        conferences: Konferensi
+      landings:
+        meetup:
+          meta:
+            title: Meetup
+            description: Temukan meetup pengembang yang akan datang dan yang telah berlalu di komunitas.
+          heading: Meetup
+          subtitle: Terhubung dengan sesama pengembang secara langsung maupun daring di meetup komunitas.
+          upcoming_heading: Meetup Mendatang
+          past_heading: Meetup Terdahulu
+          no_upcoming: Belum ada meetup mendatang yang dijadwalkan. Silakan cek kembali nanti!
+          view_all_events: Lihat semua acara
+        conference:
+          meta:
+            title: Konferensi
+            description: Jelajahi konferensi pengembang, pertemuan puncak, dan kumpul komunitas yang akan datang maupun yang telah berlalu.
+          heading: Konferensi
+          subtitle: Jelajahi konferensi pengembang, pertemuan puncak, dan kumpul komunitas selama beberapa hari.
+          upcoming_heading: Konferensi Mendatang
+          past_heading: Konferensi Terdahulu
+          no_upcoming: Belum ada konferensi mendatang yang dijadwalkan. Silakan cek kembali nanti!
+          view_all_events: Lihat semua acara
+      gathering:
+        events: Acara
+        meetups: Meetup
+        conferences: Konferensi
+        live: LANGSUNG
+        upcoming: AKAN DATANG
+        ended: BERAKHIR
+        details: Detail Acara
+        dates: Tanggal
+        location: Lokasi
+        format: Format
+        host: Penyelenggara
+        register_heading: Tertarik untuk hadir?
+        register_description: Beri tahu penyelenggara bahwa Anda tertarik dan terima pengingat acara.
+        visit_website: Kunjungi Situs Web Acara
+        register_external: Daftar untuk Acara
+        about_heading: Tentang Acara Ini
+        explore_pages: Halaman Acara
+      duration:
+        days:
+          one: "1 hari"
+          other: "%{count} hari"
+        hours:
+          one: "1 jam"
+          other: "%{count} jam"
+        hours_minutes: "%{hours}j %{minutes}m"
+        minutes:
+          one: "1 mnt"
+          other: "%{count} mnt"
+      stream:
+        live_now: SIARAN LANGSUNG
+        coming_soon: SEGERA HADIR
+        replay_badge: SIARAN BERAKHIR · TAYANG ULANG
+        replay_short: TAYANG ULANG
+        theater_mode: Mode Teater
+        starts_in_label: Siaran langsung dimulai dalam
+        units:
+          days: Hari
+          hours: Jam
+          minutes: Mnt
+          seconds: Dtk
+        add_to_calendar: Tambahkan ke Kalender
+        stream_not_configured_eyebrow: Siaran Segera Hadir
+        stream_coming_soon_placeholder: Pemutar siaran akan muncul di sini setelah tautan siaran diterbitkan. Nyatakan minat Anda di bawah untuk diingatkan saat kami mulai siaran langsung!
+        not_configured: URL siaran belum dikonfigurasi.
+        live_chat: Obrolan Langsung
+        chat_pre_show: Obrolan pra-acara
+        share: Bagikan
+        link_copied: Tersalin!
+        about_session: Tentang Sesi Ini
+        duration_label: Durasi
+      draft_notice:
+        heading: "Acara ini belum diterbitkan!"
+        body: "Hanya admin yang dapat melihat halaman ini."
+        edit: "Sunting Acara"
+      hierarchy:
+        part_of_aria: Acara induk
+        part_of: Bagian dari
+        part_of_inline: "Bagian dari %{title}"
+        draft: Draf
+        view_full_schedule: Lihat jadwal lengkap
+        happening_now: SEDANG BERLANGSUNG
+        more_live_count:
+          one: "+1 sesi lain sedang berlangsung"
+          other: "+%{count} sesi lain sedang berlangsung"
+        watch_live: Tonton Langsung
+        join_session: Ikuti Sesi
+        live_hero_aria: Sesi yang sedang berlangsung
+        open_full_stream_chat: Buka siaran penuh & obrolan
+        open_session: Buka halaman sesi
+        hosted_by: "Dipandu oleh %{name}"
+        watch_with_chat: Tonton dengan Obrolan Langsung
+        full_schedule_cta:
+          one: "Jadwal Lengkap (1 sesi)"
+          other: "Jadwal Lengkap (%{count} sesi)"
+        also_live_now: Juga Sedang Berlangsung
+        upcoming_hero_aria: Sesi mendatang berikutnya
+        up_next: BERIKUTNYA
+        view_session: Lihat Sesi
+        browse_upcoming:
+          one: "Telusuri 1 sesi mendatang"
+          other: "Telusuri semua %{count} sesi mendatang"
+        starts_in: Dimulai dalam
+        archive_badge: ACARA SELESAI
+        archive_heading: Tonton Sesi Sesuai Permintaan
+        archive_subtitle:
+          one: "1 sesi dari acara ini tersedia di arsip jadwal di bawah."
+          other: "Semua %{count} sesi dari acara ini tersedia di arsip jadwal di bawah."
+        browse_replays: Telusuri Tayangan Ulang
+        schedule_heading: Jadwal & Sesi
+        sessions_count:
+          one: "1 sesi"
+          other: "%{count} sesi"
+        schedule_subtitle: Waktu disesuaikan secara otomatis dengan zona waktu lokal Anda.
+        live_count:
+          one: "1 Sedang Berlangsung"
+          other: "%{count} Sedang Berlangsung"
+        upcoming_count:
+          one: "1 Mendatang"
+          other: "%{count} Mendatang"
+        filter_tracks: Saring sesi berdasarkan jalur
+        all_tracks: Semua Jalur
+        live_now_section: Sedang Berlangsung
+        upcoming_section: Jadwal Mendatang
+        past_section:
+          one: "Selesai & Tayang Ulang (1)"
+          other: "Selesai & Tayang Ulang (%{count})"
+        featured: Unggulan
+        details: Detail
+        watch_replay: Tonton Tayang Ulang
+        recap: Lihat Rangkuman
+        more_from_parent: "Lainnya dari %{title}"
+        live_now_inline: SEDANG BERLANGSUNG
+      pages:
+        breadcrumbs:
+          challenges: Tantangan
+        tabs:
+          nav_label: Navigasi acara
+          overview: Ringkasan
+          live_stream: Siaran Langsung
+          challenge_details: Detail Tantangan
+          event_details: Detail Acara
+          showcase: Etalase
+      event_articles:
+        heading: "Tulisan dari %{event_title}"
+        badge: Umpan Acara
+        subtitle: Pembaruan dan artikel yang diterbitkan khusus untuk acara ini.
+      community_articles:
+        heading_with_tag: "Yang sedang ditulis komunitas %{tag_name}"
+        heading: "Yang sedang ditulis komunitas"
+        explore_tag: "Lihat semua tulisan #%{tag_name}"
