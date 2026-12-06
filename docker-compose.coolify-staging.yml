@@ -42,6 +42,8 @@ services:
       target: production
     image: opini-portal-app:staging
     command: ["bundle", "exec", "ruby", "bin/web"]
+    expose:
+      - "3000"
     environment:
       <<: *app-env
       AUTO_PREPARE_DB: "true"
