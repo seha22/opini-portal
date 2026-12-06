@@ -14,7 +14,9 @@ Dicatat 6 Des 2026 (keputusan user):
 | :--- | :--- |
 | F0 Setup repo & dev env | Selesai (lihat `docs/HANDOFF.md`) |
 | F1 Fondasi konfigurasi | **Selesai** ✅ (lihat `docs/HANDOFF.md`) |
-| F2 – F7 | Belum dimulai |
+| F2 Beranda editorial | **Selesai** ✅ (6 Des 2026; belum di-deploy ke staging) |
+| F3–F5 dan F7 | Belum dimulai |
+| F6 Deploy staging | Sebagian selesai (lihat `docs/HANDOFF.md`) |
 
 ## F0 — Setup repo & dev env (selesai)
 Fork `seha22/opini-portal`, branch `staging`, lingkungan dev (Ruby 3.3.14, Node 22.23.4, PostgreSQL 17 + pgvector, Redis), `db:prepare` + seed, smoke test RSpec, `AGENTS.md`/`CLAUDE.md`, dokumen proyek.
@@ -30,7 +32,9 @@ Spec bag. 1.1 (daftar kanal), 3.4 (halaman tata kelola).
 - Batas maksimum **4 tag** per artikel.
 - Acceptance (bag. 1.3, 3.4): daftar kanal resmi tersedia dan konsisten di navigasi serta halaman tag; keempat halaman tata kelola dapat diakses dari footer/navigasi.
 
-## F2 — Beranda editorial
+## F2 — Beranda editorial ✅
+Selesai 6 Des 2026, belum di-deploy ke staging. [docs/opini-f2-plan.md](opini-f2-plan.md)
+
 Spec bag. 1.2–1.3.
 - Header + navigasi kanal (responsif), topik tren, hero/headline + pilihan, feed Terbaru / Terpopuler / Pilihan, sidebar (terpopuler, kanal & topik, penulis aktif/ajakan menulis), footer, caching.
 - Acceptance (bag. 1.3): headline, feed, sidebar tanpa tumpang tindih/overflow horizontal di desktop & mobile; memakai caching yang ada agar query beranda ringan.

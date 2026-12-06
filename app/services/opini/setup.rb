@@ -37,12 +37,12 @@ module Opini
     NAV_START = 11
 
     # Tautan bawaan upstream berbahasa Inggris (dibuat `navigation_links:create`) dan penanganannya.
-    # :rename = ganti nama ke label fork (dihapus bila label fork sudah ada); :delete = duplikat tautan fork.
+    # :rename = ganti nama jika belum ada padanan; :delete = hanya hapus bila padanan sudah ada.
     LOCALIZED_NAV_LINKS = [
       { name: "Terms of Use", url: "/terms", action: :rename, to: "Ketentuan Penggunaan" },
       { name: "Code of Conduct", url: "/code-of-conduct", action: :rename, to: "Pedoman Komunitas & Komentar" },
       { name: "Privacy Policy", url: "/privacy", action: :rename, to: "Kebijakan Privasi" },
-      { name: "Contact", url: "/contact", action: :delete },
+      { name: "Contact", url: "/contact", action: :delete, to: "Kontak Pengaduan" },
       { name: "Home", url: "/", action: :rename, to: "Beranda" },
       { name: "Reading List", url: "/readinglist", action: :rename, to: "Daftar Bacaan" },
     ].freeze
@@ -65,6 +65,7 @@ module Opini
     end
 
     def call
+      @changed = false
       setup_branding
       setup_locale
       setup_tags
@@ -84,14 +85,14 @@ module Opini
       io.puts("[opini:setup] #{message}")
     end
 
-    # ENV OPINI_* hanyalah *seed*: nilai ditulis hanya bila setelan belum dikustomisasi admin
-    # (kosong, bawaan Forem, atau placeholder fork). Paksa timpa dengan OPINI_FORCE_BRANDING=true.
+    # Nilai kosong, bawaan Forem, dan nilai persis placeholder fork masih dianggap belum diubah.
+    # Settings tidak menyimpan asal nilainya, sehingga pilihan admin yang identik juga bisa diseed ulang.
+    # OPINI_FORCE_BRANDING=true mengizinkan penimpaan nilai lain.
     def apply_setting(klass, name, env_key, fallback)
       current = klass.public_send(name)
       return unless force_branding? || placeholder?(klass, name, current, fallback)
 
-      value = ENV[env_key].presence || fallback
-      klass.public_send(:"#{name}=", value) if current != value
+      write_setting(klass, name, current, ENV[env_key].presence || fallback)
     rescue ActiveRecord::RecordInvalid => e
       say "GAGAL set #{klass}.#{name}: #{e.message}"
     end
@@ -114,20 +115,35 @@ module Opini
     end
 
     def setup_locale
-      if Constants::Settings::UserExperience::SUPPORTED_LOCALES.key?("id")
-        Settings::UserExperience.default_locale = "id" unless Settings::UserExperience.default_locale == "id"
-        say "default_locale = id"
-      else
-        say "LEWATI default_locale: locale 'id' belum ada di SUPPORTED_LOCALES (diterapkan otomatis saat tersedia)"
-      end
-
-      if Languages::Detection.codes.include?("id")
-        Settings::General.default_content_language = "id" unless Settings::General.default_content_language == "id"
-      else
-        say "LEWATI default_content_language: 'id' tidak didukung"
-      end
+      apply_locale(Settings::UserExperience, :default_locale,
+                   supported: Constants::Settings::UserExperience::SUPPORTED_LOCALES.key?("id"))
+      apply_locale(Settings::General, :default_content_language, supported: Languages::Detection.codes.include?("id"))
     end
 
+    def apply_locale(klass, name, supported:)
+      return say "LEWATI #{name}: 'id' tidak didukung" unless supported
+
+      current = klass.public_send(name)
+      return unless current == klass.get_default(name) || ENV["OPINI_FORCE_LOCALE"] == "true"
+
+      write_setting(klass, name, current, "id")
+    end
+
+    def write_setting(klass, name, current, value)
+      return if current == value
+
+      klass.public_send(:"#{name}=", value)
+      @changed = true
+    end
+
+    def save_if_changed(record)
+      return unless record.new_record? || record.has_changes_to_save?
+
+      record.save!
+      @changed = true
+    end
+
+    # Keputusan F1: atribut tag kanal kanonik. Aturan kanal buatan admin dipertahankan bila terisi.
     def setup_tags
       CHANNELS.each do |channel|
         tag = Tag.find_or_initialize_by(name: channel[:slug])
@@ -138,7 +154,7 @@ module Opini
         if tag.rules_markdown.blank?
           tag.rules_markdown = "Tulis sesuai fokus kanal **#{channel[:name]}**: #{channel[:summary]}"
         end
-        tag.save!
+        save_if_changed(tag)
       end
       say "#{CHANNELS.size} tag kanal diterapkan"
     end
@@ -150,9 +166,10 @@ module Opini
     def upsert_nav(name:, url:, icon:, position:, section:)
       link = NavigationLink.find_or_initialize_by(name: name, url: url)
       link.assign_attributes(icon: nav_icon(icon), display_to: :all, position: position, section: section)
-      link.save!
+      save_if_changed(link)
     end
 
+    # Keputusan F1: posisi dan atribut navigasi kanal mengikuti definisi kanonik di atas.
     def setup_navigation_links
       CHANNELS.each_with_index do |channel, index|
         upsert_nav(name: channel[:name], url: "/t/#{channel[:slug]}", icon: channel[:icon],
@@ -166,29 +183,23 @@ module Opini
     end
 
     # Tautan bawaan upstream berbahasa Inggris dibuat `navigation_links:create` saat boot
-    # (selama belum ada admin). Hanya record dengan nama Inggris persis yang disentuh;
-    # nama hasil edit admin dibiarkan.
+    # (selama belum ada admin). Cocokkan nama dan URL bawaan persis, termasuk bentuk absolut lokal.
     def localize_default_navigation_links
       LOCALIZED_NAV_LINKS.each do |rule|
-        NavigationLink.where(name: rule[:name]).find_each do |link|
-          next unless NavigationLink.normalize_url(link.url) == rule[:url]
-
-          localize_nav_link(link, rule)
-        end
+        urls = [rule[:url], URL.url(rule[:url])]
+        NavigationLink.where(name: rule[:name], url: urls).find_each { |link| localize_nav_link(link, rule, urls) }
       end
       say "navigation links bawaan Inggris dilokalkan"
     end
 
-    def localize_nav_link(link, rule)
-      if rule[:action] == :delete || nav_link_exists?(rule[:to], rule[:url], link)
+    def localize_nav_link(link, rule, urls)
+      if NavigationLink.exists?(name: rule[:to], url: urls, subforem_id: link.subforem_id)
         link.destroy!
-      else
-        link.update!(name: rule[:to])
+        @changed = true
+      elsif rule[:action] == :rename
+        link.name = rule[:to]
+        save_if_changed(link)
       end
-    end
-
-    def nav_link_exists?(name, url, link)
-      NavigationLink.where(name: name, url: url, subforem_id: link.subforem_id).where.not(id: link.id).exists?
     end
 
     # Flag :opini_home dinyalakan hanya saat belum pernah ada, supaya pilihan admin menang.
@@ -198,17 +209,27 @@ module Opini
       elsif FeatureFlag.exist?(Opini::Home::FLAG)
         say "flag #{Opini::Home::FLAG} sudah ada; tidak diubah"
       else
-        FeatureFlag.enable(Opini::Home::FLAG)
+        @changed = true if FeatureFlag.enable(Opini::Home::FLAG)
         say "flag #{Opini::Home::FLAG} dinyalakan"
       end
     end
 
     def bust_caches
-      Settings::General.admin_action_taken_at = Time.current
       subforem_ids = [nil, *Subforem.ids]
       Rails.cache.delete("navigation_links")
       [true, false].product(subforem_ids).each do |signed, subforem_id|
         Rails.cache.delete("navigation_links-#{signed}-#{subforem_id}")
+      end
+      clear_channel_caches(subforem_ids)
+      Settings::General.admin_action_taken_at = Time.current if @changed
+    end
+
+    def clear_channel_caches(subforem_ids)
+      I18n.available_locales.product(subforem_ids).each do |locale, subforem_id|
+        scope = { locale: locale, subforem_id: subforem_id }
+        Rails.cache.delete(Opini::Home.cache_key("channel-tag-ids", **scope))
+        Rails.cache.delete(Opini::Home.cache_key("channel-activity", **scope))
+        Rails.cache.delete(Opini::Home.cache_key("trending-tags", Opini::Home::Queries::TRENDING_LIMIT, **scope))
       end
     end
 
@@ -224,7 +245,7 @@ module Opini
           title: meta[:title], description: "#{meta[:title]} #{community_name}",
           body_markdown: page_body(slug), template: "contained", is_top_level_path: true
         )
-        page.save!
+        save_if_changed(page)
       end
       say "pages diterapkan"
     end

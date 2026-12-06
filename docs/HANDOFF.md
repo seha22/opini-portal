@@ -1,12 +1,13 @@
 # HANDOFF — Opini Portal
 
-Terakhir diperbarui: 6 Des 2026 (WIB), F6 sebagian (staging live).
+Terakhir diperbarui 6 Des 2026 (WIB).
 
 ## Status
 - **F0 selesai**: fork `seha22/opini-portal` (upstream `forem/forem`), branch `staging`, dev env jalan, smoke test lulus.
 - **F1 selesai** (fondasi konfigurasi): branding sementara, locale `id` (penuh), 9 kanal, navigasi kanal, 5 halaman tata kelola DRAFT, batas 4 tag (sudah bawaan). Detail di bagian "F1" di bawah.
 - **F6 sebagian**: staging live di Coolify, storage R2 (lewat proxy app). Detail di bagian "F6" di bawah.
-- F2–F5 dan F7 belum dimulai (lihat `docs/rencana.md`).
+- **F2 selesai** (6 Des 2026). Implementasi + perbaikan review sudah di-commit dan di-push ke `origin/staging`; belum di-deploy ke Coolify staging.
+- F3–F5 dan F7 belum dimulai (lihat `docs/rencana.md`).
 
 ## Lingkungan dev (box Linux Debian 13, user non-root dengan sudo)
 | Komponen | Versi | Catatan |
@@ -37,6 +38,14 @@ F1 hanya menyentuh 3 berkas inti (kecil, risiko konflik merge rendah):
 3. `spec/lib/constants/settings/user_experience_spec.rb`: satu contoh uji baru untuk `id`.
 Selebihnya F1 = berkas baru (tanpa konflik merge). Perubahan F0 hanya dokumentasi: `AGENTS.md` (digabung dengan aturan upstream, isi Forem dipertahankan), `CLAUDE.md` (symlink ke `AGENTS.md`, sebelumnya berisi `@AGENTS.md`), `docs/spesifikasi-modifikasi.md`, `docs/rencana.md`, `docs/HANDOFF.md`.
 
+Perubahan F2 terhadap `c8e4c70ec` dan dampaknya saat merge upstream:
+
+- `app/controllers/stories_controller.rb` bertambah 3 baris (termasuk satu baris kosong). `include Opini::HomeRendering` dan cabang `return render_opini_home if opini_home?` di `handle_base_index` mengarahkan permintaan HTML ke `/` tanpa `timeframe`, `feed_type`, atau `tag` ke beranda editorial saat flag aktif. Saat merge, periksa posisi cabang sesudah penanganan `agent_page_request?` dan sebelum pengisian feed bawaan.
+- `app/views/layouts/application.html.erb` menambah guard `!@opini_home` untuk melewati preload feed, billboard, dan sidebar bawaan di beranda editorial. Satu baris merender `opini/channel_bar` setelah top bar saat flag aktif. Saat merge, pertahankan guard dan letak render jika upstream mengubah blok preload atau header.
+- `app/assets/stylesheets/views.scss` menambah satu import `opini/home` ke build CSS. Pertahankan import jika upstream menata ulang daftar stylesheet.
+- `config/locales/views/main/id.yml` mengubah `create_post` dari “Buat Tulisan” menjadi “Tulis”. Label ini juga dipakai di menu pengguna. Saat merge, cek apakah upstream memindahkan kunci atau mengubah pemakainya.
+- `docker-compose.coolify-staging.yml` meneruskan `OPINI_COMMUNITY_NAME` dengan default kosong dan memakai ENV branding sebagai *seed* untuk nilai kosong, bawaan Forem, atau placeholder fork. `OPINI_FORCE_BRANDING` (default `false`) mengizinkan penimpaan setelan admin saat `true`. `OPINI_HOME_ENABLED` (default `true`) mengatur inisialisasi flag oleh setup. Compose ini khusus fork. Pertahankan pemetaan ENV jika konfigurasi deploy diselaraskan dengan upstream.
+
 ## Catatan & jebakan
 - `bin/setup` menjalankan `bundle config cache_all true` + `bundle install` sehingga mengubah `vendor/cache`; perubahan itu sudah dibatalkan (`git checkout -- vendor/cache`). Jangan commit.
 - `bin/setup` pertama gagal di `db:prepare` karena Postgres meminta password via `::1`; diatasi dengan mengizinkan `trust` untuk koneksi loopback (dev saja).
@@ -51,7 +60,7 @@ ENV opsional untuk mengganti branding tanpa ubah kode: `OPINI_COMMUNITY_NAME`, `
 Berkas baru:
 - `lib/tasks/opini.rake` (task `opini:setup`), `app/services/opini/setup.rb` (daftar `CHANNELS` & `PAGES`, logika), `app/services/opini/page_content.rb` (teks placeholder halaman), `spec/services/opini/setup_spec.rb`.
 - Locale `id`: 60 berkas `config/locales/**/id.yml` / `*.id.yml`, setara satu-satu dengan semua berkas `en` (7.361 baris en ↔ 7.245 baris id; kunci daun identik, variabel interpolasi identik, divalidasi skrip + `spec/i18n_spec.rb` lulus). Terjemahan dibuat mesin; **perlu review bahasa oleh penutur asli** (terutama admin, istilah teknis, nada). Lingkup: seluruh UI publik, auth, editor, dasbor, pengaturan, email, devise, moderasi, admin. Bagian yang sengaja dibiarkan: nama merek (Forem, DEV++, Medium), nama peran/sumber daya di admin (mis. "Admin Sumber Daya: Article"), nama bahasa pemrograman/embed liquid.
-- Default locale `id` diatur oleh `opini:setup` (`Settings::UserExperience.default_locale`, `Settings::General.default_content_language`). Locale `en/fr/pt` tidak berubah.
+- `opini:setup` mengisi `Settings::UserExperience.default_locale` dan `Settings::General.default_content_language` dengan `id` bila masing-masing masih bernilai `en`. Gunakan `OPINI_FORCE_LOCALE=true` untuk menetapkan keduanya ke `id` secara eksplisit. Setelan yang sengaja dikembalikan admin ke `en` dianggap sebagai nilai bawaan.
 
 Konfigurasi (via DB lewat `opini:setup`):
 - 9 Tag terkurasi (`supported`): opini, nasional, ekonomi, teknologi, humaniora, budaya, kesehatan, perjalanan, hiburan. Nama tampilan di `Tag#pretty_name`, ringkasan di `short_summary`, warna latar berbeda per kanal.
@@ -60,7 +69,7 @@ Konfigurasi (via DB lewat `opini:setup`):
 - Batas tag per artikel: sudah 4 bawaan (`Article::MAX_TAG_LIST_SIZE = 4`, `app/models/article.rb`); tidak perlu ubah. Pembagian "1 kanal utama + maks 3 tag tambahan" di form → F4.
 
 Catatan/risiko:
-- Navigation Links bawaan Forem (`navigation_links:create`, mis. Reading List, Contact, Code of Conduct, Privacy, Terms berbahasa Inggris) bisa muncul ganda di staging/produksi baru; hapus manual lewat Admin > Navigation Links bila terjadi (di dev hanya ada "Home").
+- `opini:setup` menangani duplikat Navigation Links bawaan Forem yang cocok dengan nama dan URL asli. Tautan yang telah disunting dapat ditinjau lewat Admin > Navigation Links.
 - Nama kanal di navigasi bukan lewat i18n (disimpan di DB), jadi tidak ikut berganti saat locale diganti.
 - Alamat surel pengaduan dan target waktu tanggapan di halaman Kontak masih placeholder.
 - `spec/lib/constants/settings/user_experience_spec.rb:31` punya 1 offense rubocop `Style/WordArray` dari upstream (bukan dari F1), dibiarkan.
@@ -96,17 +105,30 @@ Catatan/risiko:
 - Sisa F6: HTTPS (Let's Encrypt untuk sslip.io atau domain final), URL publik R2 (r2.dev/domain kustom, ubah
   `CARRIERWAVE_ASSET_HOST`), SMTP (`SMTP_*`, email saat ini tidak terkirim), uji unggah cover + redeploy, backup Postgres.
 
-## F2 — Beranda editorial, Brief 1 (fondasi; belum UI final)
-Rencana: `tmp/opini-f2-plan.md`. Toggle: Feature Flag `opini_home` (default mati; `opini:setup` menyalakannya hanya bila flag belum pernah ada, dilewati bila `OPINI_HOME_ENABLED=false`).
-Berkas inti yang disentuh (dampak merge upstream kecil, mudah diterapkan ulang):
-- `app/controllers/stories_controller.rb`: `include Opini::HomeRendering` + `return render_opini_home if opini_home?` di `handle_base_index` (setelah blok `agent_page_request?`, sebelum `assign_feed_stories`). Satu-satunya titik cabang; hanya untuk `/` tanpa `timeframe`/`feed_type`/`tag`.
-- `app/views/layouts/application.html.erb` baris 4: tambah `&& !@opini_home` agar 5 preload feed/billboard/sidebar bawaan tidak jalan di beranda opini.
-- `app/assets/stylesheets/views.scss`: `@import 'opini/home';`.
-Berkas baru: `app/services/opini/{home,channels}.rb`, `app/controllers/concerns/opini/home_rendering.rb`, `app/helpers/opini/home_helper.rb`, `app/views/opini/home/index.html.erb` (kerangka), `app/assets/stylesheets/opini/_home.scss` (kerangka), `config/locales/views/opini/{id,en,fr,pt}.yml`, `spec/requests/opini/home_spec.rb`.
-`opini:setup` (perubahan perilaku): ENV `OPINI_*` kini hanya *seed* (menulis hanya bila setelan masih kosong/bawaan/placeholder; `OPINI_FORCE_BRANDING=true` menimpa); logo tak disentuh; tautan navigasi bawaan Inggris dilokalkan/dihapus (Terms of Use, Code of Conduct, Privacy Policy, Contact, Home, Reading List); flag `opini_home`; bust cache `admin_action_taken_at` + `navigation_links*`. Compose staging: `OPINI_COMMUNITY_NAME` tanpa default, tambah `OPINI_FORCE_BRANDING`, `OPINI_HOME_ENABLED`.
-Setelah deploy, jalankan ulang task `opini-setup` di staging.
+## F2 — Beranda editorial
+
+- Kelola `opini_home` lewat Admin > Feature Flags. Flag mati secara bawaan. Untuk mengaktifkannya di staging, deploy F2 lalu jalankan task Coolify `opini-setup` (`bin/rails opini:setup`). Task menyalakan flag hanya jika belum pernah dibuat dan melewati inisialisasi bila `OPINI_HOME_ENABLED=false`.
+- Beranda memakai konten editorial yang sama untuk semua pembaca. Tab Pilihan memakai `featured`. Jika belum ada artikel `featured`, hero menampilkan artikel terpopuler pekan ini.
+- TTL cache fragmen adalah 5 menit untuk hero, 90 detik untuk feed, 10 menit untuk sidebar, 30 menit untuk tren, dan 1 jam untuk baris kanal. TTL edge 60 detik.
+- QA lokal di Chrome headless mencatat `scrollWidth = innerWidth` pada lebar 1280 dan 390 px, tanpa overflow horizontal. Tangkapan layar di box ada di `/workspace/opini-shots/f2-desktop.png` dan `/workspace/opini-shots/f2-mobile.png`. “Muat lagi” menambahkan 14 kartu, memindahkan fokus, dan mengumumkan hasil.
+
+Berkas baru sejak `c8e4c70ec`:
+
+- Controller, helper, dan layanan: `app/controllers/concerns/opini/home_rendering.rb`, `app/helpers/opini/home_helper.rb`, `app/services/opini/{channels.rb,home.rb,home/queries.rb}`.
+- Tampilan: `app/views/opini/_channel_bar.html.erb` dan `app/views/opini/home/{index,_feed,_feed_tabs,_hero,_hero_headline,_hero_pick,_sidebar,_sidebar_authors,_sidebar_channels,_sidebar_popular,_trending,_write_cta}.html.erb`.
+- Aset: `app/assets/stylesheets/opini/_home.scss` dan `app/javascript/packs/{opiniChannelBar,opiniHome}.js`. Deploy perlu build aset untuk CSS dan pack baru.
+- Locale: `config/locales/views/opini/{en,fr,id,pt}.yml`.
+- Pengujian: `app/javascript/packs/__tests__/opiniHome.test.js`, `spec/requests/opini/home_spec.rb`, `spec/services/opini/{channels_spec.rb,home/queries_spec.rb}`. `app/services/opini/setup.rb` dan `spec/services/opini/setup_spec.rb` merupakan berkas F1 yang diperbarui di F2.
+- Dokumen: [docs/opini-f2-plan.md](opini-f2-plan.md) dan [docs/opini-f2-review.md](opini-f2-review.md).
+
+Catatan yang ditunda:
+
+- Butir M-2–M-12, termasuk cache feed, tren, dan sidebar yang masih berlapis. [Review F2](opini-f2-review.md)
+- ESLint frontend gagal karena konfigurasi bawaan `eslint-config-preact` tidak kompatibel dengan ESLint 8. Saat seluruh suite Jest dijalankan, 7 suite upstream di luar F2 gagal. Hasilnya belum dibandingkan dengan baseline.
+- Feed masih memakai kartu bawaan Forem hingga F3. Pengunjung anonim di bawah 768 px membuka pencarian lewat ikon Cari di baris kanal, dengan top bar bawaan Forem. Topik tren di dev menampilkan tag berbahasa Inggris dari data seed.
 
 ## Langkah berikutnya
-1. Review/merge `staging` → `main` lewat PR bila diperlukan.
-2. **F2** (beranda editorial) saat user memberi aba-aba.
-3. Hal menunggu user: nama final/domain, review isi 5 halaman DRAFT (termasuk alamat surel pengaduan), kebijakan sanksi bertahap, review bahasa locale `id`, logo. Pilihan URL publik R2 untuk produksi.
+1. Minta izin pengguna untuk redeploy Coolify staging dan menjalankan task `opini-setup`. Setelah disetujui dan revisi siap tersedia di `origin/staging`, lakukan deploy, jalankan task, lalu verifikasi F2 di staging.
+2. Lanjutkan ke F3 (kartu artikel dan halaman baca).
+3. Review/merge `staging` → `main` lewat PR bila diperlukan.
+4. Hal menunggu user: nama final/domain, review isi 5 halaman DRAFT (termasuk alamat surel pengaduan), kebijakan sanksi bertahap, review bahasa locale `id`, logo. Pilihan URL publik R2 untuk produksi.

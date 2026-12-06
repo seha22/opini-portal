@@ -13,9 +13,11 @@ export async function loadMore(link, fetchFn = window.fetch.bind(window)) {
   if (!container || !list || !holder) return;
 
   const originalText = link.textContent;
+  const status = container.querySelector('[data-opini-feed-status]');
   link.dataset.loading = 'true';
   link.setAttribute('aria-disabled', 'true');
   if (link.dataset.loadingText) link.textContent = link.dataset.loadingText;
+  if (status) status.textContent = '';
 
   try {
     const response = await fetchFn(link.href, {
@@ -28,17 +30,22 @@ export async function loadMore(link, fetchFn = window.fetch.bind(window)) {
       'text/html',
     );
     const nextList = doc.querySelector('[data-opini-feed-list]');
-    if (!nextList) throw new Error('feed list not found');
+    if (!nextList?.firstElementChild) throw new Error('feed list not found');
 
-    Array.from(nextList.children).forEach((node) =>
-      list.appendChild(document.importNode(node, true)),
+    const cards = Array.from(nextList.children, (node) =>
+      document.importNode(node, true),
     );
+    list.append(...cards);
     const nextHolder = doc.querySelector('[data-opini-feed-more]');
     if (nextHolder) {
       holder.replaceWith(document.importNode(nextHolder, true));
     } else {
       holder.remove();
     }
+    cards[0].tabIndex = -1;
+    cards[0].focus();
+    if (status && nextList.dataset.loadedText)
+      status.textContent = nextList.dataset.loadedText;
   } catch (_error) {
     // Gagal: kembalikan tautan agar pengguna dapat membuka halaman berikutnya secara biasa.
     link.textContent = originalText;

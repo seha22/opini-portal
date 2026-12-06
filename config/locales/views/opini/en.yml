@@ -22,6 +22,9 @@ en:
       feed:
         load_more: "Load more"
         loading: "Loading…"
+        loaded:
+          one: "%{count} post loaded."
+          other: "%{count} posts loaded."
         empty:
           terbaru: "No posts yet."
           terpopuler: "No popular posts this week."

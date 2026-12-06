@@ -95,6 +95,21 @@ RSpec.describe "Opini home" do
         expect(response.body).not_to include("Opini Portal")
       end
 
+      it "provides a mobile search link only when the visitor lacks the top bar link" do
+        get root_path
+        doc = Nokogiri::HTML(response.body)
+        search = doc.at_css("#opini-channel-bar .opini-channel-bar__search")
+        expect(search["href"]).to eq(search_path)
+        expect(search["aria-label"]).to eq(I18n.t("views.search.icon.aria_label"))
+        expect(doc.at_css("#search-link")).to be_nil
+
+        sign_in create(:user)
+        get root_path
+        doc = Nokogiri::HTML(response.body)
+        expect(doc.at_css("#opini-channel-bar .opini-channel-bar__search")).to be_nil
+        expect(doc.at_css("#search-link")).to be_present
+      end
+
       describe "write CTA with fragment caching active" do # rubocop:disable RSpec/NestedGroups
         let(:store) { ActiveSupport::Cache::MemoryStore.new }
 
@@ -267,11 +282,15 @@ RSpec.describe "Opini home" do
         it "links to the next page and the second page holds the remainder" do
           get root_path
           doc = Nokogiri::HTML(response.body)
-          expect(doc.at_css("a[data-opini-load-more]")["href"]).to eq("/?page=2")
-          expect(doc.at_css("a[data-opini-load-more]").text.strip).to eq(I18n.t("views.opini.feed.load_more"))
+          link = doc.at_css("a[data-opini-load-more][data-no-instant]")
+          expect(link["href"]).to eq("/?page=2")
+          expect(link.text.strip).to eq(I18n.t("views.opini.feed.load_more"))
+          expect(doc.at_css('[data-opini-feed-status][aria-live="polite"]')).to be_present
           expect(story_titles.size).to eq(per)
 
           get root_path, params: { page: 2 }
+          list = Nokogiri::HTML(response.body).at_css("[data-opini-feed-list]")
+          expect(list["data-loaded-text"]).to eq(I18n.t("views.opini.feed.loaded", count: 1))
           expect(story_titles.size).to eq(1)
           expect(response.body).not_to include("data-opini-load-more")
         end
@@ -303,18 +322,36 @@ RSpec.describe "Opini home" do
         expect(response.body).to include("Favorit")
       end
 
-      it "caches hero and feed fragments and serves identical content to anon and signed-in users" do
+      def enable_fragment_cache
+        allow(Rails).to receive(:cache).and_return(store)
         allow(ActionController::Base).to receive_messages(perform_caching: true, cache_store: store)
         allow_any_instance_of(ActionController::Base).to receive_messages(perform_caching: true, cache_store: store) # rubocop:disable RSpec/AnyInstance
-        create(:article, :past, past_published_at: 1.hour.ago, score: 5,
-                                title: "Cache Uji").update_columns(featured: true)
-        get root_path
-        keys = store.instance_variable_get(:@data).keys
-        expect(keys.grep(/opini-hero/)).not_to be_empty
-        expect(keys.grep(/opini-feed/)).not_to be_empty
-        sign_in create(:user)
-        get root_path
-        expect(response.body).to include("Cache Uji")
+      end
+
+      %i[signed_in anonymous].each do |first_visitor|
+        it "keeps viewer identity out of shared content with a #{first_visitor} first request" do
+          viewer = create(:user, name: "Peninjau Cache Unik", username: "peninjau_cache_unik")
+          create(:article, :past, past_published_at: 1.hour.ago, score: 5, title: "Cache Uji")
+            .update_columns(featured: true, favorited_by_user_id: viewer.id)
+          enable_fragment_cache
+
+          %i[signed_in anonymous].rotate(first_visitor == :signed_in ? 0 : 1).each do |visitor|
+            visitor == :signed_in ? sign_in(viewer) : sign_out(viewer)
+            get root_path, headers: { "X-Loggedin" => visitor == :signed_in ? "logged-in" : "logged-out" }
+            expect(response).to have_http_status(:ok)
+            doc = Nokogiri::HTML(response.body)
+            expect(doc.at_css("body")["data-user-status"]).to eq(visitor == :signed_in ? "logged-in" : "logged-out")
+            expect(doc.at_css(".opini-hero").text).to include("Cache Uji")
+            expect(doc.at_css(".opini-feed").text).to include("Cache Uji")
+
+            html = visitor == :signed_in ? doc.at_css("main.opini-home").to_html : response.body
+            expect(html).not_to include(viewer.name, viewer.username)
+          end
+
+          keys = store.instance_variable_get(:@data).keys
+          expect(keys.grep(/opini-hero/).size).to eq(2)
+          expect(keys.grep(/opini-feed/).size).to eq(2)
+        end
       end
 
       it "keeps current_user out of the opini views and helpers" do

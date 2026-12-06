@@ -22,6 +22,9 @@ id:
       feed:
         load_more: "Muat lagi"
         loading: "Memuat…"
+        loaded:
+          one: "%{count} tulisan dimuat."
+          other: "%{count} tulisan dimuat."
         empty:
           terbaru: "Belum ada tulisan."
           terpopuler: "Belum ada tulisan populer pekan ini."

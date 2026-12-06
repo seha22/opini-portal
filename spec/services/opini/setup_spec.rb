@@ -5,6 +5,11 @@ RSpec.describe Opini::Setup do
     described_class.call(io: StringIO.new)
   end
 
+  def stub_env(values)
+    allow(ENV).to receive(:[]).and_call_original
+    values.each { |key, value| allow(ENV).to receive(:[]).with(key).and_return(value) }
+  end
+
   let(:slugs) { described_class::CHANNELS.pluck(:slug) }
 
   def counts
@@ -14,6 +19,35 @@ RSpec.describe Opini::Setup do
   it "is idempotent" do
     run_setup
     expect { run_setup }.not_to(change { counts })
+  end
+
+  it "keeps the admin cache timestamp on a no-op run" do
+    run_setup
+    Settings::General.admin_action_taken_at = 1.day.ago
+    expect { run_setup }.not_to change(Settings::General, :admin_action_taken_at)
+  end
+
+  it "seeds Indonesian when both settings are still at the Forem defaults" do
+    run_setup
+    expect(Settings::UserExperience.default_locale).to eq("id")
+    expect(Settings::General.default_content_language).to eq("id")
+  end
+
+  it "preserves the admin locale and content language" do
+    Settings::UserExperience.default_locale = "fr"
+    Settings::General.default_content_language = "pt"
+    run_setup
+    expect(Settings::UserExperience.default_locale).to eq("fr")
+    expect(Settings::General.default_content_language).to eq("pt")
+  end
+
+  it "sets both locale defaults to Indonesian when OPINI_FORCE_LOCALE=true" do
+    Settings::UserExperience.default_locale = "fr"
+    Settings::General.default_content_language = "pt"
+    stub_env("OPINI_FORCE_LOCALE" => "true")
+    run_setup
+    expect(Settings::UserExperience.default_locale).to eq("id")
+    expect(Settings::General.default_content_language).to eq("id")
   end
 
   it "creates 9 supported channel tags with display names" do
@@ -65,11 +99,6 @@ RSpec.describe Opini::Setup do
   end
 
   describe "branding seed" do
-    def stub_env(values)
-      allow(ENV).to receive(:[]).and_call_original
-      values.each { |key, value| allow(ENV).to receive(:[]).with(key).and_return(value) }
-    end
-
     it "keeps an admin-customized name even when OPINI_COMMUNITY_NAME is set" do
       Settings::Community.community_name = "Nama Admin"
       stub_env("OPINI_COMMUNITY_NAME" => "Portal Uji")
@@ -122,6 +151,33 @@ RSpec.describe Opini::Setup do
       expect(NavigationLink.where(url: "/readinglist").pluck(:name)).to eq(["Daftar Bacaan"])
     end
 
+    it "preserves Home and Reading List if the admin edited either name or URL" do
+      home = create_link("Start here", "/", section: :default)
+      home_elsewhere = create_link("Home", "/start", section: :default)
+      reading = create_link("Library", "/readinglist", section: :default)
+      reading_elsewhere = create_link("Reading List", "/library", section: :default)
+      run_setup
+      expect([home.reload.name, home_elsewhere.reload.name, reading.reload.name, reading_elsewhere.reload.name])
+        .to eq(["Start here", "Home", "Library", "Reading List"])
+    end
+
+    it "preserves an absolute Home URL with an admin-selected filter" do
+      home = create_link("Home", "/", section: :default)
+      home.update_columns(url: "#{URL.url('/')}?filter=pilihan")
+      run_setup
+      expect(home.reload.name).to eq("Home")
+    end
+
+    it "preserves Contact if the exact localized replacement has not been persisted" do
+      contact = create_link("Contact", "/contact", section: :default)
+      create_link("Kontak Pengaduan", "/elsewhere")
+      create_link("Hubungi Kami", "/contact")
+      setup = described_class.new(io: StringIO.new)
+      allow(setup).to receive(:setup_navigation_links)
+      setup.call
+      expect(NavigationLink.exists?(contact.id)).to be(true)
+    end
+
     it "does not touch links whose name was edited by an admin" do
       create_link("Syarat Kami", "/terms")
       create_link("Terms of Use", "/elsewhere")
@@ -169,6 +225,18 @@ RSpec.describe Opini::Setup do
       expect(Rails.cache).to have_received(:delete).with("navigation_links")
       expect(Rails.cache).to have_received(:delete).with("navigation_links-true-")
       expect(Rails.cache).to have_received(:delete).with("navigation_links-false-")
+    end
+
+    it "clears stale channel IDs and activity in other locales and subforems" do
+      store = ActiveSupport::Cache::MemoryStore.new
+      allow(Rails).to receive(:cache).and_return(store)
+      subforem = create(:subforem)
+
+      prefix = "opini-home-v1/fr/#{subforem.id}"
+      keys = %w[channel-tag-ids channel-activity trending-tags/10].map { |part| "#{prefix}/#{part}" }
+      keys.each { |key| store.write(key, []) }
+      run_setup
+      expect(keys.select { |key| store.exist?(key) }).to be_empty
     end
   end
 end

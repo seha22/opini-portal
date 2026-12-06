@@ -22,6 +22,9 @@ fr:
       feed:
         load_more: "Voir plus"
         loading: "Chargement…"
+        loaded:
+          one: "%{count} publication chargée."
+          other: "%{count} publications chargées."
         empty:
           terbaru: "Aucune publication pour l'instant."
           terpopuler: "Aucune publication populaire cette semaine."

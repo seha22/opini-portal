@@ -1,5 +1,5 @@
 <% channels = Opini::Home::Queries.channel_activity %>
-<% topics = Opini::Home::Queries.trending_tags(limit: 10).first(6) %>
+<% topics = Opini::Home::Queries.trending_tags.first(6) %>
 <% if channels.any? || topics.any? %>
   <section class="opini-widget" aria-labelledby="opini-channels-title">
     <h2 class="opini-widget__title" id="opini-channels-title"><%= t("views.opini.sidebar.channels.title") %></h2>

@@ -28,7 +28,7 @@
     min-width: 0;
   }
 
-  // Hanya daftar ini yang bergulir; tombol Tulis tetap terlihat di 390px.
+  // Hanya daftar ini yang bergulir. Cari dan Tulis tetap terlihat di 390px.
   &__list {
     display: flex;
     flex: 1 1 auto;
@@ -78,8 +78,12 @@
     }
   }
 
+  &__search,
   &__write {
     flex: 0 0 auto;
+  }
+
+  &__write {
     margin-left: var(--su-1);
     padding: var(--su-1) var(--su-3);
     font-size: 0.8125rem;
@@ -391,6 +395,12 @@
 
   &__list {
     min-width: 0;
+
+    > [tabindex='-1']:focus {
+      outline: 2px solid var(--opini-accent);
+      outline-offset: -2px;
+      scroll-margin-top: calc(var(--header-height) + var(--su-2));
+    }
   }
 
   &__empty {

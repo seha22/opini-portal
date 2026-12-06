@@ -5,11 +5,12 @@ module Opini
       TRENDING_TTL = 30.minutes
       TRENDING_WINDOW = 7.days
       TRENDING_MIN = 3
+      TRENDING_LIMIT = 10
 
       # Topik (non-kanal) yang paling banyak dipakai tulisan terbit 7 hari terakhir.
       # Bila kurang dari TRENDING_MIN, dilengkapi tag ber-hotness_score tertinggi.
       # Hasil: [[name, pretty_name], ...] — name untuk URL /t/<name>, pretty_name untuk label.
-      def self.trending_tags(limit: 10)
+      def self.trending_tags(limit: TRENDING_LIMIT)
         ids = Rails.cache.fetch(Opini::Home.cache_key("trending-tags", limit), expires_in: TRENDING_TTL) do
           compute_trending_tag_ids(limit)
         end
@@ -26,8 +27,20 @@ module Opini
       # Headline = featured terbaru yang punya gambar (bila tak ada, featured terbaru);
       # picks = featured berikutnya. Tanpa featured: artikel terpopuler pekan ini
       # (fallback: true). Tanpa artikel sama sekali: {}.
+      # Hasil cukup di-cache oleh fragment hero agar TTL lima menit tidak bertumpuk.
       def self.hero_ids
-        Rails.cache.fetch(Opini::Home.cache_key("hero"), expires_in: HERO_TTL) { compute_hero_ids }
+        rows = base.featured.order(published_at: :desc, id: :desc).limit(HERO_CANDIDATES)
+          .pluck(:id, Arel.sql("articles.main_image IS NOT NULL AND articles.main_image <> ''"))
+        if rows.any?
+          headline = (rows.detect(&:last) || rows.first).first
+          picks = rows.map(&:first) - [headline]
+          return { headline: headline, picks: picks.first(HERO_PICKS), fallback: false }
+        end
+
+        ids = weekly_popular_scope(limit: HERO_PICKS + 1).ids
+        return {} if ids.empty?
+
+        { headline: ids.first, picks: ids.drop(1), fallback: true }
       end
 
       # Feed bertab: { ids: [id, ...], has_next: bool } — PER_PAGE + 1 ID diambil agar
@@ -50,7 +63,7 @@ module Opini
       # Tulisan terpopuler 7 hari terakhir (urut skor): [id, ...].
       def self.popular_week_ids(limit: POPULAR_LIMIT)
         Rails.cache.fetch(Opini::Home.cache_key("popular-week", limit), expires_in: SIDEBAR_TTL) do
-          Articles::Feeds::Timeframe.call("week", number_of_articles: limit).ids
+          weekly_popular_scope(limit: limit).ids
         end
       end
 
@@ -112,36 +125,27 @@ module Opini
         counts.filter_map { |user_id, count| [user_id, count, latest[user_id]] if latest[user_id] }
       end
 
-      def self.compute_hero_ids
-        rows = base.featured.order(published_at: :desc, id: :desc).limit(HERO_CANDIDATES)
-          .pluck(:id, Arel.sql("articles.main_image IS NOT NULL AND articles.main_image <> ''"))
-        if rows.any?
-          headline = (rows.detect(&:last) || rows.first).first
-          picks = rows.map(&:first) - [headline]
-          return { headline: headline, picks: picks.first(HERO_PICKS), fallback: false }
-        end
-
-        ids = Articles::Feeds::Timeframe.call("week", number_of_articles: HERO_PICKS + 1).ids
-        return {} if ids.empty?
-
-        { headline: ids.first, picks: ids.drop(1), fallback: true }
-      end
-
-      # Offset query, satu halaman + 1 baris. Urutan konsisten dengan feed bawaan.
+      # Offset query, satu halaman + 1 baris. ID memecahkan seri di setiap tab.
       def self.feed_scope(filter, page)
         per = Opini::Home::PER_PAGE
         scope =
           case filter
           when "terpopuler"
-            Articles::Feeds::Timeframe.call("week", page: page, number_of_articles: per)
+            weekly_popular_scope(limit: per, page: page)
           when "pilihan"
             base.featured.order(published_at: :desc, id: :desc).page(page).per(per)
           else
             Articles::Feeds::Latest.call(minimum_score: Settings::UserExperience.home_feed_minimum_score,
                                          page: page, number_of_articles: per)
               .where("articles.score >= ?", Settings::UserExperience.index_minimum_score)
+              .reorder(published_at: :desc, id: :desc)
           end
         scope.limit(per + 1).offset((page - 1) * per)
+      end
+
+      def self.weekly_popular_scope(limit:, page: 1)
+        Articles::Feeds::Timeframe.call("week", page: page, number_of_articles: limit)
+          .reorder(score: :desc, published_at: :desc, id: :desc)
       end
 
       def self.base
@@ -163,7 +167,7 @@ module Opini
           .order(hotness_score: :desc, id: :asc).limit(limit - ids.size).ids
         ids + filler
       end
-      private_class_method :base, :compute_trending_tag_ids, :compute_hero_ids, :feed_scope,
+      private_class_method :base, :compute_trending_tag_ids, :feed_scope, :weekly_popular_scope,
                            :compute_channel_activity, :channel_counts, :compute_active_authors
     end
   end

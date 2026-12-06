@@ -140,6 +140,22 @@ RSpec.describe Opini::Home::Queries do
       expect(described_class.feed_ids(filter: "terpopuler")[:ids]).to eq([high.id, low.id])
     end
 
+    Opini::Home::FILTERS.each do |filter|
+      it "returns consecutive, non-overlapping #{filter} pages when scores and dates tie" do
+        titles_count = per + 2
+        published_at = 1.day.ago
+        articles = create_list(:article, titles_count, :past, past_published_at: published_at, score: 5)
+        Article.where(id: articles.map(&:id)).update_all(featured: true)
+        expected_ids = articles.map(&:id).reverse
+
+        first = described_class.feed_ids(filter: filter, page: 1)
+        second = described_class.feed_ids(filter: filter, page: 2)
+        expect(first).to eq(ids: expected_ids.first(per), has_next: true)
+        expect(second).to eq(ids: expected_ids.drop(per), has_next: false)
+        expect(first[:ids] & second[:ids]).to be_empty
+      end
+    end
+
     it "limits pilihan to featured articles" do
       plain = create(:article, :past, past_published_at: 1.day.ago, score: 5)
       pick = create(:article, :past, past_published_at: 2.days.ago, score: 5)

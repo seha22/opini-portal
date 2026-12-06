@@ -32,11 +32,11 @@ module Opini
     end
 
     # Kanal resmi pertama pada tag artikel -> { slug:, name: } atau nil.
-    def opini_channel_badge(article)
+    def opini_channel_badge(article, tags_by_name)
       slug = Opini::Channels.channel_for(article)
       return if slug.blank?
 
-      tag = Opini::Channels.tags.detect { |t| t.name == slug }
+      tag = tags_by_name[slug]
       { slug: slug, name: tag&.pretty_name.presence || slug }
     end
   end

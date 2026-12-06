@@ -6,16 +6,17 @@
   <% stories = opini_load_stories(feed[:ids]) %>
   <section class="opini-feed" data-opini-feed>
     <% if stories.any? %>
-      <div class="opini-feed__list" data-opini-feed-list>
+      <div class="opini-feed__list" data-opini-feed-list data-loaded-text="<%= t("views.opini.feed.loaded", count: stories.size) %>">
         <%= render_story_cards(stories) %>
       </div>
     <% else %>
       <p class="opini-feed__empty"><%= t("views.opini.feed.empty.#{@opini_filter}") %></p>
     <% end %>
     <% if feed[:has_next] && @opini_page < Opini::Home::MAX_PAGE %>
+      <p class="screen-reader-only" data-opini-feed-status aria-live="polite" aria-atomic="true"></p>
       <p class="opini-feed__more" data-opini-feed-more>
         <a class="c-cta c-cta--secondary" rel="next" href="<%= opini_feed_path(filter: @opini_filter, page: @opini_page + 1) %>"
-           data-opini-load-more data-loading-text="<%= t("views.opini.feed.loading") %>"><%= t("views.opini.feed.load_more") %></a>
+           data-no-instant data-opini-load-more data-loading-text="<%= t("views.opini.feed.loading") %>"><%= t("views.opini.feed.load_more") %></a>
       </p>
     <% end %>
   </section>

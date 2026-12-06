@@ -22,6 +22,9 @@ pt:
       feed:
         load_more: "Carregar mais"
         loading: "Carregando…"
+        loaded:
+          one: "%{count} publicação carregada."
+          other: "%{count} publicações carregadas."
         empty:
           terbaru: "Ainda não há publicações."
           terpopuler: "Nenhuma publicação popular esta semana."

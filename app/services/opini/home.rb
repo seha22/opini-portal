@@ -22,8 +22,8 @@ module Opini
     end
 
     # Kunci cache lintas-locale & subforem untuk Rails.cache (nilai = ID / tuple kecil).
-    def self.cache_key(*parts)
-      ["opini-home-v1", I18n.locale, RequestStore.store[:subforem_id], *parts].join("/")
+    def self.cache_key(*parts, locale: I18n.locale, subforem_id: RequestStore.store[:subforem_id])
+      ["opini-home-v1", locale, subforem_id, *parts].join("/")
     end
   end
 end

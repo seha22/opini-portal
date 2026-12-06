@@ -5,7 +5,7 @@ module Opini
     TAG_COLUMNS = %i[id name pretty_name bg_color_hex text_color_hex].freeze
 
     def self.slugs
-      Opini::Setup::CHANNELS.pluck(:slug)
+      @slugs ||= Opini::Setup::CHANNELS.pluck(:slug).freeze
     end
 
     def self.tag_ids
@@ -14,20 +14,21 @@ module Opini
 
     # Tag kanal sesuai urutan CHANNELS; yang belum dibuat (belum opini:setup) dilewati.
     def self.tags
-      by_id = Tag.where(id: ordered_ids).select(*TAG_COLUMNS).index_by(&:id)
-      ordered_ids.filter_map { |id| by_id[id] }
+      ids = ordered_ids
+      by_id = Tag.where(id: ids).select(*TAG_COLUMNS).index_by(&:id)
+      ids.filter_map { |id| by_id[id] }
     end
 
     def self.channel_for(article)
-      (article.cached_tag_list_array & slugs).min_by { |slug| slugs.index(slug) }
+      (slugs & article.cached_tag_list_array).first
     end
 
     # ID disimpan di Rails.cache (bukan objek AR), diurutkan sesuai CHANNELS.
     def self.ordered_ids
-      Rails.cache.fetch(Opini::Home.cache_key("channel-tag-ids"), expires_in: CACHE_TTL) do
+      Rails.cache.fetch(Opini::Home.cache_key("channel-tag-ids"), expires_in: CACHE_TTL, skip_nil: true) do
         ids = Tag.where(name: slugs).pluck(:name, :id).to_h
-        slugs.filter_map { |slug| ids[slug] }
-      end
+        slugs.filter_map { |slug| ids[slug] }.presence
+      end || []
     end
     private_class_method :ordered_ids
   end

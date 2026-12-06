@@ -1,18 +1,20 @@
 <%# Data dimuat DI DALAM blok cache; blok tidak memuat data per-pengguna. %>
 <% hero_key = opini_cache_key("hero", RequestStore.store[:subforem_id]) %>
-<% cache(hero_key, expires_in: 5.minutes) do %>
+<% cache(hero_key, expires_in: Opini::Home::Queries::HERO_TTL) do %>
   <% hero = Opini::Home::Queries.hero_ids %>
   <% if hero[:headline].present? %>
     <% stories = opini_load_stories([hero[:headline], *hero[:picks]]) %>
     <% headline = stories.first %>
     <% if headline.present? %>
       <% label_key = hero[:fallback] ? "label_fallback" : "label_featured" %>
+      <% tags_by_name = Opini::Channels.tags.index_by(&:name) %>
+      <% headline_badge = opini_channel_badge(headline, tags_by_name) %>
       <section class="opini-hero" aria-label="<%= t("views.opini.hero.aria_label") %>">
-        <%= render "opini/home/hero_headline", story: headline, label: t("views.opini.hero.#{label_key}") %>
+        <%= render "opini/home/hero_headline", story: headline, label: t("views.opini.hero.#{label_key}"), badge: headline_badge %>
         <% if stories.size > 1 %>
           <ul class="opini-hero__picks">
             <% stories.drop(1).each do |story| %>
-              <li class="opini-hero__pick"><%= render "opini/home/hero_pick", story: story %></li>
+              <li class="opini-hero__pick"><%= render "opini/home/hero_pick", story: story, badge: opini_channel_badge(story, tags_by_name) %></li>
             <% end %>
           </ul>
         <% end %>
