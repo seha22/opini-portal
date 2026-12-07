@@ -308,4 +308,85 @@ RSpec.describe Opini::Setup do
       expect { run_setup }.not_to(change(&watched))
     end
   end
+
+  describe "SMTP from ENV (F6)" do
+    def smtp_env(overrides = {})
+      base = {
+        "SMTP_ADDRESS" => "smtp-relay.example.test",
+        "SMTP_PORT" => "587",
+        "SMTP_AUTHENTICATION" => "login",
+        "SMTP_USER_NAME" => "smtp-user@example.test",
+        "SMTP_PASSWORD" => "smtp-secret-for-spec",
+        "SMTP_DOMAIN" => "example.test",
+        "DEFAULT_EMAIL" => "noreply@example.test"
+      }.merge(overrides)
+      allow(ENV).to receive(:[]).and_call_original
+      base.each { |key, value| allow(ENV).to receive(:[]).with(key).and_return(value) }
+    end
+
+    def clear_smtp
+      Settings::SMTP.delete_all
+      Settings::SMTP.clear_cache
+    end
+
+    before { clear_smtp }
+
+    after { clear_smtp }
+
+    it "seeds blank SMTP settings from ENV and enables delivery" do # rubocop:disable RSpec/MultipleExpectations
+      smtp_env
+      io = StringIO.new
+      described_class.call(io: io)
+      expect(Settings::SMTP.address).to eq("smtp-relay.example.test")
+      expect(Settings::SMTP.port).to eq(587)
+      expect(Settings::SMTP.authentication).to eq("login")
+      expect(Settings::SMTP.user_name).to eq("smtp-user@example.test")
+      expect(Settings::SMTP.password).to eq("smtp-secret-for-spec")
+      expect(Settings::SMTP.domain).to eq("example.test")
+      expect(Settings::SMTP.from_email_address).to eq("noreply@example.test")
+      expect(Settings::SMTP.reply_to_email_address).to eq("noreply@example.test")
+      expect(ForemInstance.smtp_enabled?).to be(true)
+      expect(io.string).to include("smtp: diisi dari ENV")
+      expect(io.string).to include("smtp: aktif")
+      expect(io.string).not_to include("smtp-secret-for-spec")
+    end
+
+    it "does not overwrite SMTP values already set by an admin" do
+      smtp_env
+      Settings::SMTP.address = "smtp.admin.test"
+      Settings::SMTP.user_name = "admin-smtp"
+      Settings::SMTP.password = "admin-secret"
+      io = StringIO.new
+      described_class.call(io: io)
+      expect(Settings::SMTP.address).to eq("smtp.admin.test")
+      expect(Settings::SMTP.user_name).to eq("admin-smtp")
+      expect(Settings::SMTP.password).to eq("admin-secret")
+      expect(io.string).to include("smtp: sudah terisi, tidak diubah")
+      expect(io.string).not_to include("admin-secret")
+    end
+
+    it "replaces a blank stored SMTP password from ENV" do
+      smtp_env
+      Settings::SMTP.password = ""
+      described_class.call
+      expect(Settings::SMTP.password).to eq("smtp-secret-for-spec")
+    end
+
+    it "fills contact_email from DEFAULT_EMAIL when it is blank" do
+      smtp_env
+      Settings::General.where(var: "contact_email").delete_all
+      Settings::General.clear_cache
+      io = StringIO.new
+      described_class.call(io: io)
+      expect(Settings::General.contact_email).to eq("noreply@example.test")
+      expect(io.string).to include("contact_email diisi dari DEFAULT_EMAIL")
+    end
+
+    it "leaves a contact_email the admin already set" do
+      smtp_env
+      Settings::General.contact_email = "redaksi@example.test"
+      described_class.call
+      expect(Settings::General.contact_email).to eq("redaksi@example.test")
+    end
+  end
 end

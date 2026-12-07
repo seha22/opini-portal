@@ -98,13 +98,21 @@ Service `backup` di compose (`deploy/backup/`: Dockerfile `postgres:17-alpine` +
   `OPINI_STORAGE_PROXY=false`; biarkan proxy aktif selama konten lama masih memuat `/storage/...`.
 - Pisahkan bucket backup dari bucket publik (lihat peringatan di atas).
 
-## SMTP (belum dikonfigurasi; menunggu pilihan penyedia)
+## SMTP Brevo (aktif di staging sejak 7 Des 2026)
 
-Forem membaca env `SMTP_ADDRESS`, `SMTP_PORT` (bawaan 25), `SMTP_AUTHENTICATION` (`plain`/`login`/`cram_md5`),
-`SMTP_USER_NAME`, `SMTP_PASSWORD`, `SMTP_DOMAIN`, serta `DEFAULT_EMAIL` (pengirim & reply-to). Nilai itu menjadi
-default `Settings::SMTP`, yang juga bisa diisi di Admin > Settings > SMTP (DB menang atas env).
-Email aktif bila `address`, `user_name`, dan `password` terisi, atau bila `SENDGRID_API_KEY` ada
-(`ForemInstance.smtp_enabled?`). Env itu belum ada di `docker-compose.coolify-staging.yml`, jadi perlu ditambahkan
-ke blok `x-app-env` (web dan sidekiq) saat penyedia dipilih. Dampak: begitu SMTP aktif, `User#confirmation_required?`
-menjadi true, jadi pendaftar baru wajib konfirmasi email. Kirim lewat Sidekiq (queue mailers). Perlu juga SPF/DKIM
-di DNS domain pengirim dan `Settings::General.contact_email`.
+Penyedia: Brevo SMTP (`smtp-relay.brevo.com:587`, autentikasi `login`). Pengirim terverifikasi
+`noreply@elzyna.com` (DKIM+DMARC di `elzyna.com`). Nama tampilan pengirim memakai
+`Settings::Community.community_name` (saat ini "DikabarinAja", tanpa spasi), bukan string terpisah.
+
+Env di blok `x-app-env` compose (web dan sidekiq; default kosong): `SMTP_ADDRESS`, `SMTP_PORT`,
+`SMTP_AUTHENTICATION`, `SMTP_USER_NAME`, `SMTP_PASSWORD`, `SMTP_DOMAIN`, `DEFAULT_EMAIL`.
+Nilai staging hanya di Coolify (password sebagai secret, `is_shown_once`, tidak di repo).
+
+`opini:setup` mengisi `Settings::SMTP` dari ENV hanya bila baris di DB masih kosong, sehingga nilai
+kosong di DB tidak menimpa ENV, dan pilihan admin yang sudah terisi tidak diubah. Password tidak
+pernah dicetak di log setup. `Settings::General.contact_email` diisi dari `DEFAULT_EMAIL` hanya
+bila belum ada di DB.
+
+Dampak: `ForemInstance.smtp_enabled?` menjadi true, `User#confirmation_required?` true, pendaftar
+baru diarahkan ke halaman konfirmasi email. Pengiriman lewat Sidekiq (antrean mailers).
+Setelan juga bisa dilihat/diubah di Admin > Settings > SMTP.

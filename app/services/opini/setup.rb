@@ -36,6 +36,20 @@ module Opini
 
     NAV_START = 11
 
+    # Fork Opini Portal (F6): peta kunci Settings::SMTP ke ENV. Baris DB kosong diisi dari sini;
+    # nilai admin yang sudah terisi tidak ditimpa. Password tidak pernah dicetak.
+    SMTP_ENV = {
+      address: "SMTP_ADDRESS",
+      port: "SMTP_PORT",
+      authentication: "SMTP_AUTHENTICATION",
+      user_name: "SMTP_USER_NAME",
+      password: "SMTP_PASSWORD",
+      domain: "SMTP_DOMAIN",
+      from_email_address: "DEFAULT_EMAIL",
+      reply_to_email_address: "DEFAULT_EMAIL"
+    }.freeze
+    SMTP_REQUIRED_KEYS = %i[address user_name password].freeze
+
     # Tautan bawaan upstream berbahasa Inggris (dibuat `navigation_links:create`) dan penanganannya.
     # :rename = ganti nama jika belum ada padanan; :delete = hanya hapus bila padanan sudah ada.
     LOCALIZED_NAV_LINKS = [
@@ -78,6 +92,8 @@ module Opini
       setup_editor_flag
       setup_profile_flag
       setup_channel_moderation_flag
+      setup_smtp
+      setup_contact_email
       report_governance
       bust_caches
       true
@@ -252,6 +268,53 @@ module Opini
       upsert_nav(name: "Laporkan Pelanggaran", url: path, icon: "flag",
                  position: NAV_START + PAGES.size, section: :other)
       say "tata kelola: tautan /report-abuse ditambahkan"
+    end
+
+    def setup_smtp
+      filled = []
+      skipped = []
+      missing = []
+      SMTP_ENV.each do |key, env_key|
+        stored = smtp_stored(key)
+        if stored.present?
+          skipped << key
+          next
+        end
+        env_val = ENV[env_key].presence
+        if env_val.blank?
+          missing << key if SMTP_REQUIRED_KEYS.include?(key)
+          next
+        end
+        value = key == :port ? env_val.to_i : env_val
+        Settings::SMTP.public_send(:"#{key}=", value)
+        @changed = true
+        filled << key
+      end
+      say "smtp: diisi dari ENV (#{filled.join(', ')})" if filled.any?
+      say "smtp: sudah terisi, tidak diubah (#{skipped.join(', ')})" if skipped.any?
+      say "smtp: ENV belum lengkap (#{missing.join(', ')})" if missing.any?
+      say "smtp: #{ForemInstance.smtp_enabled? ? 'aktif' : 'belum aktif'}"
+    end
+
+    def smtp_stored(key)
+      Settings::SMTP.find_by(var: key.to_s, subforem_id: nil)&.value
+    end
+
+    def setup_contact_email
+      stored = Settings::General.find_by(var: "contact_email", subforem_id: nil)&.value
+      if stored.present?
+        say "tata kelola: contact_email sudah terisi; tidak diubah"
+        return
+      end
+
+      value = ENV["DEFAULT_EMAIL"].presence
+      if value.blank?
+        say "tata kelola: contact_email kosong (DEFAULT_EMAIL juga kosong)"
+        return
+      end
+      Settings::General.contact_email = value
+      @changed = true
+      say "tata kelola: contact_email diisi dari DEFAULT_EMAIL"
     end
 
     # Setelan keamanan dilaporkan agar pemilik dapat memilih nilainya di admin.
