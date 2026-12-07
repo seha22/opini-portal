@@ -120,6 +120,11 @@ pt:
         curator_note:
           title: "Nota do autor para os curadores"
           private: "Somente leitura. Visível apenas para administradores, super moderadores e moderadores deste canal; nunca exibida publicamente."
+        discussion_lock:
+          heading: "Discussão"
+          lock: "Bloquear discussão"
+          unlock: "Desbloquear discussão"
+          hint: "Como moderador de canal, você pode bloquear ou desbloquear a discussão dos artigos do seu canal."
         panel:
           flag_required: "Selecione uma opção para continuar."
           reason_required: "Informe o motivo desta ação."

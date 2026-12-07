@@ -57,7 +57,10 @@
         <li><a href="<%= contextual_comment_url(comment, article: @article) %>" class="crayons-link crayons-link--block permalink-copybtn" aria-label="<%= t("views.comments.menu.copy.aria_label", user: comment.user.name) %>" data-no-instant><%= t("views.comments.menu.copy.text") %></a></li>
         <li class="comment-actions hidden" data-user-id="<%= comment.user_id %>" data-action="settings-button" data-path="<%= URL.comment(comment) %>/settings" aria-label="<%= t("views.comments.menu.settings.aria_label", user: comment.user.name) %>"></li>
         <% unless comment.by_staff_account? %>
-          <li class="comment-actions hidden" data-action="hide-button" data-commentable-user-id="<%= commentable&.user_id %>" data-user-id="<%= comment.user_id %>">
+          <%# Fork Opini Portal (F5b): data-channel-tags hanya bergantung pada artikel + flag (aman untuk fragment cache); otorisasi sebenarnya di server. %>
+          <%# commentable bisa berupa ArticleDecorator (is_a?(Article) false), jadi cek lewat respond_to?. %>
+          <% channel_tags = Opini::ChannelModeration.enabled? ? Opini::ChannelModeration.channels_for(commentable) : [] %>
+          <li class="comment-actions hidden" data-action="hide-button" data-commentable-user-id="<%= commentable&.user_id %>" data-user-id="<%= comment.user_id %>"<% if channel_tags.any? %> data-channel-tags="<%= channel_tags.join(",") %>"<% end %>>
             <% if comment.hidden_by_commentable_user %>
               <a href="#" class="crayons-link crayons-link--block unhide-comment" data-hide-type="unhide" data-comment-id="<%= comment.id %>" aria-label="<%= t("views.comments.menu.action.aria_label", action: t("views.comments.menu.action.unhide"), user: comment.user.name) %>">
                 <%= t("views.comments.menu.action.unhide_text") %>

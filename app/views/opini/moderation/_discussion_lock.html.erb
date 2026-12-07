@@ -1,0 +1,16 @@
+<%# Fork Opini Portal (F5b): kunci/buka kunci diskusi untuk moderator kanal resmi. Local `viewer` dikirim pemanggil (jangan baca pengguna aktif dari dalam partial ini). Panel berada di iframe, jadi tautan memakai target="_top". %>
+<% if Opini::ChannelModeration.allowed?(viewer, article) %>
+  <div class="opini-discussion-lock py-4">
+    <h2 class="crayons-subtitle-3"><%= t("views.opini.moderation.discussion_lock.heading") %></h2>
+    <p class="fs-s color-base-60 my-2"><%= t("views.opini.moderation.discussion_lock.hint") %></p>
+    <% if article.discussion_lock.present? %>
+      <a href="<%= article.path %>/discussion_unlock_confirm" class="c-btn c-btn--secondary w-100 align-center" target="_top" data-no-instant>
+        <%= t("views.opini.moderation.discussion_lock.unlock") %>
+      </a>
+    <% else %>
+      <a href="<%= article.path %>/discussion_lock_confirm" class="c-btn c-btn--secondary w-100 align-center" target="_top" data-no-instant>
+        <%= t("views.opini.moderation.discussion_lock.lock") %>
+      </a>
+    <% end %>
+  </div>
+<% end %>

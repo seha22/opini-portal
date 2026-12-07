@@ -189,7 +189,7 @@ RSpec.describe Opini::Setup do
 
   describe "opini_home feature flag" do
     def reset_flag
-      %i[opini_home opini_article opini_editor opini_profile].each do |flag|
+      %i[opini_home opini_article opini_editor opini_profile opini_channel_mod].each do |flag|
         FeatureFlag.remove(flag) if FeatureFlag.exist?(flag)
       end
     end
@@ -232,7 +232,7 @@ RSpec.describe Opini::Setup do
       expect(FeatureFlag.exist?(:opini_article)).to be(false)
     end
 
-    %w[editor profile].each do |name|
+    %w[editor profile channel_mod].each do |name|
       flag = :"opini_#{name}"
       env_name = "OPINI_#{name.upcase}_ENABLED"
 

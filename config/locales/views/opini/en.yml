@@ -120,6 +120,11 @@ en:
         curator_note:
           title: "Author's note for curators"
           private: "Read-only. Visible only to admins, super moderators, and moderators of this channel; never shown on public pages."
+        discussion_lock:
+          heading: "Discussion"
+          lock: "Lock discussion"
+          unlock: "Unlock discussion"
+          hint: "As a channel moderator, you can lock or unlock the discussion on articles in your channel."
         panel:
           flag_required: "Select an option to continue."
           reason_required: "Enter a reason for this action."

@@ -44,8 +44,12 @@ class CommentPolicy < ApplicationPolicy
     Authorizer.for(user: user).accesses_mod_response_templates?
   end
 
+  # Fork Opini Portal (F5b): moderator kanal resmi (flag :opini_channel_mod) juga boleh hide/unhide,
+  # hanya di artikel kanalnya dan tidak untuk komentar akun staf.
   def hide?
-    user_commentable_author? && !record.by_staff_account?
+    return false if record.by_staff_account?
+
+    user_commentable_author? || channel_moderator_on_commentable?
   end
 
   alias unhide? hide?
@@ -99,5 +103,10 @@ class CommentPolicy < ApplicationPolicy
 
   def user_commentable_author?
     record.commentable.present? && record.commentable.user_id == user.id
+  end
+
+  # Fork Opini Portal (F5b)
+  def channel_moderator_on_commentable?
+    Opini::ChannelModeration.allowed?(user, record.commentable)
   end
 end

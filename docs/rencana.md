@@ -59,6 +59,7 @@ Spec bag. 4.
 ## F5 — Kurasi & moderasi (pakai bawaan Forem)
 Spec bag. 3 (kecuali butir yang dipindah ke F7).
 - Pilihan (`featured` bawaan), laporan, penyaringan spam bawaan, kunci diskusi, dan sanksi bertahap memakai izin Forem. F5 menambahkan panduan, lokalisasi, catatan kurator di halaman moderasi, ringkasan pedoman di area komentar, dan task opsional moderator kanal. Rincian di [Panduan Moderasi](panduan-moderasi.md).
+- F5b: tag moderator kanal resmi boleh menyembunyikan/memunculkan komentar dan mengunci/membuka kunci diskusi pada artikel kanalnya (flag `opini_channel_mod`; keputusan user). Lihat [Panduan Moderasi](panduan-moderasi.md) dan HANDOFF F5b.
 - Antrean prioritas khusus untuk komentar akun baru, tautan, atau banyak laporan masih memerlukan keputusan produk. Forem menyediakan filter spam dan batas laju.
 - Acceptance (bag. 3.5): moderator/admin dapat meninjau laporan, menandai artikel pilihan, menyembunyikan konten/komentar, hak akses sesuai peran; pembaca dapat melapor dan membaca pedoman.
 - ~~Antrean tinjauan pra-terbit + status Perlu Revisi~~ → dipindah ke **F7** (keputusan user).

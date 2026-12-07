@@ -77,6 +77,7 @@ module Opini
       setup_article_flag
       setup_editor_flag
       setup_profile_flag
+      setup_channel_moderation_flag
       report_governance
       bust_caches
       true
@@ -223,6 +224,11 @@ module Opini
 
     def setup_profile_flag
       setup_flag(Opini::AuthorProfile::FLAG, "OPINI_PROFILE_ENABLED")
+    end
+
+    # Fork Opini Portal (F5b): moderator kanal boleh hide komentar dan kunci diskusi.
+    def setup_channel_moderation_flag
+      setup_flag(Opini::ChannelModeration::FLAG, "OPINI_CHANNEL_MOD_ENABLED")
     end
 
     def setup_flag(flag, env_name)

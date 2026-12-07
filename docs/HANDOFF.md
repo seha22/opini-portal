@@ -207,6 +207,25 @@ Catatan/risiko F4:
 - RSpec berbasis database tertahan saat memuat suite karena `PG::ConnectionBad`. Sandbox sesi menolak pembuatan atau pengikatan socket untuk layanan lokal. Verifikasi tampilan pada server dev juga tertahan.
 - Verifikasi lokal F5 yang lulus meliputi Jest (39 tes dalam 5 suite), RSpec i18n (4 contoh), RuboCop (10 berkas), ERB Lint (14 berkas), dan `yarn build`. Suite gabungan RSpec berhenti dengan 23 galat pemuatan dan 0 contoh dijalankan. `yarn lint:frontend` berhenti saat memuat konfigurasi `eslint-config-preact` karena properti `__esModule`. Pemeriksaan JS terarah tanpa konfigurasi itu lulus.
 
+## F5b — Moderator kanal: hide komentar dan kunci diskusi
+
+Keputusan user: tag moderator kanal resmi boleh menyembunyikan/memunculkan komentar dan mengunci/membuka kunci diskusi pada artikel kanalnya saja. Flag baru `opini_channel_mod` (mati = perilaku upstream 100%). Aturan dan operasi: [Panduan Moderasi](panduan-moderasi.md).
+
+- Layanan baru `Opini::ChannelModeration` (`FLAG`, `enabled?`, `allowed?(user, article)`, `channels_for`). `Opini::Moderation.channel_moderator?` kini memakai `channels_for` (aturan kanal tunggal). Keputusan: cukup salah satu tag kanal resmi artikel (konsisten dengan catatan kurator F5); artikel tanpa kanal resmi tidak bisa dimoderasi; `trusted` saja tidak cukup; peran dibaca langsung dari DB (`moderator_for_tags_not_cached`).
+- Perubahan kode inti (semua berkomentar "Fork Opini Portal (F5b)"; dampak merge = konflik kecil bila upstream mengubah metode yang sama):
+  - `app/policies/comment_policy.rb`: `hide?` (`unhide?` alias) + helper privat; komentar akun staf tetap tidak bisa disembunyikan.
+  - `app/policies/article_policy.rb`: alias `discussion_lock_confirm?`/`discussion_unlock_confirm?` diganti metode `destroy? || ChannelModeration.allowed?`.
+  - `app/policies/discussion_lock_policy.rb`: `create?`/`destroy?` dipisah, tambah moderator kanal (`!spam_or_suspended?` dipertahankan).
+  - `app/controllers/discussion_locks_controller.rb`: redirect lewat `redirect_path_after_change` (`/manage` bila `policy(article).manage?`, selain itu ke artikel).
+  - `app/views/moderations/actions_panel.html.erb`: render partial baru `opini/moderation/_discussion_lock` (viewer dikirim sebagai local). Tombol tampil hanya bila `allowed?`; tidak ditampilkan khusus bagi penulis/admin (panel moderasi tidak terbuka untuk penulis, admin sudah punya Kelola Artikel).
+  - `app/views/comments/_comment_header.html.erb`: atribut `data-channel-tags` pada item hide-button (hanya bila flag aktif dan commentable punya kanal resmi; bergantung pada artikel, bukan pengguna). Catatan: cache fragmen komentar (`_full_comment_area`) tidak memasukkan flag/tag artikel ke kuncinya, sehingga atribut dapat basi sampai komentar disentuh. Hanya kosmetik; server tetap memeriksa izin.
+  - `app/assets/javascripts/initializers/initializeBaseUserData.js` (`addRelevantButtonsToComments`): item hide tampil juga bila `user.moderator_for_tags` beririsan dengan `data-channel-tags`. Berkas sprockets lama tanpa suite Jest; tidak ada tes JS baru. Aset: `yarn build` tidak berubah karena berkas ini bukan bundel esbuild.
+- Keputusan hasil review: (a) membuka kunci mengikuti aturan upstream (pengunci, admin) ditambah moderator kanal; penulis artikel tidak dapat membuka kunci yang dibuat moderator (diuji). (b) Pengunci tetap dapat membuka kuncinya sendiri meski perannya sudah dicabut (perilaku upstream `user_author?`); pencabutan peran langsung berlaku untuk hide/unhide dan kunci baru. (c) Moderator kanal dapat hide/unhide komentar siapa pun di artikel kanalnya, kecuali akun staf. (d) Redirect tetap `/manage` bila flag mati atau pengguna bukan moderator kanal.
+- i18n: `views.opini.moderation.discussion_lock.*` di `config/locales/views/opini/{id,en,fr,pt}.yml`.
+- Setup/ENV: `opini:setup` menyalakan flag hanya bila belum pernah ada; `OPINI_CHANNEL_MOD_ENABLED=false` melewatinya. `docker-compose.coolify-staging.yml` meneruskan `OPINI_CHANNEL_MOD_ENABLED` (default `true`). Tanpa migrasi.
+- Tes baru: `spec/services/opini/channel_moderation_spec.rb`, `spec/requests/opini/channel_moderation_spec.rb`; `spec/services/opini/setup_spec.rb` ditambah flag.
+- Belum di-deploy/commit. Setelah deploy, jalankan `opini:setup` agar flag menyala di staging.
+
 ## Langkah berikutnya
 1. F4 sudah di-deploy ke staging (6 Des 2026 malam WIB). Branding DikabarinAja utuh; flag `opini_editor` dan `opini_profile` sudah menyala; migrasi `main_image_caption` dan `curator_note` sudah diterapkan saat boot. Beranda `<title>` kini "DikabarinAja". Profil `/seha` merender markup opini.
 2. Jalankan kembali suite RSpec F5 dan tinjau tampilan desktop serta mobile di lingkungan lokal dengan PostgreSQL, Redis, dan server dev aktif.

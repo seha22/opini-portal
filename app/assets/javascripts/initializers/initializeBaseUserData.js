@@ -67,7 +67,7 @@ function addRelevantButtonsToComments(user) {
 
     for (let i = 0; i < settingsButts.length; i += 1) {
       let butt = settingsButts[i];
-      const { action, commentableUserId, userId } = butt.dataset;
+      const { action, commentableUserId, userId, channelTags } = butt.dataset;
       if (parseInt(userId, 10) === user.id && action === 'settings-button') {
         butt.innerHTML =
           '<a href="' +
@@ -77,9 +77,18 @@ function addRelevantButtonsToComments(user) {
         butt.classList.add('block');
       }
 
+      // Fork Opini Portal (F5b): moderator kanal resmi juga melihat item sembunyikan.
+      // Kosmetik saja; otorisasi sebenarnya di CommentPolicy#hide?.
+      const isChannelModerator =
+        channelTags &&
+        Array.isArray(user.moderator_for_tags) &&
+        channelTags
+          .split(',')
+          .some((tag) => user.moderator_for_tags.includes(tag));
+
       if (
         action === 'hide-button' &&
-        parseInt(commentableUserId, 10) === user.id
+        (parseInt(commentableUserId, 10) === user.id || isChannelModerator)
       ) {
         butt.classList.remove('hidden');
         butt.classList.add('block');

@@ -121,6 +121,13 @@ class ArticlePolicy < ApplicationPolicy
     user_author? || user_super_admin? || user_org_admin? || user_any_admin?
   end
 
+  # Fork Opini Portal (F5b): perilaku asli (alias destroy?) + moderator kanal resmi (flag :opini_channel_mod).
+  def discussion_lock_confirm?
+    destroy? || Opini::ChannelModeration.allowed?(user, record)
+  end
+
+  alias discussion_unlock_confirm? discussion_lock_confirm?
+
   def moderate?
     require_user_in_good_standing!
     return false if self.class.limit_post_creation_to_admins?
@@ -136,8 +143,6 @@ class ArticlePolicy < ApplicationPolicy
   alias admin_unpublish? revoke_publication?
   alias new? create?
   alias delete_confirm? destroy?
-  alias discussion_lock_confirm? destroy?
-  alias discussion_unlock_confirm? destroy?
   alias edit? update?
   alias preview? has_existing_articles_or_can_create_new_ones?
 

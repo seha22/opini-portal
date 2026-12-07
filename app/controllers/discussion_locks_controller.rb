@@ -18,7 +18,7 @@ class DiscussionLocksController < ApplicationController
       flash[:error] = I18n.t("errors.messages.general", errors: @discussion_lock.errors_as_sentence)
     end
 
-    redirect_to "#{article.path}/manage"
+    redirect_to redirect_path_after_change(article)
   end
 
   def destroy
@@ -35,10 +35,18 @@ class DiscussionLocksController < ApplicationController
       flash[:error] = I18n.t("errors.messages.general", errors: @discussion_lock.errors_as_sentence)
     end
 
-    redirect_to "#{article.path}/manage"
+    redirect_to redirect_path_after_change(article)
   end
 
   private
+
+  # Fork Opini Portal (F5b): moderator kanal yang bukan penulis/admin tidak punya akses /manage (404);
+  # arahkan ke artikel. Penulis/admin tetap ke /manage.
+  def redirect_path_after_change(article)
+    return "#{article.path}/manage" unless Opini::ChannelModeration.allowed?(current_user, article)
+
+    policy(article).update? ? "#{article.path}/manage" : article.path
+  end
 
   def discussion_lock_params
     params.require(:discussion_lock).permit(DISCUSSION_LOCK_PARAMS).merge(locking_user_id: current_user.id)

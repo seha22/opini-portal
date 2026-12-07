@@ -1,11 +1,18 @@
 class DiscussionLockPolicy < ApplicationPolicy
   PERMITTED_ATTRIBUTES = %i[article_id notes reason].freeze
 
+  # Fork Opini Portal (F5b): moderator kanal resmi (flag :opini_channel_mod) untuk artikel kanalnya.
   def create?
-    (user_author? || user_any_admin?) && !user.spam_or_suspended?
+    return false if user.spam_or_suspended?
+
+    user_author? || user_any_admin? || Opini::ChannelModeration.allowed?(user, Article.find_by(id: record.article_id))
   end
 
-  alias destroy? create?
+  def destroy?
+    return false if user.spam_or_suspended?
+
+    user_author? || user_any_admin? || Opini::ChannelModeration.allowed?(user, record.article)
+  end
 
   def permitted_attributes
     PERMITTED_ATTRIBUTES

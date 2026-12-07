@@ -120,6 +120,11 @@ fr:
         curator_note:
           title: "Note de l’auteur pour les curateurs"
           private: "Lecture seule. Visible uniquement par les administrateurs, super modérateurs et modérateurs de cette rubrique ; jamais affichée publiquement."
+        discussion_lock:
+          heading: "Discussion"
+          lock: "Verrouiller la discussion"
+          unlock: "Déverrouiller la discussion"
+          hint: "En tant que modérateur de rubrique, vous pouvez verrouiller ou déverrouiller la discussion des articles de votre rubrique."
         panel:
           flag_required: "Sélectionnez une option pour continuer."
           reason_required: "Indiquez le motif de cette action."

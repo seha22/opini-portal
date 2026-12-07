@@ -120,6 +120,11 @@ id:
         curator_note:
           title: "Catatan penulis untuk kurator"
           private: "Hanya-baca. Hanya terlihat oleh admin, super moderator, dan moderator kanal ini; tidak tampil di halaman publik."
+        discussion_lock:
+          heading: "Diskusi"
+          lock: "Kunci diskusi"
+          unlock: "Buka kunci diskusi"
+          hint: "Sebagai moderator kanal, Anda dapat mengunci atau membuka kunci diskusi artikel di kanal Anda."
         panel:
           flag_required: "Pilih opsi untuk melanjutkan."
           reason_required: "Masukkan alasan tindakan ini."

@@ -20,8 +20,9 @@ module Opini
     end
 
     # Baca peran langsung agar pencabutan akses berlaku segera.
+    # Aturan kanal dipakai bersama Opini::ChannelModeration (F5b).
     def channel_moderator?(article, user)
-      article_channels = Opini::Channels.slugs & article.cached_tag_list_array
+      article_channels = Opini::ChannelModeration.channels_for(article)
       return false if article_channels.empty?
 
       article_channels.intersect?(user.moderator_for_tags_not_cached)
