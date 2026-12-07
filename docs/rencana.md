@@ -84,7 +84,7 @@ Spec bag. 3.1–3.2.
 - Antrean tinjauan pra-terbit (akun baru / konten terflag) dan status **Perlu Revisi** dengan catatan revisi spesifik ke penulis.
 - Graduasi kepercayaan (trust level) untuk kelancaran penerbitan.
 - Acceptance (bag. 3.5): penulis dapat menyimpan draft, mengajukan, dan menerima catatan revisi; moderator meninjau antrean.
-- Status: F7a (gerbang dan graduasi) serta F7b (editor, antrean, dan pemberitahuan) sudah di-commit di staging. F7c (tab Dilaporkan, ringkasan harian, status API, dan jadwal ulang v2) diimplementasikan lokal. Verifikasi RSpec dan aktivasi staging masih menunggu orkestrator. Lihat [HANDOFF](HANDOFF.md#f7c).
+- Status: F7a–F7c sudah di-commit di `staging` (flag `opini_review` mati; belum di-deploy). Rincian di [HANDOFF](HANDOFF.md#f7c) dan [Panduan Moderasi](panduan-moderasi.md).
 
 ## Hal yang masih menunggu keputusan user
 - Nama final & domain produksi (sementara "Opini Portal"; branding staging yang sudah dipasang admin adalah DikabarinAja dan tidak boleh ditimpa).
