@@ -276,10 +276,12 @@ Deploy staging F4 (6 Des 2026, disetujui user): aplikasi `opini-portal-staging` 
   (`sehanoor49@gmail.com`): From `DikabarinAja <noreply@elzyna.com>`, subject "Reset password instructions", masuk Inbox
   7 Des 2026 18:19 WIB. Autentikasi `login` sukses (tidak perlu ganti ke `plain`). `GET /confirm-email` 200
   ("Confirm your email - DikabarinAja"); pendaftar baru diarahkan ke sini karena SMTP aktif.
-- Temuan: ActiveJob di production memakai adapter `:async` (railtie ActiveJob di `config/application.rb` dinonaktifkan upstream).
-  `deliver_later` dari proses `rails runner` hilang saat proses selesai. Perbaikan: `config.active_job.queue_adapter = :sidekiq`
-  di `production.rb` + `config/initializers/opini_active_job.rb`. Perlu redeploy agar `deliver_later` (konfirmasi daftar, dll.)
-  masuk antrean Sidekiq.
+- Temuan dan perbaikan: ActiveJob di production tadinya memakai adapter `:async` (railtie ActiveJob di `config/application.rb`
+  dinonaktifkan upstream), sehingga `deliver_later` dari proses singkat bisa hilang. Setelah hook
+  `config.active_job.queue_adapter = :sidekiq` (`production.rb` + `config/initializers/opini_active_job.rb`) di-deploy,
+  adapter terverifikasi `SidekiqAdapter`. Email uji kedua diantrekan `ActionMailer::MailDeliveryJob` ke `Sidekiq(default)`
+  dan sampai Inbox 7 Des 2026 18:33 WIB. Antrean default/retry kosong; satu job mati di Sidekiq adalah
+  `Discover::RegisterWorker` (pendaftaran instans ke discover.forem.com, tidak terkait SMTP).
 - Nama tampilan pengirim mengikuti `Settings::Community.community_name` ("DikabarinAja", tanpa spasi), bukan "Dikabarin Aja".
   Mengubah ini akan mengubah nama komunitas di seluruh situs; tidak diubah di F6.
 - Akun uji `uji_f6` email dikembalikan ke alamat semula setelah uji kirim.
