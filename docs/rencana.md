@@ -19,7 +19,7 @@ Dicatat 6 Des 2026 (keputusan user):
 | F4 Profil penulis & form tulis | **Selesai** ✅ (6 Des 2026; sudah di-deploy ke staging) |
 | F5 Kurasi & moderasi | Implementasi lokal di `staging`, verifikasi RSpec berbasis database tertahan |
 | F6 Deploy staging | **Selesai** (7 Des 2026): HTTPS, backup R2, uji unggah, SMTP Brevo. Sisa di luar F6: URL publik R2 produksi (butuh domain) |
-| F7 Moderasi lanjutan | Menunggu desain |
+| F7 Moderasi lanjutan | Desain selesai ([`opini-f7-plan.md`](opini-f7-plan.md)); menunggu keputusan user (6 pertanyaan) |
 
 ## F0 — Setup repo & dev env (selesai)
 Fork `seha22/opini-portal`, branch `staging`, lingkungan dev (Ruby 3.3.14, Node 22.23.4, PostgreSQL 17 + pgvector, Redis), `db:prepare` + seed, smoke test RSpec, `AGENTS.md`/`CLAUDE.md`, dokumen proyek.
