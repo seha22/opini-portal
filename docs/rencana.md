@@ -87,5 +87,25 @@ Spec bag. 3.1–3.2.
 - Status: menunggu fase F0–F6 selesai; detail teknis perlu desain terpisah (menyentuh alur publish inti — wajib tanya/uji regresi sesuai AGENTS.md).
 
 ## Hal yang masih menunggu keputusan user
-- Nama final & domain produksi (sementara "Opini Portal").
+- Nama final & domain produksi (sementara "Opini Portal"; branding staging yang sudah dipasang admin adalah DikabarinAja dan tidak boleh ditimpa).
 - Detail kebijakan sanksi bertahap dan isi teks halaman tata kelola (F1/F5).
+- Alamat email pengirim yang sudah diverifikasi di Brevo, agar sisa F6 (SMTP) bisa diselesaikan.
+- Usulan fase setelah F7 (F8–F12) di bagian bawah: belum disetujui. Keputusan terkait: label kurasi, kata nilai/reaksi, verifikasi penulis, monetisasi, Premium, dan event luring. Rincian di [`docs/analisis-kompasiana.md`](analisis-kompasiana.md).
+
+## Usulan fase lanjutan (belum disetujui user)
+
+Ditulis 7 Desember 2026 setelah perbandingan dengan Kompasiana. **Jangan dikerjakan sebelum pemilik portal memilih fase.** Analisis lengkap, tabel kesenjangan, ide pembeda, acceptance criteria, dan risiko merge ada di [`docs/analisis-kompasiana.md`](analisis-kompasiana.md).
+
+Usulan urutan: selesaikan sisa F6 (SMTP) dan **F7** (antrean pra-terbit + Perlu Revisi), baru kemudian:
+
+| Fase | Isi ringkas | Effort | Catatan |
+| :--- | :--- | :--- | :--- |
+| F8 | Kurasi terlihat: Pilihan, Headline/Artikel Utama, artikel lawas yang diangkat, badge di kartu | M | Fondasi `featured` Forem + hero F2 |
+| F9 | Reaksi bermakna berbahasa Indonesia + widget nilai teratas | M | Konfigurasi `reactions.yml` + tampilan; jangan ganti slug ceroboh |
+| F10 | Topik Pilihan (Campaign) dan kegiatan ringan (Event/Pages) | S–M | Inti event luring adalah operasional |
+| F11 | Lencana penulis terpercaya, tanpa unggah identitas | M | Badge Forem + profil F4 |
+| F12 | Pembeda: label Opini vs Fakta, sumber wajib, tanggapi artikel/debat | M | Menyentuh editor F4, wajib flag |
+
+Cadangan, bukan antrean dekat: dasbor analitik yang lebih jelas, billboard iklan, audio artikel. Monetisasi setara K-Rewards dan Premium berbayar hanya setelah keputusan eksplisit (effort L). Pesan pribadi dalam situs dan aplikasi toko tidak dianjurkan pada tahap ini.
+
+Tiga ide pembeda yang diutamakan: (1) label opini vs fakta plus sumber wajib, (2) kurasi transparan dan mentor lewat F7, (3) debat atau tanggapan terstruktur antarartikel.
