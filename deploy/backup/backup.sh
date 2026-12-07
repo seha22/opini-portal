@@ -2,6 +2,7 @@
 # Backup Postgres harian ke Cloudflare R2. Perintah:
 #   backup.sh loop          jadwal harian (jam BACKUP_HOUR_UTC:BACKUP_MINUTE_UTC, bawaan 19:00 UTC = 02:00 WIB)
 #   backup.sh run           satu kali: pg_dump -> validasi -> unggah -> verifikasi -> retensi
+#   backup.sh prune         hanya terapkan retensi (hapus backup lebih tua dari BACKUP_RETENTION_DAYS)
 #   backup.sh list          daftar backup di R2 (nama, ukuran, waktu)
 #   backup.sh restore-test [kunci]   pulihkan dump (terbaru bila kosong) ke DB SEMENTARA, hitung baris, hapus DB itu
 # Rahasia hanya dari env (tidak dicetak). Env: PGHOST PGUSER PGPASSWORD PGDATABASE,
@@ -110,7 +111,8 @@ do_loop() {
 case "${1:-}" in
   loop) do_loop ;;
   run) do_run ;;
+  prune) check_env && prune ;;
   list) do_list ;;
   restore-test) shift; do_restore_test "$@" ;;
-  *) echo "pemakaian: backup.sh loop|run|list|restore-test [kunci]"; exit 2 ;;
+  *) echo "pemakaian: backup.sh loop|run|prune|list|restore-test [kunci]"; exit 2 ;;
 esac
