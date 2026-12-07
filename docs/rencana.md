@@ -18,7 +18,7 @@ Dicatat 6 Des 2026 (keputusan user):
 | F3 Kartu & halaman baca | **Selesai** ✅ (6 Des 2026; sudah di-deploy ke staging) |
 | F4 Profil penulis & form tulis | **Selesai** ✅ (6 Des 2026; sudah di-deploy ke staging) |
 | F5 Kurasi & moderasi | Implementasi lokal di `staging`, verifikasi RSpec berbasis database tertahan |
-| F6 Deploy staging | HTTPS, backup Postgres→R2 dan uji R2 **selesai** (7 Des 2026); sisa: URL publik R2 produksi (butuh domain) dan SMTP |
+| F6 Deploy staging | **Selesai** (7 Des 2026): HTTPS, backup R2, uji unggah, SMTP Brevo. Sisa di luar F6: URL publik R2 produksi (butuh domain) |
 | F7 Moderasi lanjutan | Menunggu desain |
 
 ## F0 — Setup repo & dev env (selesai)
@@ -77,7 +77,7 @@ Spec bag. 5.
   Storage gambar = Cloudflare R2 bucket `opini-portal-staging` (privat) via proxy app `/storage/*`.
   Sisa: uji unggah cover nyata ke R2 + bertahan setelah redeploy, URL publik R2 (r2.dev/domain kustom) untuk produksi,
   TLS/HTTPS, SMTP. Detail operasional di `deploy/coolify/README.md` dan `docs/HANDOFF.md`.
-- **Update 7 Des 2026:** staging kini `https://opini-staging.168.110.210.173.sslip.io` (Let's Encrypt), backup Postgres harian ke R2 (retensi 14 hari, restore diuji), unggah cover ke R2 diuji dan bertahan setelah redeploy, `GET /users` HTML diarahkan ke form daftar. Sisa: SMTP (menunggu penyedia), URL publik R2 produksi.
+- **Update 7 Des 2026:** staging `https://opini-staging.168.110.210.173.sslip.io` (Let's Encrypt), backup Postgres harian ke R2, unggah cover ke R2 bertahan setelah redeploy, SMTP Brevo aktif (`noreply@elzyna.com`). Sisa terkait produksi: URL publik R2 (butuh domain).
 
 ## F7 — Moderasi lanjutan (setelah staging live)
 Spec bag. 3.1–3.2.
@@ -89,14 +89,14 @@ Spec bag. 3.1–3.2.
 ## Hal yang masih menunggu keputusan user
 - Nama final & domain produksi (sementara "Opini Portal"; branding staging yang sudah dipasang admin adalah DikabarinAja dan tidak boleh ditimpa).
 - Detail kebijakan sanksi bertahap dan isi teks halaman tata kelola (F1/F5).
-- Alamat email pengirim yang sudah diverifikasi di Brevo, agar sisa F6 (SMTP) bisa diselesaikan.
+- SMTP Brevo staging sudah aktif (noreply@elzyna.com).
 - Usulan fase setelah F7 (F8–F12) di bagian bawah: belum disetujui. Keputusan terkait: label kurasi, kata nilai/reaksi, verifikasi penulis, monetisasi, Premium, dan event luring. Rincian di [`docs/analisis-kompasiana.md`](analisis-kompasiana.md).
 
 ## Usulan fase lanjutan (belum disetujui user)
 
 Ditulis 7 Desember 2026 setelah perbandingan dengan Kompasiana. **Jangan dikerjakan sebelum pemilik portal memilih fase.** Analisis lengkap, tabel kesenjangan, ide pembeda, acceptance criteria, dan risiko merge ada di [`docs/analisis-kompasiana.md`](analisis-kompasiana.md).
 
-Usulan urutan: selesaikan sisa F6 (SMTP) dan **F7** (antrean pra-terbit + Perlu Revisi), baru kemudian:
+Usulan urutan: lanjut ke **F7** (antrean pra-terbit + Perlu Revisi), baru kemudian:
 
 | Fase | Isi ringkas | Effort | Catatan |
 | :--- | :--- | :--- | :--- |

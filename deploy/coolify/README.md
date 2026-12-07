@@ -114,5 +114,7 @@ pernah dicetak di log setup. `Settings::General.contact_email` diisi dari `DEFAU
 bila belum ada di DB.
 
 Dampak: `ForemInstance.smtp_enabled?` menjadi true, `User#confirmation_required?` true, pendaftar
-baru diarahkan ke halaman konfirmasi email. Pengiriman lewat Sidekiq (antrean mailers).
-Setelan juga bisa dilihat/diubah di Admin > Settings > SMTP.
+baru diarahkan ke `/confirm-email`. Pengiriman lewat ActiveJob → Sidekiq (adapter dipaksa `:sidekiq`
+di `config/environments/production.rb` dan `config/initializers/opini_active_job.rb`, karena railtie
+ActiveJob di Forem dinonaktifkan dan bawaan Rails 8 adalah `:async`). Setelan juga bisa dilihat/diubah
+di Admin > Settings > SMTP.

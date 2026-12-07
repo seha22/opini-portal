@@ -147,6 +147,12 @@ Rails.application.configure do
 
   protocol = ENV.fetch("APP_PROTOCOL", "http://")
 
+
+  # Fork Opini Portal (F6): ActionMailer#deliver_later memakai ActiveJob meski railtie-nya
+  # dinonaktifkan di application.rb. Adapter bawaan Rails 8 adalah :async (hilang saat proses
+  # selesai). Pakai Sidekiq agar email konfirmasi dan reset masuk antrean Redis.
+  config.active_job.queue_adapter = :sidekiq
+
   config.action_mailer.delivery_method = :smtp
   config.action_mailer.perform_deliveries = false
   config.action_mailer.default_url_options = { host: protocol + ENV["APP_DOMAIN"].to_s }

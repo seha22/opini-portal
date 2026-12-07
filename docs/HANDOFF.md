@@ -122,7 +122,7 @@ Catatan/risiko:
   tidak didukung (jangan panggil `fog file.public_url` tanpa asset host).
 - Jebakan: dari box agen, DNS `*.sslip.io` dibelokkan proxy egress (balasan 500 "Pingora"); uji dengan
   `curl -H "Host: opini-staging.168.110.210.173.sslip.io" http://168.110.210.173/...`. Dari internet normal tidak masalah.
-- Sisa F6 setelah 7 Des 2026: URL publik R2 untuk produksi (butuh domain, lihat di bawah) dan SMTP (menunggu penyedia).
+- Sisa terkait produksi (bukan blocker staging): URL publik R2 (butuh domain). SMTP Brevo sudah aktif 7 Des 2026 malam WIB.
 
 ### F6 — HTTPS, backup, uji R2 (7 Des 2026, disetujui user)
 - **HTTPS**: domain service `web` di Coolify diubah ke `https://opini-staging.168.110.210.173.sslip.io`; env `APP_PROTOCOL=https://`,
@@ -145,9 +145,7 @@ Catatan/risiko:
 - **Catatan keamanan staging**: cookie sesi memakai `Domain=.sslip.io` (public suffix list Forem tidak memuat sslip.io), jadi dibagi ke semua subdomain
   sslip.io. Hilang otomatis dengan domain final. Tidak dipatch (menyentuh 3 titik inti: `session_store.rb`, `application_controller.rb`, `set_cookie_domain.rb`).
 - **URL publik R2 produksi**: tidak diubah. Opsi: `r2.dev` (uji coba, dibatasi laju) vs domain kustom (butuh DNS/domain final; disarankan). Lihat `deploy/coolify/README.md`.
-- **SMTP**: belum dikerjakan. Env yang dibaca Forem: `SMTP_ADDRESS`, `SMTP_PORT`, `SMTP_AUTHENTICATION`, `SMTP_USER_NAME`, `SMTP_PASSWORD`, `SMTP_DOMAIN`, `DEFAULT_EMAIL`
-  (atau `SENDGRID_API_KEY`), juga bisa lewat Admin > Settings > SMTP. Belum ada di compose; konfirmasi email wajib begitu SMTP aktif. Detail di README.
-
+- **SMTP Brevo**: sudah aktif (lihat bagian khusus di bawah).
 
 ## F2 — Beranda editorial
 
@@ -266,3 +264,22 @@ Deploy staging F4 (6 Des 2026, disetujui user): aplikasi `opini-portal-staging` 
 
 ## Status deploy staging F5/F5b (7 Des 2026)
 - F5 (`5c96d3a7c`) dan F5b (`9acf6b8fd`) ter-deploy ke staging pada 7 Des 2026 07:13–07:28 WIB (sekitar 15 menit). Tanpa migrasi baru. Task `opini-setup` dijalankan: tautan `/report-abuse` ditambahkan dan flag `opini_channel_mod` dinyalakan. Verifikasi HTTP (IP + Host): `/` 200 berjudul DikabarinAja, `/report-abuse` 200 berbahasa Indonesia, footer memuat "Laporkan Pelanggaran".
+
+### F6 — SMTP Brevo (7 Des 2026, disetujui user)
+- Penyedia Brevo: `SMTP_ADDRESS=smtp-relay.brevo.com`, port 587, `SMTP_AUTHENTICATION=login`,
+  `SMTP_USER_NAME=c16b64001@smtp-brevo.com`, `SMTP_DOMAIN=elzyna.com`, `DEFAULT_EMAIL=noreply@elzyna.com`.
+  Password hanya di env Coolify (`SMTP_PASSWORD`, `is_shown_once`, `is_literal`, runtime-only) dari `BREVO_SMTP_KEY` di box; tidak ada di repo/log.
+- Compose: variabel SMTP ditambah ke blok `x-app-env` (web dan sidekiq, default kosong).
+- `opini:setup` mengisi `Settings::SMTP` dari ENV hanya jika baris di DB kosong (nilai admin tidak ditimpa; baris kosong tidak menahan ENV).
+  `Settings::General.contact_email` diisi dari `DEFAULT_EMAIL` hanya jika belum ada di DB (berhasil diisi `noreply@elzyna.com`).
+- Verifikasi: `ForemInstance.smtp_enabled?` = true. Email uji reset password (bukan akun admin) terkirim `deliver_now` ke Gmail user
+  (`sehanoor49@gmail.com`): From `DikabarinAja <noreply@elzyna.com>`, subject "Reset password instructions", masuk Inbox
+  7 Des 2026 18:19 WIB. Autentikasi `login` sukses (tidak perlu ganti ke `plain`). `GET /confirm-email` 200
+  ("Confirm your email - DikabarinAja"); pendaftar baru diarahkan ke sini karena SMTP aktif.
+- Temuan: ActiveJob di production memakai adapter `:async` (railtie ActiveJob di `config/application.rb` dinonaktifkan upstream).
+  `deliver_later` dari proses `rails runner` hilang saat proses selesai. Perbaikan: `config.active_job.queue_adapter = :sidekiq`
+  di `production.rb` + `config/initializers/opini_active_job.rb`. Perlu redeploy agar `deliver_later` (konfirmasi daftar, dll.)
+  masuk antrean Sidekiq.
+- Nama tampilan pengirim mengikuti `Settings::Community.community_name` ("DikabarinAja", tanpa spasi), bukan "Dikabarin Aja".
+  Mengubah ini akan mengubah nama komunitas di seluruh situs; tidak diubah di F6.
+- Akun uji `uji_f6` email dikembalikan ke alamat semula setelah uji kirim.
