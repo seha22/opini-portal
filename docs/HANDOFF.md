@@ -10,7 +10,7 @@ Terakhir diperbarui 6 Des 2026 (WIB).
 - **F4 selesai dan sudah di-deploy ke staging** (6 Des 2026, malam WIB): profil, editor Opini, paksa v2, migrasi caption/catatan kurator. Flag `opini_editor` dan `opini_profile` dinyalakan lewat `opini:setup`.
 - **F3 selesai dan sudah di-deploy ke staging** (6 Des 2026, malam WIB): kartu bergaya berita + halaman baca (flag `opini_article` dinyalakan lewat `opini:setup`). Revisi keputusan user (hero `large`, share di header) ikut ter-deploy (commit `b82f309a7`).
 - **F5** implementasi lokal di `staging`, verifikasi RSpec berbasis database masih tertahan. Lihat [Panduan Moderasi](panduan-moderasi.md).
-- **F7** menunggu desain alur pra-terbit dan Perlu Revisi.
+- **F7** desain disetujui user 7 Des 2026 ([rencana](opini-f7-plan.md)). **F7a (fondasi, tanpa UI) selesai lokal** 7 Des 2026, belum di-commit/deploy; flag `opini_review` mati secara bawaan. F7b (UI, notifikasi, email) dan F7c menyusul.
 
 ## Lingkungan dev (box Linux Debian 13, user non-root dengan sudo)
 | Komponen | Versi | Catatan |
@@ -247,6 +247,74 @@ Keputusan user: tag moderator kanal resmi boleh menyembunyikan/memunculkan komen
 - Setup/ENV: `opini:setup` menyalakan flag hanya bila belum pernah ada; `OPINI_CHANNEL_MOD_ENABLED=false` melewatinya. `docker-compose.coolify-staging.yml` meneruskan `OPINI_CHANNEL_MOD_ENABLED` (default `true`). Tanpa migrasi.
 - Tes baru: `spec/services/opini/channel_moderation_spec.rb`, `spec/requests/opini/channel_moderation_spec.rb`; `spec/services/opini/setup_spec.rb` ditambah flag.
 - Belum di-deploy/commit. Setelah deploy, jalankan `opini:setup` agar flag menyala di staging.
+
+## F7a — Antrean tinjauan: fondasi
+
+Dikerjakan 7 Des 2026 (lokal, belum di-commit/deploy). Desain: [opini-f7-plan.md](opini-f7-plan.md) (bag. 11 = keputusan user + penyimpangan F7a). Tanpa UI web, tanpa notifikasi/email (F7b/F7c). **Flag `opini_review` mati secara bawaan**; flag mati = alur terbit upstream 100% (diuji).
+
+Cara pakai (staging, setelah deploy + migrasi):
+- `bin/rails opini:review:status` — status flag, jumlah review per state, jumlah penulis lulus.
+- `bin/rails "opini:review:grandfather[1]"` — beri status lulus ke penulis dengan ≥ 1 artikel `full_post` terbit (keputusan user Q4; jalankan **sebelum** `enable`). Akun spam/suspended dilewati.
+- `bin/rails opini:review:enable` / `opini:review:disable`; `bin/rails "opini:review:trust[username]"` / `"opini:review:untrust[username]"`.
+- ENV `OPINI_REVIEW_ENABLED=false` = sakelar darurat (gerbang nonaktif walau flag nyala). Compose staging meneruskannya dengan default `true`; yang menentukan tetap flag DB. `opini:setup` **tidak** menyalakan flag ini, hanya mencetak statusnya.
+- Aksi peninjau sementara lewat console (UI di F7b): `Opini::Review::Approve.call(reviewer, article, digest:, feature: false)`, `RequestRevision.call(reviewer, article, reason_codes:, note:, internal_note:, digest:)`, `Reject.call(...)`, `Withdraw.call(author, article)`, `ReturnToDraft.call(reviewer, article, reason_codes:, note:, revoke_trust:)`. Semua mengembalikan `Opini::Review::Result` (`success?`, `code`, `message`).
+
+Migrasi (dua tabel baru, tanpa ALTER `articles`/`users`, tanpa backfill):
+- `20261207130000_create_article_reviews` — `article_reviews` (article_id unik FK cascade, author_id FK users cascade, state, round default 1, channel, requested_published_at, submitted_at not null, reviewer_id FK users nullify, reviewed_at, content_digest, timestamps). Indeks: parsial `submitted_at WHERE state='menunggu_tinjauan'`, `(author_id, state)`, `(channel, state)`, `reviewer_id`.
+- `20261207130100_create_article_review_events` — `article_review_events` (article_review_id FK nullify, article_id FK cascade not null, actor_id FK users nullify, kind, round, reason_codes string[] default [] not null, note, internal_note, created_at). Indeks `(article_id, created_at)`, `(actor_id, kind, created_at)`, `article_review_id`.
+- `db/schema.rb` dirapikan manual agar hanya berisi dua tabel + 6 FK + versi (dump lokal juga mengubah urutan indeks tabel lain; tidak ikut).
+- Rollback: `strong_migrations` memblokir `drop_table` saat `db:rollback`; matikan flag dulu (cukup sebagai pemutus), drop manual bila benar-benar perlu.
+
+Berkas baru:
+- Model: `app/models/opini/{article_review,article_review_event}.rb` (event append-only: `readonly?` setelah tersimpan).
+- Gerbang: `app/models/concerns/opini/article_review_gate.rb`.
+- Layanan: `app/services/opini/review.rb` (`enabled?`, `exempt?`, `reviewer?`, `can_review?`, `status_for`, `digest`, `role_names`, konstanta), `app/services/opini/review/{reasons,submit,guard,feedback_decision,approve,request_revision,reject,withdraw,return_to_draft,trust,status}.rb`.
+- Rake `lib/tasks/opini_review.rake`. Locale `config/locales/opini/review/{id,en,fr,pt}.yml` (kunci `opini.review.errors.*`, `opini.review.reasons.*`).
+- Spec: `spec/models/opini/{article_review,article_review_event,article_review_gate}_spec.rb`, `spec/services/opini/review_spec.rb`, `spec/services/opini/review/{approve,decisions,trust}_spec.rb`, `spec/requests/opini/review_publish_spec.rb`, `spec/tasks/opini_review_spec.rb`, helper `spec/support/opini/review_helpers.rb`.
+
+Kode inti Forem yang disentuh (semua berkomentar "Fork Opini Portal (F7)"):
+1. `app/models/article.rb` baris 15: `include Opini::ArticleReviewGate`; baris 350: `before_validation :opini_review_gate`, tepat setelah `before_validation :evaluate_markdown, :create_slug, :set_published_date`. Dampak merge: konflik kecil bila upstream mengubah deretan include/callback di situ; posisi callback **wajib** tetap setelah `set_published_date`.
+2. `app/models/role.rb`: `opini_trusted_writer` ditambahkan ke `Role::ROLES` (Role memvalidasi `name` terhadap daftar ini; tanpa itu `add_role` gagal). Ikut diubah `spec/models/role_spec.rb` (daftar peran yang diharapkan). Label peran di admin memakai fallback bawaan (nama peran), belum diberi terjemahan.
+3. `app/models/concerns/opini/article_editor_fields.rb` (milik fork): kanal resmi tetap wajib untuk artikel yang ditahan gerbang (bila `opini_editor` nyala), supaya persetujuan tidak gagal validasi kanal.
+4. `app/services/opini/setup.rb` (milik fork): `report_review_flag` (hanya laporan). `docker-compose.coolify-staging.yml`: ENV `OPINI_REVIEW_ENABLED`.
+Tidak diubah: `Articles::Creator/Updater/Unpublish`, `Articles::PublishWorker`, `ArticlePolicy`, controller, serializer API.
+
+Keputusan F7a (dapat dibalik):
+- **Pencatatan review di `after_save`** (transaksi yang sama dengan simpan artikel), bukan after_commit: baris review dan artikel konsisten (ikut batal bila simpan gagal), idempoten (`find_or_initialize_by` + lock). Efek samping luar (notifikasi/email F7b) nanti wajib di after_commit.
+- **Menekan Terbitkan lagi saat masih menunggu**: hanya `content_digest`, kanal, dan `requested_published_at` diperbarui; **tanpa event baru** dan `submitted_at` tetap (antrean tidak bisa dilompati, SLA dihitung dari ajuan pertama). Ajuan ulang setelah Perlu Revisi: putaran +1, event `diajukan_ulang`, `submitted_at` baru.
+- **Token digest** dibandingkan dengan digest artikel *saat ini* di DB (SHA256 judul + `\0` + body_markdown), bukan digest saat diajukan: penulis boleh menyunting saat menunggu; peninjau menyetujui versi yang ia baca.
+- **Review terbuka mengalahkan pengecualian**: bila artikel punya review `menunggu_tinjauan`/`perlu_revisi`/`ditolak`, pengecualian "pernah terbit" dan "penulis lulus" tidak berlaku (artikel yang dikembalikan ke draf wajib ditinjau ulang). Peran staf (admin/super_admin/super_moderator/trusted/tag_moderator) tetap lolos.
+- `ditolak` → `errors.add(:base, …)` di `before_validation` membuat record invalid (Rails mengosongkan errors sebelum callback validasi; diuji model, web 422, API 422).
+- "Pernah terbit" dihitung dari nilai DB (`published_at_in_database` lampau dan `published_in_database` atau `nth_published_by_author_in_database > 0`), karena `set_published_date` sudah mengisi `published_at` sebelum gerbang.
+- `Approve` membungkus `Articles::Updater` dalam transaksi bersama perubahan review; setelah Updater dicek `article.published` benar-benar true (front matter `published: false` yang ditulis penulis saat menunggu akan menang → galat `publish_failed`, review tetap menunggu). `RateLimitChecker::LimitReached` → `rate_limited`. `feature: true` → `article.update!(featured: true)` (sama dengan `admin_featured_toggle`).
+- `ReturnToDraft`: putaran tidak naik (putaran = jumlah ajuan); `revoke_trust` hanya untuk staf (admin/super_admin/super_moderator), moderator kanal → `forbidden`.
+- Event `trust_*` butuh `article_id`: dicatat pada artikel terbaru penulis; bila penulis belum punya artikel, event dilewati (peran tetap diberikan/dicabut).
+- Graduasi: ≥ 3 review `disetujui`, tanpa `ditolak` 90 hari (dari `article_reviews.reviewed_at`), bukan limited/warned/suspended/spam/comment_suspended, akun ≥ 24 jam (`users.created_at`).
+- Service aksi tidak memeriksa flag (data tetap konsisten); layar peninjau F7b akan 404 saat flag mati.
+- API v1 `show` tidak punya kolom `published`; artikel yang ditahan terlihat dari `published_at: null` (respons tetap 201/200).
+
+- **Tarik ajuan** (`Withdraw`): ajuan pertama yang belum pernah diputuskan → baris review dihapus (draf biasa). Bila artikel sudah pernah diputuskan (putaran > 1, atau ada event `perlu_revisi`/`dikembalikan_ke_draf`) → review kembali ke `perlu_revisi` (putaran tetap). Tanpa ini, artikel yang dikembalikan ke draf bisa terbit tanpa tinjauan lewat ajukan → tarik → terbit (temuan Important review F7a, kini ada tes regresi).
+- Urutan kunci di semua aksi: `Article.lock` lalu review (sama dengan jalur simpan artikel → Submit), mencegah deadlock dan penimpaan oleh simpanan penulis yang berbarengan.
+- `internal_note` > 2000 karakter → `Result` `note_too_long` (bukan exception). Kegagalan graduasi setelah persetujuan ter-commit dicatat di log, persetujuan tetap sukses.
+
+Tes (7 Des 2026, PostgreSQL 17 lokal):
+- Regresi gabungan: `bundle exec rspec spec/models/article_spec.rb spec/requests/api/v1/articles_spec.rb spec/requests/articles spec/requests/articles_manage_pins_spec.rb spec/requests/articles_spec.rb spec/workers/articles/publish_worker_spec.rb spec/services/articles/creator_spec.rb spec/services/articles/updater_spec.rb spec/services/opini spec/requests/opini spec/models/opini spec/i18n_spec.rb spec/policies spec/models/role_spec.rb spec/tasks/opini_review_spec.rb` → **1.898 contoh, 0 gagal** (sebelum perbaikan hasil review).
+- Setelah perbaikan review: spec F7a (`spec/services/opini/review/ spec/services/opini/review_spec.rb spec/models/opini spec/requests/opini/review_publish_spec.rb spec/tasks/opini_review_spec.rb`) → 137 contoh, 0 gagal; `spec/i18n_spec.rb spec/services/opini/setup_spec.rb spec/models/role_spec.rb` → 69 contoh, 0 gagal.
+- Uji mutasi: tanpa baris callback gerbang, 7 dari 10 contoh `review_publish_spec` gagal (3 sisanya kasus yang memang lolos: admin, flag mati, penulis lulus).
+- RuboCop berkas baru/diubah: bersih. `app/models/article.rb` (56 offense) dan `spec/models/role_spec.rb:11` (panjang baris) sudah ada di upstream; baris F7 bersih. Tanpa ERB/JS baru; `yarn build` lulus.
+
+Sisa temuan Minor review (belum dikerjakan, untuk F7b/F7c):
+- Digest hanya judul + isi; cover, lead, tag, keterangan cover yang diganti saat menunggu tidak terdeteksi. Putuskan sebelum layar peninjau F7b.
+- Approve untuk artikel yang pernah tayang (dikembalikan ke draf): `Updater` membuang `published_at`, jadi jadwal masa depan pilihan penulis diabaikan (terbit dengan tanggal lama).
+- Artikel v1 (front matter `published: true`) berstatus `ditolak` membuat setiap simpan berikutnya gagal, termasuk simpan sistem (terima undangan co-author, tag adjustment).
+- Admin/co-author yang menekan Terbitkan pada draf orang lain: event `diajukan` tercatat atas nama penulis.
+
+Risiko/catatan:
+- Draf yang ditahan belum diperiksa spam handler sampai disetujui (sesuai rencana bag. 6.5).
+- Editor v1: body tetap berisi `published: true` selama menunggu; menyimpan ulang = "tekan terbit lagi" (tanpa event baru).
+- Objek Article yang pernah dipasangi `opini_review_bypass` tetap membawanya di memori; `Approve` mengosongkannya di `ensure`.
+- `Articles::DeadlockRetry` di dalam transaksi luar `Approve` tidak dapat mengulang dengan bersih (deadlock langka; peninjau cukup mengulang aksi).
+- Penulis lulus yang terkena `limited`/`warned`/penolakan ≤ 30 hari kembali masuk antrean tanpa pencabutan peran otomatis (pencabutan otomatis atas sanksi: F7c).
 
 ## Langkah berikutnya
 1. F4 sudah di-deploy ke staging (6 Des 2026 malam WIB). Branding DikabarinAja utuh; flag `opini_editor` dan `opini_profile` sudah menyala; migrasi `main_image_caption` dan `curator_note` sudah diterapkan saat boot. Beranda `<title>` kini "DikabarinAja". Profil `/seha` merender markup opini.

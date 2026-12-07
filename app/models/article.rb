@@ -12,6 +12,7 @@ class Article < ApplicationRecord
   include ProcessedHtmlFinalizable
   include AiDisclosable
   include Opini::ArticleEditorFields # Fork Opini Portal (F4)
+  include Opini::ArticleReviewGate # Fork Opini Portal (F7)
 
   acts_as_taggable_on :tags
   resourcify
@@ -346,6 +347,7 @@ class Article < ApplicationRecord
   before_validation :set_markdown_from_body_url, if: :body_url?
   before_validation :add_urls_from_title_to_body, if: :should_add_urls_from_title?
   before_validation :evaluate_markdown, :create_slug, :set_published_date
+  before_validation :opini_review_gate # Fork Opini Portal (F7): antrean tinjauan; setelah set_published_date
   before_validation :normalize_title
   before_validation :replace_blank_title_for_status
   before_validation :remove_prohibited_unicode_characters

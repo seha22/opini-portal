@@ -1,0 +1,28 @@
+---
+en:
+  opini:
+    review:
+      errors:
+        rejected: This post was rejected by the curation team and cannot be published. Please write a new post.
+        forbidden: You are not allowed to review this post.
+        not_author: Only the author can withdraw this submission.
+        not_pending: This post is not waiting for review.
+        not_published: Only published posts can be returned to draft.
+        stale: The post changed since you opened it. Reload and review the latest version.
+        invalid_reasons: Choose at least one reason from the list.
+        note_too_short: A note for the author is required, at least %{min} characters.
+        note_too_long: The note can be at most %{max} characters.
+        rate_limited: The author has just edited this post. Please try again shortly.
+        publish_failed: 'The post could not be published: %{errors}'
+        unpublish_failed: 'The post could not be returned to draft: %{errors}'
+      reasons:
+        sumber_kurang: Add sources or references for the data and facts you cite.
+        orisinalitas: The post is too similar to other sources. Rework it from your own perspective.
+        judul_menyesatkan: The title does not match the content or is sensational. Make it honest.
+        kanal_tidak_sesuai: Choose a channel that matches the content.
+        keterbacaan: Break up long paragraphs and tidy up the structure.
+        cover_tidak_layak: The cover is blurry, irrelevant, or has copyright issues.
+        promosi_terselubung: Looks like an ad or promotion. Remove it or disclose it clearly.
+        pelanggaran_pedoman: Violates the community guidelines (spam, doxing, hate speech, or illegal content).
+        terlalu_pendek: Too short for an opinion piece. Develop your argument.
+        lainnya: See the note from the curation team.

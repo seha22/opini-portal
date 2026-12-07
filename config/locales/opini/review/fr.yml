@@ -1,0 +1,28 @@
+---
+fr:
+  opini:
+    review:
+      errors:
+        rejected: Cet article a été refusé par l’équipe de curation et ne peut pas être publié. Veuillez écrire un nouvel article.
+        forbidden: Vous n’êtes pas autorisé à relire cet article.
+        not_author: Seul l’auteur peut retirer cette soumission.
+        not_pending: Cet article n’est pas en attente de relecture.
+        not_published: Seuls les articles publiés peuvent être renvoyés en brouillon.
+        stale: L’article a changé depuis son ouverture. Rechargez la page et relisez la dernière version.
+        invalid_reasons: Choisissez au moins un motif dans la liste.
+        note_too_short: Une note pour l’auteur est obligatoire, d’au moins %{min} caractères.
+        note_too_long: La note ne peut pas dépasser %{max} caractères.
+        rate_limited: L’auteur vient de modifier cet article. Réessayez dans un instant.
+        publish_failed: 'L’article n’a pas pu être publié : %{errors}'
+        unpublish_failed: 'L’article n’a pas pu être renvoyé en brouillon : %{errors}'
+      reasons:
+        sumber_kurang: Ajoutez des sources ou références pour les données et faits cités.
+        orisinalitas: L’article ressemble trop à d’autres sources. Retravaillez-le avec votre propre point de vue.
+        judul_menyesatkan: Le titre ne correspond pas au contenu ou est sensationnaliste. Rendez-le honnête.
+        kanal_tidak_sesuai: Choisissez une chaîne adaptée au contenu.
+        keterbacaan: Découpez les paragraphes trop longs et clarifiez la structure.
+        cover_tidak_layak: L’image de couverture est floue, hors sujet ou pose un problème de droits d’auteur.
+        promosi_terselubung: Ressemble à une publicité ou une promotion. Supprimez-la ou signalez-la clairement.
+        pelanggaran_pedoman: Enfreint les règles de la communauté (spam, doxing, discours haineux ou contenu illégal).
+        terlalu_pendek: Trop court pour une tribune. Développez votre argument.
+        lainnya: Voir la note de l’équipe de curation.

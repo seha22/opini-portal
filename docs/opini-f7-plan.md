@@ -374,3 +374,16 @@ Hasil spike (bag. 10):
 - **Notifikasi `action = "OpiniReview"`**: aman. `NotificationDecorator#to_partial_path` memilih `notifications/article` untuk notifiable Article (bukan reaksi, karena `reaction?`/milestone memeriksa `Milestone` di action). `Articles::Updater#remove_all_notifications` hanya menghapus action `Published`/`CoAuthor`; `Notifications::RemoveAll` (dipakai saat hapus artikel) menghapus semua notifikasi artikel, termasuk OpiniReview, yang memang diinginkan. Unique index `(user, notifiable, action)` → hapus notifikasi OpiniReview lama sebelum membuat yang baru.
 - **Rate limit Updater saat approve**: `check_limit!(:article_update)` hanya gagal bila penulis melakukan > `Settings::RateLimit.article_update` (30) update dalam jendela 30 detik (penghitung di `Rails.cache`). Praktis tidak terjadi; `Approve` menangkap `RateLimitChecker::LimitReached` dan mengembalikan pesan "coba lagi sebentar" ke peninjau, tanpa jalur alternatif.
 - **`Feeds::Import`/`ImportFromXml`**: membuat artikel lewat `Article.create!` dengan front matter `published: false` (`Feeds::AssembleArticleMarkdown`), jadi impor RSS menghasilkan draf; saat penulis menerbitkannya, gerbang model berlaku.
+
+### Penyimpangan desain saat implementasi F7a (7 Des 2026)
+
+Rincian dan alasan ada di `docs/HANDOFF.md` bagian "F7a".
+
+1. Nama concern gerbang `Opini::ArticleReviewGate` (`app/models/concerns/opini/article_review_gate.rb`), bukan `Opini::ArticleReview`, karena nama itu dipakai model `Opini::ArticleReview`.
+2. Berkas inti tambahan di luar tabel 6.4: `app/models/role.rb` (`opini_trusted_writer` masuk `Role::ROLES`, wajib karena Role memvalidasi nama) dan `spec/models/role_spec.rb`.
+3. Pengajuan dicatat di `after_save` (transaksi yang sama dengan simpan artikel), bukan setelah commit. Notifikasi/email F7b tetap harus di after_commit.
+4. Token `content_digest` dibandingkan dengan digest artikel saat ini (bukan saat diajukan). Menekan Terbitkan lagi saat menunggu tidak membuat event baru dan tidak menggeser `submitted_at`.
+5. Review terbuka (`menunggu_tinjauan`/`perlu_revisi`/`ditolak`) mengalahkan pengecualian "pernah disetujui/pernah terbit" dan "penulis lulus", supaya artikel yang dikembalikan ke draf (3.3) ditinjau ulang. Staf tetap lolos.
+6. Kanal resmi tetap wajib saat artikel diajukan (bila `opini_editor` nyala), lewat perubahan kecil di `Opini::ArticleEditorFields` (milik fork).
+7. ENV compose `OPINI_REVIEW_ENABLED` default `true` (6.1 mengusulkan `false`) sesuai instruksi F7a: ENV hanya sakelar darurat, flag DB tetap mati sampai `opini:review:enable`.
+8. Kunci locale `opini.review.*` di `config/locales/opini/review/*.yml` (6.3 menyebut `views.opini.review.*`; kunci view F7b tetap boleh di `views.opini.review`).

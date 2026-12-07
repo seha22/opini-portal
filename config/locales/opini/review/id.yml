@@ -1,0 +1,28 @@
+---
+id:
+  opini:
+    review:
+      errors:
+        rejected: Tulisan ini sudah ditolak tim kurasi dan tidak dapat diterbitkan. Silakan tulis artikel baru.
+        forbidden: Kamu tidak berwenang meninjau tulisan ini.
+        not_author: Hanya penulis yang dapat menarik ajuan ini.
+        not_pending: Tulisan ini tidak sedang menunggu tinjauan.
+        not_published: Hanya tulisan yang sudah terbit yang dapat dikembalikan ke draf.
+        stale: Artikel berubah sejak halaman dibuka. Muat ulang lalu tinjau versi terbaru.
+        invalid_reasons: Pilih minimal satu alasan dari daftar.
+        note_too_short: Catatan untuk penulis wajib diisi, minimal %{min} karakter.
+        note_too_long: Catatan maksimal %{max} karakter.
+        rate_limited: Penulis baru saja menyunting tulisannya. Coba lagi sebentar.
+        publish_failed: 'Tulisan gagal diterbitkan: %{errors}'
+        unpublish_failed: 'Tulisan gagal dikembalikan ke draf: %{errors}'
+      reasons:
+        sumber_kurang: Tambahkan sumber atau rujukan untuk data dan fakta yang dikutip.
+        orisinalitas: Tulisan terlalu mirip sumber lain. Olah dengan sudut pandangmu sendiri.
+        judul_menyesatkan: Judul tidak sesuai isi atau terlalu sensasional. Ubah agar jujur.
+        kanal_tidak_sesuai: Pilih kanal yang sesuai dengan isi tulisan.
+        keterbacaan: Pecah paragraf yang terlalu panjang dan rapikan struktur tulisan.
+        cover_tidak_layak: Cover buram, tidak relevan, atau bermasalah hak cipta.
+        promosi_terselubung: Terindikasi iklan atau promosi. Hapus atau beri keterangan yang jelas.
+        pelanggaran_pedoman: Melanggar pedoman komunitas (spam, doxing, ujaran kebencian, atau melanggar hukum).
+        terlalu_pendek: Terlalu singkat untuk sebuah opini. Kembangkan argumenmu.
+        lainnya: Lihat catatan dari tim kurasi.

@@ -33,6 +33,8 @@ x-app-env: &app-env
   OPINI_EDITOR_ENABLED: ${OPINI_EDITOR_ENABLED:-true}
   OPINI_CHANNEL_MOD_ENABLED: ${OPINI_CHANNEL_MOD_ENABLED:-true}
   OPINI_PROFILE_ENABLED: ${OPINI_PROFILE_ENABLED:-true}
+  # F7a: sakelar darurat antrean tinjauan. Flag DB opini_review tetap mati sampai `opini:review:enable`.
+  OPINI_REVIEW_ENABLED: ${OPINI_REVIEW_ENABLED:-true}
   # Penyimpanan gambar: kosong = disk lokal (volume uploads). Isi untuk Cloudflare R2.
   AWS_ID: ${AWS_ID:-}
   AWS_SECRET: ${AWS_SECRET:-}

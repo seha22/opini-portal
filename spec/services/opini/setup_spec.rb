@@ -187,6 +187,25 @@ RSpec.describe Opini::Setup do
     end
   end
 
+  describe "opini_review feature flag (F7a)" do
+    after { FeatureFlag.remove(:opini_review) if FeatureFlag.exist?(:opini_review) }
+
+    it "never creates or enables the flag and reports its status" do
+      io = StringIO.new
+      described_class.call(io: io)
+      expect(FeatureFlag.exist?(:opini_review)).to be(false)
+      expect(io.string).to include("flag opini_review: mati (belum dibuat)")
+    end
+
+    it "keeps an enabled flag as is" do
+      FeatureFlag.enable(:opini_review)
+      io = StringIO.new
+      described_class.call(io: io)
+      expect(FeatureFlag.enabled?(:opini_review)).to be(true)
+      expect(io.string).to include("flag opini_review: nyala")
+    end
+  end
+
   describe "opini_home feature flag" do
     def reset_flag
       %i[opini_home opini_article opini_editor opini_profile opini_channel_mod].each do |flag|

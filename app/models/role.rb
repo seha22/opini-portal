@@ -22,7 +22,8 @@ class Role < ApplicationRecord
     impending_base_subscriber_cancellation
     community_leader_level_1
     community_leader_level_2
-  ].freeze
+    opini_trusted_writer
+  ].freeze # Fork Opini Portal (F7): opini_trusted_writer = penulis lulus antrean tinjauan
 
   ROLES.each do |role|
     define_method(:"#{role}?") do

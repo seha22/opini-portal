@@ -46,9 +46,13 @@ module Opini
       errors.add(:base, I18n.t("views.opini.editor.errors.#{key}", max: max))
     end
 
+    # F7: artikel yang ditahan gerbang tinjauan (published dikembalikan ke false) tetap wajib berkanal,
+    # supaya persetujuan nanti tidak gagal validasi.
     def opini_channel_required?
-      Opini::Editor.enabled? && published? && full_post? && feed_source_url.blank? &&
-        (new_record? || will_save_change_to_published? || opini_channel_removed?)
+      return false unless Opini::Editor.enabled? && full_post? && feed_source_url.blank?
+      return true if opini_review_staged?
+
+      published? && (new_record? || will_save_change_to_published? || opini_channel_removed?)
     end
 
     # Artikel terbit yang tadinya punya kanal lalu kehilangannya. Artikel lama tanpa kanal tidak dipaksa

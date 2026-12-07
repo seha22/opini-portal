@@ -1,0 +1,28 @@
+---
+pt:
+  opini:
+    review:
+      errors:
+        rejected: Este artigo foi recusado pela equipe de curadoria e não pode ser publicado. Escreva um novo artigo.
+        forbidden: Você não tem permissão para revisar este artigo.
+        not_author: Somente o autor pode retirar esta submissão.
+        not_pending: Este artigo não está aguardando revisão.
+        not_published: Somente artigos publicados podem voltar para rascunho.
+        stale: O artigo mudou desde que você o abriu. Recarregue e revise a versão mais recente.
+        invalid_reasons: Escolha pelo menos um motivo da lista.
+        note_too_short: Uma nota para o autor é obrigatória, com pelo menos %{min} caracteres.
+        note_too_long: A nota pode ter no máximo %{max} caracteres.
+        rate_limited: O autor acabou de editar este artigo. Tente novamente em instantes.
+        publish_failed: 'Não foi possível publicar o artigo: %{errors}'
+        unpublish_failed: 'Não foi possível voltar o artigo para rascunho: %{errors}'
+      reasons:
+        sumber_kurang: Adicione fontes ou referências para os dados e fatos citados.
+        orisinalitas: O artigo é muito parecido com outras fontes. Reescreva com o seu próprio ponto de vista.
+        judul_menyesatkan: O título não corresponde ao conteúdo ou é sensacionalista. Torne-o honesto.
+        kanal_tidak_sesuai: Escolha um canal adequado ao conteúdo.
+        keterbacaan: Divida parágrafos longos e organize melhor a estrutura.
+        cover_tidak_layak: A capa está borrada, é irrelevante ou tem problemas de direitos autorais.
+        promosi_terselubung: Parece anúncio ou promoção. Remova ou identifique claramente.
+        pelanggaran_pedoman: Viola as diretrizes da comunidade (spam, doxing, discurso de ódio ou conteúdo ilegal).
+        terlalu_pendek: Curto demais para um artigo de opinião. Desenvolva seu argumento.
+        lainnya: Veja a nota da equipe de curadoria.

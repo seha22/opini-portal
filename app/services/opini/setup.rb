@@ -92,6 +92,7 @@ module Opini
       setup_editor_flag
       setup_profile_flag
       setup_channel_moderation_flag
+      report_review_flag
       setup_smtp
       setup_contact_email
       report_governance
@@ -245,6 +246,12 @@ module Opini
     # Fork Opini Portal (F5b): moderator kanal boleh hide komentar dan kunci diskusi.
     def setup_channel_moderation_flag
       setup_flag(Opini::ChannelModeration::FLAG, "OPINI_CHANNEL_MOD_ENABLED")
+    end
+
+    # F7a: antrean tinjauan mengubah alur terbit, jadi TIDAK dinyalakan otomatis; hanya dilaporkan.
+    # Nyalakan manual: `bin/rails opini:review:enable`.
+    def report_review_flag
+      say Opini::Review::Status.flag_line
     end
 
     def setup_flag(flag, env_name)

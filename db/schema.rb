@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_06_140100) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_07_130100) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "citext"
   enable_extension "ltree"
@@ -138,6 +138,41 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_06_140100) do
     t.integer "total_reactions", default: 0, null: false
     t.datetime "updated_at", null: false
     t.index ["article_id"], name: "index_article_activities_on_article_id", unique: true
+  end
+
+  create_table "article_review_events", force: :cascade do |t|
+    t.bigint "actor_id"
+    t.bigint "article_id", null: false
+    t.bigint "article_review_id"
+    t.datetime "created_at", null: false
+    t.text "internal_note"
+    t.string "kind", null: false
+    t.text "note"
+    t.string "reason_codes", default: [], null: false, array: true
+    t.integer "round"
+    t.index ["actor_id", "kind", "created_at"], name: "index_article_review_events_on_actor_kind_created_at"
+    t.index ["article_id", "created_at"], name: "index_article_review_events_on_article_id_and_created_at"
+    t.index ["article_review_id"], name: "index_article_review_events_on_article_review_id"
+  end
+
+  create_table "article_reviews", force: :cascade do |t|
+    t.bigint "article_id", null: false
+    t.bigint "author_id", null: false
+    t.string "channel"
+    t.string "content_digest"
+    t.datetime "created_at", null: false
+    t.datetime "requested_published_at"
+    t.datetime "reviewed_at"
+    t.bigint "reviewer_id"
+    t.integer "round", default: 1, null: false
+    t.string "state", null: false
+    t.datetime "submitted_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["article_id"], name: "index_article_reviews_on_article_id", unique: true
+    t.index ["author_id", "state"], name: "index_article_reviews_on_author_id_and_state"
+    t.index ["channel", "state"], name: "index_article_reviews_on_channel_and_state"
+    t.index ["reviewer_id"], name: "index_article_reviews_on_reviewer_id"
+    t.index ["submitted_at"], name: "index_article_reviews_pending_on_submitted_at", where: "((state)::text = 'menunggu_tinjauan'::text)"
   end
 
   create_table "articles", force: :cascade do |t|
@@ -2362,6 +2397,12 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_06_140100) do
   add_foreign_key "ai_audits", "users", column: "affected_user_id"
   add_foreign_key "api_secrets", "users", on_delete: :cascade
   add_foreign_key "article_activities", "articles"
+  add_foreign_key "article_review_events", "article_reviews", on_delete: :nullify
+  add_foreign_key "article_review_events", "articles", on_delete: :cascade
+  add_foreign_key "article_review_events", "users", column: "actor_id", on_delete: :nullify
+  add_foreign_key "article_reviews", "articles", on_delete: :cascade
+  add_foreign_key "article_reviews", "users", column: "author_id", on_delete: :cascade
+  add_foreign_key "article_reviews", "users", column: "reviewer_id", on_delete: :nullify
   add_foreign_key "articles", "collections", on_delete: :nullify
   add_foreign_key "articles", "events", on_delete: :nullify
   add_foreign_key "articles", "organizations", on_delete: :nullify
