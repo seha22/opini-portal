@@ -136,7 +136,7 @@ Catatan/risiko:
   (0,6 MB) terunggah dan terverifikasi; restore ke DB sementara sukses (users 5, articles 6, comments 0, tags 28, pages 5; DB sementara dihapus); retensi diuji
   dengan `prune` retensi 0 hari (objek terhapus), lalu backup dibuat ulang. Jadwal loop terkonfirmasi (PID 1 `backup.sh loop` tidur sampai 19:00 UTC).
   **Risiko**: backup dan gambar berbagi bucket; jangan aktifkan akses publik bucket sebelum backup dipindah ke bucket privat (`BACKUP_BUCKET`).
-- **Uji R2**: akun uji `uji_f6` (uji-f6@example.com; kata sandi hanya di box, `/tmp`), unggah PNG 118 KB lewat `POST /image_uploads` → URL
+- **Uji R2**: akun uji `uji_f6` (uji-f6@example.com; kata sandi hanya di box, `/workspace/opini-portal-secrets/uji-f6-akun.txt`), unggah PNG 118 KB lewat `POST /image_uploads` → URL
   `https://.../storage/uploads/articles/<id>.png` (200, `image/png`, `Cache-Control: public, max-age=31536000, immutable`, byte identik); draf artikel
   "Uji F6: cover R2 (draft)" memakai gambar itu. Setelah redeploy gambar tetap 200 dan identik (objek ada di R2, bukan di volume).
   Akun dan draf uji dibiarkan di staging (hapus lewat Admin bila mengganggu).
