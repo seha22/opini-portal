@@ -238,3 +238,7 @@ Deploy staging F4 (6 Des 2026, disetujui user): aplikasi `opini-portal-staging` 
 - Tes: RSpec 1.654 contoh, 0 gagal (opini, i18n, stories, articles, user, admin/articles, services/articles). Jest: 3 suite upstream (`ArticleCoverImage`, `Options`, `Title`; 29 tes) gagal sama persis di baseline HEAD `08db32b38` (dicek dengan worktree), tes baru lulus. RuboCop berkas baru: bersih. Offense di `articles_controller.rb`/`stories_controller.rb`/`layouts/application.html.erb` sudah ada di upstream.
 - Editor Opini hanya muncul pada editor "rich" (`version == "v2"`, default pengguna baru; enum `Users::Setting.editor_version` v2=0, v1=1). Pengguna yang memilih editor basic markdown (front matter, v1) dan artikel berfront-matter dibuka di editor basic tanpa panel Opini.
 - Screenshot dev: `/workspace/opini-shots/f4-*.png`. Skrip bantu (dev saja): `/workspace/opini-notes/devlogin.sh`, `cdpshot.py`.
+
+
+## Status deploy staging F5/F5b (7 Des 2026)
+- F5 (`5c96d3a7c`) dan F5b (`9acf6b8fd`) ter-deploy ke staging pada 7 Des 2026 07:13–07:28 WIB (sekitar 15 menit). Tanpa migrasi baru. Task `opini-setup` dijalankan: tautan `/report-abuse` ditambahkan dan flag `opini_channel_mod` dinyalakan. Verifikasi HTTP (IP + Host): `/` 200 berjudul DikabarinAja, `/report-abuse` 200 berbahasa Indonesia, footer memuat "Laporkan Pelanggaran".
