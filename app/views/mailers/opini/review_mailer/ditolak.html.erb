@@ -1,0 +1,6 @@
+<p><%= t("opini.review.mailer.greeting", name: @user.name) %></p>
+<p><%= t("opini.review.mailer.ditolak.intro", title: @article.title) %></p>
+<%= render "mailers/opini/review_mailer/details", reasons: @reasons, note: @note %>
+<p><%= t("opini.review.mailer.ditolak.outro") %> <a href="<%= @guidelines_url %>"><%= t("opini.review.mailer.guidelines_cta") %></a></p>
+<p><%= link_to t("opini.review.notification.edit"), @edit_url %></p>
+<p><%= t("opini.review.mailer.signature", community: @community) %></p>

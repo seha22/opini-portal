@@ -1,0 +1,7 @@
+<%# Lencana status tinjauan pada baris dasbor penulis. Local: article. Hanya draf yang sedang ditinjau; nol render saat flag mati. %>
+<% if Opini::Review.enabled? && !article.published %>
+  <% status = Opini::Review.status_for(article, review: article.opini_review) %>
+  <% if %i[menunggu_tinjauan perlu_revisi ditolak].include?(status) %>
+    <span class="<%= opini_review_badge_class(status) %> opini-review__badge" data-review-status="<%= status %>"><%= t("opini.review.status.#{status}") %></span>
+  <% end %>
+<% end %>

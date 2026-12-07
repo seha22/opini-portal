@@ -1,0 +1,45 @@
+<% title t("opini.review.queue.title") %>
+
+<div class="crayons-layout opini-review">
+  <header class="opini-review__header">
+    <h1 class="crayons-title"><%= t("opini.review.queue.heading") %></h1>
+    <p class="opini-review__sla"><%= t("opini.review.queue.sla", hours: (Opini::Review::SLA / 1.hour).to_i) %></p>
+    <p><a class="crayons-link crayons-link--brand fs-s" href="/mod"><%= t("opini.review.queue.back_to_mod") %></a></p>
+  </header>
+
+  <% if flash[:error].present? %>
+    <div class="crayons-notice crayons-notice--danger mb-4" role="alert"><%= flash[:error] %></div>
+  <% end %>
+
+  <nav class="opini-review__tabs crayons-tabs" aria-label="<%= t("opini.review.queue.tabs_label") %>">
+    <ul class="crayons-tabs__list">
+      <% (Opini::Review::Queue::TABS.keys + [Opini::Review::Queue::HISTORY_TAB]).each do |tab| %>
+        <li>
+          <a class="crayons-tabs__item <%= "crayons-tabs__item--current" if tab == @tab %>"
+             href="<%= opini_review_tab_path(tab, @channel) %>"
+             aria-current="<%= tab == @tab ? "page" : "false" %>">
+            <%= t("opini.review.queue.tabs.#{tab}") %>
+            <% if @counts.key?(tab) %><span class="c-indicator" data-review-count="<%= tab %>"><%= @counts[tab] %></span><% end %>
+          </a>
+        </li>
+      <% end %>
+    </ul>
+  </nav>
+
+  <% options = Opini::Review::Queue.channel_options(viewer) %>
+  <%= form_tag(opini_reviews_path, method: :get, class: "opini-review__filter") do %>
+    <%= hidden_field_tag :status, @tab unless @tab == Opini::Review::Queue::DEFAULT_TAB %>
+    <label class="crayons-field__label" for="opini-review-channel"><%= t("opini.review.queue.channel_filter") %></label>
+    <%= select_tag :tag,
+                   options_for_select([[t("opini.review.queue.all_channels"), ""]] +
+                     options.map { |slug, value| [slug ? opini_review_channel_name(slug) : t("opini.review.queue.no_channel"), value] }, @channel.to_s),
+                   id: "opini-review-channel", class: "crayons-select w-auto" %>
+    <button type="submit" class="crayons-btn crayons-btn--s"><%= t("opini.review.queue.apply") %></button>
+  <% end %>
+
+  <% if @tab == Opini::Review::Queue::HISTORY_TAB %>
+    <%= render "opini/review/history_table", events: @events %>
+  <% else %>
+    <%= render "opini/review/queue_table", page: @page, tab: @tab, channel: @channel %>
+  <% end %>
+</div>

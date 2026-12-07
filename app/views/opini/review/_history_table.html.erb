@@ -1,0 +1,37 @@
+<%# Tab Riwayat: 50 keputusan terbaru. Local: events. Peninjau melihat nama pelaku. %>
+<% if events.empty? %>
+  <p class="crayons-card crayons-card--secondary p-6 mt-4"><%= t("opini.review.queue.empty.riwayat") %></p>
+<% else %>
+  <div class="crayons-card mt-4 opini-review__table-wrap">
+    <table class="opini-review__table" role="table">
+      <thead role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader"><%= t("opini.review.queue.columns.title") %></th>
+          <th scope="col" role="columnheader"><%= t("opini.review.queue.columns.author") %></th>
+          <th scope="col" role="columnheader"><%= t("opini.review.queue.columns.decision") %></th>
+          <th scope="col" role="columnheader"><%= t("opini.review.queue.columns.reviewer") %></th>
+          <th scope="col" role="columnheader"><%= t("opini.review.queue.columns.when") %></th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        <% events.each do |event| %>
+          <tr class="opini-review__row" role="row" data-review-row>
+            <td role="cell" data-label="<%= t("opini.review.queue.columns.title") %>">
+              <% if event.article.opini_review %>
+                <%= link_to event.article.title, opini_review_path(event.article_id), class: "crayons-link fw-medium" %>
+              <% else %>
+                <%= event.article.title %>
+              <% end %>
+            </td>
+            <td role="cell" data-label="<%= t("opini.review.queue.columns.author") %>"><%= event.article.user.username %></td>
+            <td role="cell" data-label="<%= t("opini.review.queue.columns.decision") %>"><%= t("opini.review.events.#{event.kind}") %></td>
+            <td role="cell" data-label="<%= t("opini.review.queue.columns.reviewer") %>"><%= event.actor&.username || "—" %></td>
+            <td role="cell" data-label="<%= t("opini.review.queue.columns.when") %>">
+              <time datetime="<%= event.created_at.iso8601 %>"><%= t("opini.review.queue.ago", age: opini_review_age(event.created_at)) %></time>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

@@ -1,0 +1,236 @@
+@import 'config/import';
+
+// Status dan tenggat tinjauan memakai warna semantik Crayons di setiap tema.
+.opini-review {
+  padding: var(--su-4);
+  display: block;
+  overflow-wrap: anywhere;
+
+  &__header,
+  &__post-head {
+    margin-bottom: var(--su-4);
+  }
+
+  &__sla,
+  &__muted,
+  &__tags {
+    color: var(--base-70);
+    font-size: var(--fs-s);
+  }
+
+  &__tabs .crayons-tabs__list {
+    flex-wrap: wrap;
+
+    li {
+      width: auto;
+    }
+  }
+
+  &__filter,
+  &__pager {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--su-2);
+    margin-top: var(--su-4);
+  }
+
+  &__filter select {
+    max-width: 100%;
+  }
+
+  &__table-wrap {
+    overflow-x: auto;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: var(--su-3);
+      text-align: start;
+      vertical-align: top;
+    }
+
+    thead {
+      background: var(--card-secondary-bg);
+    }
+  }
+
+  &__row {
+    border-top: 1px solid var(--card-border);
+
+    &--warn {
+      background: var(--accent-warning-a10);
+      box-shadow: inset var(--su-1) 0 var(--accent-warning);
+    }
+
+    &--late {
+      background: var(--accent-danger-a10);
+      box-shadow: inset var(--su-1) 0 var(--accent-danger);
+    }
+  }
+
+  &__note-flag {
+    margin-inline-start: var(--su-1);
+    color: var(--accent-brand);
+  }
+
+  &__badge {
+    padding: var(--su-1) var(--su-2);
+    vertical-align: middle;
+  }
+
+  &__preview-banner {
+    overflow-wrap: anywhere;
+  }
+
+  &__mod-link {
+    margin-block: var(--su-3);
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--su-5);
+
+    @media (min-width: $breakpoint-l) {
+      grid-template-columns: minmax(0, 2fr) minmax(17rem, 1fr);
+    }
+  }
+
+  &__cover {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-block: var(--su-3);
+    border-radius: var(--radius);
+  }
+
+  &__body {
+    overflow-x: auto;
+  }
+
+  &__checklist,
+  &__history,
+  &__history ul {
+    margin-block: var(--su-2);
+    padding-inline-start: var(--su-5);
+  }
+
+  &__history > li + li {
+    margin-top: var(--su-3);
+  }
+
+  &__internal {
+    color: var(--base-70);
+    white-space: pre-wrap;
+  }
+
+  &__decision-toggle {
+    cursor: pointer;
+  }
+
+  @media (max-width: $breakpoint-m) {
+    &__table {
+      display: block;
+
+      thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        clip-path: inset(50%);
+        overflow: hidden;
+      }
+
+      tbody {
+        display: block;
+      }
+
+      td {
+        display: block;
+        padding: var(--su-1) var(--su-3);
+      }
+
+      td::before {
+        display: block;
+        color: var(--base-70);
+        font-size: var(--fs-s);
+        content: attr(data-label);
+      }
+    }
+
+    &__row {
+      display: block;
+      padding-block: var(--su-2);
+    }
+  }
+}
+
+.opini-review-banner {
+  margin: var(--su-4);
+  flex-shrink: 0;
+  overflow-wrap: anywhere;
+
+  &__title {
+    font-weight: var(--fw-bold);
+  }
+
+  &__feedback,
+  &__actions,
+  &__history,
+  &__error {
+    margin-top: var(--su-3);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--su-2);
+  }
+
+  &__note {
+    white-space: pre-wrap;
+  }
+
+  &__error {
+    font-weight: var(--fw-medium);
+  }
+
+  &__history {
+    border-top: 1px solid var(--card-border);
+    padding-top: var(--su-3);
+  }
+
+  ul,
+  ol {
+    padding-inline-start: var(--su-5);
+  }
+
+  &__history > ol > li + li {
+    margin-top: var(--su-3);
+  }
+}
+
+.opini-editor__review-hint {
+  color: var(--base-70);
+  font-size: var(--fs-s);
+  flex-basis: 100%;
+}
+
+.crayons-article-form__footer.opini-review-footer {
+  height: auto;
+  min-height: var(--article-form-actions-height);
+  flex-wrap: wrap;
+  padding-block: var(--su-2);
+}
+
+.crayons-article-form:has(> .opini-review-footer) {
+  grid-template-rows: min-content minmax(0, 1fr) min-content;
+
+  > .crayons-article-form__content {
+    height: auto;
+  }
+}

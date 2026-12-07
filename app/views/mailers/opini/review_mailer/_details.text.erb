@@ -1,0 +1,12 @@
+<% if reasons.any? %>
+<%= t("opini.review.mailer.reasons_heading") %>
+<% reasons.each do |reason| %>
+- <%= reason %>
+<% end %>
+
+<% end %>
+<% if note.present? %>
+<%= t("opini.review.mailer.note_heading") %>
+<%= note %>
+
+<% end %>

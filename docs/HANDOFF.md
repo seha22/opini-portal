@@ -316,6 +316,47 @@ Risiko/catatan:
 - `Articles::DeadlockRetry` di dalam transaksi luar `Approve` tidak dapat mengulang dengan bersih (deadlock langka; peninjau cukup mengulang aksi).
 - Penulis lulus yang terkena `limited`/`warned`/penolakan ≤ 30 hari kembali masuk antrean tanpa pencabutan peran otomatis (pencabutan otomatis atas sanksi: F7c).
 
+## F7b
+
+Antrean `/mod/tinjauan`, alur penulis, dan pemberitahuan keputusan tersedia di balik `opini_review`. Panduan peran, keputusan, tenggat, dan task ada di [Panduan Moderasi](panduan-moderasi.md#peninjauan-pra-terbit-f7). Tidak ada migrasi tambahan.
+
+### Berkas baru
+
+- Peninjau: `app/controllers/opini/reviews_controller.rb`, `app/helpers/opini/review_helper.rb`, `app/services/opini/review/queue.rb`, `app/views/opini/reviews/{index,show}.html.erb`, serta partial `app/views/opini/review/{_queue_table,_history_table,_mod_link}.html.erb`.
+- Penulis: `app/services/opini/review/author_payload.rb`, `app/javascript/article-form/opini/{ReviewBanner.jsx,reviewState.js}`, partial `app/views/opini/review/{_status_badge,_preview_banner}.html.erb`, dan `app/assets/stylesheets/opini/_review.scss`.
+- Pemberitahuan: `app/services/opini/review/notifier.rb`, `app/workers/opini/review_notify_worker.rb`, `app/mailers/opini/review_mailer.rb`, partial `app/views/opini/review/_notification.html.erb`, dan templat HTML/teks di `app/views/mailers/opini/review_mailer/`.
+- Bahasa dan tes: `config/locales/opini/review/ui.{id,en,fr,pt}.yml`, spec request `spec/requests/opini/{reviews,review_author,review_notifications}_spec.rb`, spec layanan `spec/services/opini/review/{author_payload,notifier}_spec.rb`, spec mailer dan worker di direktori `spec/{mailers,workers}/opini/`, dan Jest `app/javascript/article-form/opini/__tests__/{ReviewBanner,EditorActionsReview}.test.jsx`.
+
+### Titik perubahan Forem
+
+| Berkas dan baris awal | Tujuan dan dampak |
+| --- | --- |
+| `config/routes.rb:564` | Rute antrean dan aksi POST mendahului `/mod/:tag`. Pertahankan urutan saat merge. |
+| `app/controllers/dashboards_controller.rb:62` | Preload tinjauan saat flag aktif untuk mencegah N+1. Konflik mungkin terjadi bila upstream mengubah konstruksi koleksi dasbor. |
+| `app/views/dashboards/_dashboard_article_row.html.erb:38` | Sisipkan lencana status draf pada baris dasbor. |
+| `app/views/articles/show.html.erb:94` | Sisipkan banner pemilik di jalur draf `private, no-store`. Pertahankan kondisi ini saat merge karena jalur artikel terbit memakai cache edge. Dua koreksi format ERB mempertahankan markup dan nilai kunci cache. |
+| `app/views/moderations/index.html.erb:7` | Sisipkan tautan dan jumlah ajuan yang boleh ditinjau. |
+| `app/views/notifications/_article.html.erb:3` | Render keputusan dengan ikon Tim kurasi yang netral. Pertahankan cabang khusus aksi F7 saat merge renderer upstream. |
+| `app/views/articles/_v2_form.html.erb:66` | Kirim payload tinjauan milik penulis sesuai flag F7 dan bidang tambahan sesuai flag F4. Format Ruby/ERB yang sudah ada juga dirapikan untuk lint. |
+| `app/javascript/article-form/articleForm.jsx:187`, `app/javascript/article-form/components/Form.jsx:29`, `app/javascript/article-form/components/EditorActions.jsx:96` | Pisahkan data tinjauan dari bidang F4, pasang banner di area gulir, dan ubah tombol utama editor v2. Ketiga komponen ikut bundel esbuild editor. |
+| `app/assets/stylesheets/views.scss:23` | Impor satu partial Sass berisi tata letak responsif dan warna tenggat Crayons. |
+| `config/locales/views/admin/{id,en,fr,pt}.yml` | Label peran `opini_trusted_writer` untuk daftar peran admin. |
+
+### Keputusan dan risiko
+
+- Izin controller diperiksa eksplisit untuk setiap aksi. Keputusan web wajib membawa digest dan layanan mengulang pemeriksaan izin serta digest pada artikel yang dikunci. Token ini mencakup judul, isi, cover, deskripsi, dan tag berurutan stabil. Ajuan yang tersimpan memakai digest lama F7a dapat tampil sebagai sudah diedit sampai ada ajuan yang memperbarui digest.
+- Riwayat antrean mengecualikan tulisan sendiri dan tulisan bersama. Keputusan peninjau memakai CSRF Forem. Catatan diperlakukan sebagai teks, isi pratinjau memakai allowlist HTML Rails, dan nama maupun catatan internal peninjau hanya muncul di detail berizin.
+- In-app dan surel masuk lewat worker setelah commit. Notifikasi status menggantikan status lama dan worker mengabaikan event yang telah disusul. Graduasi memakai aksi `OpiniReviewTrust` tersendiri agar pemberitahuan kelulusan dapat tampil bersamaan dengan persetujuan. Antrean surel dan transaksi basis data memakai sistem terpisah, sehingga kegagalan proses tepat di antara keduanya masih dapat memicu pengiriman ulang. Status terjadwal mengarahkan penulis ke editor.
+- Setelah penarikan ajuan, konfirmasi ajuan yang sudah terkirim masih dapat terlihat di riwayat notifikasi. Editor dan antrean menampilkan status terkini.
+- Editor Markdown v1 memakai tombol Simpan bawaan dan front matter. Pembatasan terbit tetap dijalankan server. F7c menyusul untuk tab laporan, ringkasan moderator harian, dan pencabutan status secara otomatis.
+
+### Verifikasi
+
+- `npx jest app/javascript/article-form` menghasilkan 24 suite lulus dan 3 gagal (`Title`, `ArticleCoverImage`, `Options`), dengan 177 tes lulus dan 29 gagal sesuai baseline yang dilaporkan pengguna.
+- `yarn build` lulus. `views.scss` juga berhasil dikompilasi dengan SassC.
+- `bundle exec rubocop --cache false` memeriksa 27 berkas. Tersisa 3 offense yang sudah ada pada baris di luar perubahan F7b (`dashboards_controller.rb:52,64` dan `routes.rb:533`). `bundle exec erb_lint` lulus untuk 23 berkas. Struktur YAML tinjauan dan label admin diperiksa di keempat locale.
+- RSpec awal sebelum penyelesaian F7b dilaporkan pengguna 333 contoh, 0 gagal. RSpec sesudah perbaikan dijalankan pengguna. Cakupan baru meliputi digest wajib, privasi payload dan riwayat, sanitasi pratinjau, penyaringan flag pada notifikasi, urutan dan pengulangan job, serta tautan surel untuk jadwal terbit.
+
 ## Langkah berikutnya
 1. F4 sudah di-deploy ke staging (6 Des 2026 malam WIB). Branding DikabarinAja utuh; flag `opini_editor` dan `opini_profile` sudah menyala; migrasi `main_image_caption` dan `curator_note` sudah diterapkan saat boot. Beranda `<title>` kini "DikabarinAja". Profil `/seha` merender markup opini.
 2. Jalankan kembali suite RSpec F5 dan tinjau tampilan desktop serta mobile di lingkungan lokal dengan PostgreSQL, Redis, dan server dev aktif.
@@ -353,3 +394,5 @@ Deploy staging F4 (6 Des 2026, disetujui user): aplikasi `opini-portal-staging` 
 - Nama tampilan pengirim mengikuti `Settings::Community.community_name` ("DikabarinAja", tanpa spasi), bukan "Dikabarin Aja".
   Mengubah ini akan mengubah nama komunitas di seluruh situs; tidak diubah di F6.
 - Akun uji `uji_f6` email dikembalikan ke alamat semula setelah uji kirim.
+
+Catatan F7b (orkestrator): penyaringan notifikasi F7 di `NotificationsController`/`Notifications::CountsController` sengaja dibatalkan agar jalur notifikasi upstream (query panas) tidak berubah saat flag mati. Notifikasi tinjauan lama tetap tampil sebagai riwayat bila fitur dimatikan.

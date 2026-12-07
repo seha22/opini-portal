@@ -1,0 +1,162 @@
+<% title t("opini.review.detail.title", title: @article.title) %>
+<% pending = @review.menunggu_tinjauan? %>
+<% author = @article.user %>
+<% digest = Opini::Review.digest(@article) %>
+
+<div class="crayons-layout opini-review">
+  <p class="mb-4"><a class="crayons-link crayons-link--brand fs-s" href="<%= opini_reviews_path %>">&larr; <%= t("opini.review.detail.back") %></a></p>
+
+  <% if flash[:error].present? %>
+    <div class="crayons-notice crayons-notice--danger mb-4" role="alert"><%= flash[:error] %></div>
+  <% end %>
+
+  <div class="opini-review__layout">
+    <main>
+      <header class="opini-review__post-head">
+        <p class="opini-review__muted">
+          <%= opini_review_channel_name(@review.channel) %> &middot;
+          <%= t("opini.review.detail.round", round: @review.round) %> &middot;
+          <%= t("opini.review.detail.submitted_ago", age: opini_review_age(@review.submitted_at)) %>
+        </p>
+        <h1 class="crayons-title"><%= @article.title %></h1>
+        <% if @article.cached_tag_list.present? %>
+          <p class="opini-review__tags"><%= @article.cached_tag_list %></p>
+        <% end %>
+        <% if @edited %>
+          <p class="crayons-notice crayons-notice--warning mt-3" role="status" data-review-edited><%= t("opini.review.detail.edited_since") %></p>
+        <% end %>
+      </header>
+
+      <% if @article.curator_note.present? %>
+        <aside class="crayons-notice crayons-notice--info mt-4" aria-labelledby="opini-review-curator-note">
+          <h2 class="crayons-subtitle-3" id="opini-review-curator-note"><%= t("opini.review.detail.curator_note") %></h2>
+          <p class="mt-1" style="white-space: pre-line;"><%= @article.curator_note %></p>
+          <p class="fs-s color-base-60 mt-2"><%= t("opini.review.detail.curator_note_private") %></p>
+        </aside>
+      <% end %>
+
+      <section class="mt-6" aria-labelledby="opini-review-preview-heading">
+        <h2 class="crayons-subtitle-2" id="opini-review-preview-heading"><%= t("opini.review.detail.preview") %></h2>
+        <% if @article.main_image.present? %>
+          <img class="opini-review__cover" src="<%= @article.main_image %>" alt="<%= t("opini.review.detail.cover_alt") %>">
+        <% end %>
+        <div class="text-styles opini-review__body" data-review-preview>
+          <%= opini_review_preview(@article.processed_html_final) %>
+        </div>
+      </section>
+    </main>
+
+    <aside>
+      <section class="crayons-card p-4 mb-4" aria-labelledby="opini-review-author-heading">
+        <h2 class="crayons-subtitle-3" id="opini-review-author-heading"><%= t("opini.review.detail.author") %></h2>
+        <p class="mt-1"><a class="crayons-link fw-medium" href="<%= author.path %>"><%= author.username %></a></p>
+        <% stats = Opini::Review::Queue.author_stats([@review])[@review.author_id] %>
+        <p class="opini-review__muted"><%= t("opini.review.queue.author_approved", n: stats[:approved]) %>
+          <% if stats[:trusted] %>&middot; <span class="c-indicator c-indicator--success"><%= t("opini.review.queue.trusted") %></span><% end %></p>
+        <% if Opini::Review.staff?(viewer) %>
+          <% if stats[:trusted] %>
+            <%= form_tag(opini_review_untrust_path(author.id), method: :post, class: "mt-2") do %>
+              <%= hidden_field_tag :article_id, @article.id %>
+              <button type="submit" class="crayons-btn crayons-btn--secondary crayons-btn--s"><%= t("opini.review.detail.untrust") %></button>
+            <% end %>
+          <% else %>
+            <%= form_tag(opini_review_trust_path(author.id), method: :post, class: "mt-2") do %>
+              <%= hidden_field_tag :article_id, @article.id %>
+              <button type="submit" class="crayons-btn crayons-btn--secondary crayons-btn--s"><%= t("opini.review.detail.trust") %></button>
+            <% end %>
+          <% end %>
+        <% end %>
+      </section>
+
+      <section class="crayons-card p-4 mb-4" aria-labelledby="opini-review-checklist-heading" data-review-checklist>
+        <h2 class="crayons-subtitle-3" id="opini-review-checklist-heading"><%= t("opini.review.detail.checklist.title") %></h2>
+        <p class="opini-review__muted"><%= t("opini.review.detail.checklist.hint") %></p>
+        <ul class="opini-review__checklist">
+          <% Array(t("opini.review.detail.checklist.items")).each do |item| %>
+            <li><%= item %></li>
+          <% end %>
+        </ul>
+      </section>
+
+      <% if pending %>
+        <section class="crayons-card p-4 mb-4" aria-labelledby="opini-review-actions-heading">
+          <h2 class="crayons-subtitle-3" id="opini-review-actions-heading"><%= t("opini.review.detail.actions.title") %></h2>
+          <% if @error.present? %>
+            <div class="crayons-notice crayons-notice--danger mt-2" role="alert"><%= @error %></div>
+          <% end %>
+
+          <%= form_tag(opini_review_approve_path(@article.id), method: :post, class: "mt-3") do %>
+            <%= hidden_field_tag :digest, digest, id: "digest-approve" %>
+            <div class="crayons-field crayons-field--checkbox">
+              <%= check_box_tag :feature, "1", false, class: "crayons-checkbox", id: "opini-review-feature" %>
+              <label class="crayons-field__label" for="opini-review-feature"><%= t("opini.review.detail.actions.feature") %></label>
+            </div>
+            <button type="submit" class="crayons-btn mt-2 w-100"><%= t("opini.review.detail.actions.approve") %></button>
+          <% end %>
+
+          <% %w[revise reject].each do |action| %>
+            <details class="mt-4" <%= "open" if @error.present? && request.path.end_with?(action == "revise" ? "revisi" : "tolak") %>>
+              <summary class="crayons-btn crayons-btn--secondary w-100 opini-review__decision-toggle"><%= t("opini.review.detail.actions.#{action}.summary") %></summary>
+              <% if action == "revise" && @review.round >= 3 %>
+                <p class="crayons-notice crayons-notice--warning mt-2"><%= t("opini.review.detail.actions.third_round") %></p>
+              <% end %>
+              <% options = {} %>
+              <% if action == "reject" %>
+                <% options = { data: { confirm: t("opini.review.detail.actions.reject.confirm") },
+                               onsubmit: "return window.confirm(this.dataset.confirm);" } %>
+              <% end %>
+              <%= form_tag(public_send(:"opini_review_#{action}_path", @article.id), method: :post, class: "mt-3", **options) do %>
+                <%= hidden_field_tag :digest, digest, id: "digest-#{action}" %>
+                <fieldset>
+                  <legend class="crayons-field__label"><%= t("opini.review.detail.actions.reasons") %></legend>
+                  <% Opini::Review::Reasons.options.each do |code, label| %>
+                    <div class="crayons-field crayons-field--checkbox">
+                      <%= check_box_tag "reason_codes[]", code, Array(params[:reason_codes]).include?(code), class: "crayons-checkbox", id: "#{action}-reason-#{code}" %>
+                      <label class="crayons-field__label" for="<%= action %>-reason-<%= code %>"><%= label %></label>
+                    </div>
+                  <% end %>
+                </fieldset>
+                <div class="crayons-field mt-3">
+                  <label class="crayons-field__label" for="<%= action %>-note"><%= t("opini.review.detail.actions.note") %></label>
+                  <p class="crayons-field__description"><%= t("opini.review.detail.actions.note_hint", min: Opini::Review::MIN_NOTE) %></p>
+                  <%= text_area_tag :note, params[:note], id: "#{action}-note", class: "crayons-textfield", rows: 4,
+                                                          minlength: Opini::Review::MIN_NOTE, maxlength: Opini::ArticleReviewEvent::MAX_NOTE, required: true %>
+                </div>
+                <div class="crayons-field mt-3">
+                  <label class="crayons-field__label" for="<%= action %>-internal"><%= t("opini.review.detail.actions.internal_note") %></label>
+                  <p class="crayons-field__description"><%= t("opini.review.detail.actions.internal_hint") %></p>
+                  <%= text_area_tag :internal_note, params[:internal_note], id: "#{action}-internal", class: "crayons-textfield", rows: 2,
+                                                                            maxlength: Opini::ArticleReviewEvent::MAX_NOTE %>
+                </div>
+                <button type="submit" class="crayons-btn <%= action == "reject" ? "crayons-btn--danger" : "crayons-btn--secondary" %> mt-3 w-100"><%= t("opini.review.detail.actions.#{action}.submit") %></button>
+              <% end %>
+            </details>
+          <% end %>
+        </section>
+      <% else %>
+        <p class="crayons-notice crayons-notice--info mb-4"><%= t("opini.review.detail.not_pending", state: t("opini.review.status.#{@review.state}")) %></p>
+      <% end %>
+
+      <section class="crayons-card p-4" aria-labelledby="opini-review-history-heading">
+        <h2 class="crayons-subtitle-3" id="opini-review-history-heading"><%= t("opini.review.detail.history") %></h2>
+        <ol class="opini-review__history">
+          <% @events.each do |event| %>
+            <li>
+              <p class="fw-medium"><%= t("opini.review.events.#{event.kind}") %>
+                <span class="opini-review__muted">&middot; <%= t("opini.review.detail.round", round: event.round || 1) %> &middot;
+                  <%= event.actor ? event.actor.username : "—" %> &middot;
+                  <time datetime="<%= event.created_at.iso8601 %>"><%= event.created_at.strftime("%d/%m/%Y %H:%M") %></time></span></p>
+              <% if event.reason_codes.present? %>
+                <ul><% event.reason_codes.each do |code| %><li><%= Opini::Review::Reasons.label(code) %></li><% end %></ul>
+              <% end %>
+              <% if event.note.present? %><p style="white-space: pre-line;"><%= event.note %></p><% end %>
+              <% if event.internal_note.present? %>
+                <p class="opini-review__internal"><strong><%= t("opini.review.detail.internal_label") %>:</strong> <%= event.internal_note %></p>
+              <% end %>
+            </li>
+          <% end %>
+        </ol>
+      </section>
+    </aside>
+  </div>
+</div>

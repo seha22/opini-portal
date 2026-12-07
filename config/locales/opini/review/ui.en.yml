@@ -1,0 +1,178 @@
+---
+en:
+  opini:
+    review:
+      events:
+        diajukan: Submitted for review
+        diajukan_ulang: Resubmitted
+        ditarik: Submission withdrawn by the author
+        perlu_revisi: Needs revision
+        ditolak: Rejected
+        disetujui: Approved and published
+        dikembalikan_ke_draf: Returned to draft
+        trust_diberikan: Graduated status granted
+        trust_dicabut: Graduated status revoked
+      status:
+        draf: Draft
+        menunggu_tinjauan: Awaiting review
+        perlu_revisi: Needs revision
+        ditolak: Rejected
+        disetujui: Approved
+        terbit: Published
+        terjadwal: Scheduled
+      flash:
+        approved: 'The post "%{title}" was approved and published.'
+        revised: 'The revision request for "%{title}" was sent to the author.'
+        rejected: 'The post "%{title}" was rejected.'
+        withdrawn: Submission withdrawn. Your post is a draft again.
+        trusted: "%{name} is now graduated: their posts publish directly."
+        untrusted: "%{name} is no longer graduated: their posts are reviewed again."
+      editor:
+        submit_label: Submit for Review
+        resubmit_label: Resubmit
+        submit_hint: Your first posts are reviewed first, usually within 1–2 days.
+        rejected_disabled: The curation team rejected this post, so it cannot be published. Please write a new post.
+        from_team: Curation team
+        from_author: You
+        note_label: Note
+        reasons_label: Reasons
+        history_show: View history
+        history_hide: Hide history
+        history_title: Review history
+        round: Round %{round}
+        withdraw: Withdraw submission
+        withdrawing: Withdrawing...
+        withdraw_confirm: Withdraw this submission? The post goes back to a regular draft.
+        withdraw_failed: Could not withdraw the submission. Reload the page and try again.
+        guidelines: Read the community guidelines
+        banner:
+          menunggu_tinjauan:
+            title: Awaiting review
+            body: Your post was submitted and is waiting for the curation team. You can still edit it.
+          perlu_revisi:
+            title: Needs revision
+            body: The curation team asked for changes before your post goes live. Fix it, then press “Resubmit”.
+          ditolak:
+            title: Rejected
+            body: This post cannot be published.
+      preview:
+        menunggu_tinjauan: This post has been awaiting review by the curation team since %{date}. Only you can see this page.
+        perlu_revisi: The curation team asked for a revision of this post. Only you can see this page.
+        ditolak: The curation team rejected this post. Only you can see this page.
+        edit: Open editor
+        see_note: See the curation team's note in the editor.
+      notification:
+        from: Curation team
+        edit: Open editor
+        read: Read the post
+        reasons: Reasons
+        menunggu_tinjauan_html: Your post %{title} was submitted and is awaiting review by the curation team.
+        perlu_revisi_html: The curation team asked for a revision of %{title}.
+        ditolak_html: The curation team rejected %{title}.
+        disetujui_html: Congratulations! %{title} passed review.
+        trust_diberikan_html: Congratulations! After several posts passed review, your posts now publish directly (latest %{title}).
+      mailer:
+        greeting: Hello %{name},
+        reasons_heading: Reasons from the curation team
+        note_heading: Note for the author
+        edit_cta: Open the editor and fix your post
+        read_cta: Read your post
+        guidelines_cta: Community guidelines
+        signature: Regards, the %{community} curation team
+        perlu_revisi:
+          subject: 'Needs revision: "%{title}" (%{community})'
+          intro: 'Thank you for writing. The curation team asked for changes to "%{title}" before it is published. After fixing it, press "Resubmit" in the editor.'
+        ditolak:
+          subject: 'Post rejected: "%{title}" (%{community})'
+          intro: 'Sorry, the curation team cannot publish "%{title}".'
+          outro: 'This post cannot be resubmitted, but you are always welcome to write a new one. Please read the guidelines so your next post passes.'
+        disetujui:
+          subject: 'Approved: "%{title}" (%{community})'
+          intro: 'Congratulations! "%{title}" passed review.'
+        trust_diberikan:
+          subject: 'Congratulations: your posts now publish directly (%{community})'
+          intro: 'Several of your posts passed the curation team review without major issues. From now on your posts publish directly, without the review queue.'
+          outro: 'Please keep following the community guidelines. The curation team can revoke this status if rules are broken.'
+      queue:
+        title: Review Queue
+        heading: Review Queue
+        sla: Review target is %{hours} hours. Red rows are past the target, yellow rows are past 24 hours.
+        back_to_mod: Back to Mod Center
+        tabs_label: Review queue tabs
+        tabs:
+          menunggu: Waiting
+          revisi: Needs revision
+          ditolak: Rejected
+          riwayat: History
+        channel_filter: Channel
+        all_channels: All channels
+        no_channel: No channel
+        apply: Apply
+        columns:
+          title: Title
+          author: Author
+          channel: Channel
+          age: Age
+          round: Round
+          decision: Decision
+          reviewer: Reviewer
+          when: When
+        curator_note: Has a note for the curator
+        author_approved: "%{n} approved"
+        trusted: Graduated
+        age_hours: "%{n} h"
+        age_days: "%{n} d"
+        ago: "%{age} ago"
+        pager: Queue pages
+        prev: Previous
+        next: Next
+        empty:
+          menunggu: No posts are waiting for review. Nice work!
+          revisi: No posts are waiting for an author revision.
+          ditolak: No posts have been rejected yet.
+          riwayat: No review decisions yet.
+      mod_link:
+        label: Review Queue (%{n})
+      detail:
+        title: 'Review: %{title}'
+        back: Back to the queue
+        round: Round %{round}
+        submitted_ago: submitted %{age} ago
+        edited_since: The post was edited since it was submitted. Re-read the latest version before deciding.
+        curator_note: Author's note for the curator
+        curator_note_private: Only visible to reviewers.
+        preview: Post preview
+        cover_alt: Cover image
+        author: Author
+        trust: Grant graduated status
+        untrust: Revoke graduated status
+        history: Round history
+        internal_label: Internal note
+        not_pending: 'This post is not waiting for review (status: %{state}).'
+        checklist:
+          title: Curation checklist
+          hint: A reading guide, not technical requirements.
+          items:
+            - The title is honest and matches the content.
+            - The content is original, not copied; sources and data are cited.
+            - The channel and tags fit the topic.
+            - The cover is suitable and free of copyright issues.
+            - The language is readable and does not attack others.
+            - No hidden promotion, spam, or guideline violations.
+        actions:
+          title: Decision
+          approve: Publish
+          feature: Make it a Pick
+          reasons: Reasons (choose at least one)
+          note: Note for the author
+          note_hint: Required, at least %{min} characters. The author reads this note.
+          internal_note: Internal note (optional)
+          internal_hint: Only visible to reviewers.
+          third_round: This is the third round or later. Consider rejecting or discussing with an admin.
+          revise:
+            summary: Needs revision…
+            submit: Send revision request
+          reject:
+            summary: Reject…
+            submit: Reject post
+            confirm: Reject this post? The author cannot resubmit it.

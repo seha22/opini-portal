@@ -26,6 +26,7 @@ import {
 import { getOSKeyboardModifierKeyString } from '@utilities/runtime';
 import { parseOpiniConfig, validateOpiniFields } from './opini/validation';
 import { composeTagList, parseTagList, splitTags } from './opini/tagRules';
+import { ReviewBanner } from './opini/ReviewBanner'; // Fork Opini Portal (F7)
 
 /*
   Although the state fields: id, description, canonicalUrl, publishedAtDate, publishedAtTime, series, allSeries and
@@ -183,7 +184,10 @@ export class ArticleForm extends Component {
       coAuthorInvitationsMax,
     } = this.props;
     let { organizations } = this.props;
-    this.opini = parseOpiniConfig(this.props.opiniEditor);
+    // Fork Opini Portal (F7): status tinjauan juga tersedia saat bidang tambahan F4 dimatikan.
+    const opiniConfig = parseOpiniConfig(this.props.opiniEditor);
+    this.opini = opiniConfig?.channels ? opiniConfig : null;
+    this.review = opiniConfig?.review;
     // Kolom khusus editor Opini (keterangan cover, catatan kurator, lead) dikirim terpisah dari data-article.
     this.opiniExtras = this.opini?.article || {};
     this.article = JSON.parse(article);
@@ -836,7 +840,10 @@ export class ArticleForm extends Component {
             onVideoUrlChange={this.handleVideoUrlChange}
             coAuthorsData={this.state.coAuthorsData}
             opini={opini}
-          />
+          >
+            {/* Fork Opini Portal (F7): banner di dalam area gulir editor */}
+            {this.review && <ReviewBanner review={this.review} />}
+          </Form>
         )}
 
         <Help
@@ -866,6 +873,7 @@ export class ArticleForm extends Component {
           </Modal>
         )}
 
+        {/* Fork Opini Portal (F7): teruskan status tinjauan ke tombol utama */}
         <EditorActions
           published={published}
           publishedAtTime={publishedAtTime}
@@ -883,6 +891,7 @@ export class ArticleForm extends Component {
           previewLoading={previewLoading}
           switchHelpContext={this.switchHelpContext}
           opini={opini}
+          review={this.review}
         />
 
         <KeyboardShortcuts

@@ -11,7 +11,7 @@ module Opini
         return :forbidden unless Opini::Review.can_review?(reviewer, article)
         return :not_pending unless review&.menunggu_tinjauan?
 
-        :stale if digest.present? && digest != Opini::Review.digest(Article.find(article.id))
+        :stale if digest.present? && digest != Opini::Review.digest(article)
       end
 
       # @return [Opini::Review::Result, nil] hasil gagal bila alasan/catatan tidak sah

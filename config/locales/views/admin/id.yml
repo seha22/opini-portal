@@ -352,6 +352,7 @@ id:
               tech_admin: Admin Teknis
               trusted: Tepercaya
               warned: Diperingatkan
+              opini_trusted_writer: Penulis Lulus Tinjauan
               community_leader_level_1: Pemimpin Komunitas Level 1
               community_leader_level_2: Pemimpin Komunitas Level 2
           tag_mod:

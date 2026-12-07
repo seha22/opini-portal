@@ -25,15 +25,18 @@ module Opini
 
         latest = Opini::ArticleReview.where(author_id: user.id, state: "disetujui")
           .order(reviewed_at: :desc, id: :desc).first
-        grant!(user, actor: nil, article: latest&.article, review: latest)
+        grant!(user, actor: nil, article: latest&.article, review: latest, notify: true)
       end
 
+      # `notify: true` (graduasi otomatis, tombol "Percaya" peninjau) memberi tahu penulis; jalur massal
+      # (rake grandfather) tidak.
       # @return [Boolean] true bila peran baru diberikan
-      def grant!(user, actor:, article: nil, review: nil)
+      def grant!(user, actor:, article: nil, review: nil, notify: false)
         return false if trusted?(user)
 
         user.add_role(TRUST_ROLE)
-        record_event(user, "trust_diberikan", actor, article, review)
+        event = record_event(user, "trust_diberikan", actor, article, review)
+        Notifier.enqueue(event) if notify
         true
       end
 
@@ -66,6 +69,7 @@ module Opini
         Opini::ArticleReviewEvent.create!(article_review: review, article_id: article.id, actor: actor, kind: kind,
                                           round: review&.round)
       end
+      private_class_method :record_event
     end
   end
 end

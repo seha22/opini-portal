@@ -4,6 +4,9 @@
 
 <div id="moderation-page" aria-hidden="true"></div>
 
+<%# Fork Opini Portal (F7): tautan antrean tinjauan untuk peninjau (di belakang flag :opini_review) %>
+<%= render "opini/review/mod_link", viewer: current_user %>
+
 <% if current_user&.trusted? %>
   <div class="crayons-layout crayons-layout--2-cols crayons-layout--full" id="mod-center">
     <%= render "moderations/mod_sidebar_left" %>

@@ -197,5 +197,25 @@ RSpec.describe Opini::Review do
       draft.title = "#{draft.title} baru"
       expect(described_class.digest(draft)).not_to eq(original)
     end
+
+    # Fork Opini Portal (F7b): digest mencakup cover, lead, dan tag agar penyuntingan saat menunggu terdeteksi.
+    it "changes when the cover, description, or tags change" do
+      original = described_class.digest(draft)
+
+      { main_image: "https://example.com/baru.jpg", description: "Lead baru", cached_tag_list: "lain, topik" }
+        .each do |attribute, value|
+        changed = draft.dup
+        changed.public_send(:"#{attribute}=", value)
+        expect(described_class.digest(changed)).not_to eq(original), "#{attribute} tidak memengaruhi digest"
+      end
+    end
+
+    it "ignores the order of tags" do
+      draft.cached_tag_list = "b, a"
+      first = described_class.digest(draft)
+      draft.cached_tag_list = "a, b"
+
+      expect(described_class.digest(draft)).to eq(first)
+    end
   end
 end

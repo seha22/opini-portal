@@ -1,0 +1,7 @@
+<%= t("opini.review.mailer.greeting", name: @user.name) %>
+
+<%= t("opini.review.mailer.perlu_revisi.intro", title: @article.title) %>
+
+<%= render "mailers/opini/review_mailer/details", reasons: @reasons, note: @note %><%= t("opini.review.mailer.edit_cta") %>: <%= @edit_url %>
+
+<%= t("opini.review.mailer.signature", community: @community) %>

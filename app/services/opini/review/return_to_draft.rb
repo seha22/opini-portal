@@ -17,16 +17,19 @@ module Opini
         article = Article.find(article.id)
         return Result.failure(:not_published) unless article.published
 
-        ApplicationRecord.transaction do
+        event = nil
+        result = ApplicationRecord.transaction do
           unpublish!(article)
           review = open_review!(reviewer, article)
-          Opini::ArticleReviewEvent.create!(article_review: review, article_id: article.id, actor: reviewer,
-                                            kind: "dikembalikan_ke_draf", round: review.round,
-                                            reason_codes: reason_codes, note: note.to_s.strip,
-                                            internal_note: internal_note.presence)
+          event = Opini::ArticleReviewEvent.create!(article_review: review, article_id: article.id, actor: reviewer,
+                                                    kind: "dikembalikan_ke_draf", round: review.round,
+                                                    reason_codes: reason_codes, note: note.to_s.strip,
+                                                    internal_note: internal_note.presence)
           Trust.revoke!(article.user, actor: reviewer, article: article, review: review) if revoke_trust
           Result.ok(review)
         end
+        Notifier.enqueue(event) # F7b
+        result
       rescue Approve::Failed => e
         e.result
       rescue RateLimitChecker::LimitReached

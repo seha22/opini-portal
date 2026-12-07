@@ -10,6 +10,9 @@ export function parseOpiniConfig(raw) {
     if (config && Array.isArray(config.channels) && config.labels && config.limits) {
       return config;
     }
+    if (config?.review?.labels) {
+      return { review: config.review };
+    }
   } catch (error) {
     // abaikan: kembali ke editor bawaan
   }

@@ -1,0 +1,35 @@
+<%# Notifikasi in-app status tinjauan (action "OpiniReview" / "OpiniReviewTrust"). Local: notification. Tanpa catatan internal. %>
+<% data = notification.json_data %>
+<% status = data["status"].to_s %>
+<% article = data["article"] || {} %>
+<% readable = status.in?(%w[disetujui trust_diberikan]) && article["readable"] != false %>
+<% target = readable ? article["path"] : article["edit_path"] %>
+<header class="mb-4" data-review-status="<%= status %>">
+  <h2 class="fs-base fw-normal">
+    <%= t("opini.review.notification.#{status}_html", title: link_to(article["title"], target, class: "crayons-link fw-bold")) %>
+  </h2>
+  <p class="lh-tight"><small class="fs-s color-base-60"><%= t("opini.review.notification.from") %> &middot; <%= time_ago_in_words notification.created_at, scope: :"datetime.distance_in_words_ago" %></small></p>
+</header>
+
+<% reasons = Array(data["reason_codes"]) %>
+<% if reasons.any? || data["note_excerpt"].present? %>
+  <div class="crayons-card crayons-card--secondary p-3 mb-4">
+    <% if reasons.any? %>
+      <p class="fs-s fw-bold"><%= t("opini.review.notification.reasons") %></p>
+      <ul class="fs-s pl-4 mb-2">
+        <% reasons.each do |code| %>
+          <li><%= Opini::Review::Reasons::CODES.include?(code) ? Opini::Review::Reasons.label(code) : code %></li>
+        <% end %>
+      </ul>
+    <% end %>
+    <% if data["note_excerpt"].present? %>
+      <p class="fs-s" style="white-space: pre-line;"><%= data["note_excerpt"] %></p>
+    <% end %>
+  </div>
+<% end %>
+
+<% if readable %>
+  <a class="crayons-btn crayons-btn--s" href="<%= article["path"] %>"><%= t("opini.review.notification.read") %></a>
+<% elsif status.in?(%w[perlu_revisi disetujui trust_diberikan]) %>
+  <a class="crayons-btn crayons-btn--s" href="<%= article["edit_path"] %>"><%= t("opini.review.notification.edit") %></a>
+<% end %>

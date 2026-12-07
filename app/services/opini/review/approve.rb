@@ -19,20 +19,24 @@ module Opini
 
       # @return [Opini::Review::Result]
       def call(reviewer, article, digest: nil, feature: false)
+        event = nil
         result = ApplicationRecord.transaction do
-          Article.lock.find(article.id) # urutan kunci: artikel lalu review (lihat Guard)
+          article.reload(lock: true) # urutan kunci: artikel lalu review (lihat Guard)
           review = Opini::ArticleReview.lock.find_by(article_id: article.id)
           code = Guard.reviewer_check(reviewer, article, review, digest)
           next Guard.failure(code) if code
 
-          publish!(article.reload, review)
+          publish!(article, review)
           article.update!(featured: true) if feature
           review.update!(state: "disetujui", reviewer: reviewer, reviewed_at: Time.current)
-          Opini::ArticleReviewEvent.create!(article_review: review, article_id: article.id, actor: reviewer,
-                                            kind: "disetujui", round: review.round)
+          event = Opini::ArticleReviewEvent.create!(article_review: review, article_id: article.id, actor: reviewer,
+                                                    kind: "disetujui", round: review.round)
           Result.ok(review)
         end
-        graduate(article.user) if result.success?
+        if result.success?
+          Notifier.enqueue(event) # F7b
+          graduate(article.user)
+        end
         result
       rescue Failed => e
         e.result

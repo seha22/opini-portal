@@ -1,0 +1,12 @@
+<%# Banner status tinjauan di halaman pratinjau draf (?preview=). Local: article, viewer. Hanya untuk pemilik tulisan. %>
+<% review = Opini::Review.review_for(article) if viewer && viewer.id == article.user_id %>
+<% if review && Opini::Review::OPEN_STATES.include?(review.state) %>
+  <% tone = { "menunggu_tinjauan" => "info", "ditolak" => "danger", "perlu_revisi" => "warning" }.fetch(review.state) %>
+  <div class="crayons-notice crayons-notice--<%= tone %> mb-4 opini-review__preview-banner" data-review-status="<%= review.state %>" aria-live="polite">
+    <%= t("opini.review.preview.#{review.state}", date: review.submitted_at.strftime("%d/%m/%Y")) %>
+    <% if review.perlu_revisi? || review.ditolak? %>
+      <%= t("opini.review.preview.see_note") %>
+    <% end %>
+    <a class="fw-bold" href="<%= article.path %>/edit"><%= t("opini.review.preview.edit") %></a>
+  </div>
+<% end %>

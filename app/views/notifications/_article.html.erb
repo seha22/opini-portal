@@ -1,6 +1,12 @@
 <div class="crayons-card notification">
   <% json_data = notification.json_data %>
-  <%= render "notifications/shared/profile_pic", json_data: json_data %>
+  <%# Fork Opini Portal (F7): gunakan ikon tim yang sama untuk semua peninjau. %>
+  <% opini_review_notification = Opini::Review::Notifier::ACTIONS.include?(notification.action) %>
+  <% if opini_review_notification %>
+    <span class="crayons-icon color-base-70 mt-1" aria-hidden="true"><%= inline_svg_tag("edit.svg") %></span>
+  <% else %>
+    <%= render "notifications/shared/profile_pic", json_data: json_data %>
+  <% end %>
 
   <div class="notification__content">
     <% if notification.action == "Published" %>
@@ -46,6 +52,8 @@
       </header>
 
       <%= render "notifications/shared/article_preview", notification: notification, context: "default" %>
+    <% elsif opini_review_notification %><%# Fork Opini Portal (F7): status tinjauan pra-terbit %>
+      <%= render "opini/review/notification", notification: notification %>
     <% end %>
   </div>
 </div>

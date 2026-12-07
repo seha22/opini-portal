@@ -1,0 +1,12 @@
+<% if reasons.any? %>
+  <p><b><%= t("opini.review.mailer.reasons_heading") %></b></p>
+  <ul>
+    <% reasons.each do |reason| %>
+      <li><%= reason %></li>
+    <% end %>
+  </ul>
+<% end %>
+<% if note.present? %>
+  <p><b><%= t("opini.review.mailer.note_heading") %></b></p>
+  <blockquote style="margin:0 0 16px;padding:8px 16px;border-left:4px solid #d6d6d7;white-space:pre-line;"><%= note %></blockquote>
+<% end %>

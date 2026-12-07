@@ -561,6 +561,22 @@ Rails.application.routes.draw do
     get "/leaderboard", to: "leaderboards#index", as: :leaderboard
 
     get "/mod", to: "moderations#index", as: :mod
+    # Fork Opini Portal (F7): antrean tinjauan pra-terbit. Wajib dideklarasikan SEBELUM "/mod/:tag".
+    # Semua 404 bila flag :opini_review mati (lihat Opini::ReviewsController).
+    get "/mod/tinjauan", to: "opini/reviews#index", as: :opini_reviews
+    get "/mod/tinjauan/:id", to: "opini/reviews#show", as: :opini_review, constraints: { id: /\d+/ }
+    post "/mod/tinjauan/:id/setujui", to: "opini/reviews#approve", as: :opini_review_approve,
+                                      constraints: { id: /\d+/ }
+    post "/mod/tinjauan/:id/revisi", to: "opini/reviews#revise", as: :opini_review_revise,
+                                     constraints: { id: /\d+/ }
+    post "/mod/tinjauan/:id/tolak", to: "opini/reviews#reject", as: :opini_review_reject,
+                                    constraints: { id: /\d+/ }
+    post "/mod/tinjauan/:id/tarik", to: "opini/reviews#withdraw", as: :opini_review_withdraw,
+                                    constraints: { id: /\d+/ }
+    post "/mod/tinjauan/penulis/:user_id/percaya", to: "opini/reviews#trust", as: :opini_review_trust,
+                                                   constraints: { user_id: /\d+/ }
+    post "/mod/tinjauan/penulis/:user_id/cabut", to: "opini/reviews#untrust", as: :opini_review_untrust,
+                                                 constraints: { user_id: /\d+/ }
     get "/mod/:tag", to: "moderations#index"
 
     post "/fallback_activity_recorder", to: "ga_events#create"

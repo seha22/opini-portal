@@ -1,0 +1,55 @@
+<%# Tabel antrean (menunggu / perlu revisi / ditolak). Local: page (hasil Queue.page), tab, channel. %>
+<% reviews = page[:reviews] %>
+<% if reviews.empty? %>
+  <p class="crayons-card crayons-card--secondary p-6 mt-4"><%= t("opini.review.queue.empty.#{tab}") %></p>
+<% else %>
+  <div class="crayons-card mt-4 opini-review__table-wrap">
+    <table class="opini-review__table" role="table">
+      <thead role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader"><%= t("opini.review.queue.columns.title") %></th>
+          <th scope="col" role="columnheader"><%= t("opini.review.queue.columns.author") %></th>
+          <th scope="col" role="columnheader"><%= t("opini.review.queue.columns.channel") %></th>
+          <th scope="col" role="columnheader"><%= t("opini.review.queue.columns.age") %></th>
+          <th scope="col" role="columnheader"><%= t("opini.review.queue.columns.round") %></th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        <% reviews.each do |review| %>
+          <% article = review.article %>
+          <% stats = page[:author_stats][review.author_id] || { approved: 0, trusted: false } %>
+          <tr class="<%= opini_review_row_class(review) %>" role="row" data-review-row>
+            <td role="cell" data-label="<%= t("opini.review.queue.columns.title") %>">
+              <a class="crayons-link fw-medium" href="<%= opini_review_path(article.id) %>"><%= article.title %></a>
+              <% if article.curator_note.present? %>
+                <span class="opini-review__note-flag" data-review-note title="<%= t("opini.review.queue.curator_note") %>" aria-label="<%= t("opini.review.queue.curator_note") %>">&#9998;</span>
+              <% end %>
+            </td>
+            <td role="cell" data-label="<%= t("opini.review.queue.columns.author") %>">
+              <span class="fw-medium"><%= review.author.username %></span>
+              <span class="opini-review__muted"><%= t("opini.review.queue.author_approved", n: stats[:approved]) %></span>
+              <% if stats[:trusted] %><span class="c-indicator c-indicator--success"><%= t("opini.review.queue.trusted") %></span><% end %>
+            </td>
+            <td role="cell" data-label="<%= t("opini.review.queue.columns.channel") %>"><%= opini_review_channel_name(review.channel) %></td>
+            <td role="cell" data-label="<%= t("opini.review.queue.columns.age") %>">
+              <time datetime="<%= review.submitted_at.iso8601 %>"><%= opini_review_age(review.submitted_at) %></time>
+            </td>
+            <td role="cell" data-label="<%= t("opini.review.queue.columns.round") %>" data-review-round><%= review.round %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <% current_page = params[:page].to_i %>
+  <% tab_params = { status: (tab unless tab == Opini::Review::Queue::DEFAULT_TAB), tag: channel.presence } %>
+  <% if current_page > 1 || page[:next_page] %>
+    <nav class="opini-review__pager" aria-label="<%= t("opini.review.queue.pager") %>">
+      <% if current_page > 1 %>
+        <%= link_to t("opini.review.queue.prev"), opini_reviews_path(**tab_params, page: (current_page - 1 if current_page > 2)), class: "crayons-btn crayons-btn--secondary crayons-btn--s" %>
+      <% end %>
+      <% if page[:next_page] %>
+        <%= link_to t("opini.review.queue.next"), opini_reviews_path(**tab_params, page: page[:next_page]), class: "crayons-btn crayons-btn--secondary crayons-btn--s" %>
+      <% end %>
+    </nav>
+  <% end %>
+<% end %>

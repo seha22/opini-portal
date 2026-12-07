@@ -56,13 +56,42 @@ bin/rails 'opini:moderators[username,nasional,hapus]'
 
 Task dapat diulang. Pemberian peran mengikuti layanan Forem dan dapat memicu email peran. Pencabutan hanya menghapus penugasan tag tersebut. Tinjau peran `trusted` secara terpisah.
 
+## Peninjauan pra-terbit (F7)
+
+Saat flag `opini_review` aktif, ajuan tulisan dari penulis yang masih wajib ditinjau tetap berupa draf. Editor menampilkan status, masukan Tim kurasi, dan riwayat putaran. Penulis dapat menyunting tulisan saat menunggu atau menarik ajuan. Seusai perbaikan, pilih **Ajukan ulang** untuk memulai putaran berikutnya.
+
+Buka **Antrean Tinjauan** dari `/mod` atau langsung di `/mod/tinjauan`. Admin, super admin, dan super moderator dapat meninjau semua kanal, termasuk tulisan tanpa kanal. Moderator kanal resmi dapat meninjau tulisan yang memiliki setidaknya satu kanal yang ditugaskan kepadanya. Penulis dan rekan penulis tidak dapat meninjau tulisan sendiri. Peran `trusted` atau `opini_trusted_writer` saja tidak memberi akses tinjauan.
+
+Tab **Menunggu** mengurutkan ajuan tertua di atas. Target tinjauan 48 jam sejak ajuan masuk atau diajukan ulang. Baris berwarna kuning setelah 24 jam dan merah setelah 48 jam. Peninjau tetap perlu memberi keputusan secara manual. Jika penulis menyunting tulisan setelah detail dibuka, muat ulang detail dan baca versi terbaru sebelum memutuskan.
+
+- Pilih **Terbitkan** jika naskah memenuhi checklist kurasi. Centang **Jadikan Pilihan** jika naskah layak masuk kurasi beranda. Untuk ajuan pertama, jadwal terbit yang masih berlaku tetap digunakan.
+- Pilih **Perlu revisi** untuk masalah yang dapat diperbaiki. Pilih setidaknya satu alasan dan tulis catatan untuk penulis sepanjang minimal 20 karakter. Pada putaran ketiga, evaluasi apakah tulisan masih dapat diperbaiki atau perlu dibahas dengan admin.
+- Pilih **Tolak** untuk pelanggaran jelas seperti spam, doxing, ujaran kebencian, atau duplikasi berulang. Pilih alasan, jelaskan keputusan dalam catatan minimal 20 karakter, lalu konfirmasi. Penolakan bersifat final untuk tulisan tersebut.
+
+Pilihan alasan mencakup kekurangan sumber, orisinalitas, judul menyesatkan, kanal yang keliru, keterbacaan, cover yang tidak layak, promosi terselubung, pelanggaran pedoman, tulisan terlalu pendek, dan alasan lainnya. Tuliskan langkah yang bisa diambil penulis di catatan untuk penulis. Simpan pembahasan antarpeninjau di catatan internal. Penulis menerima keputusan atas nama **Tim kurasi** melalui notifikasi dan, untuk alamat terkonfirmasi, surel.
+
+Penulis lulus otomatis setelah **3 tulisan disetujui**, tanpa penolakan dalam 90 hari, dengan usia akun minimal 24 jam dan tanpa sanksi pemblokir graduasi. Peran **Penulis Lulus Tinjauan** (`opini_trusted_writer`) melewati tinjauan untuk ajuan baru selama penulis tetap memenuhi aturan pengecualian. Admin, super admin, atau super moderator dapat memberi atau mencabut peran ini di detail tinjauan.
+
+Pengelola lingkungan dapat memakai task berikut. Saat mengaktifkan fitur untuk pertama kali, jalankan `grandfather[1]` sebelum `enable` untuk memberi peran lulus kepada penulis lama yang sudah memiliki setidaknya satu artikel opini terbit.
+
+```bash
+bin/rails opini:review:status
+bin/rails 'opini:review:grandfather[1]'
+bin/rails opini:review:enable
+bin/rails 'opini:review:trust[username]'
+bin/rails 'opini:review:untrust[username]'
+bin/rails opini:review:disable
+```
+
+Flag mati secara bawaan. `OPINI_REVIEW_ENABLED=false` berfungsi sebagai sakelar darurat sekalipun flag aktif. Saat fitur dimatikan, halaman antrean mengembalikan 404 dan editor kembali ke alur terbit biasa.
+
 ## Pemetaan spesifikasi bagian 3
 
 | Kebutuhan | Dukungan Forem dan F5 | Lokasi dan akses |
 | --- | --- | --- |
-| Beta undangan dan graduasi kepercayaan (§3.1) | **Sebagian.** Mode undangan tersedia. `trusted` memberi kewenangan moderasi, sementara alur graduasi penerbitan masuk F7. | Admin → Config → Authentication dan Admin → Users. |
-| Draft, terbit, catatan revisi, persetujuan (§3.2, §3.5) | **Sebagian.** Editor menyimpan draft dan menerbitkan. Persetujuan tag tertentu tersedia, sedangkan antrean pra-terbit dan status Perlu Revisi masuk F7. | Penulis di editor. Admin dan tag moderator yang memenuhi syarat di halaman moderasi untuk persetujuan tag. |
-| Checklist dan catatan kurator (§3.2) | **Sebagian.** Checklist dijalankan manual. F5 menampilkan catatan privat di panel dan halaman moderasi. | Penulis di editor. Admin di Content Manager, admin/super moderator/moderator kanal yang berwenang di halaman moderasi. |
+| Beta undangan dan graduasi kepercayaan (§3.1) | Mode undangan tersedia. F7 memberi peran `opini_trusted_writer` setelah penulis memenuhi syarat graduasi. | Admin → Config → Authentication, detail tinjauan, dan Admin → Users. |
+| Draf, terbit, catatan revisi, persetujuan (§3.2, §3.5) | F7 menyediakan antrean pra-terbit, persetujuan, status Perlu revisi, dan penolakan. | Penulis di editor dan dasbor. Peninjau yang berwenang di `/mod/tinjauan`. |
+| Checklist dan catatan kurator (§3.2) | Peninjau memakai checklist secara manual dan dapat membaca catatan privat di detail tinjauan. | Penulis di editor. Peninjau yang berwenang di detail tinjauan. Admin juga dapat membuka Content Manager. |
 | Pusat Moderasi dan laporan pembaca (§3.2, §3.5) | **Penuh.** `/mod` menyediakan kotak masuk artikel dan filter anggota. `FeedbackMessage` menyimpan laporan dengan kategori dan status. Penandaan moderator tercatat terpisah sebagai reaksi. | Pembaca memakai **Laporkan Pelanggaran** pada artikel/komentar atau `/report-abuse`. Trusted di `/mod`. Admin yang berwenang di **Moderation → Reports**. |
 | Pilihan dan penyesuaian tag (§3.2, §3.5) | **Penuh.** `featured` mengisi tab Pilihan dan kandidat hero. Tag adjustment memakai tag, alasan, dan izin bawaan. | Panel moderator dan Content Manager. Admin/super moderator untuk Pilihan, moderator tag atau peran yang berwenang untuk penyesuaian tag. |
 | Menurunkan atau menghapus artikel dan Content Manager (§3.2, §3.5) | **Penuh.** Ada pembatalan terbit dan penandaan spam (`marked_as_spam_at`), serta aksi hapus sesuai policy. Pemberitahuan otomatis ke penulis untuk aksi tersebut **tidak tersedia**. | Panel admin/super moderator untuk membatalkan terbit atau menandai spam. Content Manager bagi admin yang berwenang. |

@@ -114,19 +114,24 @@ module Opini
     end
 
     # :draf / :menunggu_tinjauan / :perlu_revisi / :ditolak / :terbit / :terjadwal
-    def status_for(article)
+    # `review:` memungkinkan pemanggil yang sudah memuat (preload) baris review menghindari kueri per artikel.
+    def status_for(article, review: :query)
       if article.published?
         return article.scheduled? ? :terjadwal : :terbit
       end
 
-      review = review_for(article)
+      review = review_for(article) if review == :query
       return review.state.to_sym if review && OPEN_STATES.include?(review.state)
 
       :draf
     end
 
+    # Sidik versi tulisan yang dibaca peninjau: judul, isi, cover, lead, dan tag (urut stabil).
+    # Perubahan salah satunya setelah halaman dibuka membuat aksi peninjau ditolak (:stale).
     def digest(article)
-      Digest::SHA256.hexdigest([article.title.to_s, article.body_markdown.to_s].join("\u0000"))
+      tags = article.cached_tag_list.to_s.split(",").map(&:strip).compact_blank.sort.join(",")
+      parts = [article.title, article.body_markdown, article.main_image, article.description, tags]
+      Digest::SHA256.hexdigest(parts.map(&:to_s).join("\u0000"))
     end
 
     def channel_for(article)

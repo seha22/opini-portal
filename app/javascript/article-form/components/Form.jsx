@@ -26,6 +26,7 @@ export const Form = ({
   onVideoUrlChange,
   coAuthorsData,
   opini, // Opini Portal (F4): null bila flag :opini_editor mati
+  children, // Fork Opini Portal (F7): banner tinjauan
 }) => {
   const contentRef = useRef(null);
 
@@ -44,6 +45,7 @@ export const Form = ({
       {errors && (
         <ErrorList errors={errors} heading={opini?.labels.errors_heading} />
       )}
+      {children}{/* Fork Opini Portal (F7) */}
 
       {version === 'v2' && (
         <Meta
@@ -97,6 +99,7 @@ Form.propTypes = {
   onVideoUrlChange: PropTypes.func,
   coAuthorsData: PropTypes.array,
   opini: PropTypes.object,
+  children: PropTypes.node, // Fork Opini Portal (F7)
 };
 
 Form.displayName = 'Form';

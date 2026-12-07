@@ -1,0 +1,178 @@
+---
+id:
+  opini:
+    review:
+      events:
+        diajukan: Diajukan untuk ditinjau
+        diajukan_ulang: Diajukan ulang
+        ditarik: Ajuan ditarik penulis
+        perlu_revisi: Perlu revisi
+        ditolak: Ditolak
+        disetujui: Disetujui dan diterbitkan
+        dikembalikan_ke_draf: Dikembalikan ke draf
+        trust_diberikan: Status lulus diberikan
+        trust_dicabut: Status lulus dicabut
+      status:
+        draf: Draf
+        menunggu_tinjauan: Menunggu tinjauan
+        perlu_revisi: Perlu revisi
+        ditolak: Ditolak
+        disetujui: Disetujui
+        terbit: Terbit
+        terjadwal: Terjadwal
+      flash:
+        approved: 'Tulisan "%{title}" disetujui dan diterbitkan.'
+        revised: 'Permintaan revisi untuk "%{title}" dikirim ke penulis.'
+        rejected: 'Tulisan "%{title}" ditolak.'
+        withdrawn: Ajuan ditarik. Tulisanmu kembali menjadi draf.
+        trusted: "%{name} kini berstatus lulus: tulisannya terbit langsung."
+        untrusted: "%{name} tidak lagi berstatus lulus: tulisannya ditinjau lagi."
+      editor:
+        submit_label: Ajukan untuk Ditinjau
+        resubmit_label: Ajukan ulang
+        submit_hint: Tulisan pertamamu ditinjau dulu, biasanya dalam 1–2 hari.
+        rejected_disabled: Tulisan ini ditolak tim kurasi sehingga tidak dapat diterbitkan. Silakan tulis artikel baru.
+        from_team: Tim kurasi
+        from_author: Kamu
+        note_label: Catatan
+        reasons_label: Alasan
+        history_show: Lihat riwayat
+        history_hide: Sembunyikan riwayat
+        history_title: Riwayat tinjauan
+        round: Putaran %{round}
+        withdraw: Tarik ajuan
+        withdrawing: Menarik...
+        withdraw_confirm: Tarik ajuan ini? Tulisan kembali menjadi draf biasa.
+        withdraw_failed: Gagal menarik ajuan. Muat ulang halaman lalu coba lagi.
+        guidelines: Baca pedoman komunitas
+        banner:
+          menunggu_tinjauan:
+            title: Menunggu tinjauan
+            body: Tulisanmu sudah diajukan dan sedang menunggu tim kurasi. Kamu masih boleh menyuntingnya.
+          perlu_revisi:
+            title: Perlu revisi
+            body: Tim kurasi meminta perbaikan sebelum tulisanmu terbit. Perbaiki lalu tekan “Ajukan ulang”.
+          ditolak:
+            title: Ditolak
+            body: Tulisan ini tidak dapat diterbitkan.
+      preview:
+        menunggu_tinjauan: Tulisan ini menunggu tinjauan tim kurasi sejak %{date}. Hanya kamu yang dapat melihat halaman ini.
+        perlu_revisi: Tim kurasi meminta revisi untuk tulisan ini. Hanya kamu yang dapat melihat halaman ini.
+        ditolak: Tulisan ini ditolak tim kurasi. Hanya kamu yang dapat melihat halaman ini.
+        edit: Buka editor
+        see_note: Lihat catatan tim kurasi di editor.
+      notification:
+        from: Tim kurasi
+        edit: Buka editor
+        read: Baca tulisan
+        reasons: Alasan
+        menunggu_tinjauan_html: Tulisanmu %{title} sudah diajukan dan menunggu tinjauan tim kurasi.
+        perlu_revisi_html: Tim kurasi meminta revisi untuk %{title}.
+        ditolak_html: Tim kurasi menolak %{title}.
+        disetujui_html: Selamat! %{title} lolos tinjauan.
+        trust_diberikan_html: Selamat! Setelah beberapa tulisan lolos tinjauan, tulisanmu kini terbit langsung (terakhir %{title}).
+      mailer:
+        greeting: Halo %{name},
+        reasons_heading: Alasan dari tim kurasi
+        note_heading: Catatan untuk penulis
+        edit_cta: Buka editor dan perbaiki tulisan
+        read_cta: Baca tulisanmu
+        guidelines_cta: Pedoman komunitas
+        signature: Salam, tim kurasi %{community}
+        perlu_revisi:
+          subject: 'Perlu revisi: "%{title}" (%{community})'
+          intro: 'Terima kasih sudah menulis. Tim kurasi meminta perbaikan untuk "%{title}" sebelum diterbitkan. Setelah diperbaiki, tekan "Ajukan ulang" di editor.'
+        ditolak:
+          subject: 'Tulisan ditolak: "%{title}" (%{community})'
+          intro: 'Mohon maaf, tim kurasi tidak dapat menerbitkan "%{title}".'
+          outro: 'Tulisan ini tidak dapat diajukan lagi, tetapi kamu selalu boleh menulis artikel baru. Silakan baca pedoman agar tulisan berikutnya lolos.'
+        disetujui:
+          subject: 'Disetujui: "%{title}" (%{community})'
+          intro: 'Selamat! "%{title}" lolos tinjauan.'
+        trust_diberikan:
+          subject: 'Selamat: tulisanmu kini terbit langsung (%{community})'
+          intro: 'Beberapa tulisanmu sudah lolos tinjauan tim kurasi tanpa masalah berarti. Mulai sekarang tulisanmu terbit langsung tanpa antrean tinjauan.'
+          outro: 'Tetap patuhi pedoman komunitas. Tim kurasi dapat mencabut status ini bila ada pelanggaran.'
+      queue:
+        title: Antrean Tinjauan
+        heading: Antrean Tinjauan
+        sla: Target tinjauan %{hours} jam. Baris merah melewati target, kuning melewati 24 jam.
+        back_to_mod: Kembali ke Mod Center
+        tabs_label: Tab antrean tinjauan
+        tabs:
+          menunggu: Menunggu
+          revisi: Perlu revisi
+          ditolak: Ditolak
+          riwayat: Riwayat
+        channel_filter: Kanal
+        all_channels: Semua kanal
+        no_channel: Tanpa kanal
+        apply: Terapkan
+        columns:
+          title: Judul
+          author: Penulis
+          channel: Kanal
+          age: Usia
+          round: Putaran
+          decision: Keputusan
+          reviewer: Peninjau
+          when: Waktu
+        curator_note: Ada catatan untuk kurator
+        author_approved: "%{n} disetujui"
+        trusted: Lulus
+        age_hours: "%{n} jam"
+        age_days: "%{n} hari"
+        ago: "%{age} lalu"
+        pager: Halaman antrean
+        prev: Sebelumnya
+        next: Berikutnya
+        empty:
+          menunggu: Tidak ada tulisan yang menunggu tinjauan. Kerja bagus!
+          revisi: Tidak ada tulisan yang sedang menunggu revisi penulis.
+          ditolak: Belum ada tulisan yang ditolak.
+          riwayat: Belum ada keputusan tinjauan.
+      mod_link:
+        label: Antrean Tinjauan (%{n})
+      detail:
+        title: 'Tinjauan: %{title}'
+        back: Kembali ke antrean
+        round: Putaran %{round}
+        submitted_ago: diajukan %{age} lalu
+        edited_since: Tulisan diedit sejak diajukan. Baca ulang versi terbaru sebelum memutuskan.
+        curator_note: Catatan penulis untuk kurator
+        curator_note_private: Hanya terlihat oleh peninjau.
+        preview: Pratinjau tulisan
+        cover_alt: Gambar sampul
+        author: Penulis
+        trust: Beri status lulus
+        untrust: Cabut status lulus
+        history: Riwayat putaran
+        internal_label: Catatan internal
+        not_pending: 'Tulisan ini tidak sedang menunggu tinjauan (status: %{state}).'
+        checklist:
+          title: Checklist kurasi
+          hint: Panduan saat membaca; bukan syarat teknis.
+          items:
+            - Judul jujur dan sesuai isi.
+            - Isi orisinal, bukan salinan; sumber dan data dirujuk.
+            - Kanal dan tag sesuai topik.
+            - Cover layak dan bebas masalah hak cipta.
+            - Bahasa mudah dibaca dan tidak menyerang pihak lain.
+            - Tidak ada promosi terselubung, spam, atau pelanggaran pedoman.
+        actions:
+          title: Keputusan
+          approve: Terbitkan
+          feature: Jadikan Pilihan
+          reasons: Alasan (pilih minimal satu)
+          note: Catatan untuk penulis
+          note_hint: Wajib, minimal %{min} karakter. Penulis membaca catatan ini.
+          internal_note: Catatan internal (opsional)
+          internal_hint: Hanya terlihat oleh peninjau.
+          third_round: Ini sudah putaran ketiga atau lebih. Pertimbangkan Tolak atau diskusikan dengan admin.
+          revise:
+            summary: Perlu revisi…
+            submit: Kirim permintaan revisi
+          reject:
+            summary: Tolak…
+            submit: Tolak tulisan
+            confirm: Tolak tulisan ini? Penulis tidak dapat mengajukannya lagi.

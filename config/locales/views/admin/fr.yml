@@ -344,6 +344,7 @@ fr:
               tech_admin: Tech Admin
               trusted: Trusted
               warned: Warned
+              opini_trusted_writer: Auteur Opini dispensé de relecture
               community_leader_level_1: Community Leader Level 1
               community_leader_level_2: Community Leader Level 2
           tag_mod:

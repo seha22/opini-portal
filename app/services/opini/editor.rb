@@ -41,18 +41,18 @@ module Opini
       body
     end
 
-    # Nilai atribut data-opini-editor di _v2_form; nil saat flag mati (atribut tidak dirender, data-article
-    # bawaan tidak berubah). Hanya dirender di halaman tulis/sunting milik penulis, jadi `article.curator_note`
-    # (catatan pribadi untuk kurator) hanya sampai ke penulisnya sendiri.
-    def self.view_config(article)
-      return unless enabled?
+    # Nilai data-opini-editor. Riwayat tinjauan dikirim hanya kepada pemilik tulisan.
+    def self.view_config(article, viewer:)
+      review = Opini::Review::AuthorPayload.call(article) if viewer && viewer.id == article.user_id
+      return ({ review: review } if review) unless enabled?
 
       {
         article: article_extras(article),
         channels: channels,
         limits: { caption: MAX_CAPTION, lead: MAX_LEAD, curator_note: MAX_CURATOR_NOTE, extra_tags: MAX_EXTRA_TAGS },
-        labels: I18n.t("views.opini.editor")
-      }
+        labels: I18n.t("views.opini.editor"),
+        review: review
+      }.compact
     end
 
     # Kolom artikel yang hanya dikenal editor Opini: keterangan cover, catatan kurator, lead tulisan penulis.

@@ -35,6 +35,7 @@
   </div>
 
   <div class="fs-s color-base-60">
+    <%= render "opini/review/status_badge", article: article %><%# Fork Opini Portal (F7): lencana status tinjauan %>
     <% if !article.published? %>
       <%= read_only ? tag.span(t("views.dashboard.article.draft"), class: "c-indicator c-indicator--warning") : link_to(t("views.dashboard.article.draft"), "#{article.path}/edit", class: "c-indicator c-indicator--warning") %>
     <% elsif article.scheduled? %>

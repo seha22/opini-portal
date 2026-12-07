@@ -1,0 +1,178 @@
+---
+fr:
+  opini:
+    review:
+      events:
+        diajukan: Soumis pour relecture
+        diajukan_ulang: Soumis à nouveau
+        ditarik: Soumission retirée par l'auteur
+        perlu_revisi: Révision demandée
+        ditolak: Refusé
+        disetujui: Approuvé et publié
+        dikembalikan_ke_draf: Remis en brouillon
+        trust_diberikan: Statut de confiance accordé
+        trust_dicabut: Statut de confiance retiré
+      status:
+        draf: Brouillon
+        menunggu_tinjauan: En attente de relecture
+        perlu_revisi: Révision demandée
+        ditolak: Refusé
+        disetujui: Approuvé
+        terbit: Publié
+        terjadwal: Planifié
+      flash:
+        approved: 'Le texte "%{title}" a été approuvé et publié.'
+        revised: 'La demande de révision pour "%{title}" a été envoyée à l''auteur.'
+        rejected: 'Le texte "%{title}" a été refusé.'
+        withdrawn: Soumission retirée. Ton texte est de nouveau un brouillon.
+        trusted: "%{name} a maintenant le statut de confiance : ses textes sont publiés directement."
+        untrusted: "%{name} n'a plus le statut de confiance : ses textes sont de nouveau relus."
+      editor:
+        submit_label: Soumettre pour relecture
+        resubmit_label: Soumettre à nouveau
+        submit_hint: Tes premiers textes sont relus d'abord, généralement sous 1 à 2 jours.
+        rejected_disabled: L'équipe éditoriale a refusé ce texte ; il ne peut pas être publié. Écris un nouveau texte.
+        from_team: Équipe éditoriale
+        from_author: Toi
+        note_label: Note
+        reasons_label: Motifs
+        history_show: Voir l'historique
+        history_hide: Masquer l'historique
+        history_title: Historique de relecture
+        round: Tour %{round}
+        withdraw: Retirer la soumission
+        withdrawing: Retrait...
+        withdraw_confirm: Retirer cette soumission ? Le texte redevient un brouillon ordinaire.
+        withdraw_failed: Impossible de retirer la soumission. Recharge la page et réessaie.
+        guidelines: Lire les règles de la communauté
+        banner:
+          menunggu_tinjauan:
+            title: En attente de relecture
+            body: Ton texte a été soumis et attend l'équipe éditoriale. Tu peux encore le modifier.
+          perlu_revisi:
+            title: Révision demandée
+            body: L'équipe éditoriale demande des modifications avant la publication. Corrige puis appuie sur « Soumettre à nouveau ».
+          ditolak:
+            title: Refusé
+            body: Ce texte ne peut pas être publié.
+      preview:
+        menunggu_tinjauan: Ce texte attend la relecture de l'équipe éditoriale depuis le %{date}. Toi seul peux voir cette page.
+        perlu_revisi: L'équipe éditoriale demande une révision de ce texte. Toi seul peux voir cette page.
+        ditolak: L'équipe éditoriale a refusé ce texte. Toi seul peux voir cette page.
+        edit: Ouvrir l'éditeur
+        see_note: Voir la note de l'équipe éditoriale dans l'éditeur.
+      notification:
+        from: Équipe éditoriale
+        edit: Ouvrir l'éditeur
+        read: Lire le texte
+        reasons: Motifs
+        menunggu_tinjauan_html: Ton texte %{title} a été soumis et attend la relecture de l'équipe éditoriale.
+        perlu_revisi_html: L'équipe éditoriale demande une révision de %{title}.
+        ditolak_html: L'équipe éditoriale a refusé %{title}.
+        disetujui_html: Félicitations ! %{title} a passé la relecture.
+        trust_diberikan_html: Félicitations ! Après plusieurs textes validés, tes textes sont désormais publiés directement (dernier %{title}).
+      mailer:
+        greeting: Bonjour %{name},
+        reasons_heading: Motifs de l'équipe éditoriale
+        note_heading: Note pour l'auteur
+        edit_cta: Ouvrir l'éditeur et corriger le texte
+        read_cta: Lire ton texte
+        guidelines_cta: Règles de la communauté
+        signature: Cordialement, l'équipe éditoriale de %{community}
+        perlu_revisi:
+          subject: 'Révision demandée : "%{title}" (%{community})'
+          intro: 'Merci d''avoir écrit. L''équipe éditoriale demande des modifications pour "%{title}" avant publication. Après correction, appuie sur "Soumettre à nouveau" dans l''éditeur.'
+        ditolak:
+          subject: 'Texte refusé : "%{title}" (%{community})'
+          intro: 'Désolé, l''équipe éditoriale ne peut pas publier "%{title}".'
+          outro: 'Ce texte ne peut pas être soumis à nouveau, mais tu peux toujours en écrire un autre. Lis les règles pour que le prochain soit validé.'
+        disetujui:
+          subject: 'Approuvé : "%{title}" (%{community})'
+          intro: 'Félicitations ! "%{title}" a passé la relecture.'
+        trust_diberikan:
+          subject: 'Félicitations : tes textes sont publiés directement (%{community})'
+          intro: 'Plusieurs de tes textes ont passé la relecture sans problème majeur. Désormais, tes textes sont publiés directement, sans file de relecture.'
+          outro: 'Continue de respecter les règles de la communauté. L''équipe éditoriale peut retirer ce statut en cas de manquement.'
+      queue:
+        title: File de relecture
+        heading: File de relecture
+        sla: "Objectif de relecture : %{hours} heures. Les lignes rouges dépassent l'objectif, les jaunes dépassent 24 heures."
+        back_to_mod: Retour au Mod Center
+        tabs_label: Onglets de la file de relecture
+        tabs:
+          menunggu: En attente
+          revisi: Révision demandée
+          ditolak: Refusés
+          riwayat: Historique
+        channel_filter: Canal
+        all_channels: Tous les canaux
+        no_channel: Sans canal
+        apply: Appliquer
+        columns:
+          title: Titre
+          author: Auteur
+          channel: Canal
+          age: Ancienneté
+          round: Tour
+          decision: Décision
+          reviewer: Relecteur
+          when: Quand
+        curator_note: Contient une note pour le curateur
+        author_approved: "%{n} approuvés"
+        trusted: Confiance
+        age_hours: "%{n} h"
+        age_days: "%{n} j"
+        ago: il y a %{age}
+        pager: Pages de la file
+        prev: Précédent
+        next: Suivant
+        empty:
+          menunggu: Aucun texte en attente de relecture. Bon travail !
+          revisi: Aucun texte n'attend la révision de son auteur.
+          ditolak: Aucun texte refusé pour l'instant.
+          riwayat: Aucune décision pour l'instant.
+      mod_link:
+        label: File de relecture (%{n})
+      detail:
+        title: 'Relecture : %{title}'
+        back: Retour à la file
+        round: Tour %{round}
+        submitted_ago: soumis il y a %{age}
+        edited_since: Le texte a été modifié depuis sa soumission. Relis la dernière version avant de décider.
+        curator_note: Note de l'auteur pour le curateur
+        curator_note_private: Visible uniquement par les relecteurs.
+        preview: Aperçu du texte
+        cover_alt: Image de couverture
+        author: Auteur
+        trust: Accorder le statut de confiance
+        untrust: Retirer le statut de confiance
+        history: Historique des tours
+        internal_label: Note interne
+        not_pending: 'Ce texte n''attend pas de relecture (statut : %{state}).'
+        checklist:
+          title: Checklist éditoriale
+          hint: Un guide de lecture, pas des exigences techniques.
+          items:
+            - Le titre est honnête et correspond au contenu.
+            - Le contenu est original, non copié ; les sources et données sont citées.
+            - Le canal et les tags correspondent au sujet.
+            - La couverture est adaptée et sans problème de droits.
+            - La langue est lisible et n'attaque personne.
+            - Aucune publicité cachée, spam ou violation des règles.
+        actions:
+          title: Décision
+          approve: Publier
+          feature: Mettre en avant
+          reasons: Motifs (choisis-en au moins un)
+          note: Note pour l'auteur
+          note_hint: Obligatoire, au moins %{min} caractères. L'auteur lit cette note.
+          internal_note: Note interne (facultatif)
+          internal_hint: Visible uniquement par les relecteurs.
+          third_round: C'est le troisième tour ou plus. Envisage un refus ou une discussion avec un admin.
+          revise:
+            summary: Révision demandée…
+            submit: Envoyer la demande de révision
+          reject:
+            summary: Refuser…
+            submit: Refuser le texte
+            confirm: Refuser ce texte ? L'auteur ne pourra pas le soumettre à nouveau.

@@ -28,8 +28,9 @@ module Opini
         review.save!
 
         if kind
-          Opini::ArticleReviewEvent.create!(article_review: review, article_id: article.id, actor_id: article.user_id,
-                                            kind: kind, round: review.round)
+          event = Opini::ArticleReviewEvent.create!(article_review: review, article_id: article.id,
+                                                    actor_id: article.user_id, kind: kind, round: review.round)
+          Notifier.enqueue(event) # F7b: konfirmasi in-app; dijalankan setelah transaksi simpan commit
         end
         review
       end

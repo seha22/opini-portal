@@ -1,0 +1,9 @@
+<%= t("opini.review.mailer.greeting", name: @user.name) %>
+
+<%= t("opini.review.mailer.trust_diberikan.intro") %>
+
+<%= t("opini.review.mailer.trust_diberikan.outro") %>
+
+<%= t(@readable ? "opini.review.mailer.read_cta" : "opini.review.notification.edit") %> <%= @readable ? @article_url : @edit_url %>
+
+<%= t("opini.review.mailer.signature", community: @community) %>

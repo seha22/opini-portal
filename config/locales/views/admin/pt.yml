@@ -56,6 +56,7 @@ pt:
               resource_admin_space: "Space Admin"
               resource_admin_profile_field: "Profile Field Admin"
               resource_admin_profile_field_group: "Profile Field Group Admin"
+              opini_trusted_writer: Autor Opini dispensado de revisão
               community_leader_level_1: "Community Leader Level 1"
               community_leader_level_2: "Community Leader Level 2"
         roles:

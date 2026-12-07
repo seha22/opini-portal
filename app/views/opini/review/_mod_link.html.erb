@@ -1,0 +1,6 @@
+<%# Tautan ke antrean tinjauan di /mod. Local: viewer. Hanya peninjau, hanya saat flag :opini_review nyala. %>
+<% if Opini::Review.enabled? && Opini::Review.reviewer?(viewer) %>
+  <div class="crayons-layout opini-review__mod-link">
+    <a class="crayons-btn crayons-btn--secondary" href="<%= opini_reviews_path %>"><%= t("opini.review.mod_link.label", n: Opini::Review::Queue.pending_count(viewer)) %></a>
+  </div>
+<% end %>

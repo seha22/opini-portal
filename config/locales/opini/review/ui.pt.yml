@@ -1,0 +1,178 @@
+---
+pt:
+  opini:
+    review:
+      events:
+        diajukan: Enviado para revisão
+        diajukan_ulang: Reenviado
+        ditarik: Envio retirado pelo autor
+        perlu_revisi: Revisão necessária
+        ditolak: Recusado
+        disetujui: Aprovado e publicado
+        dikembalikan_ke_draf: Devolvido ao rascunho
+        trust_diberikan: Status de confiança concedido
+        trust_dicabut: Status de confiança revogado
+      status:
+        draf: Rascunho
+        menunggu_tinjauan: Aguardando revisão
+        perlu_revisi: Revisão necessária
+        ditolak: Recusado
+        disetujui: Aprovado
+        terbit: Publicado
+        terjadwal: Agendado
+      flash:
+        approved: 'O texto "%{title}" foi aprovado e publicado.'
+        revised: 'O pedido de revisão de "%{title}" foi enviado ao autor.'
+        rejected: 'O texto "%{title}" foi recusado.'
+        withdrawn: Envio retirado. Seu texto voltou a ser rascunho.
+        trusted: "%{name} agora tem status de confiança: os textos são publicados diretamente."
+        untrusted: "%{name} não tem mais status de confiança: os textos voltam a ser revisados."
+      editor:
+        submit_label: Enviar para revisão
+        resubmit_label: Reenviar
+        submit_hint: Seus primeiros textos são revisados antes, geralmente em 1 a 2 dias.
+        rejected_disabled: A equipe editorial recusou este texto, então ele não pode ser publicado. Escreva um novo texto.
+        from_team: Equipe editorial
+        from_author: Você
+        note_label: Nota
+        reasons_label: Motivos
+        history_show: Ver histórico
+        history_hide: Ocultar histórico
+        history_title: Histórico de revisão
+        round: Rodada %{round}
+        withdraw: Retirar envio
+        withdrawing: Retirando...
+        withdraw_confirm: Retirar este envio? O texto volta a ser um rascunho comum.
+        withdraw_failed: Não foi possível retirar o envio. Recarregue a página e tente de novo.
+        guidelines: Ler as diretrizes da comunidade
+        banner:
+          menunggu_tinjauan:
+            title: Aguardando revisão
+            body: Seu texto foi enviado e aguarda a equipe editorial. Você ainda pode editá-lo.
+          perlu_revisi:
+            title: Revisão necessária
+            body: A equipe editorial pediu ajustes antes da publicação. Corrija e toque em “Reenviar”.
+          ditolak:
+            title: Recusado
+            body: Este texto não pode ser publicado.
+      preview:
+        menunggu_tinjauan: Este texto aguarda a revisão da equipe editorial desde %{date}. Somente você vê esta página.
+        perlu_revisi: A equipe editorial pediu uma revisão deste texto. Somente você vê esta página.
+        ditolak: A equipe editorial recusou este texto. Somente você vê esta página.
+        edit: Abrir editor
+        see_note: Veja a nota da equipe editorial no editor.
+      notification:
+        from: Equipe editorial
+        edit: Abrir editor
+        read: Ler o texto
+        reasons: Motivos
+        menunggu_tinjauan_html: Seu texto %{title} foi enviado e aguarda a revisão da equipe editorial.
+        perlu_revisi_html: A equipe editorial pediu uma revisão de %{title}.
+        ditolak_html: A equipe editorial recusou %{title}.
+        disetujui_html: Parabéns! %{title} passou na revisão.
+        trust_diberikan_html: Parabéns! Depois de vários textos aprovados, seus textos agora são publicados diretamente (último %{title}).
+      mailer:
+        greeting: Olá %{name},
+        reasons_heading: Motivos da equipe editorial
+        note_heading: Nota para o autor
+        edit_cta: Abrir o editor e corrigir o texto
+        read_cta: Ler seu texto
+        guidelines_cta: Diretrizes da comunidade
+        signature: Atenciosamente, equipe editorial de %{community}
+        perlu_revisi:
+          subject: 'Revisão necessária: "%{title}" (%{community})'
+          intro: 'Obrigado por escrever. A equipe editorial pediu ajustes em "%{title}" antes da publicação. Depois de corrigir, toque em "Reenviar" no editor.'
+        ditolak:
+          subject: 'Texto recusado: "%{title}" (%{community})'
+          intro: 'Sentimos muito, a equipe editorial não pode publicar "%{title}".'
+          outro: 'Este texto não pode ser reenviado, mas você sempre pode escrever outro. Leia as diretrizes para que o próximo seja aprovado.'
+        disetujui:
+          subject: 'Aprovado: "%{title}" (%{community})'
+          intro: 'Parabéns! "%{title}" passou na revisão.'
+        trust_diberikan:
+          subject: 'Parabéns: seus textos agora são publicados diretamente (%{community})'
+          intro: 'Vários textos seus passaram pela revisão sem problemas relevantes. A partir de agora seus textos são publicados diretamente, sem fila de revisão.'
+          outro: 'Continue seguindo as diretrizes da comunidade. A equipe editorial pode revogar este status em caso de violação.'
+      queue:
+        title: Fila de revisão
+        heading: Fila de revisão
+        sla: A meta de revisão é de %{hours} horas. Linhas vermelhas passaram da meta, amarelas passaram de 24 horas.
+        back_to_mod: Voltar ao Mod Center
+        tabs_label: Abas da fila de revisão
+        tabs:
+          menunggu: Aguardando
+          revisi: Revisão necessária
+          ditolak: Recusados
+          riwayat: Histórico
+        channel_filter: Canal
+        all_channels: Todos os canais
+        no_channel: Sem canal
+        apply: Aplicar
+        columns:
+          title: Título
+          author: Autor
+          channel: Canal
+          age: Idade
+          round: Rodada
+          decision: Decisão
+          reviewer: Revisor
+          when: Quando
+        curator_note: Tem nota para o curador
+        author_approved: "%{n} aprovados"
+        trusted: Confiável
+        age_hours: "%{n} h"
+        age_days: "%{n} d"
+        ago: há %{age}
+        pager: Páginas da fila
+        prev: Anterior
+        next: Próxima
+        empty:
+          menunggu: Nenhum texto aguardando revisão. Bom trabalho!
+          revisi: Nenhum texto aguardando a revisão do autor.
+          ditolak: Nenhum texto recusado ainda.
+          riwayat: Nenhuma decisão de revisão ainda.
+      mod_link:
+        label: Fila de revisão (%{n})
+      detail:
+        title: 'Revisão: %{title}'
+        back: Voltar à fila
+        round: Rodada %{round}
+        submitted_ago: enviado há %{age}
+        edited_since: O texto foi editado desde o envio. Releia a versão mais recente antes de decidir.
+        curator_note: Nota do autor para o curador
+        curator_note_private: Visível apenas para revisores.
+        preview: Prévia do texto
+        cover_alt: Imagem de capa
+        author: Autor
+        trust: Conceder status de confiança
+        untrust: Revogar status de confiança
+        history: Histórico das rodadas
+        internal_label: Nota interna
+        not_pending: 'Este texto não aguarda revisão (status: %{state}).'
+        checklist:
+          title: Checklist editorial
+          hint: Um guia de leitura, não requisitos técnicos.
+          items:
+            - O título é honesto e condiz com o conteúdo.
+            - O conteúdo é original, não copiado; fontes e dados são citados.
+            - O canal e as tags combinam com o assunto.
+            - A capa é adequada e sem problemas de direitos autorais.
+            - A linguagem é legível e não ataca ninguém.
+            - Sem promoção disfarçada, spam ou violação das diretrizes.
+        actions:
+          title: Decisão
+          approve: Publicar
+          feature: Tornar Destaque
+          reasons: Motivos (escolha ao menos um)
+          note: Nota para o autor
+          note_hint: Obrigatória, ao menos %{min} caracteres. O autor lê esta nota.
+          internal_note: Nota interna (opcional)
+          internal_hint: Visível apenas para revisores.
+          third_round: Esta é a terceira rodada ou mais. Considere recusar ou conversar com um admin.
+          revise:
+            summary: Revisão necessária…
+            submit: Enviar pedido de revisão
+          reject:
+            summary: Recusar…
+            submit: Recusar texto
+            confirm: Recusar este texto? O autor não poderá reenviá-lo.

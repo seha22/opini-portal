@@ -59,6 +59,8 @@ class DashboardsController < ApplicationController
     filtered_articles = @articles
     filtered_articles = filtered_articles.where(archived: @show_archived) if params[:which] != "organization"
 
+    # Fork Opini Portal (F7): preload baris tinjauan untuk lencana status (hanya bila flag :opini_review nyala)
+    filtered_articles = filtered_articles.includes(:opini_review) if Opini::Review.enabled?
     @articles = filtered_articles.includes(:collection).sorting(params[:sort]).page(params[:page]).per(ARTICLES_PER_PAGE)
     @collections_count = target.collections.non_empty.count
   end
