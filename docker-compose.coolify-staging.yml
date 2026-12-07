@@ -106,6 +106,29 @@ services:
       retries: 10
     restart: unless-stopped
 
+  backup:
+    # Backup Postgres harian ke R2 (deploy/backup). Tanpa port; jadwal di dalam kontainer (02:00 WIB).
+    build:
+      context: ./deploy/backup
+    image: opini-portal-backup:staging
+    environment:
+      PGHOST: postgres
+      PGUSER: forem
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: forem_production
+      AWS_ACCESS_KEY_ID: ${AWS_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET:-}
+      AWS_ENDPOINT: ${AWS_ENDPOINT:-}
+      AWS_BUCKET_NAME: ${AWS_BUCKET_NAME:-}
+      BACKUP_BUCKET: ${BACKUP_BUCKET:-}
+      BACKUP_PREFIX: ${BACKUP_PREFIX:-backups/postgres}
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-14}
+      BACKUP_HOUR_UTC: ${BACKUP_HOUR_UTC:-19}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
   redis:
     image: redis:7-alpine
     command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
