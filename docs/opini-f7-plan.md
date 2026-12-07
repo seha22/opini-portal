@@ -355,3 +355,22 @@ Keputusan kecil yang saya putuskan sendiri (dapat dibalik): flag `opini_review` 
 - Spike kecil di awal F7a (±30 menit): konfirmasi `NotificationDecorator`/`_article.html.erb` menerima `action = "OpiniReview"` tanpa konflik dengan `Notifications::RemoveAll` / `remove_all_by_action`.
 - Spike kecil: pastikan `Articles::Updater` dengan `article.opini_review_bypass` melewati `check_limit!(:article_update)` pada penulis yang baru mengedit (jika terblokir, jalur Approve memakai `update` langsung dengan efek samping yang disalin, dan ditulis di HANDOFF).
 - F7 tidak mencakup Pilihan/Headline berlapis (F8), apresiasi uang, atau lencana (F11).
+
+## 11. Keputusan user (7 Des 2026, ±19.10 WIB) dan hasil spike
+
+User menyetujui desain dengan **semua rekomendasi default**:
+
+1. Ambang lulus **N = 3** artikel disetujui, tanpa penolakan dalam 90 hari (peran `opini_trusted_writer`).
+2. Edit artikel yang sudah terbit **tidak** ditinjau ulang.
+3. Peninjau: **admin + super moderator** (semua kanal) dan **moderator kanal** untuk kanalnya; penulis tidak meninjau tulisan sendiri.
+4. **Grandfather** penulis lama dengan **≥ 1 artikel terbit** lewat task manual `opini:review:grandfather[1]` saat flag dinyalakan.
+5. **SLA 48 jam**, sorotan merah setelahnya, **ringkasan email harian 08:00 WIB**, tanpa auto-approve.
+6. **Perlu revisi** dan **Tolak** keduanya ada (Tolak final untuk artikel itu, menahan graduasi 90 hari).
+
+Flag `opini_review` mati secara default. Implementasi bertahap F7a → F7b → F7c.
+
+Hasil spike (bag. 10):
+
+- **Notifikasi `action = "OpiniReview"`**: aman. `NotificationDecorator#to_partial_path` memilih `notifications/article` untuk notifiable Article (bukan reaksi, karena `reaction?`/milestone memeriksa `Milestone` di action). `Articles::Updater#remove_all_notifications` hanya menghapus action `Published`/`CoAuthor`; `Notifications::RemoveAll` (dipakai saat hapus artikel) menghapus semua notifikasi artikel, termasuk OpiniReview, yang memang diinginkan. Unique index `(user, notifiable, action)` → hapus notifikasi OpiniReview lama sebelum membuat yang baru.
+- **Rate limit Updater saat approve**: `check_limit!(:article_update)` hanya gagal bila penulis melakukan > `Settings::RateLimit.article_update` (30) update dalam jendela 30 detik (penghitung di `Rails.cache`). Praktis tidak terjadi; `Approve` menangkap `RateLimitChecker::LimitReached` dan mengembalikan pesan "coba lagi sebentar" ke peninjau, tanpa jalur alternatif.
+- **`Feeds::Import`/`ImportFromXml`**: membuat artikel lewat `Article.create!` dengan front matter `published: false` (`Feeds::AssembleArticleMarkdown`), jadi impor RSS menghasilkan draf; saat penulis menerbitkannya, gerbang model berlaku.
