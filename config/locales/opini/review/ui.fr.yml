@@ -3,6 +3,7 @@ fr:
   opini:
     review:
       events:
+        laporan_ditinjau: "Signalement examiné"
         diajukan: Soumis pour relecture
         diajukan_ulang: Soumis à nouveau
         ditarik: Soumission retirée par l'auteur
@@ -21,6 +22,8 @@ fr:
         terbit: Publié
         terjadwal: Planifié
       flash:
+        report_reviewed: "Les signalements concernant « %{title} » ont été marqués comme examinés."
+        returned_to_draft: "« %{title} » a été remis en brouillon. Vos notes ont été envoyées à l’auteur."
         approved: 'Le texte "%{title}" a été approuvé et publié.'
         revised: 'La demande de révision pour "%{title}" a été envoyée à l''auteur.'
         rejected: 'Le texte "%{title}" a été refusé.'
@@ -72,6 +75,16 @@ fr:
         disetujui_html: Félicitations ! %{title} a passé la relecture.
         trust_diberikan_html: Félicitations ! Après plusieurs textes validés, tes textes sont désormais publiés directement (dernier %{title}).
       mailer:
+        ringkasan_harian:
+          subject: "Récapitulatif quotidien des examens (%{community})"
+          pending: "En attente : %{count}"
+          overdue: "Plus de %{hours} heures : %{count}"
+          reported: "Signalés : %{count}"
+          oldest: "Soumissions les plus anciennes"
+          open_queue: "Ouvrir la file d’examen"
+        dikembalikan_ke_draf:
+          subject: "Article remis en brouillon : « %{title} » (%{community})"
+          intro: "L’équipe a remis « %{title} » en brouillon. Après avoir pris en compte les notes ci-dessous, soumettez à nouveau l’article dans l’éditeur."
         greeting: Bonjour %{name},
         reasons_heading: Motifs de l'équipe éditoriale
         note_heading: Note pour l'auteur
@@ -93,6 +106,13 @@ fr:
           subject: 'Félicitations : tes textes sont publiés directement (%{community})'
           intro: 'Plusieurs de tes textes ont passé la relecture sans problème majeur. Désormais, tes textes sont publiés directement, sans file de relecture.'
           outro: 'Continue de respecter les règles de la communauté. L''équipe éditoriale peut retirer ce statut en cas de manquement.'
+      reports:
+        empty: "Aucun article signalé n’est en attente d’examen."
+        signals: "Signaux"
+        read_article: "Lire l’article"
+        mark: "Marquer comme examiné"
+        return: "Remettre en brouillon avec des notes"
+        revoke: "Retirer aussi le statut d’auteur de confiance"
       queue:
         title: File de relecture
         heading: File de relecture
@@ -100,6 +120,7 @@ fr:
         back_to_mod: Retour au Mod Center
         tabs_label: Onglets de la file de relecture
         tabs:
+          dilaporkan: "Signalés"
           menunggu: En attente
           revisi: Révision demandée
           ditolak: Refusés

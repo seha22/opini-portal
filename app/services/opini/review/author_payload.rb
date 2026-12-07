@@ -17,8 +17,9 @@ module Opini
         review = Opini::Review.review_for(article)
         status = Opini::Review.status_for(article, review: review)
         history = events(article).map { |event| entry(event) }
-        {
-          required: article.user ? !Opini::Review.exempt?(article.user, article) : false,
+        required = article.user ? !Opini::Review.exempt?(article.user, article) : false
+        payload = {
+          required: required,
           status: status.to_s,
           round: review&.round,
           submitted_at: review&.submitted_at&.iso8601,
@@ -28,6 +29,11 @@ module Opini
           guidelines_url: GUIDELINES_PATH,
           labels: I18n.t("opini.review.editor")
         }
+        if required && article.published_at&.past? && status.in?(%i[menunggu_tinjauan perlu_revisi])
+          requested_at = review.requested_published_at
+          payload[:editor_published_at] = (requested_at if requested_at&.future?)
+        end
+        payload
       end
 
       def events(article)

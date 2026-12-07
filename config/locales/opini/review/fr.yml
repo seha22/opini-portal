@@ -3,6 +3,7 @@ fr:
   opini:
     review:
       errors:
+        no_pending_report: "Il ne reste aucun signalement à examiner."
         rejected: Cet article a été refusé par l’équipe de curation et ne peut pas être publié. Veuillez écrire un nouvel article.
         forbidden: Vous n’êtes pas autorisé à relire cet article.
         not_author: Seul l’auteur peut retirer cette soumission.

@@ -248,3 +248,9 @@ evaluate_concept_thresholds:
   class: "Concepts::EvaluateThresholdsWorker"
 
 
+
+# Fork Opini Portal (F7): zona eksplisit untuk ringkasan harian moderator.
+opini_review_digest:
+  description: "Mengirim ringkasan tinjauan Opini setiap pukul 08.00 WIB"
+  cron: "0 8 * * * Asia/Jakarta"
+  class: "Opini::ReviewDigestWorker"

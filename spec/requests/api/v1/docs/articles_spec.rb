@@ -387,7 +387,24 @@ belonging to the requested collection, ordered by ascending publication date.",
     end
   end
 
+  # Fork Opini Portal (F7): review_status bersifat opsional dan hanya tersedia saat flag aktif.
   describe "GET /articles/me" do
+    review_item_schema = {
+      allOf: [
+        { "$ref": "#/components/schemas/ArticleIndex" },
+        {
+          type: :object,
+          properties: {
+            review_status: {
+              type: :string,
+              enum: %w[draf menunggu_tinjauan perlu_revisi ditolak terbit terjadwal],
+              description: "Status tinjauan. Hanya disertakan ketika fitur opini_review aktif."
+            }
+          }
+        },
+      ]
+    }
+
     path "/api/articles/me" do
       get "User's articles" do
         tags "articles", "users"
@@ -413,7 +430,7 @@ It will return published articles with pagination. By default a page will contai
         response "200", "A List of the authenticated user's Articles" do
           let(:"api-key") { api_secret.secret }
           schema  type: :array,
-                  items: { "$ref": "#/components/schemas/ArticleIndex" }
+                  items: review_item_schema
           add_examples
 
           run_test!
@@ -446,7 +463,7 @@ It will return published articles with pagination. By default a page will contai
         response "200", "A List of the authenticated user's Articles" do
           let(:"api-key") { api_secret.secret }
           schema  type: :array,
-                  items: { "$ref": "#/components/schemas/ArticleIndex" }
+                  items: review_item_schema
           add_examples
 
           run_test!
@@ -479,7 +496,7 @@ It will return unpublished articles with pagination. By default a page will cont
         response "200", "A List of the authenticated user's Articles" do
           let(:"api-key") { api_secret.secret }
           schema  type: :array,
-                  items: { "$ref": "#/components/schemas/ArticleIndex" }
+                  items: review_item_schema
           add_examples
 
           run_test!
@@ -514,7 +531,7 @@ By default a page will contain 30 articles."
         response "200", "A List of the authenticated user's Articles" do
           let(:"api-key") { api_secret.secret }
           schema  type: :array,
-                  items: { "$ref": "#/components/schemas/ArticleIndex" }
+                  items: review_item_schema
           add_examples
 
           run_test!

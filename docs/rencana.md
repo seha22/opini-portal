@@ -19,7 +19,7 @@ Dicatat 6 Des 2026 (keputusan user):
 | F4 Profil penulis & form tulis | **Selesai** ✅ (6 Des 2026; sudah di-deploy ke staging) |
 | F5 Kurasi & moderasi | Implementasi lokal di `staging`, verifikasi RSpec berbasis database tertahan |
 | F6 Deploy staging | **Selesai** (7 Des 2026): HTTPS, backup R2, uji unggah, SMTP Brevo. Sisa di luar F6: URL publik R2 produksi (butuh domain) |
-| F7 Moderasi lanjutan | Desain selesai ([`opini-f7-plan.md`](opini-f7-plan.md)); menunggu keputusan user (6 pertanyaan) |
+| F7 Moderasi lanjutan | Implementasi F7a–F7c di `staging` (flag `opini_review` mati; belum di-deploy) |
 
 ## F0 — Setup repo & dev env (selesai)
 Fork `seha22/opini-portal`, branch `staging`, lingkungan dev (Ruby 3.3.14, Node 22.23.4, PostgreSQL 17 + pgvector, Redis), `db:prepare` + seed, smoke test RSpec, `AGENTS.md`/`CLAUDE.md`, dokumen proyek.
@@ -84,7 +84,7 @@ Spec bag. 3.1–3.2.
 - Antrean tinjauan pra-terbit (akun baru / konten terflag) dan status **Perlu Revisi** dengan catatan revisi spesifik ke penulis.
 - Graduasi kepercayaan (trust level) untuk kelancaran penerbitan.
 - Acceptance (bag. 3.5): penulis dapat menyimpan draft, mengajukan, dan menerima catatan revisi; moderator meninjau antrean.
-- Status: menunggu fase F0–F6 selesai; detail teknis perlu desain terpisah (menyentuh alur publish inti — wajib tanya/uji regresi sesuai AGENTS.md).
+- Status: F7a (gerbang dan graduasi) serta F7b (editor, antrean, dan pemberitahuan) sudah di-commit di staging. F7c (tab Dilaporkan, ringkasan harian, status API, dan jadwal ulang v2) diimplementasikan lokal. Verifikasi RSpec dan aktivasi staging masih menunggu orkestrator. Lihat [HANDOFF](HANDOFF.md#f7c).
 
 ## Hal yang masih menunggu keputusan user
 - Nama final & domain produksi (sementara "Opini Portal"; branding staging yang sudah dipasang admin adalah DikabarinAja dan tidak boleh ditimpa).

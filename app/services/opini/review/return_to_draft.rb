@@ -7,18 +7,20 @@ module Opini
       module_function
 
       # @return [Opini::Review::Result]
-      def call(reviewer, article, reason_codes:, note:, internal_note: nil, revoke_trust: false)
+      def call(reviewer, article, reason_codes:, note:, internal_note: nil, revoke_trust: false, reported_only: false)
         reason_codes = Array(reason_codes).map(&:to_s)
         invalid = Guard.feedback_check(reason_codes, note, internal_note)
         return invalid if invalid
-        return Result.failure(:forbidden) unless Opini::Review.can_review?(reviewer, article)
-        return Result.failure(:forbidden) if revoke_trust && !Opini::Review.staff?(reviewer)
-
-        article = Article.find(article.id)
-        return Result.failure(:not_published) unless article.published
 
         event = nil
-        result = ApplicationRecord.transaction do
+        result = article.with_lock do
+          next Result.failure(:forbidden) unless Opini::Review.can_review?(reviewer, article)
+          next Result.failure(:forbidden) if revoke_trust && !Opini::Review.staff?(reviewer)
+          next Result.failure(:not_published) unless article.published?
+          if reported_only && (!Opini::Review.enabled? || !Reported.pending?(article))
+            next Result.failure(:no_pending_report)
+          end
+
           unpublish!(article)
           review = open_review!(reviewer, article)
           event = Opini::ArticleReviewEvent.create!(article_review: review, article_id: article.id, actor: reviewer,
@@ -28,7 +30,7 @@ module Opini
           Trust.revoke!(article.user, actor: reviewer, article: article, review: review) if revoke_trust
           Result.ok(review)
         end
-        Notifier.enqueue(event) # F7b
+        Notifier.enqueue(event) if result.success? # F7b
         result
       rescue Approve::Failed => e
         e.result

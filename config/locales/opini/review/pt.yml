@@ -3,6 +3,7 @@ pt:
   opini:
     review:
       errors:
+        no_pending_report: "Não há mais sinais de denúncia aguardando análise."
         rejected: Este artigo foi recusado pela equipe de curadoria e não pode ser publicado. Escreva um novo artigo.
         forbidden: Você não tem permissão para revisar este artigo.
         not_author: Somente o autor pode retirar esta submissão.

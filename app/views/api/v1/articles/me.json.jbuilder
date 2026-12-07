@@ -10,6 +10,11 @@ json.array! @articles do |article|
     :published_timestamp, :body_markdown
   )
 
+  # Fork Opini Portal (F7): respons API lama tetap sama selama flag mati.
+  if @include_review_status
+    json.review_status Opini::Review.status_for(article, review: article.opini_review).to_s
+  end
+
   json.positive_reactions_count article.public_reactions_count
   json.cover_image              cloud_cover_url(article.main_image)
   json.tag_list                 article.cached_tag_list_array

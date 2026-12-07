@@ -19,9 +19,13 @@ module Opini
     end
 
     # JSON `data-article` untuk editor v2. Sama dengan article.to_json(options) kecuali body_markdown
-    # (lihat body_for_v2_editor). Hanya dipakai saat flag aktif.
-    def self.article_json(article, options)
-      article.as_json(options).merge("body_markdown" => body_for_v2_editor(article)).to_json
+    # (lihat body_for_v2_editor) saat editor Opini aktif.
+    def self.article_json(article, options, review: nil)
+      data = article.as_json(options)
+      data["body_markdown"] = body_for_v2_editor(article) if enabled?
+      # Fork Opini Portal (F7): editor melihat jadwal ajuan, bukan tanggal tayang lama yang mengunci input.
+      data["published_at"] = review[:editor_published_at] if review&.key?(:editor_published_at)
+      data.to_json
     end
 
     # Editor v2 punya kolom judul/tag sendiri; kolom artikel sudah diisi dari front matter saat simpan

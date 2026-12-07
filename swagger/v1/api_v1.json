@@ -1029,7 +1029,28 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/ArticleIndex"
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/ArticleIndex"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "review_status": {
+                            "type": "string",
+                            "enum": [
+                              "draf",
+                              "menunggu_tinjauan",
+                              "perlu_revisi",
+                              "ditolak",
+                              "terbit",
+                              "terjadwal"
+                            ],
+                            "description": "Status tinjauan. Hanya disertakan ketika fitur opini_review aktif."
+                          }
+                        }
+                      }
+                    ]
                   }
                 }
               }
@@ -1066,7 +1087,28 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/ArticleIndex"
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/ArticleIndex"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "review_status": {
+                            "type": "string",
+                            "enum": [
+                              "draf",
+                              "menunggu_tinjauan",
+                              "perlu_revisi",
+                              "ditolak",
+                              "terbit",
+                              "terjadwal"
+                            ],
+                            "description": "Status tinjauan. Hanya disertakan ketika fitur opini_review aktif."
+                          }
+                        }
+                      }
+                    ]
                   }
                 }
               }
@@ -1103,7 +1145,28 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/ArticleIndex"
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/ArticleIndex"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "review_status": {
+                            "type": "string",
+                            "enum": [
+                              "draf",
+                              "menunggu_tinjauan",
+                              "perlu_revisi",
+                              "ditolak",
+                              "terbit",
+                              "terjadwal"
+                            ],
+                            "description": "Status tinjauan. Hanya disertakan ketika fitur opini_review aktif."
+                          }
+                        }
+                      }
+                    ]
                   }
                 }
               }
@@ -1140,7 +1203,28 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/ArticleIndex"
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/ArticleIndex"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "review_status": {
+                            "type": "string",
+                            "enum": [
+                              "draf",
+                              "menunggu_tinjauan",
+                              "perlu_revisi",
+                              "ditolak",
+                              "terbit",
+                              "terjadwal"
+                            ],
+                            "description": "Status tinjauan. Hanya disertakan ketika fitur opini_review aktif."
+                          }
+                        }
+                      }
+                    ]
                   }
                 }
               }

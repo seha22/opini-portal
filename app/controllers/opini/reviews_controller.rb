@@ -7,15 +7,16 @@ module Opini
   # - Respons selalu `no-store`; view `opini/**` tidak boleh memakai helper per-pengguna, jadi pengguna dikirim
   #   sebagai local `viewer:`.
   class ReviewsController < ApplicationController
+    REPORT_ACTIONS = %i[report mark_report return_to_draft].freeze
     FORM_ERRORS = %i[invalid_reasons note_too_short note_too_long].freeze
 
     before_action :no_store
     before_action :require_flag
     before_action :authenticate_user!
-    before_action :require_reviewer, only: %i[index show approve revise reject]
+    before_action :require_reviewer, only: %i[index show approve revise reject] + REPORT_ACTIONS
     before_action :require_staff, only: %i[trust untrust]
-    before_action :load_article, only: %i[show approve revise reject withdraw]
-    before_action :require_article_reviewer, only: %i[show approve revise reject]
+    before_action :load_article, only: %i[show approve revise reject withdraw] + REPORT_ACTIONS
+    before_action :require_article_reviewer, only: %i[show approve revise reject] + REPORT_ACTIONS
     before_action :require_digest, only: %i[approve revise reject]
 
     def index
@@ -23,8 +24,11 @@ module Opini
       @tab = Opini::Review::Queue.tab(params[:status])
       @channel = params[:tag].presence
       @counts = Opini::Review::Queue.counts(current_user, channel: @channel)
-      if @tab == Opini::Review::Queue::HISTORY_TAB
+      case @tab
+      when Opini::Review::Queue::HISTORY_TAB
         @events = Opini::Review::Queue.history(current_user, channel: @channel)
+      when Opini::Review::Reported::TAB
+        @page = Opini::Review::Reported.page(current_user, channel: @channel, page: params[:page])
       else
         @page = Opini::Review::Queue.page(current_user, tab: @tab, channel: @channel, page: params[:page])
       end
@@ -47,6 +51,31 @@ module Opini
 
     def reject
       decide(Opini::Review::Reject, :rejected)
+    end
+
+    def report
+      return not_found unless Opini::Review::Reported.pending?(@article)
+
+      render :report, locals: { viewer: current_user }
+    end
+
+    def mark_report
+      result = Opini::Review::Reported.mark_reviewed(current_user, @article)
+      finish_report(result, :report_reviewed)
+    end
+
+    def return_to_draft
+      result = Opini::Review::ReturnToDraft.call(
+        current_user, @article,
+        reason_codes: Array(params[:reason_codes]), note: params[:note],
+        revoke_trust: params[:revoke_trust] == "1", reported_only: true
+      )
+      if FORM_ERRORS.include?(result.code) && Opini::Review::Reported.pending?(@article)
+        @error = result.message
+        return render :report, status: :unprocessable_entity, locals: { viewer: current_user }
+      end
+
+      finish_report(result, :returned_to_draft)
     end
 
     def withdraw
@@ -133,6 +162,15 @@ module Opini
         flash[:error] = result.message
         redirect_to(result.code == :stale ? opini_review_path(@article.id) : opini_reviews_path)
       end
+    end
+
+    def finish_report(result, notice)
+      if result.success?
+        flash[:global_notice] = t("opini.review.flash.#{notice}", title: @article.title)
+      else
+        flash[:error] = result.message
+      end
+      redirect_to opini_reviews_path(status: Opini::Review::Reported::TAB)
     end
 
     # Tombol Percaya/Cabut ada di halaman detail (article_id) dan kembali ke sana bila dikirim.

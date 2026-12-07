@@ -1,0 +1,49 @@
+<% title @article.title %>
+
+<div class="crayons-layout opini-review">
+  <header class="opini-review__header">
+    <p><%= link_to t("opini.review.queue.tabs.dilaporkan"), opini_reviews_path(status: Opini::Review::Reported::TAB), class: "crayons-link crayons-link--brand" %></p>
+    <h1 class="crayons-title"><%= @article.title %></h1>
+    <p><%= link_to t("opini.review.reports.read_article"), @article.path, class: "crayons-link crayons-link--brand" %></p>
+  </header>
+
+  <section class="crayons-card p-4 mt-4" aria-labelledby="opini-report-actions">
+    <h2 class="crayons-subtitle-3" id="opini-report-actions"><%= t("opini.review.detail.actions.title") %></h2>
+    <%= button_to t("opini.review.reports.mark"), opini_review_mark_report_path(@article.id),
+                  class: "crayons-btn crayons-btn--secondary mt-3" %>
+
+    <% if @error.present? %>
+      <div class="crayons-notice crayons-notice--danger mt-3" role="alert"><%= @error %></div>
+    <% end %>
+
+    <details class="mt-4" <%= "open" if @error.present? %>>
+      <summary class="crayons-btn crayons-btn--secondary opini-review__decision-toggle"><%= t("opini.review.reports.return") %></summary>
+      <%= form_tag(opini_review_return_to_draft_path(@article.id), method: :post, class: "mt-3") do %>
+        <fieldset>
+          <legend class="crayons-field__label"><%= t("opini.review.detail.actions.reasons") %></legend>
+          <% Opini::Review::Reasons.options.each do |code, label| %>
+            <div class="crayons-field crayons-field--checkbox">
+              <%= check_box_tag "reason_codes[]", code, Array(params[:reason_codes]).include?(code), id: "report-reason-#{code}", class: "crayons-checkbox" %>
+              <%= label_tag "report-reason-#{code}", label, class: "crayons-field__label" %>
+            </div>
+          <% end %>
+        </fieldset>
+
+        <div class="crayons-field mt-3">
+          <%= label_tag :note, t("opini.review.detail.actions.note"), class: "crayons-field__label" %>
+          <p class="crayons-field__description"><%= t("opini.review.detail.actions.note_hint", min: Opini::Review::MIN_NOTE) %></p>
+          <%= text_area_tag :note, params[:note], class: "crayons-textfield", rows: 4, minlength: Opini::Review::MIN_NOTE,
+                                                  maxlength: Opini::ArticleReviewEvent::MAX_NOTE, required: true %>
+        </div>
+
+        <% if Opini::Review.staff?(viewer) %>
+          <div class="crayons-field crayons-field--checkbox mt-3">
+            <%= check_box_tag :revoke_trust, "1", params[:revoke_trust] == "1", class: "crayons-checkbox" %>
+            <%= label_tag :revoke_trust, t("opini.review.reports.revoke"), class: "crayons-field__label" %>
+          </div>
+        <% end %>
+        <button type="submit" class="crayons-btn crayons-btn--danger mt-3"><%= t("opini.review.reports.return") %></button>
+      <% end %>
+    </details>
+  </section>
+</div>

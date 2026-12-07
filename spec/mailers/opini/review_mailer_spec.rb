@@ -25,6 +25,45 @@ RSpec.describe Opini::ReviewMailer do
     parts.map { |part| part.body.decoded }.join("\n")
   end
 
+  around { |example| I18n.with_locale(:id, &example) }
+
+  describe "#ringkasan_harian" do
+    include ActiveSupport::Testing::TimeHelpers
+
+    let(:moderator) { opini_channel_moderator }
+
+    it "memuat jumlah ajuan, SLA, laporan dan tautan ke 10 ajuan tertua dalam kanal" do
+      freeze_time do
+        posts = Array.new(11) do |index|
+          opini_submitted_article(author).tap do |post|
+            post.opini_review.update!(submitted_at: (50 - index).hours.ago)
+          end
+        end
+        opini_submitted_article(author, tag_list: Opini::Setup::CHANNELS.second[:slug])
+        reported = create(:article, user: reviewer, tags: opini_review_channel)
+        create(:vomit_reaction, reactable: reported)
+
+        mail = described_class.with(user: moderator).ringkasan_harian
+        body = body_of(mail)
+
+        expect(mail.to).to eq([moderator.email])
+        expect(mail.html_part).to be_present
+        expect(mail.text_part).to be_present
+        expect(body).to include("Menunggu: 11", "Melewati 48 jam: 2", "Dilaporkan: 1", "2 hari")
+        expect(body).to include(*posts.first(10).map { |post| "/mod/tinjauan/#{post.id}" })
+        expect(body).not_to include(%r{/mod/tinjauan/#{posts.last.id}\b})
+        expect(body.index(posts[0].title)).to be < body.index(posts[1].title)
+      end
+    end
+
+    it "membatalkan surel jika izin peninjau dicabut setelah penjadwalan" do
+      opini_submitted_article(author)
+      moderator.remove_role(:tag_moderator, Tag.find_by(name: opini_review_channel))
+
+      expect(described_class.with(user: moderator).ringkasan_harian.message.to).to be_nil
+    end
+  end
+
   describe "#perlu_revisi" do
     let(:event) { last_event(Opini::Review::RequestRevision) }
     let(:mail) { described_class.with(event: event, user: author).perlu_revisi }
@@ -51,6 +90,21 @@ RSpec.describe Opini::ReviewMailer do
 
     it "is enqueued with deliver_later" do
       expect { mail.deliver_later }.to have_enqueued_mail(described_class, :perlu_revisi)
+    end
+  end
+
+  describe "#dikembalikan_ke_draf" do
+    it "menjelaskan bahwa tulisan yang sudah tayang telah dikembalikan ke draf" do
+      published = create(:article, user: author, published: false)
+      published.update_columns(published: true, published_at: 2.days.ago)
+      Opini::Review::ReturnToDraft.call(reviewer, published, reason_codes: ["sumber_kurang"],
+                                                             note: opini_valid_note, internal_note: internal)
+      event = published.opini_review_events.find_by!(kind: "dikembalikan_ke_draf")
+      mail = described_class.with(event: event, user: author).dikembalikan_ke_draf
+
+      expect(mail.subject).to include("dikembalikan ke draf")
+      expect(body_of(mail)).to include(opini_valid_note, "#{published.path}/edit")
+      expect(body_of(mail)).not_to include(internal)
     end
   end
 

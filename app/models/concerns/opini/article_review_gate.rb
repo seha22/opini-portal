@@ -16,7 +16,7 @@ module Opini
       has_many :opini_review_events, class_name: "Opini::ArticleReviewEvent", inverse_of: :article, dependent: nil
 
       # Dipasang Opini::Review::Approve agar persetujuan memakai jalur Updater bawaan apa adanya.
-      attr_accessor :opini_review_bypass
+      attr_accessor :opini_review_bypass, :opini_review_approved_schedule
 
       after_save :opini_review_record_submission, if: :opini_review_staged?
     end

@@ -1,0 +1,12 @@
+<%= t("opini.review.mailer.greeting", name: @user.name) %>
+
+<%= t("opini.review.mailer.ringkasan_harian.pending", count: @pending_count) %>
+<%= t("opini.review.mailer.ringkasan_harian.overdue", count: @overdue_count, hours: (Opini::Review::SLA / 1.hour).to_i) %>
+<%= t("opini.review.mailer.ringkasan_harian.reported", count: @reported_count) %>
+
+<%= t("opini.review.mailer.ringkasan_harian.oldest") %>
+<% @oldest.each do |review| %>
+- <%= review.article.title %> (<%= opini_review_age(review.submitted_at) %>) <%= URL.url(opini_review_path(review.article_id)) %>
+<% end %>
+
+<%= t("opini.review.mailer.ringkasan_harian.open_queue") %> <%= @queue_url %>

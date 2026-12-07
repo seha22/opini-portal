@@ -89,6 +89,16 @@ module Opini
       article.published_in_database || article.nth_published_by_author_in_database.to_i.positive?
     end
 
+    # Jadwal baru berlaku untuk draf pascaterbit dalam antrean, bukan edit artikel yang masih tayang.
+    def reschedule_returned_draft?(article, requested_at)
+      return false if article.published_in_database || requested_at.nil? || !enabled?
+      return requested_at == article.opini_review_approved_schedule if article.opini_review_bypass
+      return false unless requested_at.future?
+      return false if role_names(article.user).intersect?(EXEMPT_ROLES)
+
+      review_for(article)&.state.in?(%w[menunggu_tinjauan perlu_revisi])
+    end
+
     # Admin/super admin/super moderator atau moderator kanal resmi mana pun.
     def reviewer?(user)
       return false unless user

@@ -3,6 +3,7 @@ en:
   opini:
     review:
       events:
+        laporan_ditinjau: "Report reviewed"
         diajukan: Submitted for review
         diajukan_ulang: Resubmitted
         ditarik: Submission withdrawn by the author
@@ -21,6 +22,8 @@ en:
         terbit: Published
         terjadwal: Scheduled
       flash:
+        report_reviewed: "Reports for \"%{title}\" were marked as reviewed."
+        returned_to_draft: "\"%{title}\" was returned to draft. The author was sent your notes."
         approved: 'The post "%{title}" was approved and published.'
         revised: 'The revision request for "%{title}" was sent to the author.'
         rejected: 'The post "%{title}" was rejected.'
@@ -72,6 +75,16 @@ en:
         disetujui_html: Congratulations! %{title} passed review.
         trust_diberikan_html: Congratulations! After several posts passed review, your posts now publish directly (latest %{title}).
       mailer:
+        ringkasan_harian:
+          subject: "Daily review digest (%{community})"
+          pending: "Pending: %{count}"
+          overdue: "Over %{hours} hours: %{count}"
+          reported: "Reported: %{count}"
+          oldest: "Oldest submissions"
+          open_queue: "Open the review queue"
+        dikembalikan_ke_draf:
+          subject: "Article returned to draft: \"%{title}\" (%{community})"
+          intro: "The review team returned \"%{title}\" to draft. After addressing the notes below, resubmit the article in the editor."
         greeting: Hello %{name},
         reasons_heading: Reasons from the curation team
         note_heading: Note for the author
@@ -93,6 +106,13 @@ en:
           subject: 'Congratulations: your posts now publish directly (%{community})'
           intro: 'Several of your posts passed the curation team review without major issues. From now on your posts publish directly, without the review queue.'
           outro: 'Please keep following the community guidelines. The curation team can revoke this status if rules are broken.'
+      reports:
+        empty: "No reported articles are awaiting review."
+        signals: "Signals"
+        read_article: "Read article"
+        mark: "Mark as reviewed"
+        return: "Return to draft with notes"
+        revoke: "Also revoke the author’s trusted writer status"
       queue:
         title: Review Queue
         heading: Review Queue
@@ -100,6 +120,7 @@ en:
         back_to_mod: Back to Mod Center
         tabs_label: Review queue tabs
         tabs:
+          dilaporkan: "Reported"
           menunggu: Waiting
           revisi: Needs revision
           ditolak: Rejected

@@ -64,7 +64,7 @@ Buka **Antrean Tinjauan** dari `/mod` atau langsung di `/mod/tinjauan`. Admin, s
 
 Tab **Menunggu** mengurutkan ajuan tertua di atas. Target tinjauan 48 jam sejak ajuan masuk atau diajukan ulang. Baris berwarna kuning setelah 24 jam dan merah setelah 48 jam. Peninjau tetap perlu memberi keputusan secara manual. Jika penulis menyunting tulisan setelah detail dibuka, muat ulang detail dan baca versi terbaru sebelum memutuskan.
 
-- Pilih **Terbitkan** jika naskah memenuhi checklist kurasi. Centang **Jadikan Pilihan** jika naskah layak masuk kurasi beranda. Untuk ajuan pertama, jadwal terbit yang masih berlaku tetap digunakan.
+- Pilih **Terbitkan** jika naskah memenuhi checklist kurasi. Centang **Jadikan Pilihan** jika naskah layak masuk kurasi beranda. Jadwal yang masih berlaku tetap digunakan saat persetujuan. Di editor v2, penulis juga dapat memilih jadwal baru setelah tulisan dikembalikan ke draf. Jika jadwal baru itu sudah lewat saat disetujui, tulisan langsung terbit.
 - Pilih **Perlu revisi** untuk masalah yang dapat diperbaiki. Pilih setidaknya satu alasan dan tulis catatan untuk penulis sepanjang minimal 20 karakter. Pada putaran ketiga, evaluasi apakah tulisan masih dapat diperbaiki atau perlu dibahas dengan admin.
 - Pilih **Tolak** untuk pelanggaran jelas seperti spam, doxing, ujaran kebencian, atau duplikasi berulang. Pilih alasan, jelaskan keputusan dalam catatan minimal 20 karakter, lalu konfirmasi. Penolakan bersifat final untuk tulisan tersebut.
 
@@ -85,6 +85,24 @@ bin/rails opini:review:disable
 
 Flag mati secara bawaan. `OPINI_REVIEW_ENABLED=false` berfungsi sebagai sakelar darurat sekalipun flag aktif. Saat fitur dimatikan, halaman antrean mengembalikan 404 dan editor kembali ke alur terbit biasa.
 
+### Dilaporkan
+
+Tab **Dilaporkan** di `/mod/tinjauan` mengurutkan artikel yang sudah tayang berdasarkan jumlah sinyal. Sinyal berasal dari laporan pelanggaran yang masih terbuka dan penandaan negatif (`vomit`) yang valid atau dikonfirmasi dalam 30 hari terakhir. Cakupan kanal dan aturan konflik kepentingan sama dengan tab Menunggu. Buka judul artikel untuk membaca tulisan dan memilih keputusan.
+
+- **Tandai sudah ditinjau** mencatat keputusan di tab Riwayat. Status artikel dan laporan Forem tetap seperti semula. Artikel muncul lagi bila ada sinyal baru.
+- **Kembalikan ke draf dengan catatan** mewajibkan templat alasan dan catatan minimal 20 karakter. Tulisan turun dari publikasi, masuk status **Perlu revisi**, dan penulis menerima notifikasi serta surel bila alamatnya terkonfirmasi. Admin, super admin, dan super moderator dapat mencabut status lulus penulis pada tindakan yang sama. Penulis dapat memperbaiki tulisan dan mengajukannya kembali.
+- Gunakan **Moderation → Reports** untuk melihat pesan pelapor dan mengubah status laporan Forem sesuai izin.
+
+### Ringkasan harian
+
+Sidekiq mengantrekan ringkasan setiap pukul **08.00 WIB** untuk admin, super admin, super moderator, dan moderator kanal resmi yang mempunyai setidaknya satu ajuan menunggu dalam cakupannya serta alamat surel terkonfirmasi. Surel memuat jumlah ajuan menunggu, jumlah ajuan yang melewati 48 jam, sepuluh ajuan tertua beserta usia dan tautannya, serta jumlah artikel di tab Dilaporkan.
+
+Jika Sidekiq Cron tidak dijalankan, jadwalkan `bin/rails opini:review:digest` di Coolify pada 08.00 WIB (01.00 UTC). Task mengantrekan surel satu kali. Pilih salah satu penjadwal agar ringkasan tidak dikirim dua kali.
+
+### Status tinjauan di API
+
+Saat `opini_review` aktif, `GET /api/articles/me` dan varian `/published`, `/unpublished`, serta `/all` menyertakan kolom string `review_status` pada setiap artikel milik akun pemegang kunci API. Nilainya adalah `draf`, `menunggu_tinjauan`, `perlu_revisi`, `ditolak`, `terbit`, atau `terjadwal`. Saat flag mati, kolom ini absen. `/me/all` mencakup tulisan terjadwal.
+
 ## Pemetaan spesifikasi bagian 3
 
 | Kebutuhan | Dukungan Forem dan F5 | Lokasi dan akses |
@@ -94,7 +112,7 @@ Flag mati secara bawaan. `OPINI_REVIEW_ENABLED=false` berfungsi sebagai sakelar 
 | Checklist dan catatan kurator (§3.2) | Peninjau memakai checklist secara manual dan dapat membaca catatan privat di detail tinjauan. | Penulis di editor. Peninjau yang berwenang di detail tinjauan. Admin juga dapat membuka Content Manager. |
 | Pusat Moderasi dan laporan pembaca (§3.2, §3.5) | **Penuh.** `/mod` menyediakan kotak masuk artikel dan filter anggota. `FeedbackMessage` menyimpan laporan dengan kategori dan status. Penandaan moderator tercatat terpisah sebagai reaksi. | Pembaca memakai **Laporkan Pelanggaran** pada artikel/komentar atau `/report-abuse`. Trusted di `/mod`. Admin yang berwenang di **Moderation → Reports**. |
 | Pilihan dan penyesuaian tag (§3.2, §3.5) | **Penuh.** `featured` mengisi tab Pilihan dan kandidat hero. Tag adjustment memakai tag, alasan, dan izin bawaan. | Panel moderator dan Content Manager. Admin/super moderator untuk Pilihan, moderator tag atau peran yang berwenang untuk penyesuaian tag. |
-| Menurunkan atau menghapus artikel dan Content Manager (§3.2, §3.5) | **Penuh.** Ada pembatalan terbit dan penandaan spam (`marked_as_spam_at`), serta aksi hapus sesuai policy. Pemberitahuan otomatis ke penulis untuk aksi tersebut **tidak tersedia**. | Panel admin/super moderator untuk membatalkan terbit atau menandai spam. Content Manager bagi admin yang berwenang. |
+| Menurunkan atau menghapus artikel dan Content Manager (§3.2, §3.5) | Forem menyediakan pembatalan terbit, penandaan spam (`marked_as_spam_at`), dan aksi hapus sesuai policy. Aksi F7 **Kembalikan ke draf dengan catatan** memberi pemberitahuan ke penulis. | Panel admin/super moderator untuk membatalkan terbit atau menandai spam. Content Manager bagi admin yang berwenang. |
 | Sanksi bertahap (§3.2) | **Sebagian.** Forem menyimpan status dan catatan admin. Penanganan serta jadwal pemulihan dilakukan manual. | Admin → Users. Admin/super moderator memiliki aksi status akun yang diizinkan policy. |
 | Pedoman dan pelaporan komentar (§3.3) | **Penuh.** Ringkasan F5 aktif saat `opini_article` menyala. Menu komentar membuka formulir laporan yang sama. | Halaman baca dan `/report-abuse`, untuk pembaca. |
 | Penyaringan komentar dan prioritas (§3.3) | **Sebagian.** `RateLimitChecker` membatasi frekuensi akun baru. `Comment` menurunkan skor untuk kata pemicu. `Spam::Handler` memeriksa pola banjir komentar, tautan, dan spam. Antrean khusus komentar berdasarkan umur akun, tautan, atau jumlah laporan **tidak tersedia**. | Admin → Config → Rate Limit untuk setelan yang ditampilkan. Peninjauan manual di Reports. |

@@ -18,7 +18,7 @@ module Opini
         "trust_diberikan" => "trust_diberikan"
       }.freeze
       MAIL = {
-        "perlu_revisi" => :perlu_revisi, "dikembalikan_ke_draf" => :perlu_revisi, "ditolak" => :ditolak,
+        "perlu_revisi" => :perlu_revisi, "dikembalikan_ke_draf" => :dikembalikan_ke_draf, "ditolak" => :ditolak,
         "disetujui" => :disetujui, "trust_diberikan" => :trust_diberikan
       }.freeze
       REVIEW_EVENTS = (STATUS.keys - ["trust_diberikan"] + ["ditarik"]).freeze

@@ -1,6 +1,6 @@
 # HANDOFF — Opini Portal
 
-Terakhir diperbarui 6 Des 2026 (WIB).
+Terakhir diperbarui 7 Des 2026 (WIB).
 
 ## Status
 - **F0 selesai**: fork `seha22/opini-portal` (upstream `forem/forem`), branch `staging`, dev env jalan, smoke test lulus.
@@ -10,7 +10,7 @@ Terakhir diperbarui 6 Des 2026 (WIB).
 - **F4 selesai dan sudah di-deploy ke staging** (6 Des 2026, malam WIB): profil, editor Opini, paksa v2, migrasi caption/catatan kurator. Flag `opini_editor` dan `opini_profile` dinyalakan lewat `opini:setup`.
 - **F3 selesai dan sudah di-deploy ke staging** (6 Des 2026, malam WIB): kartu bergaya berita + halaman baca (flag `opini_article` dinyalakan lewat `opini:setup`). Revisi keputusan user (hero `large`, share di header) ikut ter-deploy (commit `b82f309a7`).
 - **F5** implementasi lokal di `staging`, verifikasi RSpec berbasis database masih tertahan. Lihat [Panduan Moderasi](panduan-moderasi.md).
-- **F7** desain disetujui user 7 Des 2026 ([rencana](opini-f7-plan.md)). **F7a (fondasi, tanpa UI) selesai lokal** 7 Des 2026, belum di-commit/deploy; flag `opini_review` mati secara bawaan. F7b (UI, notifikasi, email) dan F7c menyusul.
+- **F7** desain disetujui 7 Des 2026 ([rencana](opini-f7-plan.md)). F7a dan F7b sudah di-commit di staging. F7c tersedia di perubahan lokal, menunggu regresi PostgreSQL dan aktivasi oleh orkestrator. Flag `opini_review` mati secara bawaan.
 
 ## Lingkungan dev (box Linux Debian 13, user non-root dengan sudo)
 | Komponen | Versi | Catatan |
@@ -356,6 +356,54 @@ Antrean `/mod/tinjauan`, alur penulis, dan pemberitahuan keputusan tersedia di b
 - `yarn build` lulus. `views.scss` juga berhasil dikompilasi dengan SassC.
 - `bundle exec rubocop --cache false` memeriksa 27 berkas. Tersisa 3 offense yang sudah ada pada baris di luar perubahan F7b (`dashboards_controller.rb:52,64` dan `routes.rb:533`). `bundle exec erb_lint` lulus untuk 23 berkas. Struktur YAML tinjauan dan label admin diperiksa di keempat locale.
 - RSpec awal sebelum penyelesaian F7b dilaporkan pengguna 333 contoh, 0 gagal. RSpec sesudah perbaikan dijalankan pengguna. Cakupan baru meliputi digest wajib, privasi payload dan riwayat, sanitasi pratinjau, penyaringan flag pada notifikasi, urutan dan pengulangan job, serta tautan surel untuk jadwal terbit.
+
+## F7c
+
+Tab **Dilaporkan**, ringkasan harian 08.00 WIB, status API milik penulis, dan perbaikan jadwal ajuan ulang tersedia di balik `Opini::Review.enabled?`. Panduan penggunaan ada di [Panduan Moderasi](panduan-moderasi.md#dilaporkan).
+
+### Berkas dan dampak merge
+
+- Berkas baru meliputi `app/services/opini/review/reported.rb`, `app/workers/opini/review_digest_worker.rb`, `app/views/opini/reviews/report.html.erb`, `app/views/opini/review/_reported_table.html.erb`, serta templat `ringkasan_harian.{html,text}.erb` di `app/views/mailers/opini/review_mailer/`. Spec baru ada di `spec/requests/opini/{reported_reviews,review_api}_spec.rb`, `spec/services/opini/review/reported_spec.rb`, dan `spec/workers/opini/review_digest_worker_spec.rb`. Spec persetujuan, editor, mailer, dan RSwag ikut diperluas.
+- Ekstensi F7 memperluas controller dan antrean Opini, model peristiwa, `Approve`, `ReturnToDraft`, `Notifier`, `ReviewMailer`, payload editor, locale `id/en/fr/pt`, dan task `opini:review:digest`. Templat Perlu revisi menangani pemberitahuan pengembalian dengan teks tersendiri.
+
+| Berkas inti dan baris | Tujuan dan dampak |
+| --- | --- |
+| `config/routes.rb:576` | Rute detail laporan dan aksi POST harus mendahului rute moderator yang umum. |
+| `config/schedule.yml:252` | Entri Sidekiq Cron dengan zona `Asia/Jakarta`. Gem 1.12.0 membaca `config/schedule.yml` lewat `sidekiq/cron/schedule_loader` saat startup dan Fugit mengenali zona. |
+| `app/controllers/concerns/api/articles_controller.rb:188,312`, `app/views/api/{v0,v1}/articles/me.json.jbuilder:13` | Flag menentukan serializer dan preload tinjauan. Saat aktif, Jbuilder menambah satu kolom string. Saat mati, syarat dan payload jalur native tetap berlaku. Periksa kembali kedua templat jika upstream mengganti serializer. |
+| `app/services/articles/updater.rb:72,81`, `app/models/article.rb:1993` | Teruskan jadwal pada ajuan ulang yang masih ditinjau dan saat persetujuannya. Validasi tanggal tetap berlaku untuk editor biasa. Metadata jadwal v1 diselaraskan oleh layanan persetujuan agar edit selanjutnya tetap bisa disimpan. Periksa urutan evaluasi Markdown, gerbang, dan validasi saat merge. |
+| `app/views/articles/_v2_form.html.erb:64` | Payload editor memperlihatkan jadwal ajuan ulang dan membuka pemilih jadwal untuk draf yang dulu tayang. Bundel JS editor memakai payload tanggal yang sama. |
+| `spec/requests/api/v1/docs/articles_spec.rb:390`, `swagger/v1/api_v1.json` | Kontrak opsional `review_status` untuk empat URL `/me`. |
+
+### Keputusan dan risiko
+
+- Prioritaskan `reported_type: Article` dan `reported_id`. Pada laporan lama tanpa relasi, cocokkan path relatif utuh atau URL kanonik portal dengan path artikel. Jika ada ID pelanggar, ID harus cocok dengan penulis. Laporan profil/komentar dan URL eksternal dikecualikan.
+- `laporan_ditinjau` menulis riwayat di tabel peristiwa F7a. Pengembalian ke draf juga menutup sinyal sebelumnya. Sinyal baru dihitung menurut waktu pembuatan laporan atau reaksi, dan saat artikel muncul kembali urutan memakai seluruh sinyal yang saat itu masih berlaku. Cakupan filter mengikuti tag resmi dan mengecualikan tulisan sendiri serta artikel dengan peninjau sebagai rekan penulis.
+- Opsi cabut status lulus hanya tersedia bagi staf dalam aksi pengembalian. Pencabutan otomatis saat sanksi dan pengaman edit besar berada di luar lingkup F7c ini.
+- Surel memeriksa kembali izin, konfirmasi alamat dan isi antrean saat dikirim. Retry setelah penjadwalan sebagian penerima dapat mengantrekan ringkasan ganda. Jalankan satu penjadwal saja.
+
+### Deploy oleh orkestrator
+
+1. Setelah regresi lulus, gunakan rilis staging dengan flag mati. Web staging menjalankan persiapan basis data otomatis saat boot lewat `AUTO_PREPARE_DB=true`. F7c memakai tabel F7a yang sudah ada.
+2. Jalankan `bin/rails opini:setup`, lalu `bin/rails 'opini:review:grandfather[1]'` untuk menyiapkan penulis lama. Aktifkan dengan `bin/rails opini:review:enable`.
+3. Periksa `opini_review_digest` di Sidekiq Cron dan antrean `low_priority`. Jika memakai penjadwal Coolify sebagai pengganti cron, jadwalkan `bin/rails opini:review:digest` pada 08.00 WIB (01.00 UTC).
+
+### Verifikasi
+
+- Reviewer terpisah memeriksa perbaikan jadwal kedaluwarsa dan sinkronisasi front matter v1. Regresi v1 dan v2 tersedia. Review akhir tidak menyisakan temuan Critical atau Important.
+- `yarn build` lulus. `yarn jest --runInBand app/javascript/article-form/opini/__tests__` lulus dengan 5 suite dan 44 tes.
+- `bundle exec erb_lint` lulus pada 8 templat. `bundle exec rubocop --cache false` memeriksa 28 berkas dan hanya menemukan 61 pelanggaran yang sama dengan HEAD. `git diff --check` lulus.
+- Parser lokal memverifikasi cron dan kesesuaian keempat locale serta skema API. RSwag gagal saat boot PostgreSQL di sandbox, sehingga JSON OpenAPI diselaraskan dengan definisi spec dan masih perlu diregenerasi lewat `PATTERN='spec/requests/api/v1/docs/**/*_spec.rb' bundle exec rake rswag:specs:swaggerize` di lingkungan orkestrator.
+- Ditambahkan 25 contoh RSpec. Orkestrator (7 Des 2026): 2 perbaikan kecil (`opini_reviews_path` di mailer diganti path tetap `/mod/tinjauan`; tes sinyal ulang men-set `published_at` ke masa lalu sebelum `freeze_time`). Regresi 2.437 contoh, 0 gagal. `rswag:specs:swaggerize` dijalankan ulang, JSON tidak berubah dibanding penyelarasan F7c.
+
+```bash
+bundle exec rspec spec/models/article_spec.rb spec/requests/articles* spec/requests/api/v1/articles* \
+  spec/requests/api/v1/docs/articles_spec.rb spec/workers/articles/publish_worker_spec.rb \
+  spec/services/articles spec/requests/notifications_spec.rb spec/requests/dashboards_spec.rb \
+  spec/requests/moderations_spec.rb spec/requests/feedback_messages_spec.rb spec/services/opini \
+  spec/requests/opini spec/models/opini spec/workers/opini spec/mailers/opini spec/tasks/opini_review_spec.rb \
+  spec/i18n_spec.rb spec/policies
+```
 
 ## Langkah berikutnya
 1. F4 sudah di-deploy ke staging (6 Des 2026 malam WIB). Branding DikabarinAja utuh; flag `opini_editor` dan `opini_profile` sudah menyala; migrasi `main_image_caption` dan `curator_note` sudah diterapkan saat boot. Beranda `<title>` kini "DikabarinAja". Profil `/seha` merender markup opini.

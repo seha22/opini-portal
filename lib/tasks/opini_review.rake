@@ -17,6 +17,11 @@ namespace :opini do # rubocop:disable Metrics/BlockLength
       puts "[opini:review] flag #{Opini::Review::FLAG} mati"
     end
 
+    desc "Antrekan satu ringkasan harian untuk peninjau yang memiliki ajuan menunggu"
+    task digest: :environment do
+      Opini::ReviewDigestWorker.new.perform
+    end
+
     desc "Status flag, jumlah antrean per state, dan jumlah penulis lulus"
     task status: :environment do
       Opini::Review::Status.lines.each { |line| puts "[opini:review] #{line}" }

@@ -3,6 +3,7 @@ id:
   opini:
     review:
       events:
+        laporan_ditinjau: "Laporan ditinjau"
         diajukan: Diajukan untuk ditinjau
         diajukan_ulang: Diajukan ulang
         ditarik: Ajuan ditarik penulis
@@ -21,6 +22,8 @@ id:
         terbit: Terbit
         terjadwal: Terjadwal
       flash:
+        report_reviewed: "Laporan untuk \"%{title}\" ditandai sudah ditinjau."
+        returned_to_draft: "Tulisan \"%{title}\" dikembalikan ke draf. Catatan dikirim ke penulis."
         approved: 'Tulisan "%{title}" disetujui dan diterbitkan.'
         revised: 'Permintaan revisi untuk "%{title}" dikirim ke penulis.'
         rejected: 'Tulisan "%{title}" ditolak.'
@@ -72,6 +75,16 @@ id:
         disetujui_html: Selamat! %{title} lolos tinjauan.
         trust_diberikan_html: Selamat! Setelah beberapa tulisan lolos tinjauan, tulisanmu kini terbit langsung (terakhir %{title}).
       mailer:
+        ringkasan_harian:
+          subject: "Ringkasan harian tinjauan (%{community})"
+          pending: "Menunggu: %{count}"
+          overdue: "Melewati %{hours} jam: %{count}"
+          reported: "Dilaporkan: %{count}"
+          oldest: "Ajuan tertua"
+          open_queue: "Buka antrean tinjauan"
+        dikembalikan_ke_draf:
+          subject: "Tulisan dikembalikan ke draf: \"%{title}\" (%{community})"
+          intro: "Tim kurasi mengembalikan \"%{title}\" ke draf. Setelah menindaklanjuti catatan di bawah, tekan \"Ajukan ulang\" di editor."
         greeting: Halo %{name},
         reasons_heading: Alasan dari tim kurasi
         note_heading: Catatan untuk penulis
@@ -93,6 +106,13 @@ id:
           subject: 'Selamat: tulisanmu kini terbit langsung (%{community})'
           intro: 'Beberapa tulisanmu sudah lolos tinjauan tim kurasi tanpa masalah berarti. Mulai sekarang tulisanmu terbit langsung tanpa antrean tinjauan.'
           outro: 'Tetap patuhi pedoman komunitas. Tim kurasi dapat mencabut status ini bila ada pelanggaran.'
+      reports:
+        empty: "Belum ada artikel yang dilaporkan dan menunggu tinjauan."
+        signals: "Sinyal"
+        read_article: "Baca tulisan"
+        mark: "Tandai sudah ditinjau"
+        return: "Kembalikan ke draf dengan catatan"
+        revoke: "Cabut juga status lulus penulis"
       queue:
         title: Antrean Tinjauan
         heading: Antrean Tinjauan
@@ -100,6 +120,7 @@ id:
         back_to_mod: Kembali ke Mod Center
         tabs_label: Tab antrean tinjauan
         tabs:
+          dilaporkan: "Dilaporkan"
           menunggu: Menunggu
           revisi: Perlu revisi
           ditolak: Ditolak

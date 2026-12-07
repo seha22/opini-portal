@@ -3,6 +3,7 @@ id:
   opini:
     review:
       errors:
+        no_pending_report: "Tidak ada lagi sinyal laporan yang menunggu tinjauan."
         rejected: Tulisan ini sudah ditolak tim kurasi dan tidak dapat diterbitkan. Silakan tulis artikel baru.
         forbidden: Kamu tidak berwenang meninjau tulisan ini.
         not_author: Hanya penulis yang dapat menarik ajuan ini.

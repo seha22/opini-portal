@@ -3,6 +3,7 @@ pt:
   opini:
     review:
       events:
+        laporan_ditinjau: "Denúncia analisada"
         diajukan: Enviado para revisão
         diajukan_ulang: Reenviado
         ditarik: Envio retirado pelo autor
@@ -21,6 +22,8 @@ pt:
         terbit: Publicado
         terjadwal: Agendado
       flash:
+        report_reviewed: "As denúncias sobre “%{title}” foram marcadas como analisadas."
+        returned_to_draft: "“%{title}” voltou a ser rascunho. Suas notas foram enviadas ao autor."
         approved: 'O texto "%{title}" foi aprovado e publicado.'
         revised: 'O pedido de revisão de "%{title}" foi enviado ao autor.'
         rejected: 'O texto "%{title}" foi recusado.'
@@ -72,6 +75,16 @@ pt:
         disetujui_html: Parabéns! %{title} passou na revisão.
         trust_diberikan_html: Parabéns! Depois de vários textos aprovados, seus textos agora são publicados diretamente (último %{title}).
       mailer:
+        ringkasan_harian:
+          subject: "Resumo diário de análise (%{community})"
+          pending: "Pendentes: %{count}"
+          overdue: "Mais de %{hours} horas: %{count}"
+          reported: "Denunciados: %{count}"
+          oldest: "Envios mais antigos"
+          open_queue: "Abrir a fila de análise"
+        dikembalikan_ke_draf:
+          subject: "Artigo devolvido para rascunho: “%{title}” (%{community})"
+          intro: "A equipe devolveu “%{title}” para rascunho. Após tratar as notas abaixo, reenvie o artigo no editor."
         greeting: Olá %{name},
         reasons_heading: Motivos da equipe editorial
         note_heading: Nota para o autor
@@ -93,6 +106,13 @@ pt:
           subject: 'Parabéns: seus textos agora são publicados diretamente (%{community})'
           intro: 'Vários textos seus passaram pela revisão sem problemas relevantes. A partir de agora seus textos são publicados diretamente, sem fila de revisão.'
           outro: 'Continue seguindo as diretrizes da comunidade. A equipe editorial pode revogar este status em caso de violação.'
+      reports:
+        empty: "Nenhum artigo denunciado aguarda análise."
+        signals: "Sinais"
+        read_article: "Ler artigo"
+        mark: "Marcar como analisado"
+        return: "Devolver para rascunho com notas"
+        revoke: "Revogar também o status de autor confiável"
       queue:
         title: Fila de revisão
         heading: Fila de revisão
@@ -100,6 +120,7 @@ pt:
         back_to_mod: Voltar ao Mod Center
         tabs_label: Abas da fila de revisão
         tabs:
+          dilaporkan: "Denunciados"
           menunggu: Aguardando
           revisi: Revisão necessária
           ditolak: Recusados

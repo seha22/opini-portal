@@ -185,7 +185,9 @@ module Api
       num = [per_page, per_page_max].min
 
       relation = me_articles_relation(num)
-      if native_me_serializable?(relation)
+      # Fork Opini Portal (F7): Jbuilder menambah status dari relasi tinjauan yang dimuat per halaman.
+      @include_review_status = Opini::Review.enabled?
+      if !@include_review_status && native_me_serializable?(relation)
         rows = relation.pluck(*ME_PLUCK_COLUMNS)
         json_body = serialize_articles_me_natively(rows)
         if json_body
@@ -307,6 +309,7 @@ module Api
     end
 
     def legacy_me(relation)
+      relation = relation.includes(:opini_review) if @include_review_status # Fork Opini Portal (F7)
       @articles = relation
         .includes({ user: :profile }, :organization)
         .select(ME_ATTRIBUTES_FOR_SERIALIZATION)

@@ -13,6 +13,19 @@ RSpec.describe "Opini review author views" do
 
   after { opini_remove_review_flag! }
 
+  it "membuka kembali pilihan jadwal di editor v2 untuk draf yang sebelumnya terbit" do
+    article = create(:unpublished_article, user: author, tag_list: opini_review_channel)
+    article.update_columns(published: true, published_at: 2.days.ago, nth_published_by_author: 1)
+    Opini::Review::ReturnToDraft.call(admin, article, reason_codes: ["sumber_kurang"], note: opini_valid_note)
+    article.reload
+    sign_in author
+    get "#{article.path}/edit"
+
+    data = JSON.parse(Nokogiri::HTML(response.body).at_css("[data-article]")["data-article"])
+    expect(data.fetch("published_at")).to be_nil
+    expect(article.reload.published_at).to be_present
+  end
+
   describe "dashboard badge" do
     before { sign_in author }
 

@@ -3,6 +3,7 @@ en:
   opini:
     review:
       errors:
+        no_pending_report: "There are no longer any report signals awaiting review."
         rejected: This post was rejected by the curation team and cannot be published. Please write a new post.
         forbidden: You are not allowed to review this post.
         not_author: Only the author can withdraw this submission.

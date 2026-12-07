@@ -69,11 +69,21 @@ module Articles
 
       # remove published_at values received from a user if an articles was published before (has past published_at)
       # published_at will remain as it was in this case
-      article_params.delete :published_at if article.published_at && !article.scheduled?
+      if article.published_at && !article.scheduled? && !opini_preserve_schedule?(article_params)
+        article_params.delete :published_at
+      end
 
       # NOTE: It's surprising that this is article.user and not @user
       Articles::Attributes.new(article_params, article.user, organization: article.organization)
         .for_update(update_edited_at: update_edited_at)
+    end
+
+    # Fork Opini Portal (F7): teruskan jadwal baru agar gerbang bisa mencatatnya untuk persetujuan.
+    def opini_preserve_schedule?(article_params)
+      return false if article.published? || !Article.type_for_attribute("published").cast(article_params[:published])
+
+      requested_at = Article.type_for_attribute("published_at").cast(article_params[:published_at])
+      Opini::Review.reschedule_returned_draft?(article, requested_at)
     end
 
     def refresh_auto_audience_segments

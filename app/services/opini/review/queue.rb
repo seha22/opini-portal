@@ -11,13 +11,17 @@ module Opini
       TABS = { "menunggu" => "menunggu_tinjauan", "revisi" => "perlu_revisi", "ditolak" => "ditolak" }.freeze
       DEFAULT_TAB = "menunggu".freeze
       HISTORY_TAB = "riwayat".freeze
-      HISTORY_KINDS = %w[perlu_revisi ditolak disetujui dikembalikan_ke_draf ditarik].freeze
+      HISTORY_KINDS = %w[perlu_revisi ditolak disetujui dikembalikan_ke_draf ditarik laporan_ditinjau].freeze
       WARN_AFTER = 24.hours
 
       module_function
 
       def tab(value)
-        (TABS.keys + [HISTORY_TAB]).include?(value.to_s) ? value.to_s : DEFAULT_TAB
+        tabs.include?(value.to_s) ? value.to_s : DEFAULT_TAB
+      end
+
+      def tabs
+        [*TABS.keys, Reported::TAB, HISTORY_TAB]
       end
 
       # Slug kanal yang boleh dilihat peninjau, atau nil bila boleh semuanya (staf).
@@ -59,7 +63,11 @@ module Opini
       end
 
       def pending_count(viewer)
-        counts(viewer)["menunggu"]
+        pending(viewer).count
+      end
+
+      def pending(viewer)
+        scoped_reviews(viewer, nil).pending
       end
 
       def scoped_reviews(viewer, channel)

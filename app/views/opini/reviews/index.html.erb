@@ -13,7 +13,7 @@
 
   <nav class="opini-review__tabs crayons-tabs" aria-label="<%= t("opini.review.queue.tabs_label") %>">
     <ul class="crayons-tabs__list">
-      <% (Opini::Review::Queue::TABS.keys + [Opini::Review::Queue::HISTORY_TAB]).each do |tab| %>
+      <% Opini::Review::Queue.tabs.each do |tab| %>
         <li>
           <a class="crayons-tabs__item <%= "crayons-tabs__item--current" if tab == @tab %>"
              href="<%= opini_review_tab_path(tab, @channel) %>"
@@ -39,6 +39,8 @@
 
   <% if @tab == Opini::Review::Queue::HISTORY_TAB %>
     <%= render "opini/review/history_table", events: @events %>
+  <% elsif @tab == Opini::Review::Reported::TAB %>
+    <%= render "opini/review/reported_table", page: @page, channel: @channel %>
   <% else %>
     <%= render "opini/review/queue_table", page: @page, tab: @tab, channel: @channel %>
   <% end %>

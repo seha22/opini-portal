@@ -1,0 +1,43 @@
+<% if page[:articles].empty? %>
+  <p class="crayons-card crayons-card--secondary p-6 mt-4"><%= t("opini.review.reports.empty") %></p>
+<% else %>
+  <div class="crayons-card mt-4 opini-review__table-wrap">
+    <table class="opini-review__table" role="table">
+      <thead role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader"><%= t("opini.review.queue.columns.title") %></th>
+          <th scope="col" role="columnheader"><%= t("opini.review.queue.columns.channel") %></th>
+          <th scope="col" role="columnheader"><%= t("opini.review.reports.signals") %></th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        <% page[:articles].each do |article| %>
+          <tr class="opini-review__row" role="row">
+            <td role="cell" data-label="<%= t("opini.review.queue.columns.title") %>">
+              <%= link_to article.title, opini_review_report_path(article.id), class: "crayons-link fw-medium" %>
+            </td>
+            <td role="cell" data-label="<%= t("opini.review.queue.columns.channel") %>">
+              <%= opini_review_channel_name(Opini::Review.channel_for(article)) %>
+            </td>
+            <td role="cell" data-label="<%= t("opini.review.reports.signals") %>"><%= article.signal_count %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>
+
+<% current_page = params[:page].to_i %>
+<% tab_params = { status: Opini::Review::Reported::TAB, tag: channel } %>
+<% if current_page > 1 || page[:next_page] %>
+  <nav class="opini-review__pager" aria-label="<%= t("opini.review.queue.pager") %>">
+    <% if current_page > 1 %>
+      <%= link_to t("opini.review.queue.prev"), opini_reviews_path(**tab_params, page: (current_page - 1 if current_page > 2)),
+                  class: "crayons-btn crayons-btn--secondary crayons-btn--s" %>
+    <% end %>
+    <% if page[:next_page] %>
+      <%= link_to t("opini.review.queue.next"), opini_reviews_path(**tab_params, page: page[:next_page]),
+                  class: "crayons-btn crayons-btn--secondary crayons-btn--s" %>
+    <% end %>
+  </nav>
+<% end %>

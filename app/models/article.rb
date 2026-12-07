@@ -1990,6 +1990,9 @@ class Article < ApplicationRecord
   def correct_published_at?
     return true unless changes["published_at"]
 
+    # Fork Opini Portal (F7): persetujuan internal boleh menjadwalkan ulang draf yang dulu terbit.
+    return true if opini_review_bypass && published? && Opini::Review.reschedule_returned_draft?(self, published_at)
+
     # for drafts (that were never published before) or scheduled articles
     # => allow future or current dates, or no published_at
     if !published_at_was || published_at_was > Time.current

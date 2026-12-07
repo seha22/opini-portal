@@ -573,6 +573,12 @@ Rails.application.routes.draw do
                                     constraints: { id: /\d+/ }
     post "/mod/tinjauan/:id/tarik", to: "opini/reviews#withdraw", as: :opini_review_withdraw,
                                     constraints: { id: /\d+/ }
+    # Fork Opini Portal (F7): aksi laporan pascaterbit.
+    get "/mod/tinjauan/:id/laporan", to: "opini/reviews#report", as: :opini_review_report, constraints: { id: /\d+/ }
+    post "/mod/tinjauan/:id/tandai-laporan", to: "opini/reviews#mark_report", as: :opini_review_mark_report,
+                                             constraints: { id: /\d+/ }
+    post "/mod/tinjauan/:id/kembalikan-ke-draf", to: "opini/reviews#return_to_draft", as: :opini_review_return_to_draft,
+                                                 constraints: { id: /\d+/ }
     post "/mod/tinjauan/penulis/:user_id/percaya", to: "opini/reviews#trust", as: :opini_review_trust,
                                                    constraints: { user_id: /\d+/ }
     post "/mod/tinjauan/penulis/:user_id/cabut", to: "opini/reviews#untrust", as: :opini_review_untrust,

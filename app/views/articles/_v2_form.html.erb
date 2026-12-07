@@ -60,10 +60,12 @@
    article_json_options = {
      only: %i[id user_id title cached_tag_list published published_at body_markdown main_image organization_id canonical_url updated_at video_source_url ai_disclosure_level],
      methods: %i[series all_series co_author_ids_list co_authors_data]
-   } %>
+   }
+   opini_editor_config = Opini::Editor.view_config(article, viewer: current_user) %>
 <main id="main-content"
-  data-article="<%= Opini::Editor.enabled? ? Opini::Editor.article_json(article, article_json_options) : article.to_json(article_json_options) %>"
-  <% if (opini_editor_config = Opini::Editor.view_config(article, viewer: current_user)) %> <%# Fork Opini Portal (F7): konfigurasi editor dan tinjauan punya flag masing-masing %>
+  <%# Fork Opini Portal (F7): tanggal editor bisa berasal dari ajuan penulis. %>
+  data-article="<%= Opini::Editor.article_json(article, article_json_options, review: opini_editor_config&.dig(:review)) %>"
+  <% if opini_editor_config %>
     data-opini-editor="<%= opini_editor_config.to_json %>"
   <% end %>
   data-organizations="<%= serialized_organizations.to_json %>"

@@ -5,7 +5,7 @@ module Opini
     self.table_name = "article_review_events"
 
     KINDS = %w[diajukan diajukan_ulang ditarik perlu_revisi ditolak disetujui dikembalikan_ke_draf
-               trust_diberikan trust_dicabut].freeze
+               trust_diberikan trust_dicabut laporan_ditinjau].freeze
     MAX_NOTE = 2000
 
     belongs_to :article_review, class_name: "Opini::ArticleReview", optional: true, inverse_of: :events

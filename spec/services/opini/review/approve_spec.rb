@@ -57,6 +57,65 @@ RSpec.describe Opini::Review::Approve do
     expect(Opini::Review.status_for(scheduled)).to eq(:terjadwal)
   end
 
+  it "memakai jadwal baru dari penulis untuk artikel yang dikembalikan ke draf" do
+    returned = create(:unpublished_article, user: author, tag_list: opini_review_channel)
+    original_time = 2.days.ago.change(usec: 0)
+    returned.update_columns(published: true, published_at: original_time, nth_published_by_author: 1)
+    Opini::Review::ReturnToDraft.call(admin, returned, reason_codes: ["sumber_kurang"], note: opini_valid_note)
+    returned.reload
+    scheduled_time = 3.days.from_now.change(usec: 0)
+
+    Articles::Updater.call(author, returned, { published: true, published_at: scheduled_time })
+
+    expect(returned.reload).not_to be_published
+    expect(returned.published_at).to eq(original_time)
+    expect(returned.opini_review.requested_published_at).to eq(scheduled_time)
+
+    expect(described_class.call(admin, returned)).to be_success
+    expect(returned.reload.published_at).to eq(scheduled_time)
+    expect(Opini::Review.status_for(returned)).to eq(:terjadwal)
+  end
+
+  it "menerbitkan kembali draf v2 sekarang jika jadwal ajuan ulang terlewati" do
+    returned = create(:unpublished_article, user: author, tag_list: opini_review_channel)
+    returned.update_columns(published: true, published_at: 2.days.ago, nth_published_by_author: 1)
+    Opini::Review::ReturnToDraft.call(admin, returned, reason_codes: ["sumber_kurang"], note: opini_valid_note)
+    Articles::Updater.call(author, returned.reload, { published: true, published_at: 1.hour.from_now })
+
+    travel 2.hours do
+      expect(described_class.call(admin, returned)).to be_success
+      expect(returned.reload.published_at).to be_within(1.second).of(Time.current)
+      expect(Opini::Review.status_for(returned)).to eq(:terbit)
+    end
+  end
+
+  it "menerbitkan kembali tulisan v1 sekarang jika jadwal dari front matter terlewati" do
+    returned = create(:unpublished_article, user: author, tag_list: opini_review_channel)
+    returned.update_columns(published: true, published_at: 2.days.ago, nth_published_by_author: 1)
+    Opini::Review::ReturnToDraft.call(admin, returned, reason_codes: ["sumber_kurang"], note: opini_valid_note)
+    scheduled_time = 1.hour.from_now.change(usec: 0)
+    markdown = <<~MARKDOWN
+      ---
+      title: Tinjauan ulang: tulisan v1
+      published: true
+      published_at: "#{scheduled_time.iso8601}" # jadwal penulis
+      ---
+
+      Isi yang sudah diperbaiki.
+    MARKDOWN
+    returned.reload.update!(body_markdown: markdown)
+    expect(returned.opini_review.requested_published_at).to eq(scheduled_time)
+
+    travel 2.hours do
+      expect(described_class.call(admin, returned)).to be_success
+      expect(returned.reload.published_at).to be_within(1.second).of(Time.current)
+      expect(returned.body_markdown).not_to include(scheduled_time.iso8601)
+      expect(returned.body_markdown).to include("# jadwal penulis")
+      opini_remove_review_flag!
+      expect(returned.update(body_markdown: "#{returned.body_markdown}\nKoreksi kecil.")).to be(true)
+    end
+  end
+
   it "publishes now when the requested schedule has passed" do
     scheduled = opini_submitted_article(author, published_at: 1.hour.from_now)
     travel_to 2.hours.from_now do
