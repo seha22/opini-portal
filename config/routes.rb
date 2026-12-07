@@ -38,7 +38,7 @@ Rails.application.routes.draw do
   get "/storage/*key", to: "opini/storage_proxy#show", as: :opini_storage_proxy
   # Opini Portal (F6): peramban yang membuka GET /users (HTML) diarahkan ke form daftar, bukan JSON `[]`
   # dari API internal. Klien API/fetch (Accept bukan text/html) tetap dilayani route bawaan.
-  get "/users", to: redirect("/enter?state=new-user"),
+  get "/users", to: redirect("/enter?state=new-user", status: 302),
                 constraints: ->(req) { req.headers["Accept"].to_s.include?("text/html") }
   get "/r/mobile", to: "deep_links#mobile"
   get "/.well-known/apple-app-site-association", to: "deep_links#aasa"

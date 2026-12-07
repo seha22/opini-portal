@@ -97,7 +97,7 @@ Catatan/risiko:
 - Pengujian: `spec/i18n_spec.rb`, `spec/lib/constants/settings/user_experience_spec.rb`, `spec/services/opini`, `spec/requests/pages_spec.rb`, `spec/requests/stories/tagged_articles_spec.rb` lulus; HTTP 200 di `/`, `/t/opini`, `/about`, `/code-of-conduct`, `/terms`, `/privacy`, `/contact`.
 
 ## F6 — Staging Coolify (sebagian, 6 Des 2026)
-- URL: `http://opini-staging.168.110.210.173.sslip.io` (domain sslip.io bawaan, HTTP saja; DNS tidak diubah).
+- URL: `https://opini-staging.168.110.210.173.sslip.io` (sslip.io + Let's Encrypt sejak 7 Des 2026; DNS tidak diubah).
 - Coolify: project `opini-portal` (uuid `kk8pfun1qyius1im33x6ig4r`), env `staging`, app `opini-portal-staging`
   (uuid `tvgcjwg8vq3bvynybd8ee63n`), build pack Docker Compose dari repo publik, branch `staging`, auto-deploy **mati**
   (deploy manual lewat API/UI). Tidak ada resource lain di Coolify yang disentuh.
@@ -122,8 +122,32 @@ Catatan/risiko:
   tidak didukung (jangan panggil `fog file.public_url` tanpa asset host).
 - Jebakan: dari box agen, DNS `*.sslip.io` dibelokkan proxy egress (balasan 500 "Pingora"); uji dengan
   `curl -H "Host: opini-staging.168.110.210.173.sslip.io" http://168.110.210.173/...`. Dari internet normal tidak masalah.
-- Sisa F6: HTTPS (Let's Encrypt untuk sslip.io atau domain final), URL publik R2 (r2.dev/domain kustom, ubah
-  `CARRIERWAVE_ASSET_HOST`), SMTP (`SMTP_*`, email saat ini tidak terkirim), uji unggah cover + redeploy, backup Postgres.
+- Sisa F6 setelah 7 Des 2026: URL publik R2 untuk produksi (butuh domain, lihat di bawah) dan SMTP (menunggu penyedia).
+
+### F6 — HTTPS, backup, uji R2 (7 Des 2026, disetujui user)
+- **HTTPS**: domain service `web` di Coolify diubah ke `https://opini-staging.168.110.210.173.sslip.io`; env `APP_PROTOCOL=https://`,
+  `FORCE_SSL_IN_RAILS=true`, `CARRIERWAVE_ASSET_HOST=https://.../storage` (env lain tetap; `RAILS_ASSUME_SSL=false`). Traefik menerbitkan
+  sertifikat Let's Encrypt (issuer `Let's Encrypt YR2`, berlaku sampai 7 Mar 2027, perpanjang otomatis) pada deploy pertama, tanpa
+  rate-limit. Verifikasi: `curl --resolve` ke IP: `/` 200 (`<title>DikabarinAja`, canonical/og:url https), `/report-abuse` 200, http → 302 → https,
+  HSTS aktif, `SSL certificate verify ok`, GET `/users/sign_up?state=email_signup` + POST `/users` (CSRF + cookie jar) → 302 ke `/`, cookie sesi `Secure`,
+  `/dashboard` 200 setelah login. `/up` internal tetap 200 (dikecualikan dari redirect SSL).
+- **Backup Postgres**: service compose `backup` (`deploy/backup/`), `pg_dump -Fc` harian 02:00 WIB ke `s3://<bucket>/backups/postgres/`, retensi 14 hari,
+  validasi `pg_restore --list` + cocokkan ukuran di R2. Task Coolify nonaktif: `backup-run`, `backup-list`, `backup-restore-test`. Uji: dump 621.667 byte
+  (0,6 MB) terunggah dan terverifikasi; restore ke DB sementara sukses (users 5, articles 6, comments 0, tags 28, pages 5; DB sementara dihapus); retensi diuji
+  dengan `prune` retensi 0 hari (objek terhapus), lalu backup dibuat ulang. Jadwal loop terkonfirmasi (PID 1 `backup.sh loop` tidur sampai 19:00 UTC).
+  **Risiko**: backup dan gambar berbagi bucket; jangan aktifkan akses publik bucket sebelum backup dipindah ke bucket privat (`BACKUP_BUCKET`).
+- **Uji R2**: akun uji `uji_f6` (uji-f6@example.com; kata sandi hanya di box, `/tmp`), unggah PNG 118 KB lewat `POST /image_uploads` → URL
+  `https://.../storage/uploads/articles/<id>.png` (200, `image/png`, `Cache-Control: public, max-age=31536000, immutable`, byte identik); draf artikel
+  "Uji F6: cover R2 (draft)" memakai gambar itu. Setelah redeploy gambar tetap 200 dan identik (objek ada di R2, bukan di volume).
+  Akun dan draf uji dibiarkan di staging (hapus lewat Admin bila mengganggu).
+- **GET /users**: peramban (Accept `text/html`) diarahkan 302 ke `/enter?state=new-user`; klien non-HTML tetap mendapat JSON API internal.
+  Inti: 1 route di `config/routes.rb` (komentar "Opini Portal (F6)") + spec `spec/requests/opini/users_index_redirect_spec.rb`.
+- **Catatan keamanan staging**: cookie sesi memakai `Domain=.sslip.io` (public suffix list Forem tidak memuat sslip.io), jadi dibagi ke semua subdomain
+  sslip.io. Hilang otomatis dengan domain final. Tidak dipatch (menyentuh 3 titik inti: `session_store.rb`, `application_controller.rb`, `set_cookie_domain.rb`).
+- **URL publik R2 produksi**: tidak diubah. Opsi: `r2.dev` (uji coba, dibatasi laju) vs domain kustom (butuh DNS/domain final; disarankan). Lihat `deploy/coolify/README.md`.
+- **SMTP**: belum dikerjakan. Env yang dibaca Forem: `SMTP_ADDRESS`, `SMTP_PORT`, `SMTP_AUTHENTICATION`, `SMTP_USER_NAME`, `SMTP_PASSWORD`, `SMTP_DOMAIN`, `DEFAULT_EMAIL`
+  (atau `SENDGRID_API_KEY`), juga bisa lewat Admin > Settings > SMTP. Belum ada di compose; konfirmasi email wajib begitu SMTP aktif. Detail di README.
+
 
 ## F2 — Beranda editorial
 

@@ -18,7 +18,7 @@ Dicatat 6 Des 2026 (keputusan user):
 | F3 Kartu & halaman baca | **Selesai** ✅ (6 Des 2026; sudah di-deploy ke staging) |
 | F4 Profil penulis & form tulis | **Selesai** ✅ (6 Des 2026; sudah di-deploy ke staging) |
 | F5 Kurasi & moderasi | Implementasi lokal di `staging`, verifikasi RSpec berbasis database tertahan |
-| F6 Deploy staging | Sebagian selesai (lihat `docs/HANDOFF.md`) |
+| F6 Deploy staging | HTTPS, backup Postgres→R2 dan uji R2 **selesai** (7 Des 2026); sisa: URL publik R2 produksi (butuh domain) dan SMTP |
 | F7 Moderasi lanjutan | Menunggu desain |
 
 ## F0 — Setup repo & dev env (selesai)
@@ -73,10 +73,11 @@ Spec bag. 5.
 - Acceptance: staging dapat diakses, unggah cover tersimpan di R2 dan bertahan setelah redeploy, Sidekiq memproses job.
 - **Status (6 Des 2026): sebagian selesai.** Staging live di Coolify (project `opini-portal`, env `staging`,
   app `opini-portal-staging`, compose `docker-compose.coolify-staging.yml`) di
-  `http://opini-staging.168.110.210.173.sslip.io` (HTTP, tanpa TLS). Service web/sidekiq/postgres(pgvector pg17)/redis jalan.
+  `http://opini-staging.168.110.210.173.sslip.io` (saat itu HTTP; kini HTTPS, lihat update). Service web/sidekiq/postgres(pgvector pg17)/redis jalan.
   Storage gambar = Cloudflare R2 bucket `opini-portal-staging` (privat) via proxy app `/storage/*`.
   Sisa: uji unggah cover nyata ke R2 + bertahan setelah redeploy, URL publik R2 (r2.dev/domain kustom) untuk produksi,
   TLS/HTTPS, SMTP. Detail operasional di `deploy/coolify/README.md` dan `docs/HANDOFF.md`.
+- **Update 7 Des 2026:** staging kini `https://opini-staging.168.110.210.173.sslip.io` (Let's Encrypt), backup Postgres harian ke R2 (retensi 14 hari, restore diuji), unggah cover ke R2 diuji dan bertahan setelah redeploy, `GET /users` HTML diarahkan ke form daftar. Sisa: SMTP (menunggu penyedia), URL publik R2 produksi.
 
 ## F7 — Moderasi lanjutan (setelah staging live)
 Spec bag. 3.1–3.2.

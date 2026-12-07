@@ -4,6 +4,7 @@ RSpec.describe "GET /users (Opini F6)" do
   it "redirects browsers to the sign-up form" do
     get "/users", headers: { "Accept" => "text/html,application/xhtml+xml" }
 
+    expect(response).to have_http_status(:found)
     expect(response).to redirect_to("/enter?state=new-user")
   end
 
