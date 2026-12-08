@@ -1,0 +1,19 @@
+---
+fr:
+  opini:
+    reactions:
+      labels:
+        like: Utile
+        unicorn: Inspirant
+        exploding_head: Éclairant
+        raised_hands: D'accord
+        fire: Percutant
+      card:
+        ratings:
+          one: "%{count} évaluation"
+          other: "%{count} évaluations"
+      drawer_button: Évaluer
+      top_rated:
+        title: Les mieux notés
+        aria_label: Articles les plus évalués ces dernières 24 heures
+        intro: Les plus évalués ces dernières 24 heures.

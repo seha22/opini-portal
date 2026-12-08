@@ -20,6 +20,7 @@ Dicatat 6 Des 2026 (keputusan user):
 | F5 Kurasi & moderasi | Implementasi lokal di `staging`, verifikasi RSpec berbasis database tertahan |
 | F6 Deploy staging | **Selesai** (7 Des 2026): HTTPS, backup R2, uji unggah, SMTP Brevo. Sisa di luar F6: URL publik R2 produksi (butuh domain) |
 | F7 Moderasi lanjutan | Implementasi F7a–F7c di `staging` (flag `opini_review` mati; belum di-deploy) |
+| F9 Reaksi bermakna + Nilai Tertinggi | Di-commit di `staging` (setelah orkestrator commit), flag `opini_reactions` mati, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f9--reaksi-bermakna-berbahasa-indonesia--widget-nilai-tertinggi) |
 | F8 Kurasi terlihat | Di-commit di `staging` (setelah orkestrator commit), flag `opini_curation` mati, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f8--kurasi-terlihat-pilihan-artikel-utama-diangkat-kembali) dan [kriteria-kurasi.md](kriteria-kurasi.md) |
 
 ## F0 — Setup repo & dev env (selesai)
@@ -122,3 +123,7 @@ Diambil orkestrator agar fase bisa jalan; user dapat mengubahnya.
 - **F8** Tidak ada otomatisasi Pilihan (menunggu F11).
 - **F8** Kriteria kurasi tertulis di `docs/kriteria-kurasi.md`; halaman publik "Kriteria Kurasi" (`/kriteria-kurasi`) berstatus DRAFT, dibuat saat `opini:curation:enable`.
 - **F8** (turunan implementasi) Utama/Diangkat tidak melewati filter skor/akun spam feed karena kurasi manusia; riwayat cukup kolom `*_by_id` + log Rails.
+- **F9** Slug reaksi di `config/reactions.yml` tidak berubah; hanya label tampilan yang diganti saat flag `opini_reactions` nyala: like=Bermanfaat, unicorn=Inspiratif, exploding_head=Mencerahkan, raised_hands=Setuju, fire=Tajam. Satu pembaca boleh memberi beberapa nilai; tidak ada nilai negatif publik; readinglist tetap terpisah dan bukan nilai.
+- **F9** Kosakata "nilai" untuk agregat ("12 nilai") di kartu dan tombol "Beri nilai"; kata "reaksi" tetap di tempat teknis (URL, admin, kode).
+- **F9** Widget "Nilai Tertinggi": 5 artikel terbit (bukan spam/terjadwal) dengan nilai publik terbanyak yang diberikan dalam 24 jam terakhir (`Opini::Reactions::TOP_RATED_WINDOW`, bukan 12 jam Kompasiana karena situs kecil), hanya artikel terbit ≤ 7 hari, minimal 1 nilai, tidak dirender bila kosong, cache 10 menit.
+- **F9** Ikon bawaan dipertahankan (hanya label diganti): mengganti ikon menyentuh aset SVG bersama dan JS `articleReactions` yang berisiko; dapat dilakukan belakangan.

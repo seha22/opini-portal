@@ -1,0 +1,12 @@
+<%# Fork Opini Portal (F9): widget "Nilai Tertinggi". Hanya tampil bila flag :opini_reactions nyala dan ada hasil.
+    Dipanggil DI DALAM blok cache sidebar (kunci memuat token flag), data identik untuk semua pengguna. %>
+<% top_rated_ids = Opini::Reactions.top_rated_ids %>
+<% if top_rated_ids.any? %>
+  <section class="opini-widget" aria-labelledby="opini-top-rated-title">
+    <h2 class="opini-widget__title" id="opini-top-rated-title"><%= t("opini.reactions.top_rated.title") %></h2>
+    <p class="opini-widget__intro"><%= t("opini.reactions.top_rated.intro") %></p>
+    <div class="opini-popular">
+      <%= opini_render_cards(opini_load_stories(top_rated_ids), variant: "compact", heading: 3, numbered: true) %>
+    </div>
+  </section>
+<% end %>

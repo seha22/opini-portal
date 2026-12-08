@@ -1,0 +1,19 @@
+---
+id:
+  opini:
+    reactions:
+      labels:
+        like: Bermanfaat
+        unicorn: Inspiratif
+        exploding_head: Mencerahkan
+        raised_hands: Setuju
+        fire: Tajam
+      card:
+        ratings:
+          one: "%{count} nilai"
+          other: "%{count} nilai"
+      drawer_button: Beri nilai
+      top_rated:
+        title: Nilai Tertinggi
+        aria_label: Tulisan dengan nilai terbanyak dalam 24 jam terakhir
+        intro: Paling banyak dinilai dalam 24 jam terakhir.

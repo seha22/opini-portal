@@ -109,6 +109,7 @@ module Opini
       setup_channel_moderation_flag
       report_review_flag
       report_curation_flag
+      report_reactions_flag
       setup_smtp
       setup_contact_email
       report_governance
@@ -273,6 +274,11 @@ module Opini
     # F8: kurasi terlihat TIDAK dinyalakan otomatis; hanya dilaporkan. Nyalakan: `bin/rails opini:curation:enable`.
     def report_curation_flag
       say Opini::Curation.flag_line
+    end
+
+    # F9: label reaksi Indonesia TIDAK dinyalakan otomatis; hanya dilaporkan (`bin/rails opini:reactions:enable`).
+    def report_reactions_flag
+      say Opini::Reactions.flag_line
     end
 
     def setup_flag(flag, env_name)

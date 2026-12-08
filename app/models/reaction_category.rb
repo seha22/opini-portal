@@ -45,7 +45,7 @@ class ReactionCategory
     end
   end
 
-  attr_reader :color, :icon, :name, :position, :privileged, :published, :score, :slug
+  attr_reader :color, :icon, :position, :privileged, :published, :score, :slug
   alias privileged? privileged
   alias published? published
 
@@ -59,6 +59,12 @@ class ReactionCategory
     @privileged = attributes[:privileged] || false
     @published  = attributes.fetch(:published, true)
     @color      = attributes[:color] || "000000"
+  end
+
+  # Fork Opini Portal (F9): label tampilan Indonesia saat flag :opini_reactions menyala; slug tidak berubah.
+  # Flag mati => nama bawaan Forem persis.
+  def name
+    Opini::Reactions.display_name(slug) || @name
   end
 
   def positive?

@@ -1,0 +1,19 @@
+---
+pt:
+  opini:
+    reactions:
+      labels:
+        like: Útil
+        unicorn: Inspirador
+        exploding_head: Esclarecedor
+        raised_hands: Concordo
+        fire: Afiado
+      card:
+        ratings:
+          one: "%{count} avaliação"
+          other: "%{count} avaliações"
+      drawer_button: Avaliar
+      top_rated:
+        title: Mais bem avaliados
+        aria_label: Textos mais avaliados nas últimas 24 horas
+        intro: Os mais avaliados nas últimas 24 horas.

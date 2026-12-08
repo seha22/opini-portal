@@ -3,6 +3,7 @@
 <aside class="opini-sidebar" aria-label="<%= t("views.opini.sidebar.aria_label") %>">
   <% cache(opini_cache_key("sidebar", RequestStore.store[:subforem_id]), expires_in: 10.minutes) do %>
     <%= render "opini/home/sidebar_popular" %>
+    <%= render "opini/home/sidebar_top_rated" %><%# Fork Opini Portal (F9) %>
     <%= render "opini/home/sidebar_channels" %>
     <%= render "opini/home/sidebar_authors" %>
   <% end %>

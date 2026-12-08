@@ -15,7 +15,8 @@
         <span class="bg-base-40 opacity-25 inline-block radius-default" style="height: 16px; width: 16px;"></span>
       </span>
       <span class="crayons-tooltip__content">
-        <%= t("views.reactions.drawer_button") %>
+        <%# Fork Opini Portal (F9): "Beri nilai" saat flag :opini_reactions nyala %>
+        <%= Opini::Reactions.enabled? ? t("opini.reactions.drawer_button") : t("views.reactions.drawer_button") %>
       </span>
   </button>
 

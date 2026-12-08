@@ -1,0 +1,19 @@
+---
+en:
+  opini:
+    reactions:
+      labels:
+        like: Useful
+        unicorn: Inspiring
+        exploding_head: Enlightening
+        raised_hands: Agree
+        fire: Sharp
+      card:
+        ratings:
+          one: "%{count} rating"
+          other: "%{count} ratings"
+      drawer_button: Rate this
+      top_rated:
+        title: Top Rated
+        aria_label: Posts with the most ratings in the last 24 hours
+        intro: Most rated in the last 24 hours.

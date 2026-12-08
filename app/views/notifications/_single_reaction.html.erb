@@ -15,6 +15,9 @@
 
       <% title_link = link_to(title, notification.reactable_path, class: "crayons-link fw-bold") %>
 
+      <%# Fork Opini Portal (F9): label Indonesia saat flag :opini_reactions nyala; bila mati, terjemahan bawaan %>
+      <% stock_title = t("views.reactions.category.#{notification.reaction_category}") %>
+      <% reaction_title = Opini::Reactions.display_name(notification.reaction_category) || stock_title %>
       <%= t("views.notifications.reacted.verb_html",
             count: 1,
             start: "",
@@ -23,7 +26,7 @@
             end: "",
             reactions: tag.span(image_tag(reaction_image(notification.reaction_category),
                                           class: "reaction-image mx-1 reaction-icon--#{notification.reaction_category}",
-                                          title: t("views.reactions.category.#{notification.reaction_category}")))) %>
+                                          title: reaction_title))) %>
     </div>
   </div>
 </div>

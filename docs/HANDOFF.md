@@ -470,6 +470,40 @@ Risiko/catatan:
 - fr/pt: terjemahan sederhana.
 - Tes (lokal): spec baru 46 contoh (`spec/services/opini/curation_spec.rb` 19, `spec/requests/opini/curation_spec.rb` 13, `spec/requests/opini/curation_home_spec.rb` 9, `spec/tasks/opini_curation_spec.rb` 5), 0 gagal; regresi lihat laporan akhir sesi.
 
+## F9 — Reaksi bermakna berbahasa Indonesia + widget "Nilai Tertinggi"
+
+Dikerjakan 9 Des 2026 (lokal, belum di-commit/deploy). **Flag `opini_reactions` mati secara bawaan**; flag mati = label/ikon bawaan Forem persis, widget tidak tampil, kartu seperti sebelumnya (diuji). Keputusan default: [rencana.md](rencana.md#keputusan-default-f8-f12-perlu-konfirmasi-user).
+
+Perilaku (flag nyala):
+- Label: like=Bermanfaat, unicorn=Inspiratif, exploding_head=Mencerahkan, raised_hands=Setuju, fire=Tajam (en: Useful/Inspiring/Enlightening/Agree/Sharp). Slug dan data reaksi tidak berubah; readinglist dan privileged tidak dipetakan. Ikon bawaan dipertahankan.
+- **Titik override tunggal**: `ReactionCategory#name` (`app/models/reaction_category.rb`) membaca `Opini::Reactions.display_name(slug)` lalu jatuh ke nama bawaan. Dipilih karena satu perubahan kecil menutupi semua pemakai `name`: tombol/tooltip/aria-label drawer (`_multireaction_button`), `_multiple_engagements`, `_reaction_category_resources` (dibaca JS `articleReactions`), `as_json`, `NotificationsHelper#reaction_category_name` (notifikasi agregat), dan serializer feed. Alternatif helper di tiap view lebih banyak menyentuh inti dan mudah terlewat.
+- Notifikasi reaksi tunggal memakai `title` terjemahan `views.reactions.category.*`; diubah di `notifications/_single_reaction.html.erb` agar memakai label F9 saat flag nyala.
+- Drawer: tombol "Tambah reaksi" menjadi "Beri nilai". Kartu opini: "N nilai" (teks pembaca layar) memakai `public_reactions_count`. Halaman baca: rincian per label sudah ada lewat `_multiple_engagements` (aria-label per kategori).
+- Widget "Nilai Tertinggi" (`opini/home/_sidebar_top_rated`, di dalam blok cache sidebar): `Opini::Reactions.top_rated_ids` — satu query agregat pada `reactions` (kategori publik, status valid/confirmed, dibuat ≤ 24 jam, artikel terbit ≤ 7 hari, tidak terjadwal, skor > MINIMUM_SCORE), `HAVING COUNT(*) >= 1`, urut jumlah lalu id, maks 5; hanya ID yang di-cache 10 menit. Konstanta: `TOP_RATED_WINDOW`, `TOP_RATED_ARTICLE_AGE`, `TOP_RATED_LIMIT`, `TOP_RATED_MIN`, `TOP_RATED_TTL`.
+- Cache: `Opini::Reactions.cache_token` (kosong saat flag mati) ditambahkan ke kunci `opini_cache_key` (semua fragmen beranda), memuat locale; label tidak dirender di dalam fragmen inti Forem yang ber-cache.
+
+Flag & rake: `bin/rails opini:reactions:enable|disable|status`. `opini:setup` hanya melaporkan (`report_reactions_flag`), tidak pernah membuat/menyalakan flag.
+
+Berkas baru: `app/services/opini/reactions.rb`, `app/views/opini/home/_sidebar_top_rated.html.erb`, `lib/tasks/opini_reactions.rake`, `config/locales/opini/reactions/{id,en,fr,pt}.yml`, `spec/services/opini/reactions_spec.rb`, `spec/requests/opini/reactions_spec.rb`, `spec/tasks/opini_reactions_spec.rb`. Berkas Opini diubah: `app/services/opini/setup.rb`, `app/helpers/opini/home_helper.rb`, `app/views/opini/home/_sidebar.html.erb`, `app/views/opini/articles/_card.html.erb`.
+
+Perubahan kode inti (berkomentar "Fork Opini Portal (F9)"; dampak merge kecil):
+1. `app/models/reaction_category.rb`: `attr_reader :name` diganti method `name` (konflik hanya bila upstream mengubah baris `attr_reader`).
+2. `app/views/notifications/_single_reaction.html.erb`: 2 baris + `title:`.
+3. `app/views/articles/_multiple_reactions.html.erb`: teks tooltip drawer.
+Tanpa migrasi, tanpa JS/aset (tanpa `yarn build`).
+
+Deploy: tidak ada migrasi. Setelah deploy jalankan `bin/rails opini:reactions:enable` (membersihkan cache `opini-reactions-v1*` dan purge edge beranda); rollback = `opini:reactions:disable`.
+
+Risiko/catatan:
+- Halaman artikel yang sudah di-cache di edge baru berganti label setelah TTL/purge; hanya beranda yang dipurge saat enable/disable.
+- Payload feed JSON/native yang memuat nama kategori dapat memakai label lama sampai cache-nya kedaluwarsa.
+- Pembaca boleh memberi beberapa nilai (perilaku Forem), jadi jumlah nilai bisa melebihi jumlah pembaca.
+- fr/pt: terjemahan sederhana.
+- `Stories::FeedSerializer` (fragmen JSON feed, TTL 6 jam, kunci tanpa token flag) dapat membawa label lama hingga 6 jam setelah flag diubah; tidak disentuh agar inti minimal. Respons JSON/API yang memuat `ReactionCategory#as_json` ikut berlabel Indonesia saat flag nyala.
+- Widget tidak menyaring penulis spam/suspended atau reaksi diri sendiri (hanya skor artikel > MINIMUM_SCORE dan status reaksi valid/confirmed). Kunci i18n `opini.reactions.top_rated.aria_label` belum dipakai view.
+- Hasil review subagen: tanpa Critical; Important (cache fragmen feed, purge artikel, `delete_matched`) ditangani: `delete_matched` dihapus, sisanya didokumentasikan.
+- Tes: spec baru 22 contoh (service 14, request 7, rake 3 — angka akhir di laporan sesi), 0 gagal; regresi spec/requests/opini + spec/services/opini + reactions/reaction/notifications_helper/i18n/tasks opini: 677 contoh, 0 gagal (sebelum perbaikan review; spec F9 + i18n diulang: 26 contoh, 0 gagal).
+
 ## Langkah berikutnya
 1. F4 sudah di-deploy ke staging (6 Des 2026 malam WIB). Branding DikabarinAja utuh; flag `opini_editor` dan `opini_profile` sudah menyala; migrasi `main_image_caption` dan `curator_note` sudah diterapkan saat boot. Beranda `<title>` kini "DikabarinAja". Profil `/seha` merender markup opini.
 2. Jalankan kembali suite RSpec F5 dan tinjau tampilan desktop serta mobile di lingkungan lokal dengan PostgreSQL, Redis, dan server dev aktif.
