@@ -1,6 +1,7 @@
 <%# Kartu artikel bergaya berita. Locals: story (ArticleDecorator), variant (large|list|compact),
     badge ({slug:, name:, bg:, fg:} atau nil), heading (2..4), rank (opsional, hanya compact),
-    priority (opsional; true => cover fetchpriority="high", hanya untuk kartu hero).
+    priority (opsional; true => cover fetchpriority="high", hanya untuk kartu hero),
+    labels (opsional; label kurasi F8, array simbol; kosong saat flag :opini_curation mati).
     TANPA data per-pengguna: dipakai di dalam fragment cache bersama.
     Satu tautan utama = judul, diperluas ke seluruh kartu lewat ::after (stretched link);
     badge dan penulis tetap tautan terpisah di atasnya. Gambar dekoratif => alt="" (judul ada di sebelahnya). %>
@@ -28,6 +29,7 @@
   <div class="opini-card__body">
     <% unless compact %>
       <p class="opini-card__meta">
+        <%= render "opini/articles/curation_labels", labels: local_assigns[:labels] %><%# Fork Opini Portal (F8) %>
         <% if badge %>
           <a class="opini-card__badge" href="<%= tag_path(badge[:slug]) %>"><%= badge[:name] %></a>
         <% end %>

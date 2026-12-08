@@ -6,6 +6,8 @@
 
 <%# Fork Opini Portal (F7): tautan antrean tinjauan untuk peninjau (di belakang flag :opini_review) %>
 <%= render "opini/review/mod_link", viewer: current_user %>
+<%# Fork Opini Portal (F8): tautan kurasi untuk staf (di belakang flag :opini_curation) %>
+<%= render "opini/curation/mod_link", viewer: current_user %>
 
 <% if current_user&.trusted? %>
   <div class="crayons-layout crayons-layout--2-cols crayons-layout--full" id="mod-center">

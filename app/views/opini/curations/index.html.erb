@@ -1,0 +1,59 @@
+<% title t("opini.curation.index.title") %>
+
+<div class="crayons-layout opini-curation">
+  <header class="opini-curation__header">
+    <h1 class="crayons-title"><%= t("opini.curation.index.heading") %></h1>
+    <p class="mt-2"><%= t("opini.curation.index.intro", headlines: Opini::Curation::HEADLINE_SLOTS, resurfaced: Opini::Curation::RESURFACE_DISPLAY) %></p>
+    <p class="mt-2">
+      <a class="crayons-link crayons-link--brand fs-s" href="/mod"><%= t("opini.curation.index.back_to_mod") %></a>
+      &middot;
+      <a class="crayons-link crayons-link--brand fs-s" href="/kriteria-kurasi"><%= t("opini.curation.index.criteria") %></a>
+    </p>
+  </header>
+
+  <% if flash[:opini_curation_notice].present? %>
+    <div class="crayons-notice crayons-notice--success mb-4" role="status"><%= flash[:opini_curation_notice] %></div>
+  <% end %>
+  <% if flash[:opini_curation_error].present? %>
+    <div class="crayons-notice crayons-notice--danger mb-4" role="alert"><%= flash[:opini_curation_error] %></div>
+  <% end %>
+
+  <% [[:headlines, @headlines, :headline, :headline_by, :headline_at, "utama"],
+      [:resurfaced, @resurfaced, :resurfaced, :resurfaced_by, :resurfaced_at, "diangkat"]].each do |key, rows, _label, by_attr, at_attr, kind| %>
+    <section class="crayons-card mt-4 p-4" aria-labelledby="opini-curation-<%= key %>">
+      <h2 class="crayons-subtitle-2" id="opini-curation-<%= key %>"><%= t("opini.curation.index.#{key}_heading") %></h2>
+      <% if rows.empty? %>
+        <p class="mt-2"><%= t("opini.curation.index.empty") %></p>
+      <% else %>
+        <table class="opini-curation__table mt-2">
+          <thead>
+            <tr>
+              <th scope="col"><%= t("opini.curation.index.col_title") %></th>
+              <th scope="col"><%= t("opini.curation.index.col_author") %></th>
+              <th scope="col"><%= t("opini.curation.index.col_since") %></th>
+              <th scope="col"><%= t("opini.curation.index.col_by") %></th>
+              <th scope="col"><%= t("opini.curation.index.col_action") %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% rows.each do |row| %>
+              <% article = row.article %>
+              <tr>
+                <td><a class="crayons-link fw-medium" href="<%= article.path %>"><%= article.title %></a></td>
+                <td><%= article.user&.name.presence || article.user&.username %></td>
+                <td><time datetime="<%= row.public_send(at_attr).utc.iso8601 %>"><%= I18n.l(row.public_send(at_attr).to_date, format: :short) %></time></td>
+                <td><%= row.public_send(by_attr)&.username || t("opini.curation.index.unknown_staff") %></td>
+                <td>
+                  <%= button_to t("opini.curation.index.revoke_#{key == :headlines ? 'headline' : 'resurfaced'}"),
+                                opini_curation_path(article.id, kind),
+                                method: :delete, params: { back: "index" },
+                                class: "crayons-btn crayons-btn--s crayons-btn--secondary" %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      <% end %>
+    </section>
+  <% end %>
+</div>

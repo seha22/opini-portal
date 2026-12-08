@@ -583,6 +583,12 @@ Rails.application.routes.draw do
                                                    constraints: { user_id: /\d+/ }
     post "/mod/tinjauan/penulis/:user_id/cabut", to: "opini/reviews#untrust", as: :opini_review_untrust,
                                                  constraints: { user_id: /\d+/ }
+    # Fork Opini Portal (F8): kurasi terlihat. Sebelum "/mod/:tag"; 404 bila flag :opini_curation mati.
+    get "/mod/kurasi", to: "opini/curations#index", as: :opini_curations
+    post "/mod/kurasi/:article_id/:kind", to: "opini/curations#create", as: :opini_curation,
+                                          constraints: { article_id: /\d+/, kind: /pilihan|utama|diangkat/ }
+    delete "/mod/kurasi/:article_id/:kind", to: "opini/curations#destroy",
+                                            constraints: { article_id: /\d+/, kind: /pilihan|utama|diangkat/ }
     get "/mod/:tag", to: "moderations#index"
 
     post "/fallback_activity_recorder", to: "ga_events#create"

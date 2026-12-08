@@ -20,6 +20,7 @@ Dicatat 6 Des 2026 (keputusan user):
 | F5 Kurasi & moderasi | Implementasi lokal di `staging`, verifikasi RSpec berbasis database tertahan |
 | F6 Deploy staging | **Selesai** (7 Des 2026): HTTPS, backup R2, uji unggah, SMTP Brevo. Sisa di luar F6: URL publik R2 produksi (butuh domain) |
 | F7 Moderasi lanjutan | Implementasi F7a–F7c di `staging` (flag `opini_review` mati; belum di-deploy) |
+| F8 Kurasi terlihat | Di-commit di `staging` (setelah orkestrator commit), flag `opini_curation` mati, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f8--kurasi-terlihat-pilihan-artikel-utama-diangkat-kembali) dan [kriteria-kurasi.md](kriteria-kurasi.md) |
 
 ## F0 — Setup repo & dev env (selesai)
 Fork `seha22/opini-portal`, branch `staging`, lingkungan dev (Ruby 3.3.14, Node 22.23.4, PostgreSQL 17 + pgvector, Redis), `db:prepare` + seed, smoke test RSpec, `AGENTS.md`/`CLAUDE.md`, dokumen proyek.
@@ -109,3 +110,15 @@ Usulan urutan: lanjut ke **F7** (antrean pra-terbit + Perlu Revisi), baru kemudi
 Cadangan, bukan antrean dekat: dasbor analitik yang lebih jelas, billboard iklan, audio artikel. Monetisasi setara K-Rewards dan Premium berbayar hanya setelah keputusan eksplisit (effort L). Pesan pribadi dalam situs dan aplikasi toko tidak dianjurkan pada tahap ini.
 
 Tiga ide pembeda yang diutamakan: (1) label opini vs fakta plus sumber wajib, (2) kurasi transparan dan mentor lewat F7, (3) debat atau tanggapan terstruktur antarartikel.
+
+## Keputusan default F8-F12 (perlu konfirmasi user)
+
+Diambil orkestrator agar fase bisa jalan; user dapat mengubahnya.
+
+- **F8** Tiga label: Pilihan (= `Article#featured` bawaan, semantik tidak diubah), Artikel Utama (headline), Diangkat Kembali.
+- **F8** Artikel Utama maks 5 slot aktif (`Opini::Curation::HEADLINE_SLOTS`), hanya dari Pilihan; menandai Utama memastikan `featured`, mencabut Pilihan mencabut Utama; bila penuh, Utama tertua turun otomatis (tetap Pilihan, dicatat di log).
+- **F8** Diangkat Kembali hanya untuk tulisan terbit ≥ 30 hari; maks 4 tampil di beranda (terbaru diangkat dulu); tidak mengubah `published_at` dan tidak menimpa urutan Pilihan.
+- **F8** Yang boleh menandai/mencabut Utama dan Diangkat: admin, super_admin, super moderator (slot bersifat situs); moderator kanal tidak. Tombol Pilihan juga ada di panel kurasi untuk staf yang sama.
+- **F8** Tidak ada otomatisasi Pilihan (menunggu F11).
+- **F8** Kriteria kurasi tertulis di `docs/kriteria-kurasi.md`; halaman publik "Kriteria Kurasi" (`/kriteria-kurasi`) berstatus DRAFT, dibuat saat `opini:curation:enable`.
+- **F8** (turunan implementasi) Utama/Diangkat tidak melewati filter skor/akun spam feed karena kurasi manusia; riwayat cukup kolom `*_by_id` + log Rails.

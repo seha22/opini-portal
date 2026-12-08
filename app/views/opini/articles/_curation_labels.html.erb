@@ -1,0 +1,10 @@
+<%# Label kurasi (Artikel Utama / Pilihan / Diangkat Kembali). Local: labels (array simbol). Kosong => tidak render
+    apa pun (flag mati). Tanpa data per-pengguna: aman untuk fragment cache bersama. %>
+<% labels = Array(local_assigns[:labels]) %>
+<% if labels.any? %>
+  <span class="opini-curation-labels">
+    <% labels.each do |label| %>
+      <span class="opini-curation-label opini-curation-label--<%= label %>" data-curation-label="<%= label %>"><%= t("opini.curation.labels.#{label}") %></span>
+    <% end %>
+  </span>
+<% end %>

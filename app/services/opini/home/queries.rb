@@ -29,6 +29,9 @@ module Opini
       # (fallback: true). Tanpa artikel sama sekali: {}.
       # Hasil cukup di-cache oleh fragment hero agar TTL lima menit tidak bertumpuk.
       def self.hero_ids
+        curated = curated_hero_ids # Fork Opini Portal (F8): Artikel Utama aktif menggantikan pemilihan hero
+        return curated if curated
+
         rows = base.featured.order(published_at: :desc, id: :desc).limit(HERO_CANDIDATES)
           .pluck(:id, Arel.sql("articles.main_image IS NOT NULL AND articles.main_image <> ''"))
         if rows.any?
@@ -41,6 +44,31 @@ module Opini
         return {} if ids.empty?
 
         { headline: ids.first, picks: ids.drop(1), fallback: true }
+      end
+
+      # F8: headline = Artikel Utama aktif terbaru (headline_at); picks = Utama lain, lalu Pilihan terbaru
+      # sebagai pelengkap. nil bila flag mati atau belum ada Utama (=> perilaku hero F2).
+      def self.curated_hero_ids
+        return unless Opini::Curation.enabled?
+
+        Opini::Curation.clear_stale_headlines!
+        headlines = Opini::Curation.headline_ids
+        return if headlines.empty?
+
+        picks = headlines.drop(1)
+        if picks.size < HERO_PICKS
+          filler = base.featured.where.not(id: headlines).order(published_at: :desc, id: :desc)
+            .limit(HERO_PICKS - picks.size).ids
+          picks += filler
+        end
+        { headline: headlines.first, picks: picks.first(HERO_PICKS), fallback: false, curated: true }
+      end
+
+      # F8: tulisan Diangkat Kembali aktif (maks RESURFACE_DISPLAY), terbaru diangkat dulu. [] bila flag mati.
+      def self.resurfaced_ids
+        return [] unless Opini::Curation.enabled?
+
+        Opini::Curation.resurfaced_ids
       end
 
       # Feed bertab: { ids: [id, ...], has_next: bool } — PER_PAGE + 1 ID diambil agar
@@ -167,7 +195,7 @@ module Opini
           .order(hotness_score: :desc, id: :asc).limit(limit - ids.size).ids
         ids + filler
       end
-      private_class_method :base, :compute_trending_tag_ids, :feed_scope, :weekly_popular_scope,
+      private_class_method :base, :curated_hero_ids, :compute_trending_tag_ids, :feed_scope, :weekly_popular_scope,
                            :compute_channel_activity, :channel_counts, :compute_active_authors
     end
   end

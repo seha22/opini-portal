@@ -1,23 +1,29 @@
 <%# Data dimuat DI DALAM blok cache; blok tidak memuat data per-pengguna. %>
-<% hero_key = opini_cache_key("hero", RequestStore.store[:subforem_id]) %>
+<% hero_key = opini_curation_cache_key("hero", RequestStore.store[:subforem_id]) %>
 <% cache(hero_key, expires_in: Opini::Home::Queries::HERO_TTL) do %>
   <% hero = Opini::Home::Queries.hero_ids %>
   <% if hero[:headline].present? %>
     <% stories = opini_load_stories([hero[:headline], *hero[:picks]]) %>
     <% headline = stories.first %>
     <% if headline.present? %>
-      <% label_key = hero[:fallback] ? "label_fallback" : "label_featured" %>
+      <% if hero[:curated] %>
+        <% hero_label = t("opini.curation.hero.label_headline") %>
+      <% else %>
+        <% hero_label = t("views.opini.hero.#{hero[:fallback] ? 'label_fallback' : 'label_featured'}") %>
+      <% end %>
       <% tags_by_name = Opini::Channels.tags.index_by(&:name) %>
+      <% curation_labels = Opini::Curation.labels_for(stories.to_a) %><%# Fork Opini Portal (F8): kosong saat flag mati %>
       <% headline_badge = opini_channel_badge(headline, tags_by_name) %>
       <section class="opini-hero" aria-label="<%= t("views.opini.hero.aria_label") %>">
         <div class="opini-hero__main">
-          <p class="opini-hero__label"><%= t("views.opini.hero.#{label_key}") %></p>
-          <%= render "opini/articles/card", story: headline, variant: "large", heading: 2, badge: headline_badge, priority: true %>
+          <p class="opini-hero__label"><%= hero_label %></p>
+          <%= render "opini/articles/card", story: headline, variant: "large", heading: 2, badge: headline_badge, priority: true,
+                                            labels: curation_labels[headline.id] %>
         </div>
         <% if stories.size > 1 %>
           <ul class="opini-hero__picks">
             <% stories.drop(1).each do |story| %>
-              <li class="opini-hero__pick"><%= render "opini/home/hero_pick", story: story, badge: opini_channel_badge(story, tags_by_name) %></li>
+              <li class="opini-hero__pick"><%= render "opini/home/hero_pick", story: story, badge: opini_channel_badge(story, tags_by_name), labels: curation_labels[story.id] %></li>
             <% end %>
           </ul>
         <% end %>

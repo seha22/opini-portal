@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_07_130100) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_09_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "citext"
   enable_extension "ltree"
@@ -1354,6 +1354,19 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_07_130100) do
     t.index ["user_id"], name: "index_onboarding_checklists_on_user_id", unique: true
   end
 
+  create_table "opini_article_curations", force: :cascade do |t|
+    t.bigint "article_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "headline_at"
+    t.bigint "headline_by_id"
+    t.datetime "resurfaced_at"
+    t.bigint "resurfaced_by_id"
+    t.datetime "updated_at", null: false
+    t.index ["article_id"], name: "index_opini_article_curations_on_article_id", unique: true
+    t.index ["headline_at"], name: "index_opini_curations_on_headline_at", where: "(headline_at IS NOT NULL)"
+    t.index ["resurfaced_at"], name: "index_opini_curations_on_resurfaced_at", where: "(resurfaced_at IS NOT NULL)"
+  end
+
   create_table "organization_lead_forms", force: :cascade do |t|
     t.boolean "active", default: true, null: false
     t.string "button_text", default: "Sign Up", null: false
@@ -2478,6 +2491,9 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_07_130100) do
   add_foreign_key "notifications", "organizations", on_delete: :cascade
   add_foreign_key "notifications", "users", on_delete: :cascade
   add_foreign_key "onboarding_checklists", "users", on_delete: :cascade
+  add_foreign_key "opini_article_curations", "articles", on_delete: :cascade
+  add_foreign_key "opini_article_curations", "users", column: "headline_by_id", on_delete: :nullify
+  add_foreign_key "opini_article_curations", "users", column: "resurfaced_by_id", on_delete: :nullify
   add_foreign_key "organization_lead_forms", "organizations", on_delete: :cascade
   add_foreign_key "organization_memberships", "organizations", on_delete: :cascade
   add_foreign_key "organization_memberships", "users", on_delete: :cascade

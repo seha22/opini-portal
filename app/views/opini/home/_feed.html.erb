@@ -1,6 +1,6 @@
 <%# Daftar + tautan "Muat lagi" (progressive enhancement: tanpa JS = tautan halaman berikutnya).
     Data dimuat DI DALAM blok cache; blok tidak memuat data per-pengguna (tanpa opsi curation_view / is_home_feed). %>
-<% feed_key = opini_cache_key("feed", @opini_filter, @opini_page, RequestStore.store[:subforem_id]) %>
+<% feed_key = opini_curation_cache_key("feed", @opini_filter, @opini_page, RequestStore.store[:subforem_id]) %>
 <% cache(feed_key, expires_in: 90.seconds) do %>
   <% feed = Opini::Home::Queries.feed_ids(filter: @opini_filter, page: @opini_page) %>
   <% stories = opini_load_stories(feed[:ids]) %>

@@ -1,0 +1,81 @@
+@import 'config/import';
+
+// Fork Opini Portal (F8): label kurasi terlihat. Teks selalu ada (tidak mengandalkan warna saja);
+// Artikel Utama = chip terisi, Pilihan = chip garis, Diangkat Kembali = chip garis putus-putus.
+.opini-curation-labels {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--su-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.opini-curation-label {
+  display: inline-block;
+  padding: 1px var(--su-2);
+  border: 1px solid var(--accent-brand);
+  border-radius: var(--radius);
+  color: var(--accent-brand);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+
+  &--headline {
+    background: var(--accent-brand);
+    color: var(--base-inverted);
+  }
+
+  &--resurfaced {
+    border-style: dashed;
+    color: var(--body-color);
+    border-color: var(--base-60);
+  }
+}
+
+// Blok Diangkat Kembali di bawah hero beranda.
+.opini-resurfaced {
+  padding: var(--su-5) 0 var(--su-2);
+  border-bottom: 1px solid var(--divider);
+  min-width: 0;
+
+  &__heading {
+    margin: 0;
+    padding-left: var(--su-2);
+    border-left: 3px solid var(--accent-brand);
+    font-size: var(--fs-l);
+    font-weight: var(--fw-bold);
+  }
+
+  &__intro {
+    margin: var(--su-1) 0 var(--su-2) var(--su-2);
+    color: var(--base-60);
+    font-size: var(--fs-s);
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 var(--su-6);
+
+    @media (min-width: $breakpoint-m) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+.opini-curation__table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: var(--su-2);
+    border-bottom: 1px solid var(--divider);
+    text-align: left;
+    vertical-align: middle;
+  }
+}

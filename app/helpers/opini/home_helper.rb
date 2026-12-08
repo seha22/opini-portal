@@ -6,6 +6,14 @@ module Opini
       release_adjusted_cache_key(["opini", *parts].join("-")) + "-#{I18n.locale}-#{user_signed_in?}"
     end
 
+    # Fork Opini Portal (F8): kunci untuk fragmen yang memuat label/hero kurasi (hero, Diangkat Kembali, feed).
+    # Token kosong bila flag mati => kunci persis sama dengan opini_cache_key.
+    def opini_curation_cache_key(*parts)
+      key = opini_cache_key(*parts)
+      token = Opini::Curation.cache_token
+      token.empty? ? key : "#{key}-#{token}"
+    end
+
     def opini_feed_path(filter: Opini::Home::DEFAULT_FILTER, page: nil)
       query = {}
       query[:filter] = filter unless filter == Opini::Home::DEFAULT_FILTER

@@ -103,6 +103,30 @@ module Opini
       MD
     end
 
+    # Fork Opini Portal (F8): ringkasan docs/kriteria-kurasi.md untuk publik.
+    def kriteria_kurasi(name)
+      <<~MD
+        # Kriteria Kurasi #{name}
+
+        Kurasi dilakukan manusia oleh tim redaksi. Tidak ada penandaan otomatis.
+
+        ## Pilihan
+        Tulisan layak direkomendasikan: aktual dan faktual, utuh (bukan draf kasar), sumber jelas,
+        serta berbahasa santun.
+
+        ## Artikel Utama
+        Yang terbaik dari tulisan Pilihan: argumen kuat, orisinal, dan relevan bagi pembaca luas.
+        Jumlahnya dibatasi; Artikel Utama tertua turun otomatis ketika slot penuh.
+
+        ## Diangkat Kembali
+        Tulisan lama (terbit minimal 30 hari lalu) yang kembali relevan dengan isu terkini.
+        Tanggal terbit asli tidak diubah.
+
+        ## Catatan
+        Label dapat dicabut kapan saja. Keberatan dapat disampaikan lewat halaman [Kontak Pengaduan](/contact).
+      MD
+    end
+
     def contact(name)
       <<~MD
         # Kontak Pengaduan #{name}

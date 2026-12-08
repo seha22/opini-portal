@@ -1,0 +1,70 @@
+---
+en:
+  opini:
+    curation:
+      labels:
+        headline: Top Story
+        featured: Featured
+        resurfaced: Resurfaced
+      hero:
+        label_headline: Top Story
+      resurfaced:
+        aria_label: Older posts brought back
+        heading: Resurfaced
+        intro: Older posts that matter again.
+        originally: "Published %{date}"
+      panel:
+        title: Curation
+        status_none: No curation label yet.
+        status_featured: Featured
+        status_headline: Top Story
+        status_resurfaced: Resurfaced
+        status_label: "Status:"
+        feature: Make Featured
+        unfeature: Remove Featured
+        headline: Make Top Story
+        unheadline: Remove Top Story
+        resurface: Resurface
+        unresurface: Remove Resurfaced
+        slots_hint: "At most %{count} active Top Stories; the oldest drops automatically and stays Featured."
+        resurface_hint: "Only for posts published %{days} days ago or more."
+        criteria: Curation criteria
+        manage: Manage curation
+      index:
+        title: Curation
+        heading: Visible curation
+        intro: "Top Stories and Resurfaced posts currently active on the home page. At most %{headlines} Top Stories; %{resurfaced} Resurfaced posts are shown."
+        headlines_heading: Active Top Stories
+        resurfaced_heading: Active Resurfaced
+        empty: None yet.
+        col_title: Title
+        col_author: Author
+        col_since: Since
+        col_by: By
+        col_action: Action
+        revoke_headline: Remove Top Story
+        revoke_resurfaced: Remove Resurfaced
+        criteria: Read the curation criteria
+        back_to_mod: Back to the Moderation Center
+        unknown_staff: "-"
+      mod_link:
+        label: Curation (Top Stories and Resurfaced)
+      flash:
+        featured: The post is now Featured.
+        unfeatured: Featured removed. Top Story status was removed too.
+        headlined: The post is now a Top Story.
+        unheadlined: Top Story status removed. The post stays Featured.
+        resurfaced: The post was resurfaced.
+        unresurfaced: Resurfaced status removed.
+      errors:
+        disabled: Curation is not enabled.
+        forbidden: Only admins or super moderators can change curation.
+        not_published: Only published posts can be curated.
+        already_featured: The post is already Featured.
+        not_featured: The post is not Featured.
+        already_headline: The post is already a Top Story.
+        not_headline: The post is not a Top Story.
+        already_resurfaced: The post is already resurfaced.
+        not_resurfaced: The post is not resurfaced.
+        too_recent: "Only posts published at least %{days} days ago can be resurfaced."
+        not_found: Post not found.

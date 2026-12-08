@@ -1,0 +1,17 @@
+<%# Fork Opini Portal (F8): blok "Diangkat Kembali" (maks 4 kartu). Tidak render apa pun bila flag mati atau kosong.
+    Data dimuat DI DALAM blok cache; kunci memuat token kurasi sehingga berubah saat kurasi berubah. %>
+<% if Opini::Curation.enabled? %>
+  <% resurfaced_key = opini_curation_cache_key("resurfaced", RequestStore.store[:subforem_id]) %>
+  <% cache(resurfaced_key, expires_in: Opini::Home::Queries::HERO_TTL) do %>
+    <% stories = opini_load_stories(Opini::Home::Queries.resurfaced_ids) %>
+    <% if stories.any? %>
+      <section class="opini-resurfaced" aria-labelledby="opini-resurfaced-heading" data-opini-resurfaced>
+        <h2 class="opini-resurfaced__heading" id="opini-resurfaced-heading"><%= t("opini.curation.resurfaced.heading") %></h2>
+        <p class="opini-resurfaced__intro"><%= t("opini.curation.resurfaced.intro") %></p>
+        <div class="opini-resurfaced__list">
+          <%= opini_render_cards(stories, variant: "list") %>
+        </div>
+      </section>
+    <% end %>
+  <% end %>
+<% end %>

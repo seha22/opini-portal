@@ -439,6 +439,37 @@ Keluhan: admin tidak melihat notifikasi saat penulis mengajukan tulisan (notifik
 5. Notifikasi uji artikel 11 (2 baris: pengaju + seha) dihapus; sisa notifikasi `OpiniReviewQueue` di akun `seha` = 0.
 Tulisan @elon yang menunggu tinjauan (id 9, 10) tidak disentuh dan tetap `menunggu_tinjauan`. Semua scheduled task `f7tmp-*` (21) dihapus; tersisa 10 task lama.
 
+## F8 — Kurasi terlihat (Pilihan, Artikel Utama, Diangkat Kembali)
+
+Dikerjakan 9 Des 2026 (lokal, belum di-commit/deploy). **Flag `opini_curation` mati secara bawaan**; flag mati = beranda, kartu, halaman baca, `/mod` persis seperti sebelumnya (diuji: tanpa badge, hero F2, rute kurasi 404, tanpa panel/tautan). Kriteria tertulis: [kriteria-kurasi.md](kriteria-kurasi.md). Keputusan default: lihat [rencana.md](rencana.md#keputusan-default-f8-f12-perlu-konfirmasi-user).
+
+Perilaku:
+- **Pilihan** = `Article#featured` bawaan (semantik tidak diubah). **Artikel Utama**: maks 5 aktif (`Opini::Curation::HEADLINE_SLOTS`), hanya dari Pilihan (menandai Utama memastikan `featured`; mencabut Pilihan mencabut Utama); bila penuh, Utama tertua turun otomatis (tetap Pilihan; dicatat di log `[opini:curation] demoted ...`). **Diangkat Kembali**: terbit ≥ 30 hari, maks 4 tampil di beranda (terbaru diangkat dulu), tidak mengubah `published_at`.
+- Siapa: admin, super_admin, super moderator (`Opini::Review.staff?`, peran dari DB). Moderator kanal, trusted, penulis, anonim: 404 (rute) / panel tidak tampil.
+- Aksi: `Opini::CurationsController` (`POST/DELETE /mod/kurasi/:article_id/(pilihan|utama|diangkat)`, CSRF bawaan, redirect hanya ke panel artikel atau `/mod/kurasi`, flash Indonesia). Panel "Kurasi" di `moderations/actions_panel` (no-store; viewer dikirim sebagai local). Halaman `/mod/kurasi` (Utama + Diangkat aktif + tombol cabut), tautan dari `/mod` (partial `opini/curation/_mod_link`).
+- Beranda: hero memakai Utama aktif terbaru (`headline_at`) sebagai headline, Utama lain lalu Pilihan terbaru sebagai picks (HERO_PICKS = 4, jadi Utama ke-5 hanya cadangan). Tanpa Utama = hero F2. Blok "Diangkat Kembali" di bawah hero (hanya halaman 1, hanya bila ada isi). Badge "Artikel Utama" (prioritas) / "Pilihan" dan "Diangkat Kembali" di kartu, hero pick, dan kicker halaman baca; `Opini::Curation.labels_for` = satu query per daftar (join articles + tabel kurasi).
+- Penyimpanan: tabel `opini_article_curations` (`article_id` unik FK cascade, `headline_at/_by_id`, `resurfaced_at/_by_id`, 2 indeks parsial). Utama dianggap aktif hanya bila artikel terbit **dan** masih `featured`, jadi pencabutan Pilihan lewat Admin Forem otomatis menyembunyikan Utama; baris basi dibersihkan saat hero dihitung ulang (`clear_stale_headlines!`). Pilihan diubah dengan `update_columns(featured:)` (menghindari callback/validasi artikel lawas, mis. gerbang tinjauan F7 dan validasi kanal F4); cache edge dibersihkan manual (lihat di bawah). Riwayat = kolom `*_by_id` + log Rails (tanpa tabel audit baru).
+- Cache: token versi di `Rails.cache` (`Opini::Curation.cache_token`) hanya masuk kunci fragmen hero, Diangkat Kembali, dan feed lewat helper `opini_curation_cache_key` (kosong saat flag mati, kunci lama tak berubah). Setiap perubahan: `bump_version!`, purge kunci edge `main_app_home_page` + `opini-home`, `article.purge`. Serialisasi perubahan slot dengan advisory lock transaksi.
+
+Flag & rake: `bin/rails opini:curation:enable` (juga membuat halaman DRAFT `/kriteria-kurasi` lewat `Opini::Setup.ensure_curation_page`, tanpa menimpa isi yang sudah diedit admin) / `opini:curation:disable` / `opini:curation:status`. `opini:setup` hanya melaporkan status flag dan merawat halaman kriteria bila flag nyala; tidak pernah menyalakannya.
+
+Berkas baru: `app/models/opini/article_curation.rb`, `app/services/opini/curation.rb`, `app/controllers/opini/curations_controller.rb`, `app/views/opini/curation/{_panel,_mod_link}.html.erb`, `app/views/opini/curations/index.html.erb`, `app/views/opini/articles/_curation_labels.html.erb`, `app/views/opini/home/_resurfaced.html.erb`, `app/assets/stylesheets/opini/_curation.scss`, `config/locales/opini/curation/{id,en,fr,pt}.yml`, `lib/tasks/opini_curation.rake`, `db/migrate/20261209000000_create_opini_article_curations.rb`, `docs/kriteria-kurasi.md`, spec (di bawah). Berkas Opini yang diubah: `app/services/opini/{setup,page_content,home/queries}.rb`, `app/helpers/opini/{card_helper,home_helper}.rb`, `app/views/opini/articles/{_card,_kicker}.html.erb`, `app/views/opini/home/{_hero,_hero_pick,_feed,index}.html.erb`.
+
+Perubahan kode inti (berkomentar "Fork Opini Portal (F8)"; dampak merge kecil):
+1. `config/routes.rb`: 3 rute `/mod/kurasi` sebelum `get "/mod/:tag"` (konflik hanya bila blok F7 di sekitarnya berubah).
+2. `app/views/moderations/actions_panel.html.erb`: 1 baris render panel; `app/views/moderations/index.html.erb`: 1 baris render tautan.
+3. `app/assets/stylesheets/views.scss`: 1 `@import 'opini/curation'`.
+Tidak menyentuh `Article`, `db/` tabel inti, atau JS (tanpa `yarn build`).
+
+Migrasi: `20261209000000` (tabel baru saja). Deploy: jalankan migrasi (release task), lalu `bin/rails opini:curation:enable` bila siap; rollback = `opini:curation:disable`.
+
+Risiko/catatan:
+- Utama/Diangkat tidak lewat filter skor/akun spam feed (keputusan: kurasi manusia). Staf bertanggung jawab; penulis spam/suspended yang masih terbit tetap bisa tampil bila dikurasi.
+- Hanya beranda, hero, dan artikel yang di-purge/diberi token. Kartu "terkait" di halaman baca dan sidebar mengikuti TTL fragmen biasa (30 mnt / 10 mnt). Badge di halaman baca mengikuti purge artikel; saat `opini:curation:disable` halaman artikel basah menunggu TTL edge.
+- Mengubah Pilihan lewat Admin Forem tidak mem-purge edge beranda (perilaku upstream; TTL edge 60 detik).
+- fr/pt: terjemahan sederhana.
+- Tes (lokal): spec baru 46 contoh (`spec/services/opini/curation_spec.rb` 19, `spec/requests/opini/curation_spec.rb` 13, `spec/requests/opini/curation_home_spec.rb` 9, `spec/tasks/opini_curation_spec.rb` 5), 0 gagal; regresi lihat laporan akhir sesi.
+
 ## Langkah berikutnya
 1. F4 sudah di-deploy ke staging (6 Des 2026 malam WIB). Branding DikabarinAja utuh; flag `opini_editor` dan `opini_profile` sudah menyala; migrasi `main_image_caption` dan `curator_note` sudah diterapkan saat boot. Beranda `<title>` kini "DikabarinAja". Profil `/seha` merender markup opini.
 2. Jalankan kembali suite RSpec F5 dan tinjau tampilan desktop serta mobile di lingkungan lokal dengan PostgreSQL, Redis, dan server dev aktif.

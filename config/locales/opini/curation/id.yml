@@ -1,0 +1,70 @@
+---
+id:
+  opini:
+    curation:
+      labels:
+        headline: Artikel Utama
+        featured: Pilihan
+        resurfaced: Diangkat Kembali
+      hero:
+        label_headline: Artikel Utama
+      resurfaced:
+        aria_label: Tulisan lawas yang diangkat kembali
+        heading: Diangkat Kembali
+        intro: Tulisan lawas yang kembali relevan.
+        originally: "Terbit %{date}"
+      panel:
+        title: Kurasi
+        status_none: Belum ada label kurasi.
+        status_featured: Pilihan
+        status_headline: Artikel Utama
+        status_resurfaced: Diangkat Kembali
+        status_label: "Status:"
+        feature: Jadikan Pilihan
+        unfeature: Cabut Pilihan
+        headline: Jadikan Artikel Utama
+        unheadline: Cabut Artikel Utama
+        resurface: Angkat Kembali
+        unresurface: Cabut Diangkat Kembali
+        slots_hint: "Maksimal %{count} Artikel Utama aktif; yang tertua turun otomatis dan tetap Pilihan."
+        resurface_hint: "Hanya untuk tulisan yang terbit %{days} hari lalu atau lebih."
+        criteria: Kriteria kurasi
+        manage: Kelola kurasi
+      index:
+        title: Kurasi
+        heading: Kurasi terlihat
+        intro: "Artikel Utama dan Diangkat Kembali yang sedang aktif di beranda. Maksimal %{headlines} Artikel Utama; %{resurfaced} tulisan Diangkat Kembali ditampilkan."
+        headlines_heading: Artikel Utama aktif
+        resurfaced_heading: Diangkat Kembali aktif
+        empty: Belum ada.
+        col_title: Judul
+        col_author: Penulis
+        col_since: Sejak
+        col_by: Oleh
+        col_action: Aksi
+        revoke_headline: Cabut Artikel Utama
+        revoke_resurfaced: Cabut Diangkat Kembali
+        criteria: Baca kriteria kurasi
+        back_to_mod: Kembali ke Pusat Moderasi
+        unknown_staff: "-"
+      mod_link:
+        label: Kurasi (Artikel Utama dan Diangkat Kembali)
+      flash:
+        featured: Tulisan dijadikan Pilihan.
+        unfeatured: Pilihan dicabut. Status Artikel Utama ikut dicabut.
+        headlined: Tulisan dijadikan Artikel Utama.
+        unheadlined: Status Artikel Utama dicabut. Tulisan tetap Pilihan.
+        resurfaced: Tulisan diangkat kembali.
+        unresurfaced: Status Diangkat Kembali dicabut.
+      errors:
+        disabled: Fitur kurasi belum aktif.
+        forbidden: Hanya admin atau super moderator yang dapat mengubah kurasi.
+        not_published: Hanya tulisan yang sudah terbit yang dapat dikurasi.
+        already_featured: Tulisan sudah menjadi Pilihan.
+        not_featured: Tulisan bukan Pilihan.
+        already_headline: Tulisan sudah menjadi Artikel Utama.
+        not_headline: Tulisan bukan Artikel Utama.
+        already_resurfaced: Tulisan sudah diangkat kembali.
+        not_resurfaced: Tulisan tidak sedang diangkat kembali.
+        too_recent: "Hanya tulisan yang terbit minimal %{days} hari lalu yang dapat diangkat kembali."
+        not_found: Tulisan tidak ditemukan.

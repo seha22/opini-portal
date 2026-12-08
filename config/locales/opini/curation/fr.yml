@@ -1,0 +1,70 @@
+---
+fr:
+  opini:
+    curation:
+      labels:
+        headline: À la une
+        featured: Sélection
+        resurfaced: Remis en avant
+      hero:
+        label_headline: À la une
+      resurfaced:
+        aria_label: Anciens articles remis en avant
+        heading: Remis en avant
+        intro: Des articles plus anciens redevenus d'actualité.
+        originally: "Publié le %{date}"
+      panel:
+        title: Curation
+        status_none: Aucune étiquette de curation.
+        status_featured: Sélection
+        status_headline: À la une
+        status_resurfaced: Remis en avant
+        status_label: "Statut :"
+        feature: Mettre en sélection
+        unfeature: Retirer de la sélection
+        headline: Mettre à la une
+        unheadline: Retirer de la une
+        resurface: Remettre en avant
+        unresurface: Retirer la remise en avant
+        slots_hint: "%{count} articles à la une actifs au maximum ; le plus ancien est retiré automatiquement et reste en sélection."
+        resurface_hint: "Uniquement pour les articles publiés il y a %{days} jours ou plus."
+        criteria: Critères de curation
+        manage: Gérer la curation
+      index:
+        title: Curation
+        heading: Curation visible
+        intro: "Articles à la une et remis en avant actuellement actifs sur l'accueil. %{headlines} à la une au maximum ; %{resurfaced} articles remis en avant affichés."
+        headlines_heading: Articles à la une actifs
+        resurfaced_heading: Remis en avant actifs
+        empty: Aucun pour le moment.
+        col_title: Titre
+        col_author: Auteur
+        col_since: Depuis
+        col_by: Par
+        col_action: Action
+        revoke_headline: Retirer de la une
+        revoke_resurfaced: Retirer la remise en avant
+        criteria: Lire les critères de curation
+        back_to_mod: Retour au centre de modération
+        unknown_staff: "-"
+      mod_link:
+        label: Curation (À la une et remis en avant)
+      flash:
+        featured: L'article est en sélection.
+        unfeatured: Sélection retirée. Le statut À la une est retiré aussi.
+        headlined: L'article est à la une.
+        unheadlined: Statut À la une retiré. L'article reste en sélection.
+        resurfaced: L'article a été remis en avant.
+        unresurfaced: Statut remis en avant retiré.
+      errors:
+        disabled: La curation n'est pas activée.
+        forbidden: Seuls les administrateurs ou super modérateurs peuvent modifier la curation.
+        not_published: Seuls les articles publiés peuvent être curés.
+        already_featured: L'article est déjà en sélection.
+        not_featured: L'article n'est pas en sélection.
+        already_headline: L'article est déjà à la une.
+        not_headline: L'article n'est pas à la une.
+        already_resurfaced: L'article est déjà remis en avant.
+        not_resurfaced: L'article n'est pas remis en avant.
+        too_recent: "Seuls les articles publiés il y a au moins %{days} jours peuvent être remis en avant."
+        not_found: Article introuvable.

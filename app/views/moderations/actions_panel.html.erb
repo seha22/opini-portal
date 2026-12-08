@@ -21,6 +21,7 @@
   </header>
 
   <%= render "opini/moderation/curator_note", article: @moderatable, viewer: current_user %><%# Fork Opini Portal (F5) %>
+  <%= render "opini/curation/panel", article: @moderatable, viewer: current_user if @moderatable.is_a?(Article) %><%# Fork Opini Portal (F8) %>
 
   <div class="reactions-container">
     <div class="thumb-reactions-container">

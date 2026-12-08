@@ -1,0 +1,6 @@
+<%# Tautan ke /mod/kurasi. Local: viewer. Hanya staf, hanya saat flag :opini_curation nyala. %>
+<% if Opini::Curation.enabled? && Opini::Curation.staff?(viewer) %>
+  <div class="crayons-layout opini-review__mod-link">
+    <a class="crayons-btn crayons-btn--secondary" href="<%= opini_curations_path %>"><%= t("opini.curation.mod_link.label") %></a>
+  </div>
+<% end %>

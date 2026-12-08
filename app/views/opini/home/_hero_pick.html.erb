@@ -6,6 +6,7 @@
     </a>
   <% end %>
   <div class="opini-pick__body">
+    <%= render "opini/articles/curation_labels", labels: local_assigns[:labels] %><%# Fork Opini Portal (F8) %>
     <% if badge %>
       <a class="opini-pick__badge" href="<%= tag_path(badge[:slug]) %>"><%= badge[:name] %></a>
     <% end %>

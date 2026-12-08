@@ -1,0 +1,47 @@
+<%# Panel "Kurasi" di panel moderasi artikel. Locals: article, viewer. Hanya staf + flag :opini_curation.
+    Panel ini dimuat di luar cache bersama (actions_panel), jadi viewer dikirim sebagai local. %>
+<% if Opini::Curation.enabled? && Opini::Curation.staff?(viewer) && article.published? %>
+  <% labels = Opini::Curation.labels_for([article]).fetch(article.id, []) %>
+  <% old_enough = article.published_at && article.published_at <= Opini::Curation::RESURFACE_MIN_AGE.ago %>
+  <% primary = "crayons-btn crayons-btn--s" %>
+  <% secondary = "crayons-btn crayons-btn--s crayons-btn--secondary" %>
+  <section class="crayons-card mb-4 p-4 align-left opini-curation-panel" aria-labelledby="opini-curation-panel-title">
+    <h2 id="opini-curation-panel-title" class="crayons-subtitle-3"><%= t("opini.curation.panel.title") %></h2>
+    <% if flash[:opini_curation_notice].present? %>
+      <p class="crayons-notice crayons-notice--success mt-2" role="status"><%= flash[:opini_curation_notice] %></p>
+    <% end %>
+    <% if flash[:opini_curation_error].present? %>
+      <p class="crayons-notice crayons-notice--danger mt-2" role="alert"><%= flash[:opini_curation_error] %></p>
+    <% end %>
+    <p class="mt-2">
+      <strong><%= t("opini.curation.panel.status_label") %></strong>
+      <%= labels.empty? ? t("opini.curation.panel.status_none") : labels.map { |label| t("opini.curation.labels.#{label}") }.to_sentence %>
+    </p>
+    <div class="flex flex-wrap gap-2 mt-2">
+      <% if article.featured? %>
+        <%= button_to t("opini.curation.panel.unfeature"), opini_curation_path(article.id, "pilihan"), method: :delete, class: secondary %>
+      <% else %>
+        <%= button_to t("opini.curation.panel.feature"), opini_curation_path(article.id, "pilihan"), class: primary %>
+      <% end %>
+      <% if labels.include?(:headline) %>
+        <%= button_to t("opini.curation.panel.unheadline"), opini_curation_path(article.id, "utama"), method: :delete, class: secondary %>
+      <% else %>
+        <%= button_to t("opini.curation.panel.headline"), opini_curation_path(article.id, "utama"), class: primary %>
+      <% end %>
+      <% if labels.include?(:resurfaced) %>
+        <%= button_to t("opini.curation.panel.unresurface"), opini_curation_path(article.id, "diangkat"), method: :delete, class: secondary %>
+      <% elsif old_enough %>
+        <%= button_to t("opini.curation.panel.resurface"), opini_curation_path(article.id, "diangkat"), class: primary %>
+      <% end %>
+    </div>
+    <p class="fs-s color-base-60 mt-2"><%= t("opini.curation.panel.slots_hint", count: Opini::Curation::HEADLINE_SLOTS) %></p>
+    <% unless old_enough || labels.include?(:resurfaced) %>
+      <p class="fs-s color-base-60"><%= t("opini.curation.panel.resurface_hint", days: Opini::Curation::RESURFACE_MIN_AGE.in_days.to_i) %></p>
+    <% end %>
+    <p class="fs-s mt-2">
+      <a class="crayons-link" href="<%= opini_curations_path %>" target="_top"><%= t("opini.curation.panel.manage") %></a>
+      &middot;
+      <a class="crayons-link" href="/kriteria-kurasi" target="_top"><%= t("opini.curation.panel.criteria") %></a>
+    </p>
+  </section>
+<% end %>

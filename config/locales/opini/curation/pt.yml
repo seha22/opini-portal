@@ -1,0 +1,70 @@
+---
+pt:
+  opini:
+    curation:
+      labels:
+        headline: Destaque principal
+        featured: Seleção
+        resurfaced: Reposto
+      hero:
+        label_headline: Destaque principal
+      resurfaced:
+        aria_label: Textos antigos trazidos de volta
+        heading: Reposto
+        intro: Textos antigos que voltaram a ser relevantes.
+        originally: "Publicado em %{date}"
+      panel:
+        title: Curadoria
+        status_none: Nenhum rótulo de curadoria.
+        status_featured: Seleção
+        status_headline: Destaque principal
+        status_resurfaced: Reposto
+        status_label: "Estado:"
+        feature: Tornar Seleção
+        unfeature: Remover Seleção
+        headline: Tornar Destaque principal
+        unheadline: Remover Destaque principal
+        resurface: Repor
+        unresurface: Remover Reposto
+        slots_hint: "No máximo %{count} destaques principais ativos; o mais antigo sai automaticamente e continua na Seleção."
+        resurface_hint: "Somente para textos publicados há %{days} dias ou mais."
+        criteria: Critérios de curadoria
+        manage: Gerir curadoria
+      index:
+        title: Curadoria
+        heading: Curadoria visível
+        intro: "Destaques principais e textos repostos ativos na página inicial. No máximo %{headlines} destaques; %{resurfaced} textos repostos são exibidos."
+        headlines_heading: Destaques principais ativos
+        resurfaced_heading: Repostos ativos
+        empty: Nenhum ainda.
+        col_title: Título
+        col_author: Autor
+        col_since: Desde
+        col_by: Por
+        col_action: Ação
+        revoke_headline: Remover Destaque principal
+        revoke_resurfaced: Remover Reposto
+        criteria: Ler os critérios de curadoria
+        back_to_mod: Voltar ao centro de moderação
+        unknown_staff: "-"
+      mod_link:
+        label: Curadoria (Destaques e repostos)
+      flash:
+        featured: O texto agora é Seleção.
+        unfeatured: Seleção removida. O estado de Destaque principal também foi removido.
+        headlined: O texto agora é Destaque principal.
+        unheadlined: Destaque principal removido. O texto continua na Seleção.
+        resurfaced: O texto foi reposto.
+        unresurfaced: Estado de reposto removido.
+      errors:
+        disabled: A curadoria não está ativada.
+        forbidden: Somente administradores ou super moderadores podem alterar a curadoria.
+        not_published: Somente textos publicados podem ser curados.
+        already_featured: O texto já está na Seleção.
+        not_featured: O texto não está na Seleção.
+        already_headline: O texto já é Destaque principal.
+        not_headline: O texto não é Destaque principal.
+        already_resurfaced: O texto já foi reposto.
+        not_resurfaced: O texto não está reposto.
+        too_recent: "Somente textos publicados há pelo menos %{days} dias podem ser repostos."
+        not_found: Texto não encontrado.

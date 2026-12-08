@@ -70,12 +70,27 @@ module Opini
       "contact" => { title: "Kontak Pengaduan", icon: "contact" }
     }.freeze
 
+    # Fork Opini Portal (F8): halaman Kriteria Kurasi (DRAFT) hanya dibuat saat kurasi dinyalakan
+    # (`opini:curation:enable`), supaya flag mati tidak menambah halaman publik. Idempoten.
+    CURATION_PAGE = { slug: "kriteria-kurasi", title: "Kriteria Kurasi", icon: "thumb-up" }.freeze
+
     def self.call(io: $stdout)
       new(io: io).call
     end
 
+    def self.ensure_curation_page(io = $stdout)
+      new(io: io).ensure_curation_page
+    end
+
     def initialize(io: $stdout)
       @io = io
+    end
+
+    def ensure_curation_page
+      @changed = false
+      apply_page(CURATION_PAGE[:slug], CURATION_PAGE)
+      say "halaman #{CURATION_PAGE[:slug]} diterapkan"
+      Settings::General.admin_action_taken_at = Time.current if @changed
     end
 
     def call
@@ -93,6 +108,7 @@ module Opini
       setup_profile_flag
       setup_channel_moderation_flag
       report_review_flag
+      report_curation_flag
       setup_smtp
       setup_contact_email
       report_governance
@@ -254,6 +270,11 @@ module Opini
       say Opini::Review::Status.flag_line
     end
 
+    # F8: kurasi terlihat TIDAK dinyalakan otomatis; hanya dilaporkan. Nyalakan: `bin/rails opini:curation:enable`.
+    def report_curation_flag
+      say Opini::Curation.flag_line
+    end
+
     def setup_flag(flag, env_name)
       if ENV[env_name] == "false"
         say "LEWATI flag #{flag}: #{env_name}=false"
@@ -356,20 +377,25 @@ module Opini
     end
 
     def setup_pages
-      PAGES.each do |slug, meta|
-        page = Page.find_or_initialize_by(slug: slug, subforem_id: nil)
-        if page.persisted? && page.body_markdown.to_s.exclude?(MANAGED_MARKER)
-          say "LEWATI page #{slug}: sudah ada dan bukan dikelola opini:setup"
-          next
-        end
-
-        page.assign_attributes(
-          title: meta[:title], description: "#{meta[:title]} #{community_name}",
-          body_markdown: page_body(slug), template: "contained", is_top_level_path: true
-        )
-        save_if_changed(page)
-      end
+      PAGES.each { |slug, meta| apply_page(slug, meta) }
+      # F8: halaman kriteria kurasi ikut dirawat hanya bila kurasi sudah dinyalakan
+      apply_page(CURATION_PAGE[:slug], CURATION_PAGE) if Opini::Curation.enabled?
       say "pages diterapkan"
+    end
+
+    # Tidak menimpa halaman yang sudah ada dan bukan dikelola opini:setup (mis. sudah diedit admin).
+    def apply_page(slug, meta)
+      page = Page.find_or_initialize_by(slug: slug, subforem_id: nil)
+      if page.persisted? && page.body_markdown.to_s.exclude?(MANAGED_MARKER)
+        say "LEWATI page #{slug}: sudah ada dan bukan dikelola opini:setup"
+        return
+      end
+
+      page.assign_attributes(
+        title: meta[:title], description: "#{meta[:title]} #{community_name}",
+        body_markdown: page_body(slug), template: "contained", is_top_level_path: true
+      )
+      save_if_changed(page)
     end
 
     def community_name
