@@ -405,7 +405,7 @@ bundle exec rspec spec/models/article_spec.rb spec/requests/articles* spec/reque
   spec/i18n_spec.rb spec/policies
 ```
 
-## F7d — Notifikasi lonceng ke peninjau (8 Des 2026; teruji lokal, belum di-deploy)
+## F7d — Notifikasi lonceng ke peninjau (8 Des 2026; ter-deploy di staging, uji lulus)
 Keluhan: admin tidak melihat notifikasi saat penulis mengajukan tulisan (notifikasi F7 hanya ke penulis).
 
 **Berkas baru**: `app/services/opini/review/reviewer_notifier.rb`, `app/workers/opini/review_reviewer_notify_worker.rb`,
@@ -430,6 +430,14 @@ Keluhan: admin tidak melihat notifikasi saat penulis mengajukan tulisan (notifik
 **Risiko**: lonceng peninjau menambah satu insert per peninjau per pengajuan (via Sidekiq `low_priority`); jumlah staf kecil.
 **Deploy**: tanpa migrasi, tanpa ENV baru. Cukup deploy kode.
 **Status tes (orkestrator)**: PostgreSQL 17 + pgvector dan Redis dipasang ulang di box (data dev hilang; DB test dimuat dari `db/schema.rb`, tanpa seed). Tiga kegagalan awal pada spec baru disebabkan data seed/urutan job pada spec itu sendiri; spec disesuaikan (abaikan pengguna bawaan DB, bersihkan antrean job sebelum enqueue, hitung per artikel). Spec F7d: 22 contoh, 0 gagal. Regresi gabungan (article, articles requests, api v1 articles, publish worker, services/articles, notifications, opini, i18n, policies): 2.307 contoh, 0 gagal. RuboCop 9 berkas bersih; ERB Lint bersih. Tanpa perubahan JS/aset.
+
+**Deploy staging & uji (8 Des 2026, 23.26 WIB, disetujui user)**: redeploy `opini-portal-staging` (deployment `8c3bu5ptnispzrszpt1qgchu`), commit terdeploy `e9d20efeb`, `/up` 200. Uji lewat runner (`bin/rails runner` via scheduled task sementara `f7tmp-*`):
+1. `uji_f7_penulis` mengajukan artikel uji id 11 "Uji F7d notifikasi peninjau" → `menunggu_tinjauan` (belum terbit).
+2. Admin `seha` menerima notifikasi `OpiniReviewQueue` (`read=false`, event_id 8); pengaju `uji_f7_penulis` hanya menerima notifikasi penulis `OpiniReview`, tidak ada `OpiniReviewQueue`.
+3. Disetujui oleh `seha` (`Opini::Review::Approve`) → artikel terbit, review `disetujui`; notifikasi `OpiniReviewQueue` milik `seha` menjadi `read=true`.
+4. Artikel 11 di-unpublish (`Articles::Unpublish`).
+5. Notifikasi uji artikel 11 (2 baris: pengaju + seha) dihapus; sisa notifikasi `OpiniReviewQueue` di akun `seha` = 0.
+Tulisan @elon yang menunggu tinjauan (id 9, 10) tidak disentuh dan tetap `menunggu_tinjauan`. Semua scheduled task `f7tmp-*` (21) dihapus; tersisa 10 task lama.
 
 ## Langkah berikutnya
 1. F4 sudah di-deploy ke staging (6 Des 2026 malam WIB). Branding DikabarinAja utuh; flag `opini_editor` dan `opini_profile` sudah menyala; migrasi `main_image_caption` dan `curator_note` sudah diterapkan saat boot. Beranda `<title>` kini "DikabarinAja". Profil `/seha` merender markup opini.
