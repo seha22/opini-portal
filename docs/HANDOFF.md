@@ -532,6 +532,45 @@ Risiko/catatan:
 - Review subagen terpisah: tanpa Critical; Important (`full_posts`, reset judul/ajakan saat tag berganti) dan Minor (tag tidak valid → ArgumentError, `\` pada URL, format tanggal) diperbaiki dan diuji; sisanya didokumentasikan di atas.
 - Tes: spec baru 34 contoh (service 18, request 10, rake 6), 0 gagal; regresi `spec/requests/opini spec/services/opini spec/tasks/opini_{curation,reactions,review,programs}_spec.rb spec/requests/{stories_index,admin/configs}_spec.rb spec/i18n_spec.rb`: 709 contoh, 0 gagal; `spec/requests/events_spec.rb`: 30 contoh, 0 gagal (sendirian). Rubocop & erb_lint berkas F10 bersih.
 
+## F11 — Lencana Penulis Terpercaya
+
+Perubahan ada di working tree `staging` (9 Des 2026), dengan verifikasi database dan commit oleh orkestrator. Flag `opini_badges` mati secara bawaan. Belum di-deploy. Tidak ada migrasi, perubahan skema, ENV baru, atau JavaScript baru.
+
+- **Alur redaksi.** Forem menyimpan lencana `penulis-terpercaya` sebagai Badge dan pemberiannya sebagai BadgeAchievement. Admin dapat mengelola lencana lewat Admin > Badges. Rake pemberian memakai pesan Indonesia dan mempertahankan perilaku notifikasi Forem, termasuk email bagi penerima yang mengaktifkannya. Lencana yang terlihat di profil F4, byline dan kotak penulis F3, serta kartu Opini menautkan halaman kriteria. Peran F7 `opini_trusted_writer` dikelola terpisah.
+- **Kriteria.** Akun minimal 60 hari, minimal 5 artikel terbit, minimal 2 Pilihan atau Artikel Utama, dan profil berisi nama, foto, ringkasan, serta tautan situs atau sosial. Utama merupakan bagian dari `featured` di F8 sehingga satu artikel dihitung satu kali. Pemeriksaan sanksi menggunakan peran `suspended`, `spam`, dan `comment_suspended`. Penghapusan permanen artikel tidak menyimpan riwayat moderator dan penulis yang bisa dicocokkan secara murah. Foto terisi termasuk avatar yang dibuat saat pendaftaran karena Forem menyimpannya di kolom yang sama. Admin menilai foto dan kualitas secara manual. Tanpa unggah identitas. Verifikasi figur publik dan lembaga ditunda.
+- **Pencabutan dan cache.** Rake menghapus achievement dan mencatat alasan pada log Rails. Admin tetap dapat menggunakan penghapusan bawaan tanpa kolom alasan. Pemberian tunggal dari Admin dan rake memakai kunci transaksi pada pengguna. Set ID pemegang diambil sekali per permintaan, dengan TTL 10 menit. Pemberian, pencabutan, dan perubahan slug terkait mengganti versi kunci fragmen dan menjadwalkan purge Fastly untuk beranda, profil, serta halaman baca, termasuk kartu artikel terkait. Jika hanya mengubah flag lewat Admin, HTML edge yang sudah tersimpan mengikuti TTL yang berlaku. Task `enable` dan `disable` juga menjadwalkan purge. Fallback berbasis path membersihkan beranda.
+
+### Berkas dan dampak merge
+
+- Baru: `app/services/opini/writer_badge.rb`, `app/helpers/opini/writer_badge_helper.rb`, `app/views/opini/badges/_writer_badge.html.erb`, aset `app/assets/images/opini/penulis-terpercaya.png` dan `app/assets/stylesheets/opini/_badges.scss`, locale id/en/fr/pt di `config/locales/opini/badges/`, task `lib/tasks/opini_badges.rake`, serta `spec/requests/opini/writer_badge_spec.rb`, `spec/services/opini/writer_badge_spec.rb`, dan `spec/tasks/opini_badges_spec.rb`.
+- Fork: `Opini::Setup` dan `Opini::PageContent` menyiapkan halaman publik dengan penanda DRAFT tanpa menimpa halaman admin yang sudah melepas penanda pengelolaan. `Opini::HomeHelper` memasukkan versi lencana ke kunci fragmen. Concern beranda dan profil menambahkan kunci edge. Template profil, kotak penulis, kartu, dan pilihan hero memakai partial lencana yang sama.
+- Inti Forem: `app/models/badge.rb` membatalkan cache saat slug terkait berubah. `app/models/badge_achievement.rb` menserialkan pemberian tunggal F11 dan membatalkan cache setelah transaksi. Periksa konflik lokal bila upstream mengubah callback model atau alur penguncian. `app/controllers/stories_controller.rb` menambahkan kunci edge pada halaman baca F3 agar kartu terkait bisa ikut dihapus dari cache. `app/views/articles/show.html.erb` menempatkan lencana di byline F3. Bagian yang perlu diperiksa saat merge adalah header cache artikel dan markup byline. `app/assets/stylesheets/views.scss` mengimpor SCSS baru dan memerlukan build aset saat deploy.
+
+### Operasi setelah rilis oleh orkestrator
+
+1. Jalankan `bin/rails opini:badges:setup` untuk membuat lencana dan Page DRAFT di `/lencana-penulis-terpercaya`. Tinjau teks kriteria di Admin > Pages. `opini:setup` melaporkan flag, dengan pembuatan halaman hanya jika flag sudah aktif.
+2. Jalankan `bin/rails opini:badges:status` dan `bin/rails opini:badges:candidates`. Setelah siap, jalankan `bin/rails opini:badges:enable` atau nyalakan lewat Admin > Feature Flags. Gunakan `bin/rails opini:badges:disable` untuk mematikan tampilan Opini. Lencana Forem yang sudah diberikan masih tersedia di fitur bawaan.
+3. Gunakan `bin/rails 'opini:badges:award[username]'` dan `bin/rails 'opini:badges:revoke[username,alasan]'` untuk perubahan manual dengan jejak log. Catat keputusan kebijakan di HANDOFF tanpa menyalin alasan pribadi tiap akun.
+
+### Verifikasi
+
+- `bundle exec rspec spec/i18n_spec.rb` lulus, 4 contoh dan 0 gagal. Jest terarah dengan `yarn jest --runInBand --runTestsByPath app/javascript/packs/__tests__/opiniHome.test.js app/javascript/packs/__tests__/opiniArticle.test.js` lulus, 12 tes dan 0 gagal pada 2 suite. `yarn build`, kompilasi Sass terarah, ERB Lint 6 berkas, dan `git diff --check` lulus.
+- RuboCop pada 14 berkas menemukan 38 pelanggaran lama di `badge_achievement.rb` dan `stories_controller.rb`. Baris F11 serta berkas lainnya bersih. Percobaan Jest awal memakai skrip paket yang menyertakan direktori tes bawaan dan dihentikan setelah menemukan kegagalan `window.matchMedia` di suite `ArticleCoverImage`. Perintah Jest terarah di atas memeriksa suite F2–F3.
+- RSpec berbasis Rails berhenti di `ActiveRecord::Migration.maintain_test_schema!` karena sandbox menolak akses soket PostgreSQL lokal. Percobaan terarah F11 menjalankan 0 contoh, 0 kegagalan contoh, dan 3 galat pemuatan. Regresi gabungan menjalankan 0 contoh, 0 kegagalan contoh, dan 55 galat pemuatan. Jalankan perintah berikut di luar sandbox sebelum menandai F11 terverifikasi.
+
+  ```bash
+  bundle exec rspec spec/requests/opini spec/services/opini spec/models/badge_spec.rb spec/models/badge_achievement_spec.rb spec/requests/user/user_profile_spec.rb spec/requests/user/user_profile_comments_spec.rb spec/requests/stories_index_spec.rb spec/requests/stories_show_spec.rb spec/requests/admin/badge_achievements_spec.rb spec/workers/badge_achievements/badge_award_worker_spec.rb spec/tasks/opini*_spec.rb --fail-fast
+  ```
+
+  Pemeriksaan sintaks dan gaya yang dijalankan pada berkas F11.
+
+  ```bash
+  bundle exec rubocop --cache false app/helpers/opini/home_helper.rb app/helpers/opini/writer_badge_helper.rb app/models/badge_achievement.rb app/services/opini/page_content.rb app/services/opini/setup.rb app/services/opini/writer_badge.rb lib/tasks/opini_badges.rake spec/requests/opini/writer_badge_spec.rb spec/services/opini/writer_badge_spec.rb spec/tasks/opini_badges_spec.rb app/controllers/concerns/opini/home_rendering.rb app/controllers/concerns/opini/profile_rendering.rb app/controllers/stories_controller.rb app/models/badge.rb
+  bundle exec erb_lint app/views/articles/show.html.erb app/views/opini/articles/_author_box.html.erb app/views/opini/articles/_card.html.erb app/views/opini/badges/_writer_badge.html.erb app/views/opini/home/_hero_pick.html.erb app/views/opini/profile/_header.html.erb
+  ```
+
+- **Verifikasi orkestrator (9 Des 2026, 02.30 WIB, di luar sandbox):** pekerja Claude Code kena limit di tengah fase, dilanjutkan Codex; RSpec tidak bisa jalan di sandbox Codex. Orkestrator memperbaiki 4 kegagalan (kartu dan hero pick memanggil `user.id` pada `Articles::CachedEntity`, kini `story.user_id`; spec memakai `has_role?` privat). Spec F11: 26 contoh, 0 gagal. Regresi gabungan (opini, tasks, i18n, stories, articles, badge, badge_achievement, user, admin badges, reactions, events): 1.861 contoh, 2 gagal di `spec/requests/user/user_suggestions_spec.rb`, yang juga gagal di baseline tanpa F11 (bukan regresi F11).
+
 ## Langkah berikutnya
 1. F4 sudah di-deploy ke staging (6 Des 2026 malam WIB). Branding DikabarinAja utuh; flag `opini_editor` dan `opini_profile` sudah menyala; migrasi `main_image_caption` dan `curator_note` sudah diterapkan saat boot. Beranda `<title>` kini "DikabarinAja". Profil `/seha` merender markup opini.
 2. Jalankan kembali suite RSpec F5 dan tinjau tampilan desktop serta mobile di lingkungan lokal dengan PostgreSQL, Redis, dan server dev aktif.

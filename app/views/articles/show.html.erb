@@ -173,6 +173,7 @@
                   </div>
                   <div class="pl-3 flex-1">
                     <a href="/<%= @user.username %>" class="crayons-link fw-bold"><%= @user.name %></a>
+                    <%= opini_writer_badge(@user.id, icon_only: true) if opini_article %><%# Fork Opini Portal (F11) %>
                     <%= subscription_icon(@user) %>
                     <%= community_leader_icon(@user) %>
                     <% if @user.spam? %>

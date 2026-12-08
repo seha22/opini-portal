@@ -17,6 +17,7 @@ class BadgeAchievement < ApplicationRecord
   validates :badge_id, uniqueness: { scope: :user_id, if: :single_award_badge? }
 
   before_validation :render_rewarding_context_message_html
+  before_create :serialize_opini_writer_badge_award # Fork Opini Portal (F11)
   after_create :award_credits
   after_create :apply_top_seven_reputation_modifier_changes
   after_create :calculate_user_score
@@ -34,6 +35,17 @@ class BadgeAchievement < ApplicationRecord
 
   private
 
+  # Fork Opini Portal (F11): Admin dan rake memakai kunci pengguna yang sama saat memberi lencana tunggal.
+  def serialize_opini_writer_badge_award
+    return unless single_award_badge? && badge_slug == Opini::WriterBadge::SLUG
+
+    User.where(id: user_id).lock.pick(:id)
+    return unless self.class.exists?(user_id: user_id, badge_id: badge_id)
+
+    errors.add(:badge_id, :taken)
+    throw :abort
+  end
+
   def calculate_user_score
     user.calculate_score
   end
@@ -42,6 +54,7 @@ class BadgeAchievement < ApplicationRecord
     return unless user_id
 
     Users::BustCacheWorker.perform_async(user_id)
+    Opini::WriterBadge.refresh_caches! if badge&.slug == Opini::WriterBadge::SLUG # Fork Opini Portal (F11)
   end
 
   def render_rewarding_context_message_html

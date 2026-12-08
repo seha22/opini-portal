@@ -1,0 +1,16 @@
+---
+en:
+  opini:
+    badges:
+      description: "A writer who consistently writes well and follows the community guidelines. Awarded manually by the editorial team, without any identity upload."
+      reward_message: "Thank you for consistently writing well at %{community}. You earned the Trusted Writer badge."
+      label: Trusted Writer
+      criteria_link: Learn the Trusted Writer badge criteria
+      results:
+        awarded: "Trusted Writer badge awarded to @%{username}."
+        revoked: "Trusted Writer badge revoked from @%{username}."
+      errors:
+        no_user: User not found.
+        no_badge: The badge has not been created. Run opini:badges:setup.
+        already_awarded: "@%{username} already holds the Trusted Writer badge."
+        not_awarded: "@%{username} does not hold the Trusted Writer badge."

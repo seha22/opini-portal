@@ -25,7 +25,8 @@ module Opini
       @opini_filter = Opini::Home.normalize_filter(params[:filter])
       @opini_page = Opini::Home.normalize_page(page_number_param)
 
-      set_surrogate_key_header "main_app_home_page", "opini-home"
+      # Fork Opini Portal (F11): kartu beranda ikut dibersihkan ketika lencana berubah.
+      set_surrogate_key_header "main_app_home_page", "opini-home", Opini::WriterBadge::SURROGATE_KEY
       set_cache_control_headers(60, stale_while_revalidate: 60, stale_if_error: 86_400)
 
       render template: "opini/home/index"

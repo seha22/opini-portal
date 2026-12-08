@@ -56,6 +56,7 @@
           <% end %>
           <span class="opini-card__author-name"><%= author %></span>
         </a>
+        <%= opini_writer_badge(story.user_id, icon_only: true) %><%# Fork Opini Portal (F11) %>
       <% end %>
       <% unless compact %>
         <span class="opini-card__stats">

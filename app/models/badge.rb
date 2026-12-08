@@ -14,6 +14,7 @@ class Badge < ApplicationRecord
   validates :bonus_weight, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
 
   before_validation :generate_slug
+  after_update_commit :refresh_opini_writer_badge_cache, if: :saved_change_to_slug? # Fork Opini Portal (F11)
 
   def self.id_for_slug(slug)
     select(:id).find_by(slug: slug)&.id
@@ -24,6 +25,11 @@ class Badge < ApplicationRecord
   end
 
   private
+
+  # Fork Opini Portal (F11): perubahan slug di Admin dapat mengubah siapa yang memakai lencana ini.
+  def refresh_opini_writer_badge_cache
+    Opini::WriterBadge.refresh_caches! if saved_change_to_slug.include?(Opini::WriterBadge::SLUG)
+  end
 
   def generate_slug
     if slug.present?

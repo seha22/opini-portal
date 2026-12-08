@@ -1,0 +1,16 @@
+---
+fr:
+  opini:
+    badges:
+      description: "Un auteur qui écrit régulièrement de bons textes et respecte les règles de la communauté. Attribué manuellement par la rédaction, sans envoi de pièce d'identité."
+      reward_message: "Merci d'écrire avec constance sur %{community}. Vous avez obtenu le badge Auteur de confiance."
+      label: Auteur de confiance
+      criteria_link: Découvrir les critères du badge Auteur de confiance
+      results:
+        awarded: "Badge Auteur de confiance attribué à @%{username}."
+        revoked: "Badge Auteur de confiance retiré à @%{username}."
+      errors:
+        no_user: Utilisateur introuvable.
+        no_badge: Le badge n'a pas été créé. Exécutez opini:badges:setup.
+        already_awarded: "@%{username} possède déjà le badge Auteur de confiance."
+        not_awarded: "@%{username} ne possède pas le badge Auteur de confiance."

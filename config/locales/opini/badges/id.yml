@@ -1,0 +1,16 @@
+---
+id:
+  opini:
+    badges:
+      description: "Penulis yang konsisten menulis dengan baik dan menaati pedoman komunitas. Diberikan manual oleh tim redaksi, tanpa unggah identitas."
+      reward_message: "Terima kasih telah konsisten menulis dengan baik di %{community}. Anda mendapat lencana Penulis Terpercaya."
+      label: Penulis Terpercaya
+      criteria_link: Pelajari kriteria lencana Penulis Terpercaya
+      results:
+        awarded: "Lencana Penulis Terpercaya diberikan kepada @%{username}."
+        revoked: "Lencana Penulis Terpercaya dicabut dari @%{username}."
+      errors:
+        no_user: Pengguna tidak ditemukan.
+        no_badge: Lencana belum dibuat. Jalankan opini:badges:setup.
+        already_awarded: "@%{username} sudah memegang lencana Penulis Terpercaya."
+        not_awarded: "@%{username} tidak memegang lencana Penulis Terpercaya."

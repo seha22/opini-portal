@@ -18,6 +18,8 @@ module Opini
       @opini_page = Opini::AuthorProfile.normalize_page(page_number_param)
       @opini_page = 1 unless Opini::AuthorProfile::LIST_TABS.include?(@opini_tab)
 
+      set_surrogate_key_header(*@user.profile_cache_keys, Opini::WriterBadge::SURROGATE_KEY) # Fork Opini Portal (F11)
+
       # TTL pendek: tab Pilihan bergantung pada status featured artikel yang tidak membersihkan kunci profil.
       set_cache_control_headers(60, stale_while_revalidate: 60, stale_if_error: 86_400)
 

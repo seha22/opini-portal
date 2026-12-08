@@ -77,6 +77,13 @@ module Opini
     # Fork Opini Portal (F10): halaman bantuan Topik Pilihan & Kegiatan (DRAFT), dibuat saat `opini:programs:enable`.
     PROGRAMS_PAGE = { slug: "program-topik", title: "Program Topik Pilihan & Kegiatan", icon: "smart" }.freeze
 
+    # Fork Opini Portal (F11): halaman kriteria lencana (DRAFT), dibuat saat setup lencana.
+    BADGES_PAGE = { slug: "lencana-penulis-terpercaya", title: "Lencana Penulis Terpercaya", icon: "thumb-up" }.freeze
+
+    def self.ensure_badges_page(io = $stdout)
+      new(io: io).ensure_badges_page
+    end
+
     def self.call(io: $stdout)
       new(io: io).call
     end
@@ -97,6 +104,13 @@ module Opini
       @changed = false
       apply_page(CURATION_PAGE[:slug], CURATION_PAGE)
       say "halaman #{CURATION_PAGE[:slug]} diterapkan"
+      Settings::General.admin_action_taken_at = Time.current if @changed
+    end
+
+    def ensure_badges_page
+      @changed = false
+      apply_page(BADGES_PAGE[:slug], BADGES_PAGE)
+      say "halaman #{BADGES_PAGE[:slug]} diterapkan"
       Settings::General.admin_action_taken_at = Time.current if @changed
     end
 
@@ -125,6 +139,7 @@ module Opini
       report_curation_flag
       report_reactions_flag
       report_programs_flag
+      report_badges_flag
       setup_smtp
       setup_contact_email
       report_governance
@@ -301,6 +316,11 @@ module Opini
       say Opini::Programs.flag_line
     end
 
+    # F11: lencana Penulis Terpercaya TIDAK dinyalakan otomatis; hanya dilaporkan (`bin/rails opini:badges:enable`).
+    def report_badges_flag
+      say Opini::WriterBadge.flag_line
+    end
+
     def setup_flag(flag, env_name)
       if ENV[env_name] == "false"
         say "LEWATI flag #{flag}: #{env_name}=false"
@@ -407,6 +427,7 @@ module Opini
       # F8: halaman kriteria kurasi ikut dirawat hanya bila kurasi sudah dinyalakan
       apply_page(CURATION_PAGE[:slug], CURATION_PAGE) if Opini::Curation.enabled?
       apply_page(PROGRAMS_PAGE[:slug], PROGRAMS_PAGE) if Opini::Programs.enabled? # F10
+      apply_page(BADGES_PAGE[:slug], BADGES_PAGE) if Opini::WriterBadge.enabled? # F11
       say "pages diterapkan"
     end
 

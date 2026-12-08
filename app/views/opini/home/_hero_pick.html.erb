@@ -11,6 +11,9 @@
       <a class="opini-pick__badge" href="<%= tag_path(badge[:slug]) %>"><%= badge[:name] %></a>
     <% end %>
     <h3 class="opini-pick__title"><a href="<%= story.path %>"><%= story.title %></a></h3>
-    <p class="opini-pick__byline"><%= t("views.opini.hero.by", name: user&.name.presence || user&.username) %></p>
+    <p class="opini-pick__byline">
+      <%= t("views.opini.hero.by", name: user&.name.presence || user&.username) %>
+      <%= opini_writer_badge(story.user_id, icon_only: true) %>
+    </p>
   </div>
 </article>

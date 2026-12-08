@@ -531,7 +531,8 @@ class StoriesController < ApplicationController
       response.headers["Expires"] = "0"
     else
       user_keys = @article.user&.profile_identity_cache_keys
-      set_surrogate_key_header(@article.record_key, *user_keys, @article.organization&.record_key)
+      badge_key = Opini::WriterBadge::SURROGATE_KEY if Opini::Reading.enabled? # Fork Opini Portal (F11)
+      set_surrogate_key_header(@article.record_key, *user_keys, @article.organization&.record_key, badge_key)
     end
 
     redirect_if_appropriate

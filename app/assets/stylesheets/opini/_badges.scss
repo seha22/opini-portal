@@ -1,0 +1,50 @@
+@import 'config/import';
+
+// Fork Opini Portal (F11): lencana di sebelah nama penulis, dengan tautan kriteria yang terpisah.
+.opini-writer-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--su-1);
+  min-width: 24px;
+  min-height: 24px;
+  vertical-align: middle;
+  color: var(--base-100);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  &__icon {
+    flex: none;
+    color: var(--accent-success-darker);
+    width: 1em;
+    height: 1em;
+    min-width: 14px;
+    min-height: 14px;
+  }
+
+  &--labeled {
+    padding: 2px var(--su-2) 2px var(--su-1);
+    border: 1px solid currentColor;
+    border-radius: var(--radius);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.02em;
+  }
+}
+
+.opini-card__footer > .opini-writer-badge {
+  position: relative;
+  z-index: 1;
+  margin-inline: calc(var(--su-2) - var(--su-4)) auto;
+}

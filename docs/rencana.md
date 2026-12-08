@@ -20,6 +20,7 @@ Dicatat 6 Des 2026 (keputusan user):
 | F5 Kurasi & moderasi | Implementasi lokal di `staging`, verifikasi RSpec berbasis database tertahan |
 | F6 Deploy staging | **Selesai** (7 Des 2026): HTTPS, backup R2, uji unggah, SMTP Brevo. Sisa di luar F6: URL publik R2 produksi (butuh domain) |
 | F7 Moderasi lanjutan | Implementasi F7a–F7c di `staging` (flag `opini_review` mati; belum di-deploy) |
+| F11 Lencana Penulis Terpercaya | Di working tree `staging`, menunggu uji database dan commit orkestrator. Flag `opini_badges` mati secara bawaan, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f11--lencana-penulis-terpercaya) |
 | F10 Topik Pilihan + Kegiatan | Di-commit di `staging` (setelah orkestrator commit), flag `opini_programs` mati, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f10--topik-pilihan-campaign-dan-kegiatan-ringan) |
 | F9 Reaksi bermakna + Nilai Tertinggi | Di-commit di `staging` (setelah orkestrator commit), flag `opini_reactions` mati, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f9--reaksi-bermakna-berbahasa-indonesia--widget-nilai-tertinggi) |
 | F8 Kurasi terlihat | Di-commit di `staging` (setelah orkestrator commit), flag `opini_curation` mati, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f8--kurasi-terlihat-pilihan-artikel-utama-diangkat-kembali) dan [kriteria-kurasi.md](kriteria-kurasi.md) |
@@ -133,3 +134,8 @@ Diambil orkestrator agar fase bisa jalan; user dapat mengubahnya.
 - **F10** Widget "Kegiatan" di sidebar beranda: maks 3 Event `published` dengan `end_time` > sekarang, urut `start_time`; tersembunyi bila kosong.
 - **F10** Halaman bantuan "Program Topik Pilihan & Kegiatan" (`/program-topik`) berstatus DRAFT, dibuat saat `opini:programs:enable`.
 - **F9** Ikon bawaan dipertahankan (hanya label diganti): mengganti ikon menyentuh aset SVG bersama dan JS `articleReactions` yang berisiko; dapat dilakukan belakangan.
+- **F11** Nama lencana Penulis Terpercaya dengan slug `penulis-terpercaya`, menggunakan Badge dan BadgeAchievement Forem. Tanpa unggah KTP, pindaian identitas, atau penyimpanan nomor identitas.
+- **F11** Admin memberi lencana secara manual lewat Admin > Badges atau rake. Task `opini:badges:candidates` hanya menampilkan kandidat.
+- **F11** Kandidat berusia akun minimal 60 hari, memiliki minimal 5 artikel terbit dan 2 di antaranya Pilihan atau Artikel Utama (satu artikel dihitung sekali). Dengan F8 mati, hitung dari `featured`. Kandidat harus memiliki nama, foto profil, ringkasan, dan minimal satu tautan situs atau sosial, serta bebas dari peran `suspended`, `spam`, dan `comment_suspended`. Riwayat penghapusan artikel oleh moderator enam bulan tidak dapat ditentukan secara murah dari data Forem. Admin memeriksa kualitas, foto, dan kepatuhan sebelum memberi lencana.
+- **F11** Admin dapat mencabut lencana saat pedoman dilanggar. Task `opini:badges:revoke[username,alasan]` menghapus achievement dan mencatat alasan di log Rails. Lencana menjadi sinyal publik. Peran F7 `opini_trusted_writer` tetap dikelola terpisah untuk antrean tinjauan.
+- **F11** Verifikasi figur publik dan lembaga ditunda. Alur manual menunggu keputusan user.

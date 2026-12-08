@@ -10,6 +10,7 @@
       <%= user.name %>
       <% name_icons = safe_join([subscription_icon(user), community_leader_icon(user)].compact_blank, " ") %>
       <% if name_icons.present? %><span class="opini-profile__name-icons"><%= name_icons %></span><% end %>
+      <%= opini_writer_badge(user.id) %>
       <% if user.spam? %><span class="c-indicator c-indicator--danger">Spam</span><% end %>
     </h1>
     <p class="opini-profile__handle">@<%= user.username %></p>

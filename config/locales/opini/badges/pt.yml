@@ -1,0 +1,16 @@
+---
+pt:
+  opini:
+    badges:
+      description: "Autor que escreve bem com constância e segue as diretrizes da comunidade. Concedido manualmente pela redação, sem envio de documento de identidade."
+      reward_message: "Obrigado por escrever bem com constância em %{community}. Você recebeu o selo Autor Confiável."
+      label: Autor Confiável
+      criteria_link: Conheça os critérios do selo Autor Confiável
+      results:
+        awarded: "Selo Autor Confiável concedido a @%{username}."
+        revoked: "Selo Autor Confiável removido de @%{username}."
+      errors:
+        no_user: Usuário não encontrado.
+        no_badge: O selo não foi criado. Execute opini:badges:setup.
+        already_awarded: "@%{username} já possui o selo Autor Confiável."
+        not_awarded: "@%{username} não possui o selo Autor Confiável."

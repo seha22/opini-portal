@@ -150,6 +150,34 @@ module Opini
       MD
     end
 
+    # Fork Opini Portal (F11): kriteria publik lencana Penulis Terpercaya. Tanpa unggah identitas.
+    def lencana_penulis_terpercaya(name)
+      <<~MD
+        # Lencana Penulis Terpercaya
+
+        Lencana **Penulis Terpercaya** adalah tanda publik bahwa seorang penulis di #{name} konsisten menulis dengan
+        baik dan menaati pedoman. **Kami tidak meminta KTP, pindaian identitas, atau nomor identitas apa pun.**
+
+        ## Kriteria Minimum
+        - Akun berusia minimal 60 hari.
+        - Minimal 5 artikel terbit.
+        - Minimal 2 di antaranya berlabel Pilihan atau Artikel Utama. Satu tulisan dihitung satu kali.
+        - Tidak sedang dikenai sanksi (ditangguhkan, ditandai spam, atau komentar ditangguhkan).
+        - Profil lengkap: nama, foto profil, ringkasan diri, dan minimal satu tautan (situs atau media sosial).
+
+        Tim redaksi menilai kualitas tulisan, kesesuaian foto profil, dan kepatuhan terhadap pedoman,
+        lalu memberikan lencana secara manual.
+
+        ## Pencabutan
+        Lencana dapat dicabut bila ada pelanggaran [Pedoman Komunitas](/code-of-conduct).
+
+        ## Catatan
+        Lencana adalah sinyal bagi pembaca. Lencana tidak mengubah hak menulis atau proses tinjauan tulisan Anda.
+        Verifikasi figur publik atau lembaga belum tersedia. Pertanyaan dapat disampaikan lewat halaman
+        [Kontak Pengaduan](/contact).
+      MD
+    end
+
     def contact(name)
       <<~MD
         # Kontak Pengaduan #{name}
