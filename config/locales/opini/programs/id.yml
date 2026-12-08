@@ -1,0 +1,26 @@
+---
+id:
+  time:
+    formats:
+      opini_event: "%d/%m/%Y, %H.%M %Z"
+  opini:
+    programs:
+      topic:
+        kicker: Topik Pilihan
+        write: Tulis tentang topik ini
+        view_all: Lihat semua tulisan
+        about: Tentang topik
+        latest: Tulisan terbaru tentang topik ini
+      events:
+        title: Kegiatan
+        view_all: Lihat semua kegiatan
+        types:
+          live_stream: Siaran langsung
+          takeover: Takeover
+          other: Kegiatan
+          challenge: Tantangan
+          meetup: Pertemuan
+          conference: Konferensi
+      editor:
+        aria_label: Topik Pilihan pekan ini
+        hint: "Topik Pilihan pekan ini: %{title} — tambahkan tag #%{tag}"

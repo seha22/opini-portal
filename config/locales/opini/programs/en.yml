@@ -1,0 +1,26 @@
+---
+en:
+  time:
+    formats:
+      opini_event: "%b %-d, %Y, %H:%M %Z"
+  opini:
+    programs:
+      topic:
+        kicker: Featured Topic
+        write: Write about this topic
+        view_all: See all posts
+        about: About the topic
+        latest: Latest posts on this topic
+      events:
+        title: Events
+        view_all: See all events
+        types:
+          live_stream: Live stream
+          takeover: Takeover
+          other: Event
+          challenge: Challenge
+          meetup: Meetup
+          conference: Conference
+      editor:
+        aria_label: This week's Featured Topic
+        hint: "This week's Featured Topic: %{title} — add the tag #%{tag}"

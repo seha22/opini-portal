@@ -4,6 +4,7 @@
 <% end %>
 
 <% if user_signed_in? %>
+  <%= render "opini/articles/programs_hint" %><%# Fork Opini Portal (F10): kosong bila flag opini_programs mati %>
   <%= render "shared/webcomponents_loader_script" %>
   <%= render "articles/v2_form", article: @article, organizations: @organizations, version: @version %>
   <%= javascript_include_tag "articleForm", defer: true %>

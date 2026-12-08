@@ -20,6 +20,7 @@ Dicatat 6 Des 2026 (keputusan user):
 | F5 Kurasi & moderasi | Implementasi lokal di `staging`, verifikasi RSpec berbasis database tertahan |
 | F6 Deploy staging | **Selesai** (7 Des 2026): HTTPS, backup R2, uji unggah, SMTP Brevo. Sisa di luar F6: URL publik R2 produksi (butuh domain) |
 | F7 Moderasi lanjutan | Implementasi F7a–F7c di `staging` (flag `opini_review` mati; belum di-deploy) |
+| F10 Topik Pilihan + Kegiatan | Di-commit di `staging` (setelah orkestrator commit), flag `opini_programs` mati, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f10--topik-pilihan-campaign-dan-kegiatan-ringan) |
 | F9 Reaksi bermakna + Nilai Tertinggi | Di-commit di `staging` (setelah orkestrator commit), flag `opini_reactions` mati, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f9--reaksi-bermakna-berbahasa-indonesia--widget-nilai-tertinggi) |
 | F8 Kurasi terlihat | Di-commit di `staging` (setelah orkestrator commit), flag `opini_curation` mati, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f8--kurasi-terlihat-pilihan-artikel-utama-diangkat-kembali) dan [kriteria-kurasi.md](kriteria-kurasi.md) |
 
@@ -126,4 +127,9 @@ Diambil orkestrator agar fase bisa jalan; user dapat mengubahnya.
 - **F9** Slug reaksi di `config/reactions.yml` tidak berubah; hanya label tampilan yang diganti saat flag `opini_reactions` nyala: like=Bermanfaat, unicorn=Inspiratif, exploding_head=Mencerahkan, raised_hands=Setuju, fire=Tajam. Satu pembaca boleh memberi beberapa nilai; tidak ada nilai negatif publik; readinglist tetap terpisah dan bukan nilai.
 - **F9** Kosakata "nilai" untuk agregat ("12 nilai") di kartu dan tombol "Beri nilai"; kata "reaksi" tetap di tempat teknis (URL, admin, kode).
 - **F9** Widget "Nilai Tertinggi": 5 artikel terbit (bukan spam/terjadwal) dengan nilai publik terbanyak yang diberikan dalam 24 jam terakhir (`Opini::Reactions::TOP_RATED_WINDOW`, bukan 12 jam Kompasiana karena situs kecil), hanya artikel terbit ≤ 7 hari, minimal 1 nilai, tidak dirender bila kosong, cache 10 menit.
+- **F10** Nama program "Topik Pilihan"; satu topik aktif sekali waktu memakai `Settings::Campaign` bawaan (display_name = judul, featured_tags[0] = tag utama, call_to_action = ajakan, url = tautan opsional http(s)/relatif, sidebar_enabled = aktif, articles_expiry_time = masa tayang minggu). Tanpa model baru; admin tetap bisa memakai Admin > Customization > Campaign.
+- **F10** Kegiatan/kompetisi ringan memakai model `Event` bawaan (+ Pages). Tanpa hadiah uang, pendaftaran berbayar, atau operasional luring di kode; kompetisi berhadiah menunggu keputusan user.
+- **F10** Daftar tulisan topik = halaman tag bawaan `/t/<tag>`; tombol "Tulis tentang topik ini" = `/new/<tag>` bawaan Forem (prefill tag); banner beranda memuat 5 tulisan terbaru bertag utama dalam masa tayang. Ajakan di editor hanya teks (tag tidak dipaksa).
+- **F10** Widget "Kegiatan" di sidebar beranda: maks 3 Event `published` dengan `end_time` > sekarang, urut `start_time`; tersembunyi bila kosong.
+- **F10** Halaman bantuan "Program Topik Pilihan & Kegiatan" (`/program-topik`) berstatus DRAFT, dibuat saat `opini:programs:enable`.
 - **F9** Ikon bawaan dipertahankan (hanya label diganti): mengganti ikon menyentuh aset SVG bersama dan JS `articleReactions` yang berisiko; dapat dilakukan belakangan.

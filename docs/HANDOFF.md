@@ -504,6 +504,34 @@ Risiko/catatan:
 - Hasil review subagen: tanpa Critical; Important (cache fragmen feed, purge artikel, `delete_matched`) ditangani: `delete_matched` dihapus, sisanya didokumentasikan.
 - Tes: spec baru 22 contoh (service 14, request 7, rake 3 — angka akhir di laporan sesi), 0 gagal; regresi spec/requests/opini + spec/services/opini + reactions/reaction/notifications_helper/i18n/tasks opini: 677 contoh, 0 gagal (sebelum perbaikan review; spec F9 + i18n diulang: 26 contoh, 0 gagal).
 
+## F10 — Topik Pilihan (campaign) dan kegiatan ringan
+
+Dikerjakan 9 Des 2026 (lokal, belum di-commit/deploy). **Flag `opini_programs` mati secara bawaan**; flag mati = beranda/editor persis seperti sebelumnya (diuji). Keputusan default: [rencana.md](rencana.md#keputusan-default-f8-f12-perlu-konfirmasi-user).
+
+Perilaku (flag nyala):
+- **Topik** = `Settings::Campaign` bawaan (tanpa model/migrasi): `display_name` judul, `featured_tags[0]` tag utama, `call_to_action` ajakan, `url` tautan opsional (hanya http(s) atau jalur relatif tanpa `//` dan `\`), `sidebar_enabled` aktif, `articles_expiry_time` masa tayang (minggu). Aktif hanya bila flag + `sidebar_enabled` + tag ada (`Opini::Programs.topic`).
+- Beranda (hal. 1): banner "Topik Pilihan" (`opini/home/_topic`) setelah blok Diangkat Kembali: judul, ajakan, tombol "Tulis tentang topik ini" → `/new/<tag>` (route bawaan Forem, prefill tag; editor F4 tidak perlu diubah), "Lihat semua tulisan" → `/t/<tag>`, serta ≤5 tulisan terbit (`full_posts`) terbaru bertag utama dalam masa tayang. Fragment cache memakai `opini_cache_key`, yang kini memuat `Opini::Programs.cache_token` (kosong bila flag mati; berisi hash Settings::Campaign saat nyala, jadi berubah segera saat Campaign diedit).
+- Widget sidebar "Kegiatan" (`_sidebar_events`, di blok cache sidebar): ≤3 `Event` `published` dengan `end_time` ≥ sekarang, urut `start_time`; tautan lewat `event_link_target`; tersembunyi bila kosong. Format waktu `time.formats.opini_event` numerik + zona (id.yml bawaan tidak punya nama bulan). Halaman event bawaan diuji tidak ada "translation missing" pada locale id.
+- Editor: `opini/articles/_programs_hint` dirender di `articles/new.html.erb` (teks server-render "Topik Pilihan pekan ini: <judul> — tambahkan tag #<tag>"; tag tidak dipaksa; tanpa JS).
+- Halaman bantuan `program-topik` (DRAFT, pola Setup/PageContent) dibuat saat `opini:programs:enable`; tidak menimpa editan admin.
+
+Flag & rake: `opini:programs:enable|disable|status`; `opini:programs:topic[tag,judul,ajakan,minggu]` (idempoten; tag baru dibuat `supported: true`; bila tag berganti judul/ajakan lama dikosongkan; tag tidak valid → abort rapi) dan `opini:programs:topic_off` (`sidebar_enabled=false`). Rake topic bekerja juga saat flag mati. `opini:setup` hanya melaporkan (`report_programs_flag`).
+
+Berkas baru: `app/services/opini/programs.rb`, `app/views/opini/home/{_topic,_sidebar_events}.html.erb`, `app/views/opini/articles/_programs_hint.html.erb`, `app/assets/stylesheets/opini/_programs.scss`, `lib/tasks/opini_programs.rake`, `config/locales/opini/programs/{id,en,fr,pt}.yml`, `spec/services/opini/programs_spec.rb`, `spec/requests/opini/programs_spec.rb`, `spec/tasks/opini_programs_spec.rb`. Berkas Opini diubah: `setup.rb`, `page_content.rb`, `helpers/opini/home_helper.rb`, `views/opini/home/{index,_sidebar}.html.erb`, `stylesheets/views.scss` (1 import).
+
+Perubahan kode inti ("Fork Opini Portal (F10)"): hanya `app/views/articles/new.html.erb` (1 baris render partial; kosong bila flag mati; dampak merge sangat kecil). Tanpa migrasi, tanpa JS (tanpa `yarn build`).
+
+Deploy: tidak ada migrasi. Opsional: `bin/rails "opini:programs:topic[lingkungan,Judul,Ajakan,4]"`, lalu `bin/rails opini:programs:enable` (purge edge beranda); rollback = `opini:programs:disable`. Halaman `program-topik` DRAFT menunggu review pemilik.
+
+Risiko/catatan:
+- Mengatur topik juga menyalakan `Settings::Campaign.sidebar_enabled`; sidebar kampanye bawaan Forem baru tampil bila `sidebar_image` terisi (`Campaign#show_in_sidebar?`), terlepas dari flag. Admin yang mengisi gambar akan melihat sidebar bawaan di halaman yang memakainya.
+- Daftar tulisan topik di-cache 10 menit di dalam fragment 10 menit (data bisa basi ≤ ~20 menit; artikel yang di-unpublish tetap tampil sampai itu).
+- `call_to_action` kosong tidak ditampilkan (default Forem "Bagikan proyek Anda" bisa muncul bila Campaign belum pernah diisi). Waktu event tampil dalam `Time.zone` situs dengan label zona.
+- Tidak ada hadiah/pendaftaran berbayar/operasional luring (menunggu keputusan user).
+- Flake lama, bukan F10: `spec/services/opini/setup_spec.rb` membocorkan cache Settings (default_locale=id) sehingga `spec/requests/events_spec.rb:20` bisa gagal bila dijalankan setelahnya dalam satu proses (terbukti: `setup_spec` + `events_spec --order defined`). `events_spec` sendirian lulus.
+- Review subagen terpisah: tanpa Critical; Important (`full_posts`, reset judul/ajakan saat tag berganti) dan Minor (tag tidak valid → ArgumentError, `\` pada URL, format tanggal) diperbaiki dan diuji; sisanya didokumentasikan di atas.
+- Tes: spec baru 34 contoh (service 18, request 10, rake 6), 0 gagal; regresi `spec/requests/opini spec/services/opini spec/tasks/opini_{curation,reactions,review,programs}_spec.rb spec/requests/{stories_index,admin/configs}_spec.rb spec/i18n_spec.rb`: 709 contoh, 0 gagal; `spec/requests/events_spec.rb`: 30 contoh, 0 gagal (sendirian). Rubocop & erb_lint berkas F10 bersih.
+
 ## Langkah berikutnya
 1. F4 sudah di-deploy ke staging (6 Des 2026 malam WIB). Branding DikabarinAja utuh; flag `opini_editor` dan `opini_profile` sudah menyala; migrasi `main_image_caption` dan `curator_note` sudah diterapkan saat boot. Beranda `<title>` kini "DikabarinAja". Profil `/seha` merender markup opini.
 2. Jalankan kembali suite RSpec F5 dan tinjau tampilan desktop serta mobile di lingkungan lokal dengan PostgreSQL, Redis, dan server dev aktif.

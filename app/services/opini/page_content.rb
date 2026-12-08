@@ -127,6 +127,29 @@ module Opini
       MD
     end
 
+    # Fork Opini Portal (F10): bantuan Topik Pilihan & Kegiatan. Tanpa hadiah uang atau pendaftaran berbayar.
+    def program_topik(name)
+      <<~MD
+        # Program Topik Pilihan & Kegiatan
+
+        #{name} menyorot satu **Topik Pilihan** pada satu waktu agar penulis dan pembaca berkumpul di tema yang sama.
+
+        ## Cara Ikut Topik Pilihan
+        - Buka tombol **Tulis tentang topik ini** di beranda; editor akan terisi tag topik.
+        - Tulis sesuai pedoman komunitas. Menambahkan tag topik bersifat sukarela.
+        - Semua tulisan bertag topik terkumpul pada halaman tag topik, lewat tautan **Lihat semua tulisan**.
+        - Topik tayang selama beberapa pekan, lalu diganti topik berikutnya.
+
+        ## Kegiatan
+        Widget **Kegiatan** di beranda menampilkan kegiatan yang akan datang, misalnya tantangan menulis,
+        pertemuan daring, atau siaran langsung. Setiap kegiatan punya halaman sendiri berisi detailnya.
+
+        ## Catatan
+        Program ini tidak menyediakan hadiah uang maupun pendaftaran berbayar.
+        Pertanyaan dapat disampaikan lewat halaman [Kontak Pengaduan](/contact).
+      MD
+    end
+
     def contact(name)
       <<~MD
         # Kontak Pengaduan #{name}

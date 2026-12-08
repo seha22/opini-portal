@@ -74,12 +74,19 @@ module Opini
     # (`opini:curation:enable`), supaya flag mati tidak menambah halaman publik. Idempoten.
     CURATION_PAGE = { slug: "kriteria-kurasi", title: "Kriteria Kurasi", icon: "thumb-up" }.freeze
 
+    # Fork Opini Portal (F10): halaman bantuan Topik Pilihan & Kegiatan (DRAFT), dibuat saat `opini:programs:enable`.
+    PROGRAMS_PAGE = { slug: "program-topik", title: "Program Topik Pilihan & Kegiatan", icon: "smart" }.freeze
+
     def self.call(io: $stdout)
       new(io: io).call
     end
 
     def self.ensure_curation_page(io = $stdout)
       new(io: io).ensure_curation_page
+    end
+
+    def self.ensure_programs_page(io = $stdout)
+      new(io: io).ensure_programs_page
     end
 
     def initialize(io: $stdout)
@@ -90,6 +97,13 @@ module Opini
       @changed = false
       apply_page(CURATION_PAGE[:slug], CURATION_PAGE)
       say "halaman #{CURATION_PAGE[:slug]} diterapkan"
+      Settings::General.admin_action_taken_at = Time.current if @changed
+    end
+
+    def ensure_programs_page
+      @changed = false
+      apply_page(PROGRAMS_PAGE[:slug], PROGRAMS_PAGE)
+      say "halaman #{PROGRAMS_PAGE[:slug]} diterapkan"
       Settings::General.admin_action_taken_at = Time.current if @changed
     end
 
@@ -110,6 +124,7 @@ module Opini
       report_review_flag
       report_curation_flag
       report_reactions_flag
+      report_programs_flag
       setup_smtp
       setup_contact_email
       report_governance
@@ -281,6 +296,11 @@ module Opini
       say Opini::Reactions.flag_line
     end
 
+    # F10: Topik Pilihan/Kegiatan TIDAK dinyalakan otomatis; hanya dilaporkan (`bin/rails opini:programs:enable`).
+    def report_programs_flag
+      say Opini::Programs.flag_line
+    end
+
     def setup_flag(flag, env_name)
       if ENV[env_name] == "false"
         say "LEWATI flag #{flag}: #{env_name}=false"
@@ -386,6 +406,7 @@ module Opini
       PAGES.each { |slug, meta| apply_page(slug, meta) }
       # F8: halaman kriteria kurasi ikut dirawat hanya bila kurasi sudah dinyalakan
       apply_page(CURATION_PAGE[:slug], CURATION_PAGE) if Opini::Curation.enabled?
+      apply_page(PROGRAMS_PAGE[:slug], PROGRAMS_PAGE) if Opini::Programs.enabled? # F10
       say "pages diterapkan"
     end
 

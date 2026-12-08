@@ -1,0 +1,26 @@
+---
+fr:
+  time:
+    formats:
+      opini_event: "%d/%m/%Y, %H:%M %Z"
+  opini:
+    programs:
+      topic:
+        kicker: Sujet à l'honneur
+        write: Écrire sur ce sujet
+        view_all: Voir tous les articles
+        about: À propos du sujet
+        latest: Derniers articles sur ce sujet
+      events:
+        title: Événements
+        view_all: Voir tous les événements
+        types:
+          live_stream: Diffusion en direct
+          takeover: Takeover
+          other: Événement
+          challenge: Défi
+          meetup: Rencontre
+          conference: Conférence
+      editor:
+        aria_label: Sujet à l'honneur de la semaine
+        hint: "Sujet à l'honneur de la semaine : %{title} — ajoutez le tag #%{tag}"

@@ -1,0 +1,26 @@
+---
+pt:
+  time:
+    formats:
+      opini_event: "%d/%m/%Y, %H:%M %Z"
+  opini:
+    programs:
+      topic:
+        kicker: Tema em destaque
+        write: Escrever sobre este tema
+        view_all: Ver todas as publicações
+        about: Sobre o tema
+        latest: Últimas publicações sobre este tema
+      events:
+        title: Eventos
+        view_all: Ver todos os eventos
+        types:
+          live_stream: Transmissão ao vivo
+          takeover: Takeover
+          other: Evento
+          challenge: Desafio
+          meetup: Encontro
+          conference: Conferência
+      editor:
+        aria_label: Tema em destaque da semana
+        hint: "Tema em destaque da semana: %{title} — adicione a tag #%{tag}"

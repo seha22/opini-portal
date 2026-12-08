@@ -1,0 +1,18 @@
+<%# Fork Opini Portal (F10): widget "Kegiatan" (maks 3 Event terbit yang belum berakhir). Tidak tampil bila flag mati
+    atau kosong. Dipanggil DI DALAM blok cache sidebar; data identik untuk semua pengguna. %>
+<% events = Opini::Programs.upcoming_events.to_a %>
+<% if events.any? %>
+  <section class="opini-widget" aria-labelledby="opini-events-title">
+    <h2 class="opini-widget__title" id="opini-events-title"><%= t("opini.programs.events.title") %></h2>
+    <ul class="opini-events">
+      <% events.each do |event| %>
+        <li class="opini-events__item">
+          <%= link_to event.title, event_link_target(event), class: "opini-events__link" %>
+          <time class="opini-events__time" datetime="<%= event.start_time.utc.iso8601 %>"><%= l(event.start_time, format: :opini_event) %></time>
+          <span class="opini-events__type"><%= t("opini.programs.events.types.#{event.type_of}", default: event.type_of.to_s.humanize) %></span>
+        </li>
+      <% end %>
+    </ul>
+    <%= link_to t("opini.programs.events.view_all"), events_path, class: "opini-events__all" %>
+  </section>
+<% end %>

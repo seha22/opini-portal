@@ -1,0 +1,100 @@
+@import 'config/import';
+
+// Fork Opini Portal (F10): banner Topik Pilihan di beranda, widget Kegiatan, ajakan di editor.
+.opini-topic {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--su-5);
+  margin: var(--su-5) 0 var(--su-2);
+  padding: var(--su-5);
+  border: 1px solid var(--divider);
+  border-left: 4px solid var(--accent-brand);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  min-width: 0;
+
+  @media (min-width: $breakpoint-m) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--su-8);
+  }
+
+  &__kicker {
+    margin: 0 0 var(--su-1);
+    color: var(--accent-brand);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    margin: 0;
+    font-family: var(--opini-serif);
+    font-size: var(--fs-2xl);
+    font-weight: var(--fw-bold);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  &__cta-text {
+    margin: var(--su-2) 0 0;
+    color: var(--base-70);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--su-2);
+    margin-top: var(--su-4);
+  }
+
+  &__latest {
+    min-width: 0;
+  }
+
+  &__latest-title {
+    margin: 0 0 var(--su-2);
+    color: var(--base-60);
+    font-size: var(--fs-s);
+    font-weight: var(--fw-bold);
+  }
+}
+
+.opini-events {
+  margin: 0 0 var(--su-3);
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    display: grid;
+    gap: 2px;
+    padding: var(--su-2) 0;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  &__link {
+    color: var(--body-color);
+    font-weight: var(--fw-bold);
+    overflow-wrap: anywhere;
+  }
+
+  &__time,
+  &__type {
+    color: var(--base-60);
+    font-size: var(--fs-s);
+  }
+
+  &__all {
+    font-size: var(--fs-s);
+    font-weight: var(--fw-bold);
+  }
+}
+
+.opini-topic-hint {
+  padding: var(--su-2) var(--su-4);
+  border-bottom: 1px solid var(--divider);
+  background: var(--card-secondary-bg);
+  color: var(--body-color);
+  font-size: var(--fs-s);
+  text-align: center;
+}

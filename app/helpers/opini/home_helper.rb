@@ -5,7 +5,9 @@ module Opini
     def opini_cache_key(*parts)
       key = release_adjusted_cache_key(["opini", *parts].join("-")) + "-#{I18n.locale}-#{user_signed_in?}"
       token = Opini::Reactions.cache_token # Fork Opini Portal (F9): agregat nilai ikut flag; kosong bila mati
-      token.empty? ? key : "#{key}-#{token}"
+      key = "#{key}-#{token}" unless token.empty?
+      programs = Opini::Programs.cache_token # Fork Opini Portal (F10): topik/kegiatan; kosong bila flag mati
+      programs.empty? ? key : "#{key}-#{programs}"
     end
 
     # Fork Opini Portal (F8): kunci untuk fragmen yang memuat label/hero kurasi (hero, Diangkat Kembali, feed).

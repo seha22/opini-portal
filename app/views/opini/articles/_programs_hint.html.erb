@@ -1,0 +1,7 @@
+<%# Fork Opini Portal (F10): ajakan kecil Topik Pilihan di editor tulis baru. Server-rendered, tanpa JS; tag tidak dipaksakan. %>
+<% topic = Opini::Programs.topic %>
+<% if topic %>
+  <aside class="opini-topic-hint" aria-label="<%= t("opini.programs.editor.aria_label") %>" data-opini-topic-hint>
+    <%= t("opini.programs.editor.hint", title: topic.title, tag: topic.tag) %>
+  </aside>
+<% end %>
