@@ -467,3 +467,11 @@ Catatan:
 - Scheduled task Coolify membatasi panjang `command` sekitar 255 karakter dan menolak beberapa pola kutip/`;` (HTTP 500). Skrip runner diunggah per potongan base64 (≤170 karakter) lewat beberapa task lalu digabung dan dijalankan.
 - Antarmuka browser (banner editor, layar `/mod/tinjauan` dengan login) belum diuji manual; `/mod/tinjauan` anonim mengalihkan ke login (302).
 - Untuk mematikan fitur: `bin/rails opini:review:disable` (data review tetap ada) atau set ENV `OPINI_REVIEW_ENABLED=false` lalu redeploy. Menyalakan lagi: `bin/rails opini:review:enable`.
+
+## Insiden konfirmasi email akun lama (8 Des 2026, 11.11 WIB)
+- Gejala: akun lama `seha` (email `rumahketan89@...`, super admin, dibuat 6 Des sebelum SMTP aktif) tidak bisa login; muncul halaman "Great! Now confirm your email address."; kirim ulang email konfirmasi tidak diterima.
+- Penyebab: user dibuat saat SMTP belum aktif, sehingga `confirmed_at` kosong (Devise tidak mengirim konfirmasi bila `confirmation_required?` = false). Setelah SMTP Brevo aktif (F6, 7 Des 18.19 WIB), `User#confirmation_required?` = `!confirmed? && smtp_enabled?` menjadi true, jadi akun lama tanpa `confirmed_at` diblokir (`active_for_authentication?` false). `unconfirmed_email` kosong, jadi bukan kasus ganti email/reconfirmable.
+- Email kirim ulang: `confirmation_sent_at` dan `confirmation_token` akun `seha` kosong, artinya tidak pernah ada instruksi konfirmasi yang dibuat untuk akun ini. Satu-satunya job `DeviseMailer#confirmation_instructions` di log Sidekiq (10.40 WIB) untuk user 7 (`elon`, akun baru) dan sukses; antrean kosong, retry 0, dead hanya `Discover::RegisterWorker` lama. Sidekiq memproses semua antrean termasuk `mailers`. Tidak ada bug konfigurasi email; tidak ada perubahan kode.
+- Perbaikan data (rails runner via scheduled task Coolify, `update_column(:confirmed_at, Time.current)`): `seha` dan `huang` (dibuat 7 Des 14.49, sebelum SMTP) dikonfirmasi. Akun uji `uji_f6` dan `cyszqbmuojeg` ("Tes Opini Dev", example.com) dibiarkan belum terkonfirmasi.
+- Verifikasi: `seha` `active_for_authentication?` = true. Tidak perlu redeploy (perubahan data saja).
+- Catatan produksi: sebelum SMTP diaktifkan di produksi, konfirmasi dulu semua user lama yang `confirmed_at`-nya kosong agar tidak terkunci seperti ini.
