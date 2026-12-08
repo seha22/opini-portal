@@ -69,6 +69,10 @@ pt:
         edit: Abrir editor
         read: Ler o texto
         reasons: Motivos
+        queue_submitted_html: "%{name} enviou o texto '%{title}' para revisão."
+        queue_resubmitted_html: "%{name} reenviou o texto '%{title}' para revisão."
+        queue_open: Revisar o texto
+        queue_all: Abrir a fila de revisão
         menunggu_tinjauan_html: Seu texto %{title} foi enviado e aguarda a revisão da equipe editorial.
         perlu_revisi_html: A equipe editorial pediu uma revisão de %{title}.
         ditolak_html: A equipe editorial recusou %{title}.

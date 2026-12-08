@@ -23,7 +23,10 @@ module Opini
                                                     note: note.to_s.strip, internal_note: internal_note.presence)
           Result.ok(review)
         end
-        Notifier.enqueue(event) if result.success? # F7b
+        if result.success?
+          Notifier.enqueue(event) # F7b
+          ReviewerNotifier.mark_read(article.id) # F7d: item keluar dari antrean, lonceng peninjau ditandai dibaca
+        end
         result
       end
     end

@@ -16,7 +16,7 @@ module Opini
       def call(author, article)
         return Result.failure(:not_author) unless author && article.user_id == author.id
 
-        ApplicationRecord.transaction do
+        result = ApplicationRecord.transaction do
           Article.lock.find(article.id) # urutan kunci: artikel lalu review (sama dengan jalur simpan artikel)
           review = Opini::ArticleReview.lock.find_by(article_id: article.id)
           next Result.failure(:not_pending) unless review&.menunggu_tinjauan?
@@ -32,6 +32,8 @@ module Opini
                                             kind: "ditarik", round: review.round)
           Result.ok(kept)
         end
+        ReviewerNotifier.mark_read(article.id) if result.success? # F7d: item keluar dari antrean
+        result
       end
 
       def decided_before?(review)

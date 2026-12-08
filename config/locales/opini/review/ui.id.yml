@@ -69,6 +69,10 @@ id:
         edit: Buka editor
         read: Baca tulisan
         reasons: Alasan
+        queue_submitted_html: "%{name} mengajukan tulisan '%{title}' untuk ditinjau."
+        queue_resubmitted_html: "%{name} mengajukan ulang tulisan '%{title}' untuk ditinjau."
+        queue_open: Tinjau tulisan
+        queue_all: Buka antrean tinjauan
         menunggu_tinjauan_html: Tulisanmu %{title} sudah diajukan dan menunggu tinjauan tim kurasi.
         perlu_revisi_html: Tim kurasi meminta revisi untuk %{title}.
         ditolak_html: Tim kurasi menolak %{title}.

@@ -1,0 +1,17 @@
+<%# Fork Opini Portal (F7d): notifikasi lonceng untuk peninjau (action "OpiniReviewQueue"). Local: notification. %>
+<%# Nama dan judul berasal dari pengguna: selalu lewat link_to/ERB (di-escape), jangan html_safe. %>
+<% data = notification.json_data || {} %>
+<% submitter = data["submitter"] || {} %>
+<% article = data["article"] || {} %>
+<% review_path = data["review_path"].presence || opini_review_path(article["id"]) %>
+<header class="mb-4" data-review-queue="<%= data["kind"] %>">
+  <h2 class="fs-base fw-normal">
+    <%= t("opini.review.notification.queue_#{data['kind'] == 'diajukan_ulang' ? 'resubmitted' : 'submitted'}_html",
+          name: content_tag(:strong, submitter["name"]),
+          title: link_to(article["title"], review_path, class: "crayons-link fw-bold")) %>
+  </h2>
+  <p class="lh-tight"><small class="fs-s color-base-60"><%= time_ago_in_words notification.notified_at || notification.created_at, scope: :"datetime.distance_in_words_ago" %></small></p>
+</header>
+
+<a class="crayons-btn crayons-btn--s mr-2" href="<%= review_path %>"><%= t("opini.review.notification.queue_open") %></a>
+<a class="crayons-btn crayons-btn--s crayons-btn--secondary" href="<%= opini_reviews_path %>"><%= t("opini.review.notification.queue_all") %></a>

@@ -69,6 +69,10 @@ fr:
         edit: Ouvrir l'éditeur
         read: Lire le texte
         reasons: Motifs
+        queue_submitted_html: "%{name} a soumis l'article '%{title}' pour relecture."
+        queue_resubmitted_html: "%{name} a soumis à nouveau l'article '%{title}' pour relecture."
+        queue_open: Relire l'article
+        queue_all: Ouvrir la file de relecture
         menunggu_tinjauan_html: Ton texte %{title} a été soumis et attend la relecture de l'équipe éditoriale.
         perlu_revisi_html: L'équipe éditoriale demande une révision de %{title}.
         ditolak_html: L'équipe éditoriale a refusé %{title}.

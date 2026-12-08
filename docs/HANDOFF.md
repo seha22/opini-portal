@@ -405,6 +405,32 @@ bundle exec rspec spec/models/article_spec.rb spec/requests/articles* spec/reque
   spec/i18n_spec.rb spec/policies
 ```
 
+## F7d — Notifikasi lonceng ke peninjau (8 Des 2026; teruji lokal, belum di-deploy)
+Keluhan: admin tidak melihat notifikasi saat penulis mengajukan tulisan (notifikasi F7 hanya ke penulis).
+
+**Berkas baru**: `app/services/opini/review/reviewer_notifier.rb`, `app/workers/opini/review_reviewer_notify_worker.rb`,
+`app/views/opini/review/_reviewer_notification.html.erb`; spec: `spec/services/opini/review/reviewer_notifier_spec.rb`,
+`spec/requests/opini/review_reviewer_notifications_spec.rb`, `spec/workers/opini/review_reviewer_notify_worker_spec.rb`.
+
+**Berkas inti/F7 yang disentuh** (semua komentar "Fork Opini Portal (F7d)"):
+- `app/views/notifications/_article.html.erb`: `opini_review_notification` ikut mencakup action baru + 1 cabang `elsif` yang merender partial peninjau.
+- `app/services/opini/review/submit.rb`: +1 baris `ReviewerNotifier.enqueue(event)`.
+- `app/services/opini/review/approve.rb` dan `feedback_decision.rb`: +`ReviewerNotifier.mark_read(article.id)` setelah keputusan sukses.
+- `config/locales/opini/review/ui.{id,en,fr,pt}.yml`: kunci `notification.queue_*`.
+- Tidak menyentuh `NotificationsController`/`Notifications::CountsController`. Dampak merge upstream: kecil (satu partial upstream, 3 baris).
+
+**Keputusan**
+- Action baru `OpiniReviewQueue` (satu baris per peninjau + artikel). Notifikasi penulis (`OpiniReview`) tidak terganggu.
+- Penerima dihitung massal (staf + tag moderator kanal artikel dari `users_roles`, dikurangi penulis/co-author/`spam`/`suspended`), bukan memanggil `can_review?` per kandidat, supaya tanpa N+1; aturannya sama dengan `can_review?`. Peran dibaca dari DB.
+- Pengajuan ulang memperbarui baris yang ada (`read=false`, `event_id` baru, `notified_at` baru). Event lama yang terlambat dan retry tidak menimpa. Worker hanya memproses pengajuan terbaru yang artikelnya masih `menunggu_tinjauan`.
+- Keputusan akhir (setujui, tolak, revisi) dan penarikan ajuan oleh penulis (`withdraw.rb`, +2 baris) menandai notifikasi peninjau `read: true`. Belum ditangani: `return_to_draft` (artikel sudah terbit; biasanya tidak punya baris peninjau).
+- Tanpa email ke peninjau; ringkasan harian 08.00 WIB tidak berubah. Tanpa backfill untuk pengajuan lama.
+- Flag `opini_review` mati = tidak ada notifikasi.
+
+**Risiko**: lonceng peninjau menambah satu insert per peninjau per pengajuan (via Sidekiq `low_priority`); jumlah staf kecil.
+**Deploy**: tanpa migrasi, tanpa ENV baru. Cukup deploy kode.
+**Status tes (orkestrator)**: PostgreSQL 17 + pgvector dan Redis dipasang ulang di box (data dev hilang; DB test dimuat dari `db/schema.rb`, tanpa seed). Tiga kegagalan awal pada spec baru disebabkan data seed/urutan job pada spec itu sendiri; spec disesuaikan (abaikan pengguna bawaan DB, bersihkan antrean job sebelum enqueue, hitung per artikel). Spec F7d: 22 contoh, 0 gagal. Regresi gabungan (article, articles requests, api v1 articles, publish worker, services/articles, notifications, opini, i18n, policies): 2.307 contoh, 0 gagal. RuboCop 9 berkas bersih; ERB Lint bersih. Tanpa perubahan JS/aset.
+
 ## Langkah berikutnya
 1. F4 sudah di-deploy ke staging (6 Des 2026 malam WIB). Branding DikabarinAja utuh; flag `opini_editor` dan `opini_profile` sudah menyala; migrasi `main_image_caption` dan `curator_note` sudah diterapkan saat boot. Beranda `<title>` kini "DikabarinAja". Profil `/seha` merender markup opini.
 2. Jalankan kembali suite RSpec F5 dan tinjau tampilan desktop serta mobile di lingkungan lokal dengan PostgreSQL, Redis, dan server dev aktif.

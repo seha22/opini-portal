@@ -69,6 +69,10 @@ en:
         edit: Open editor
         read: Read the post
         reasons: Reasons
+        queue_submitted_html: "%{name} submitted the post '%{title}' for review."
+        queue_resubmitted_html: "%{name} resubmitted the post '%{title}' for review."
+        queue_open: Review the post
+        queue_all: Open the review queue
         menunggu_tinjauan_html: Your post %{title} was submitted and is awaiting review by the curation team.
         perlu_revisi_html: The curation team asked for a revision of %{title}.
         ditolak_html: The curation team rejected %{title}.

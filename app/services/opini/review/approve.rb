@@ -35,6 +35,7 @@ module Opini
         end
         if result.success?
           Notifier.enqueue(event) # F7b
+          ReviewerNotifier.mark_read(article.id) # F7d: lonceng peninjau ditandai dibaca
           graduate(article.user)
         end
         result
