@@ -20,10 +20,11 @@ Dicatat 6 Des 2026 (keputusan user):
 | F5 Kurasi & moderasi | Implementasi lokal di `staging`, verifikasi RSpec berbasis database tertahan |
 | F6 Deploy staging | **Selesai** (7 Des 2026): HTTPS, backup R2, uji unggah, SMTP Brevo. Sisa di luar F6: URL publik R2 produksi (butuh domain) |
 | F7 Moderasi lanjutan | Implementasi F7a–F7c di `staging` (flag `opini_review` mati; belum di-deploy) |
-| F11 Lencana Penulis Terpercaya | Di working tree `staging`, menunggu uji database dan commit orkestrator. Flag `opini_badges` mati secara bawaan, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f11--lencana-penulis-terpercaya) |
-| F10 Topik Pilihan + Kegiatan | Di-commit di `staging` (setelah orkestrator commit), flag `opini_programs` mati, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f10--topik-pilihan-campaign-dan-kegiatan-ringan) |
-| F9 Reaksi bermakna + Nilai Tertinggi | Di-commit di `staging` (setelah orkestrator commit), flag `opini_reactions` mati, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f9--reaksi-bermakna-berbahasa-indonesia--widget-nilai-tertinggi) |
-| F8 Kurasi terlihat | Di-commit di `staging` (setelah orkestrator commit), flag `opini_curation` mati, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f8--kurasi-terlihat-pilihan-artikel-utama-diangkat-kembali) dan [kriteria-kurasi.md](kriteria-kurasi.md) |
+| F12 Jenis tulisan, sumber, dan tanggapan | Di-commit di `staging` (F12 (lihat git log)), flag `opini_article_kinds` mati, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f12--jenis-tulisan-sumber-dan-tanggapan) |
+| F11 Lencana Penulis Terpercaya | Di-commit di `staging` (376e6ba84), flag `opini_badges` mati, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f11--lencana-penulis-terpercaya) |
+| F10 Topik Pilihan + Kegiatan | Di-commit di `staging` (fd335731d), flag `opini_programs` mati, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f10--topik-pilihan-campaign-dan-kegiatan-ringan) |
+| F9 Reaksi bermakna + Nilai Tertinggi | Di-commit di `staging` (19443508b), flag `opini_reactions` mati, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f9--reaksi-bermakna-berbahasa-indonesia--widget-nilai-tertinggi) |
+| F8 Kurasi terlihat | Di-commit di `staging` (ef3dca66a), flag `opini_curation` mati, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f8--kurasi-terlihat-pilihan-artikel-utama-diangkat-kembali) dan [kriteria-kurasi.md](kriteria-kurasi.md) |
 
 ## F0 — Setup repo & dev env (selesai)
 Fork `seha22/opini-portal`, branch `staging`, lingkungan dev (Ruby 3.3.14, Node 22.23.4, PostgreSQL 17 + pgvector, Redis), `db:prepare` + seed, smoke test RSpec, `AGENTS.md`/`CLAUDE.md`, dokumen proyek.
@@ -96,7 +97,7 @@ Spec bag. 3.1–3.2.
 - SMTP Brevo staging sudah aktif (noreply@elzyna.com).
 - Usulan fase setelah F7 (F8–F12) di bagian bawah: belum disetujui. Keputusan terkait: label kurasi, kata nilai/reaksi, verifikasi penulis, monetisasi, Premium, dan event luring. Rincian di [`docs/analisis-kompasiana.md`](analisis-kompasiana.md).
 
-## Usulan fase lanjutan (belum disetujui user)
+## Usulan fase lanjutan (F8–F12 dikerjakan 9 Des 2026 atas permintaan user; keputusan default di bawah masih perlu konfirmasi)
 
 Ditulis 7 Desember 2026 setelah perbandingan dengan Kompasiana. **Jangan dikerjakan sebelum pemilik portal memilih fase.** Analisis lengkap, tabel kesenjangan, ide pembeda, acceptance criteria, dan risiko merge ada di [`docs/analisis-kompasiana.md`](analisis-kompasiana.md).
 
@@ -139,3 +140,9 @@ Diambil orkestrator agar fase bisa jalan; user dapat mengubahnya.
 - **F11** Kandidat berusia akun minimal 60 hari, memiliki minimal 5 artikel terbit dan 2 di antaranya Pilihan atau Artikel Utama (satu artikel dihitung sekali). Dengan F8 mati, hitung dari `featured`. Kandidat harus memiliki nama, foto profil, ringkasan, dan minimal satu tautan situs atau sosial, serta bebas dari peran `suspended`, `spam`, dan `comment_suspended`. Riwayat penghapusan artikel oleh moderator enam bulan tidak dapat ditentukan secara murah dari data Forem. Admin memeriksa kualitas, foto, dan kepatuhan sebelum memberi lencana.
 - **F11** Admin dapat mencabut lencana saat pedoman dilanggar. Task `opini:badges:revoke[username,alasan]` menghapus achievement dan mencatat alasan di log Rails. Lencana menjadi sinyal publik. Peran F7 `opini_trusted_writer` tetap dikelola terpisah untuk antrean tinjauan.
 - **F11** Verifikasi figur publik dan lembaga ditunda. Alur manual menunggu keputusan user.
+
+- **F12** Empat jenis tulisan `opini` (Opini), `fakta` (Fakta untuk laporan/reportase berbasis data atau peristiwa), `pengalaman` (Pengalaman), dan `fiksi` (Fiksi).
+- **F12** Jenis wajib pada penerbitan artikel lengkap baru, termasuk penerbitan dari draf dan pengajuan F7. Artikel yang sudah terbit saat flag dinyalakan tetap boleh diedit tanpa jenis dan tampil tanpa label.
+- **F12** Satu URL atau rujukan tertulis per baris, maksimal 20 baris dan 500 karakter per baris. Tulisan Fakta wajib punya sumber atau memilih Belum terverifikasi dengan sumber kosong. Halaman baca menampilkan peringatan untuk opsi tersebut. Jenis lain boleh punya sumber. Tautan HTTP(S) memakai `rel="nofollow ugc noopener"`.
+- **F12** Pengguna yang masuk dapat membuka editor dengan artikel publik asal terisi. Setiap tulisan mengarah ke satu asal dan menampilkan maksimal lima tanggapan langsung yang terbaru beserta totalnya. Tanggapan dapat ditanggapi lagi. Notifikasi untuk penulis asal menjadi usulan tindak lanjut.
+- **F12** Sumber gambar di dalam badan tulisan belum wajib. Dukungan caption sampul F4 tetap berlaku.

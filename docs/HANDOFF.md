@@ -439,6 +439,24 @@ Keluhan: admin tidak melihat notifikasi saat penulis mengajukan tulisan (notifik
 5. Notifikasi uji artikel 11 (2 baris: pengaju + seha) dihapus; sisa notifikasi `OpiniReviewQueue` di akun `seha` = 0.
 Tulisan @elon yang menunggu tinjauan (id 9, 10) tidak disentuh dan tetap `menunggu_tinjauan`. Semua scheduled task `f7tmp-*` (21) dihapus; tersisa 10 task lama.
 
+
+## Status malam F8–F12 (9 Des 2026, dikerjakan atas permintaan user; belum di-deploy)
+Semua di `staging`, flag mati secara bawaan, `opini:setup` hanya melaporkan status. Keputusan default yang perlu dikonfirmasi user: [rencana.md](rencana.md#keputusan-default-f8-f12-perlu-konfirmasi-user).
+
+| Fase | Commit | Flag | Rake | Migrasi |
+| :--- | :--- | :--- | :--- | :--- |
+| F8 Kurasi terlihat | ef3dca66a | `opini_curation` | `opini:curation:{enable,disable,status}` | `20261209000000` (tabel `opini_article_curations`) |
+| F9 Reaksi bermakna | 19443508b | `opini_reactions` | `opini:reactions:{enable,disable,status}` | tidak ada |
+| F10 Topik Pilihan + Kegiatan | fd335731d | `opini_programs` | `opini:programs:{enable,disable,status,topic[tag,judul,ajakan,minggu],topic_off}` | tidak ada |
+| F11 Lencana Penulis Terpercaya | 376e6ba84 | `opini_badges` | `opini:badges:{setup,enable,disable,status,candidates,award[u],revoke[u,alasan]}` | tidak ada |
+| F12 Jenis tulisan, sumber, tanggapan | (commit F12) | `opini_article_kinds` | `opini:kinds:{enable,disable,status}` | `20261209030000` (4 kolom `articles` + FK tanpa validasi), `20261209030100` (indeks CONCURRENTLY + validasi FK) |
+
+Langkah deploy (setelah persetujuan user): redeploy staging (migrasi otomatis lewat `AUTO_PREPARE_DB=true`; aset perlu build karena ada SCSS dan JS editor baru), lalu nyalakan per fitur lewat scheduled task Coolify `bin/rails opini:<fitur>:enable`. Untuk F11, jalankan `opini:badges:setup` dulu. Untuk F10, isi topik dengan `opini:programs:topic[...]` atau Admin > Customization > Campaign. Saat F12 dinyalakan, ajuan F7 lama tanpa jenis harus dilengkapi jenisnya sebelum disetujui.
+
+Pekerja: F8–F10 Claude Code (sonnet, effort medium). Claude kena limit 5 jam pukul 02.11 WIB, jadi F11 dilanjutkan Codex (`codex exec -s workspace-write`) dan F12 dikerjakan Codex. RSpec dan migrasi F11–F12 dijalankan orkestrator di luar sandbox. Untuk F12, orkestrator merapikan `db/schema.rb` (hanya kolom, indeks, dan FK baru; urutan indeks lain yang berubah karena versi PG box dikembalikan).
+
+Uji orkestrator F12: spec F12 16 contoh, 0 gagal. Regresi gabungan (article model, articles/stories/API v1 requests, services/articles, publish worker, opini, tasks, i18n, moderations, reactions, notifications, events, user profile, badge_achievement, editor): 2.449 contoh, 0 gagal. Jest `app/javascript/article-form`: 180 lulus dan 29 gagal, dan 29 kegagalan yang sama (ArticleCoverImage, Options, Title; `window.matchMedia`) juga muncul di baseline tanpa F12. `yarn build` lulus. ERB Lint bersih. RuboCop bersih untuk berkas F12; sisa offense hanya di baris upstream. Kegagalan baseline lain yang dicatat: `spec/requests/user/user_suggestions_spec.rb` (2 contoh, gagal juga tanpa F8–F12).
+
 ## F8 — Kurasi terlihat (Pilihan, Artikel Utama, Diangkat Kembali)
 
 Dikerjakan 9 Des 2026 (lokal, belum di-commit/deploy). **Flag `opini_curation` mati secara bawaan**; flag mati = beranda, kartu, halaman baca, `/mod` persis seperti sebelumnya (diuji: tanpa badge, hero F2, rute kurasi 404, tanpa panel/tautan). Kriteria tertulis: [kriteria-kurasi.md](kriteria-kurasi.md). Keputusan default: lihat [rencana.md](rencana.md#keputusan-default-f8-f12-perlu-konfirmasi-user).
@@ -641,3 +659,49 @@ Catatan:
 - Perbaikan data (rails runner via scheduled task Coolify, `update_column(:confirmed_at, Time.current)`): `seha` dan `huang` (dibuat 7 Des 14.49, sebelum SMTP) dikonfirmasi. Akun uji `uji_f6` dan `cyszqbmuojeg` ("Tes Opini Dev", example.com) dibiarkan belum terkonfirmasi.
 - Verifikasi: `seha` `active_for_authentication?` = true. Tidak perlu redeploy (perubahan data saja).
 - Catatan produksi: sebelum SMTP diaktifkan di produksi, konfirmasi dulu semua user lama yang `confirmed_at`-nya kosong agar tidak terkunci seperti ini.
+
+## F12 — Jenis tulisan, sumber, dan tanggapan
+
+Implementasi lokal di `staging`. Commit, migrasi, dan deploy menunggu orkestrator. Flag `opini_article_kinds` mati secara bawaan. `bin/rails opini:kinds:status` melaporkan status, `bin/rails opini:kinds:enable` dan `bin/rails opini:kinds:disable` mengubah flag dan membersihkan cache edge. `opini:setup` hanya membaca status. Flag dapat diubah juga lewat Admin > Feature Flags. Perubahan melalui Admin mengikuti TTL cache edge.
+
+### Alur dan keputusan
+
+- Jenis Opini, Fakta, Pengalaman, dan Fiksi wajib saat artikel lengkap diterbitkan atau diajukan ke F7. Draf biasa dapat disimpan tanpa jenis. Artikel terbit lama tanpa jenis tetap dapat diedit dan tampil tanpa label. Artikel yang dijadwalkan sebelum flag aktif dapat tayang tanpa label karena Forem menayangkan jadwal tanpa penyimpanan ulang. Ajuan F7 yang masih tertunda perlu dilengkapi penulis sebelum disetujui. Digest F7 mencakup metadata F12 pada ajuan yang sudah memiliki jenis.
+- Fakta memerlukan sumber atau penanda Belum terverifikasi dengan sumber kosong. Jenis lain boleh mengisi sumber. Batas 20 baris dan 500 karakter per baris. Tautan HTTP(S) memakai `rel="nofollow ugc noopener"` dan rujukan lain ditampilkan sebagai teks. Sumber gambar di badan artikel belum wajib. Caption sampul F4 tetap berlaku.
+- Prefill memakai `/new?source_id=<id>`, parameter yang sudah diizinkan Fastly. Artikel asal harus berupa artikel lengkap yang sedang tayang, tanpa status arsip/spam dan dengan penulis non-spam. Tombol tampil untuk pengguna login. Tanggapan boleh memiliki tanggapan sendiri. Halaman baca menampilkan satu asal dan maksimal lima balasan langsung terbaru beserta total. Notifikasi penulis asal menjadi usulan berikutnya.
+- Flag F12 memakai editor v2 walaupun F4 mati. Validasi server juga berlaku untuk API v0/v1. Integrasi noninteraktif yang menerbitkan artikel lengkap, termasuk impor otomatis, perlu cara mengisi metadata sebelum fitur diaktifkan. Tipe Forem `status` dan `fullscreen_embed` berada di luar F12.
+- Kartu beranda menambah satu kolom pada query yang sudah ada dan menyertakan flag pada kunci fragmen. Halaman baca memuat asal dan balasan secara terbatas tanpa kueri per balasan. Saat aktif, cache edge artikel lengkap berumur 60 detik dan memiliki kunci artikel terkait serta identitas penulis asal. Artikel yang sudah di-cache sebelum rilis mungkin belum memiliki kunci `opini-article-kinds`. Pada aktivasi pertama, bersihkan cache laman baca lama lewat mekanisme edge yang berlaku atau tunggu kedaluwarsa. Balasan baru dapat perlu menunggu sampai 60 detik pada halaman asal.
+
+### Berkas dan dampak merge
+
+- Baru di namespace Opini: `app/services/opini/article_kinds.rb`, `app/models/concerns/opini/article_meta.rb`, `app/helpers/opini/article_kinds_helper.rb`, `app/views/opini/articles/_kind_details.html.erb`, `app/assets/stylesheets/opini/_kinds.scss`, `app/javascript/article-form/opini/ArticleKinds.jsx`, `config/locales/opini/kinds.{id,en,fr,pt}.yml` dan `lib/tasks/opini_kinds.rake`.
+- Namespace Opini yang diperbarui: `app/services/opini/{editor,review,setup}.rb`, `app/helpers/opini/home_helper.rb`, `app/views/opini/articles/_{card,footer,kicker}.html.erb`, `app/views/opini/home/_hero_pick.html.erb` dan `app/javascript/article-form/opini/validation.js`.
+- Titik inti Forem: `app/models/article.rb` menyertakan concern. `app/controllers/articles_controller.rb` dan `app/services/articles/builder.rb` menyamakan versi prefill dengan editor v2 dan controller mengizinkan atribut F12. `app/controllers/concerns/api/articles_controller.rb` dan `app/services/articles/attributes.rb` meneruskan atribut melalui jalur API dan simpan bawaan. Konflik merge mungkin muncul pada daftar parameter dan jalur pembuatan editor.
+- Titik inti tampilan: `app/controllers/stories_controller.rb` memasang kunci dan TTL edge untuk data lintasartikel. `app/views/articles/{show,_v2_form}.html.erb` memasang tampilan baca dan konfigurasi editor. `app/javascript/article-form/articleForm.jsx` dan `app/javascript/article-form/components/Form.jsx` memasang bidang, penyimpanan lokal, dan judul galat. `app/assets/stylesheets/views.scss` mengimpor CSS. Perubahan upstream pada header/footer artikel atau siklus state editor perlu diperiksa saat merge. Build ulang aset.
+- Spec baru: `spec/models/opini/article_meta_spec.rb`, `spec/requests/opini/article_kinds_spec.rb`, `spec/tasks/opini_kinds_spec.rb`, dan `app/javascript/article-form/opini/__tests__/ArticleKinds.test.jsx`. Kontrak API diperbarui di `spec/requests/api/v1/docs/articles_spec.rb`, `spec/swagger_helper.rb`, dan `swagger/v1/api_v1.json`.
+
+### Migrasi dan operasi oleh orkestrator
+
+Penyimpanan opsi A mengikuti kolom artikel F4. Kolom `articles.opini_kind`, `opini_sources`, `opini_unverified`, dan `opini_responds_to_id` menghindari join tambahan saat memuat editor dan kartu. Migrasi `20261209030000_add_opini_article_kinds_to_articles` menambah kolom dan FK yang mengosongkan referensi saat artikel asal dihapus. Migrasi `20261209030100_index_opini_article_replies` membuat indeks parsial konkuren dan memvalidasi FK melalui koneksi langsung. Tanpa backfill. `db/schema.rb` menunggu hasil migrasi orkestrator.
+
+Jalankan perintah berikut secara terpisah.
+
+```bash
+RAILS_ENV=test bin/rails db:migrate
+bin/rails db:migrate
+bundle exec rspec spec/models/article_spec.rb spec/models/opini spec/requests/articles_spec.rb spec/requests/articles_manage_pins_spec.rb spec/requests/articles spec/requests/stories_index_spec.rb spec/requests/stories_show_spec.rb spec/requests/stories_performance_fix_spec.rb spec/requests/stories spec/requests/api/v1/articles_spec.rb spec/requests/api/v1/docs/articles_spec.rb spec/services/articles spec/workers/articles/publish_worker_spec.rb
+bundle exec rspec spec/requests/opini spec/services/opini spec/i18n_spec.rb spec/tasks/opini*_spec.rb
+bundle exec rake rswag:specs:swaggerize
+```
+
+Setelah verifikasi, commit perubahan dan hasil `db/schema.rb` di `staging`. Saat rilis, jalankan migrasi sebelum mengaktifkan flag dan bangun ulang aset. Flag dapat tetap mati sampai pemilik portal menyetujui aktivasi.
+
+### Verifikasi
+
+- RSpec baru tertahan pada pemuatan `rails_helper` karena socket PostgreSQL ditolak sandbox. Hasil percobaan awal 0 contoh, 0 gagal, 3 galat pemuatan. Regresi database dan migrasi perlu dijalankan orkestrator. Generator RSwag terhambat oleh penyebab yang sama. Spec dan JSON OpenAPI diselaraskan langsung, menunggu konfirmasi dari hasil generator.
+- `bundle exec rspec spec/i18n_spec.rb` lulus dengan 4 contoh dan 0 gagal.
+- `yarn jest --runInBand --runTestsByPath app/javascript/article-form/opini/__tests__/ArticleKinds.test.jsx app/javascript/article-form/opini/__tests__/validation.test.js app/javascript/article-form/components/__tests__/Form.test.jsx app/javascript/article-form/__tests__/actions.test.js` lulus dengan 41 tes dan 0 gagal.
+- `yarn jest --runInBand app/javascript/article-form` menghasilkan 180 lulus dan 29 gagal. Baseline `376e6ba84` mempunyai 177 lulus dan 29 gagal pada tiga suite yang sama, yaitu `ArticleCoverImage`, `Options`, dan `Title`.
+- `yarn build` lulus. SCSS F12 dikompilasi dengan SassC. `bundle exec erb_lint` lulus pada tujuh template yang diubah.
+- `bundle exec rubocop --cache false` dijalankan pada 21 berkas Ruby/Rake yang baru atau diubah. Ada 89 offense bawaan di lima berkas inti dan 0 offense baru, dibandingkan dengan baseline `376e6ba84`.
+- Reviewer terpisah memeriksa parser, prefill, validasi masukan, serta visibilitas dan cache. Masukan kritis dan penting ditangani. Verifikasi visual dengan server Rails masih menunggu database.

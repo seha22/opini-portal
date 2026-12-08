@@ -6,12 +6,14 @@ module Articles
       new(...).call
     end
 
-    def initialize(user, tag, prefill)
+    # Fork Opini Portal (F12): editor_version dapat mengikuti versi yang dipilih untuk permintaan ini.
+    def initialize(user, tag, prefill, editor_version: nil)
       @user = user
       @tag = tag
       @prefill = prefill
 
-      @editor_version2 = @user&.setting&.editor_version == "v2"
+      # Fork Opini Portal (F12): jangan isi front matter v1 bila F12 sedang memakai editor v2.
+      @editor_version2 = @user && (editor_version || @user.setting&.editor_version) == "v2"
     end
 
     # the Builder returns a pair of [article, needs_authorization?]

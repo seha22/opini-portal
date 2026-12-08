@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_09_000000) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_09_030100) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "citext"
   enable_extension "ltree"
@@ -231,6 +231,10 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_09_000000) do
     t.datetime "marked_as_spam_at"
     t.integer "max_score", default: 0
     t.integer "nth_published_by_author", default: 0
+    t.string "opini_kind"
+    t.bigint "opini_responds_to_id"
+    t.text "opini_sources"
+    t.boolean "opini_unverified", default: false, null: false
     t.integer "organic_page_views_count", default: 0
     t.integer "organic_page_views_past_month_count", default: 0
     t.integer "organic_page_views_past_week_count", default: 0
@@ -294,6 +298,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_09_000000) do
     t.index ["id"], name: "index_articles_negative_prev_public_reactions_count", where: "(previous_public_reactions_count < 0)"
     t.index ["id"], name: "index_articles_negative_public_reactions_count", where: "(public_reactions_count < 0)"
     t.index ["language"], name: "index_articles_on_language"
+    t.index ["opini_responds_to_id", "published_at", "id"], name: "index_articles_on_opini_reply_origin", order: { published_at: :desc, id: :desc }, where: "(opini_responds_to_id IS NOT NULL)"
     t.index ["organic_page_views_past_month_count"], name: "index_articles_on_organic_page_views_past_month_count"
     t.index ["organization_id", "published_at"], name: "index_articles_on_org_id_and_published_at_for_published", order: { published_at: :desc }, where: "((published = true) AND (organization_id IS NOT NULL))"
     t.index ["organization_id"], name: "index_articles_on_organization_id"
@@ -2416,6 +2421,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_09_000000) do
   add_foreign_key "article_reviews", "articles", on_delete: :cascade
   add_foreign_key "article_reviews", "users", column: "author_id", on_delete: :cascade
   add_foreign_key "article_reviews", "users", column: "reviewer_id", on_delete: :nullify
+  add_foreign_key "articles", "articles", column: "opini_responds_to_id", name: "fk_articles_opini_responds_to", on_delete: :nullify
   add_foreign_key "articles", "collections", on_delete: :nullify
   add_foreign_key "articles", "events", on_delete: :nullify
   add_foreign_key "articles", "organizations", on_delete: :nullify

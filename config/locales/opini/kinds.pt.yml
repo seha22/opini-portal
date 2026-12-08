@@ -1,0 +1,35 @@
+pt:
+  opini:
+    kinds:
+      options:
+        opini: "Opinião"
+        fakta: "Fato"
+        pengalaman: "Experiência"
+        fiksi: "Ficção"
+      editor:
+        kind: "Tipo de artigo"
+        choose: "Escolha um tipo"
+        kind_hint: "Obrigatório ao publicar. Escolha Fato para reportagens baseadas em dados ou acontecimentos."
+        sources: "Fontes"
+        sources_hint: "Informe uma URL ou referência por linha, até 20 linhas e 500 caracteres por linha. Artigos factuais precisam de uma fonte ou da indicação de que não foram verificados."
+        unverified: "Não verificado"
+        origin: "Em resposta a: %{title}"
+        unavailable_origin: "O artigo original não está mais disponível."
+        remove_origin: "Remover link"
+        errors_heading: "Revise seu artigo"
+      errors:
+        kind_required: "Escolha um tipo antes de publicar."
+        invalid_kind: "Este tipo de artigo não está disponível."
+        too_many_sources: "Use no máximo %{count} linhas de fontes."
+        source_too_long: "Use no máximo %{count} caracteres por linha de fonte."
+        unverified_with_sources: "Remova as fontes para indicar que o artigo não foi verificado."
+        sources_required: "Adicione uma fonte ou marque Não verificado."
+        invalid_origin: "Escolha outro artigo publicado e público."
+        source_invalid_character: "Remova os caracteres nulos inválidos das fontes."
+      reading:
+        sources: "Fontes"
+        warning: "As afirmações deste artigo não foram verificadas"
+        origin: "Em resposta a:"
+        by: "por %{name}"
+        replies: "Respostas (%{count})"
+        respond: "Responder com um artigo"

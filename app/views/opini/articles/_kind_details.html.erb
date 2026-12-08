@@ -1,0 +1,46 @@
+<%# Fork Opini Portal (F12): blok sumber dan tanggapan tanpa data pribadi di cache bersama. %>
+<% sources = article.opini_sources.to_s.lines.map(&:strip).compact_blank %>
+<% if sources.any? || (article.opini_kind == "fakta" && article.opini_unverified?) %>
+  <section class="opini-kind-block opini-kind-sources" aria-labelledby="opini-kind-sources-title">
+    <h2 id="opini-kind-sources-title"><%= t("opini.kinds.reading.sources") %></h2>
+    <% if article.opini_kind == "fakta" && article.opini_unverified? %>
+      <p class="opini-kind-warning"><%= t("opini.kinds.reading.warning") %></p>
+    <% end %>
+    <% if sources.any? %>
+      <ul>
+        <% sources.each do |source| %>
+          <li><%= opini_source_link(source) || source %></li>
+        <% end %>
+      </ul>
+    <% end %>
+  </section>
+<% end %>
+
+<% discussion = @opini_kind_discussion || Opini::ArticleKinds.discussion(article, user) %>
+<% if (origin = discussion[:origin]) %>
+  <p class="opini-kind-block opini-kind-origin">
+    <%= t("opini.kinds.reading.origin") %>
+    <%= link_to origin.title, origin.path %>
+    <%= t("opini.kinds.reading.by", name: origin.user.name.presence || origin.user.username) %>
+  </p>
+<% end %>
+
+<% if discussion[:can_respond] %>
+  <% recent = discussion[:replies] %>
+  <% if recent.any? || user_signed_in? %>
+    <section class="opini-kind-block opini-kind-replies" aria-labelledby="opini-kind-replies-title">
+      <h2 id="opini-kind-replies-title"><%= t("opini.kinds.reading.replies", count: discussion[:total]) %></h2>
+      <% if recent.any? %>
+        <ul>
+          <% recent.each do |reply| %>
+            <li><%= link_to reply.title, reply.path %></li>
+          <% end %>
+        </ul>
+      <% end %>
+      <% if user_signed_in? %>
+        <%= link_to t("opini.kinds.reading.respond"), new_path(source_id: article.id),
+                    class: "crayons-btn crayons-btn--outlined opini-kind-respond", data: { no_instant: true } %>
+      <% end %>
+    </section>
+  <% end %>
+<% end %>

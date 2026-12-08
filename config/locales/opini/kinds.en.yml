@@ -1,0 +1,35 @@
+en:
+  opini:
+    kinds:
+      options:
+        opini: "Opinion"
+        fakta: "Fact"
+        pengalaman: "Experience"
+        fiksi: "Fiction"
+      editor:
+        kind: "Article type"
+        choose: "Choose a type"
+        kind_hint: "Required at publication. Choose Fact for reporting based on data or events."
+        sources: "Sources"
+        sources_hint: "Enter one URL or written reference per line, up to 20 lines and 500 characters per line. Fact articles need a source or an unverified declaration."
+        unverified: "Unverified"
+        origin: "Responding to: %{title}"
+        unavailable_origin: "The original article is no longer available."
+        remove_origin: "Remove link"
+        errors_heading: "Review your article"
+      errors:
+        kind_required: "Choose an article type before publishing."
+        invalid_kind: "This article type is unavailable."
+        too_many_sources: "Use no more than %{count} source lines."
+        source_too_long: "Use no more than %{count} characters per source line."
+        unverified_with_sources: "Clear the sources to declare this article unverified."
+        sources_required: "Add a source or select Unverified."
+        invalid_origin: "Choose another published, public article to respond to."
+        source_invalid_character: "Remove invalid null characters from the sources."
+      reading:
+        sources: "Sources"
+        warning: "Claims in this article are unverified"
+        origin: "Responding to:"
+        by: "by %{name}"
+        replies: "Responses (%{count})"
+        respond: "Respond with an article"

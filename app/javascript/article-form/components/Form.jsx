@@ -26,6 +26,8 @@ export const Form = ({
   onVideoUrlChange,
   coAuthorsData,
   opini, // Opini Portal (F4): null bila flag :opini_editor mati
+  kinds, // Fork Opini Portal (F12)
+  kindsErrorHeading, // Fork Opini Portal (F12)
   children, // Fork Opini Portal (F7): banner tinjauan
 }) => {
   const contentRef = useRef(null);
@@ -43,7 +45,7 @@ export const Form = ({
   return (
     <div className="crayons-article-form__content crayons-card" id="CreatePost_Content" ref={contentRef}>
       {errors && (
-        <ErrorList errors={errors} heading={opini?.labels.errors_heading} />
+        <ErrorList errors={errors} heading={opini?.labels.errors_heading || kindsErrorHeading} />
       )}
       {children}{/* Fork Opini Portal (F7) */}
 
@@ -66,6 +68,7 @@ export const Form = ({
         />
       )}
 
+      {kinds}{/* Fork Opini Portal (F12) */}
       {opini && version === 'v2' && <OpiniBodyTip labels={opini.labels} />}
 
       <EditorBody
@@ -99,6 +102,8 @@ Form.propTypes = {
   onVideoUrlChange: PropTypes.func,
   coAuthorsData: PropTypes.array,
   opini: PropTypes.object,
+  kinds: PropTypes.node, // Fork Opini Portal (F12)
+  kindsErrorHeading: PropTypes.string,
   children: PropTypes.node, // Fork Opini Portal (F7)
 };
 

@@ -15,6 +15,7 @@ module Articles
 
     def for_update(update_edited_at: false)
       allowed_attributes = ATTRIBUTES
+      allowed_attributes += Opini::ArticleKinds::FIELDS if Opini::ArticleKinds.enabled? # Fork Opini Portal (F12)
       allowed_attributes = allowed_attributes - [:ai_disclosure_level] unless Settings::General.enable_ai_disclosure
       hash = attributes.slice(*allowed_attributes)
       # don't reset the collection when no series was passed

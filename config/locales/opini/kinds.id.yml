@@ -1,0 +1,35 @@
+id:
+  opini:
+    kinds:
+      options:
+        opini: "Opini"
+        fakta: "Fakta"
+        pengalaman: "Pengalaman"
+        fiksi: "Fiksi"
+      editor:
+        kind: "Jenis tulisan"
+        choose: "Pilih jenis"
+        kind_hint: "Wajib saat menerbitkan. Pilih Fakta untuk laporan atau reportase berbasis data atau peristiwa."
+        sources: "Sumber"
+        sources_hint: "Satu URL atau rujukan tertulis per baris. Maksimal 20 baris dan 500 karakter per baris. Tulisan Fakta perlu sumber atau penanda belum terverifikasi."
+        unverified: "Belum terverifikasi"
+        origin: "Menanggapi: %{title}"
+        unavailable_origin: "Tulisan asal sudah tidak tersedia."
+        remove_origin: "Hapus tautan"
+        errors_heading: "Periksa kembali tulisan Anda"
+      errors:
+        kind_required: "Pilih jenis tulisan sebelum menerbitkan."
+        invalid_kind: "Jenis tulisan tidak tersedia."
+        too_many_sources: "Gunakan maksimal %{count} baris sumber."
+        source_too_long: "Gunakan maksimal %{count} karakter per baris sumber."
+        unverified_with_sources: "Kosongkan sumber untuk menandai tulisan sebagai belum terverifikasi."
+        sources_required: "Tambahkan sumber atau centang Belum terverifikasi."
+        invalid_origin: "Pilih tulisan asal lain yang sudah terbit dan dapat dibaca publik."
+        source_invalid_character: "Hapus karakter kosong yang tidak valid dari daftar sumber."
+      reading:
+        sources: "Sumber"
+        warning: "Klaim dalam tulisan ini belum terverifikasi"
+        origin: "Menanggapi:"
+        by: "oleh %{name}"
+        replies: "Tanggapan (%{count})"
+        respond: "Tanggapi dengan tulisan"

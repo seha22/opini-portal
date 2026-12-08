@@ -532,7 +532,10 @@ class StoriesController < ApplicationController
     else
       user_keys = @article.user&.profile_identity_cache_keys
       badge_key = Opini::WriterBadge::SURROGATE_KEY if Opini::Reading.enabled? # Fork Opini Portal (F11)
-      set_surrogate_key_header(@article.record_key, *user_keys, @article.organization&.record_key, badge_key)
+      # Fork Opini Portal (F12): tanggapan bergantung pada visibilitas artikel lain.
+      kinds_keys = opini_kinds_cache_keys
+      set_surrogate_key_header(@article.record_key, *user_keys, @article.organization&.record_key,
+                               badge_key, *kinds_keys)
     end
 
     redirect_if_appropriate
@@ -552,6 +555,17 @@ class StoriesController < ApplicationController
     end
 
     render template: "articles/show"
+  end
+
+  # Fork Opini Portal (F12): TTL singkat juga meliputi tanggapan baru yang belum ada di kunci halaman.
+  def opini_kinds_cache_keys
+    kinds = Opini::ArticleKinds
+    keys = [kinds::SURROGATE_KEY]
+    return keys unless @article.full_post? && kinds.enabled?
+
+    @opini_kind_discussion = kinds.discussion(@article, @user)
+    set_cache_control_headers(kinds::EDGE_TTL, stale_if_error: nil) if RequestStore.store[:edge_caching_in_place]
+    keys + kinds.discussion_cache_keys(@opini_kind_discussion)
   end
 
   def assign_feed_stories(anonymous: false)

@@ -27,8 +27,12 @@
     </div>
   <% end %>
   <div class="opini-card__body">
+    <% if compact && Opini::ArticleKinds.enabled? %>
+      <%= opini_kind_label(story) %>
+    <% end %>
     <% unless compact %>
       <p class="opini-card__meta">
+        <%= opini_kind_label(story) if Opini::ArticleKinds.enabled? %>
         <%= render "opini/articles/curation_labels", labels: local_assigns[:labels] %><%# Fork Opini Portal (F8) %>
         <% if badge %>
           <a class="opini-card__badge" href="<%= tag_path(badge[:slug]) %>"><%= badge[:name] %></a>

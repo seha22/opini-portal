@@ -262,7 +262,17 @@ The default maximum value can be overridden by \"API_PER_PAGE_MAX\" environment 
                   description: { type: :string },
                   tags: { type: :array, items: { type: :string }, description: "Up to 4 tags, as an array of strings" },
                   organization_id: { type: :integer, nullable: true },
-                  ai_disclosure_level: { type: :string, enum: %w[not_disclosed no_ai some_ai fully_autonomous], description: "Level of AI tooling usage disclosure" }
+                  ai_disclosure_level: { type: :string, enum: %w[not_disclosed no_ai some_ai fully_autonomous], description: "Level of AI tooling usage disclosure" },
+                  opini_kind: {
+                    type: :string, nullable: true, enum: ["opini", "fakta", "pengalaman", "fiksi", nil],
+                    description: "Required when publishing with the opini_article_kinds flag enabled"
+                  },
+                  opini_sources: { type: :string, nullable: true, description: "One URL or reference per line, up to 20 lines of 500 characters" },
+                  opini_unverified: { type: :boolean, description: "Declares a Fact article unverified when no sources are provided" },
+                  opini_responds_to_id: {
+                    type: :integer, format: :int64, minimum: 1, nullable: true,
+                    description: "ID of a public, published article being responded to. Use null to remove the link"
+                  }
                 }
               }
             }

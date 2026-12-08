@@ -1,4 +1,5 @@
 <% title @article.title_with_query_preamble(user_signed_in?) %>
+<% opini_kinds = Opini::ArticleKinds.enabled? && @article.full_post? %><%# Fork Opini Portal (F12) %>
 <% opini_article = Opini::Reading.enabled? %><%# Fork Opini Portal (F3): halaman baca editorial di balik flag :opini_article %>
 
 <style>
@@ -157,7 +158,12 @@
             <% end %>
 
             <div class="crayons-article__header__meta">
-              <%= render "opini/articles/kicker", article: @article if opini_article %>
+              <%# Fork Opini Portal (F12): render label juga pada halaman baca bawaan. %>
+              <% if opini_article %>
+                <%= render "opini/articles/kicker", article: @article, show_kind: opini_kinds %>
+              <% elsif opini_kinds %>
+                <%= opini_kind_label(@article) %>
+              <% end %>
               <div class="crayons-article__header__top <%= "crayons-article__header__top--stacked-mobile" if stack_mobile_article_actions?(@user, @organization) %>">
                 <div id="action-space" class="crayons-article__actions"></div>
                 <div class="crayons-article__header__author flex flex-1 items-start">
@@ -280,6 +286,8 @@
               <% end %>
             </div>
 
+            <%= render "opini/articles/kind_details", article: @article, user: @user if opini_kinds && !opini_article %><%# Fork Opini Portal (F12) %>
+
             <% if @article.long_markdown? && @collection %>
               <%= series_navigation %>
             <% end %>
@@ -298,7 +306,7 @@
               <% end %>
             <% end %>
           </div>
-          <%= render "opini/articles/footer", article: @article, user: @user if opini_article %>
+          <%= render "opini/articles/footer", article: @article, user: @user, show_kinds: opini_kinds if opini_article %>
           <%= render "articles/full_comment_area" %>
 
         </article>

@@ -140,6 +140,7 @@ module Opini
       report_reactions_flag
       report_programs_flag
       report_badges_flag
+      report_kinds_flag
       setup_smtp
       setup_contact_email
       report_governance
@@ -319,6 +320,10 @@ module Opini
     # F11: lencana Penulis Terpercaya TIDAK dinyalakan otomatis; hanya dilaporkan (`bin/rails opini:badges:enable`).
     def report_badges_flag
       say Opini::WriterBadge.flag_line
+    end
+
+    def report_kinds_flag
+      say Opini::ArticleKinds.flag_line
     end
 
     def setup_flag(flag, env_name)

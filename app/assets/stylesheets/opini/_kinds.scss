@@ -1,0 +1,75 @@
+// Label jenis memakai skala metadata kartu F3.
+.opini-kind {
+  display: inline-block;
+  align-self: flex-start;
+  width: fit-content;
+  padding: 0 var(--su-2);
+  border-radius: var(--radius);
+  background: #f0e8fa;
+  color: #523488;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+
+  &--fakta {
+    background: #e1f1eb;
+    color: #155746;
+  }
+
+  &--pengalaman {
+    background: #f9edd5;
+    color: #674711;
+  }
+
+  &--fiksi {
+    background: #e8eef8;
+    color: #264b80;
+  }
+}
+
+.opini-kind-block {
+  margin-top: var(--su-5);
+  padding-block: var(--su-4);
+  border-top: 1px solid var(--divider);
+  overflow-wrap: anywhere;
+
+  h2 {
+    margin-bottom: var(--su-2);
+    font-size: var(--fs-l);
+    font-weight: var(--fw-bold);
+  }
+
+  ul {
+    padding-inline-start: var(--su-5);
+  }
+
+  a:not(.crayons-btn) {
+    text-decoration: underline;
+  }
+}
+
+.opini-kind-warning {
+  border-inline-start: 3px solid var(--accent-warning);
+  padding-inline-start: var(--su-3);
+}
+
+.opini-kind-replies ul {
+  margin-bottom: var(--su-3);
+}
+
+.opini-kind-editor {
+  display: grid;
+  gap: var(--su-3);
+
+  .crayons-select {
+    max-width: 18rem;
+  }
+
+  &__origin,
+  &__unverified {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--su-2);
+    overflow-wrap: anywhere;
+  }
+}

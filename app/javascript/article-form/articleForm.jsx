@@ -26,6 +26,7 @@ import {
 import { getOSKeyboardModifierKeyString } from '@utilities/runtime';
 import { parseOpiniConfig, validateOpiniFields } from './opini/validation';
 import { composeTagList, parseTagList, splitTags } from './opini/tagRules';
+import { ArticleKinds, articleKindValues } from './opini/ArticleKinds'; // Fork Opini Portal (F12)
 import { ReviewBanner } from './opini/ReviewBanner'; // Fork Opini Portal (F7)
 
 /*
@@ -188,6 +189,7 @@ export class ArticleForm extends Component {
     const opiniConfig = parseOpiniConfig(this.props.opiniEditor);
     this.opini = opiniConfig?.channels ? opiniConfig : null;
     this.review = opiniConfig?.review;
+    this.kinds = opiniConfig?.kinds; // Fork Opini Portal (F12)
     // Kolom khusus editor Opini (keterangan cover, catatan kurator, lead) dikirim terpisah dari data-article.
     this.opiniExtras = this.opini?.article || {};
     this.article = JSON.parse(article);
@@ -242,6 +244,7 @@ export class ArticleForm extends Component {
     }
 
     this.state = {
+      ...articleKindValues(this.kinds, isLocalstorageNewer ? previousContent : {}), // Fork Opini Portal (F12)
       formKey: new Date().toISOString(),
       id: this.article.id || null, // eslint-disable-line react/no-unused-state
       title: this.article.title || '',
@@ -423,6 +426,7 @@ export class ArticleForm extends Component {
         bodyMarkdown,
         videoSourceUrl,
         updatedAt,
+        ...articleKindValues(this.kinds, this.state), // Fork Opini Portal (F12)
         // Kolom editor Opini (undefined bila editor bawaan => tidak ikut tersimpan)
         ...(this.opini ? { mainImageCaption, description, curatorNote } : {}),
       }),
@@ -648,6 +652,7 @@ export class ArticleForm extends Component {
       formKey: new Date().toISOString(),
       title: this.article.title || '',
       tagList: this.article.cached_tag_list || '',
+      ...articleKindValues(this.kinds), // Fork Opini Portal (F12)
       description: this.opiniExtras.description || '', // eslint-disable-line react/no-unused-state
       ...(this.opini
         ? {
@@ -840,6 +845,15 @@ export class ArticleForm extends Component {
             onVideoUrlChange={this.handleVideoUrlChange}
             coAuthorsData={this.state.coAuthorsData}
             opini={opini}
+            // Fork Opini Portal (F12)
+            kinds={this.kinds && (
+              <ArticleKinds
+                config={this.kinds}
+                values={this.state}
+                onChange={(changes) => this.setState({ ...changes, edited: true })}
+              />
+            )}
+            kindsErrorHeading={this.kinds?.labels.errors_heading}
           >
             {/* Fork Opini Portal (F7): banner di dalam area gulir editor */}
             {this.review && <ReviewBanner review={this.review} />}

@@ -141,6 +141,9 @@ module Opini
     def digest(article)
       tags = article.cached_tag_list.to_s.split(",").map(&:strip).compact_blank.sort.join(",")
       parts = [article.title, article.body_markdown, article.main_image, article.description, tags]
+      if Opini::ArticleKinds.enabled? && article.opini_kind.present? # Fork Opini Portal (F12)
+        parts.concat(article.values_at(*Opini::ArticleKinds::FIELDS))
+      end
       Digest::SHA256.hexdigest(parts.map(&:to_s).join("\u0000"))
     end
 

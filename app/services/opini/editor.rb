@@ -15,14 +15,14 @@ module Opini
     # Keputusan produk: saat flag aktif semua penulis memakai editor rich v2 (preferensi
     # Users::Setting#editor_version diabaikan, tidak diubah). Flag mati => nil => perilaku upstream.
     def self.forced_version
-      "v2" if enabled?
+      "v2" if enabled? || Opini::ArticleKinds.enabled? # Fork Opini Portal (F12)
     end
 
     # JSON `data-article` untuk editor v2. Sama dengan article.to_json(options) kecuali body_markdown
     # (lihat body_for_v2_editor) saat editor Opini aktif.
     def self.article_json(article, options, review: nil)
       data = article.as_json(options)
-      data["body_markdown"] = body_for_v2_editor(article) if enabled?
+      data["body_markdown"] = body_for_v2_editor(article) if forced_version
       # Fork Opini Portal (F7): editor melihat jadwal ajuan, bukan tanggal tayang lama yang mengunci input.
       data["published_at"] = review[:editor_published_at] if review&.key?(:editor_published_at)
       data.to_json
@@ -46,17 +46,21 @@ module Opini
     end
 
     # Nilai data-opini-editor. Riwayat tinjauan dikirim hanya kepada pemilik tulisan.
-    def self.view_config(article, viewer:)
-      review = Opini::Review::AuthorPayload.call(article) if viewer && viewer.id == article.user_id
-      return ({ review: review } if review) unless enabled?
-
-      {
-        article: article_extras(article),
-        channels: channels,
-        limits: { caption: MAX_CAPTION, lead: MAX_LEAD, curator_note: MAX_CURATOR_NOTE, extra_tags: MAX_EXTRA_TAGS },
-        labels: I18n.t("views.opini.editor"),
-        review: review
-      }.compact
+    def self.view_config(article, viewer:, source_id: nil)
+      config = {}
+      config[:review] = Opini::Review::AuthorPayload.call(article) if viewer && viewer.id == article.user_id
+      if viewer && article.full_post? && Opini::ArticleKinds.enabled? # Fork Opini Portal (F12)
+        config[:kinds] = Opini::ArticleKinds.editor_config(article, source_id: source_id)
+      end
+      if enabled?
+        config.merge!(
+          article: article_extras(article),
+          channels: channels,
+          limits: { caption: MAX_CAPTION, lead: MAX_LEAD, curator_note: MAX_CURATOR_NOTE, extra_tags: MAX_EXTRA_TAGS },
+          labels: I18n.t("views.opini.editor"),
+        )
+      end
+      config.compact.presence
     end
 
     # Kolom artikel yang hanya dikenal editor Opini: keterangan cover, catatan kurator, lead tulisan penulis.

@@ -9,7 +9,8 @@ module Opini
       programs = Opini::Programs.cache_token # Fork Opini Portal (F10): topik/kegiatan; kosong bila flag mati
       key = "#{key}-#{programs}" unless programs.empty?
       badge = Opini::WriterBadge.cache_token # Fork Opini Portal (F11): versi lencana di kartu
-      badge.empty? ? key : "#{key}-#{badge}"
+      key = "#{key}-#{badge}" unless badge.empty?
+      Opini::ArticleKinds.enabled? ? "#{key}-article-kinds" : key # Fork Opini Portal (F12)
     end
 
     # Fork Opini Portal (F8): kunci untuk fragmen yang memuat label/hero kurasi (hero, Diangkat Kembali, feed).
@@ -33,7 +34,9 @@ module Opini
       ids = Array(ids)
       return [] if ids.empty?
 
-      by_id = Article.where(id: ids).limited_column_select.index_by(&:id)
+      articles = Article.where(id: ids).limited_column_select
+      articles = articles.select(:opini_kind) if Opini::ArticleKinds.enabled? # Fork Opini Portal (F12)
+      by_id = articles.index_by(&:id)
       stories = ArticleDecorator.decorate_collection(by_id.values_at(*ids).compact)
       preload_tag_colors(stories) if respond_to?(:preload_tag_colors)
       ActiveRecord::Associations::Preloader.new(

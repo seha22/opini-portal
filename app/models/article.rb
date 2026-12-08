@@ -13,6 +13,7 @@ class Article < ApplicationRecord
   include AiDisclosable
   include Opini::ArticleEditorFields # Fork Opini Portal (F4)
   include Opini::ArticleReviewGate # Fork Opini Portal (F7)
+  include Opini::ArticleMeta # Fork Opini Portal (F12)
 
   acts_as_taggable_on :tags
   resourcify

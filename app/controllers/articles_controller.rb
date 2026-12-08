@@ -94,7 +94,9 @@ class ArticlesController < ApplicationController
   def new
     base_editor_assignments
 
-    @article, needs_authorization = Articles::Builder.call(@user, @tag, @prefill)
+    # Fork Opini Portal (F12): samakan prefill dengan editor v2 saat flag jenis tulisan aktif.
+    version_override = @version if Opini::ArticleKinds.enabled?
+    @article, needs_authorization = Articles::Builder.call(@user, @tag, @prefill, editor_version: version_override)
 
     if needs_authorization
       authorize(Article)
@@ -529,6 +531,9 @@ class ArticlesController < ApplicationController
                          main_image_caption curator_note
                        ]
                      end
+
+    # Fork Opini Portal (F12): hanya artikel lengkap memakai jenis dan sumber.
+    allowed_params.concat(Opini::ArticleKinds.permitted_fields(article: @article, type: params["article"]["type_of"]))
 
     # Allow video_source_url only for supported hosts; a blank value removes the cover video
     if params["article"].key?("video_source_url") &&

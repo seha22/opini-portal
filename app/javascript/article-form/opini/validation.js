@@ -10,8 +10,10 @@ export function parseOpiniConfig(raw) {
     if (config && Array.isArray(config.channels) && config.labels && config.limits) {
       return config;
     }
-    if (config?.review?.labels) {
-      return { review: config.review };
+    const review = config?.review?.labels ? config.review : null;
+    const kinds = config?.kinds?.labels && config.kinds.options ? config.kinds : null;
+    if (review || kinds) {
+      return { ...(review && { review }), ...(kinds && { kinds }) };
     }
   } catch (error) {
     // abaikan: kembali ke editor bawaan

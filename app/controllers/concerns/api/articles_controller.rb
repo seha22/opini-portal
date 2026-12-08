@@ -792,6 +792,8 @@ module Api
         :main_image, :canonical_url, :description, { tags: [] },
         :published_at, :subforem_id, :language
       ]
+      # Fork Opini Portal (F12): metadata hanya untuk artikel lengkap.
+      allowed_params.concat(Opini::ArticleKinds.permitted_fields(article: @article))
       allowed_params << :ai_disclosure_level if Settings::General.enable_ai_disclosure
       allowed_params << :organization_id if params.dig("article", "organization_id") && allowed_to_change_org_id?
       # allow video_source_url only for supported hosts; a blank value removes the cover video
