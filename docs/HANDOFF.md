@@ -444,3 +444,26 @@ Deploy staging F4 (6 Des 2026, disetujui user): aplikasi `opini-portal-staging` 
 - Akun uji `uji_f6` email dikembalikan ke alamat semula setelah uji kirim.
 
 Catatan F7b (orkestrator): penyaringan notifikasi F7 di `NotificationsController`/`Notifications::CountsController` sengaja dibatalkan agar jalur notifikasi upstream (query panas) tidak berubah saat flag mati. Notifikasi tinjauan lama tetap tampil sebagai riwayat bila fitur dimatikan.
+
+## Status deploy staging F7 (8 Des 2026)
+
+User menyetujui "Deploy F7 ke staging dan nyalakan". Redeploy app Coolify `opini-portal-staging` (deployment `0ozpfdughhumeaxqetxx7tds`, commit `80938cc195`) selesai dan sehat; `/up` 200, beranda `<title>DikabarinAja</title>` (branding admin utuh). Migrasi F7a (`create_article_reviews`, `create_article_review_events`) diterapkan saat boot: kedua tabel ada, versi skema `20261207130100`.
+
+Langkah yang dijalankan lewat scheduled task Coolify (semua task disabled, container `web`):
+1. `bin/rails opini:setup` — flag `opini_review: mati (belum dibuat)`; setup tidak menyalakannya.
+2. `bin/rails "opini:review:grandfather[1]"` — 1 penulis diberi status lulus: `seha` (5 artikel terbit). `uji_f6` tidak punya artikel terbit sehingga tidak ikut.
+3. `bin/rails opini:review:enable` — flag `opini_review` nyala. ENV `OPINI_REVIEW_ENABLED=true`.
+4. Sidekiq Cron memuat `opini_review_digest` (`0 8 * * * Asia/Jakarta`, `Opini::ReviewDigestWorker`); tidak perlu scheduled task Coolify terpisah.
+
+Uji alur di staging (lewat service, bukan browser; akun penulis baru `uji_f7_penulis`, email plus-alias `sehanoor49+ujif7@...`, kredensial di `/workspace/opini-portal-secrets/uji-f7-penulis.txt`):
+- Draf → tekan Terbit → `published=false`, review `menunggu_tinjauan`; artikel tidak terlihat publik (404) dan tidak ada di beranda.
+- Admin `seha` memberi Perlu Revisi (alasan `sumber_kurang` + catatan) → `perlu_revisi`; notifikasi in-app `OpiniReview` dan email "Needs revision" terkirim ke penulis.
+- Penulis memperbaiki isi dan mengajukan ulang → `menunggu_tinjauan`, putaran 2.
+- Admin Terbitkan → `published=true`, review `disetujui`; halaman publik 200. Riwayat event: diajukan, perlu_revisi, diajukan_ulang, disetujui. Email "Approved" terkirim.
+- Penulis lama `seha` (admin + lulus) menerbitkan langsung: `published=true`, tanpa baris review.
+- Pembersihan: kedua artikel uji (id 7 penulis baru, id 8 penulis lama) di-unpublish; URL publik kembali 404.
+
+Catatan:
+- Scheduled task Coolify membatasi panjang `command` sekitar 255 karakter dan menolak beberapa pola kutip/`;` (HTTP 500). Skrip runner diunggah per potongan base64 (≤170 karakter) lewat beberapa task lalu digabung dan dijalankan.
+- Antarmuka browser (banner editor, layar `/mod/tinjauan` dengan login) belum diuji manual; `/mod/tinjauan` anonim mengalihkan ke login (302).
+- Untuk mematikan fitur: `bin/rails opini:review:disable` (data review tetap ada) atau set ENV `OPINI_REVIEW_ENABLED=false` lalu redeploy. Menyalakan lagi: `bin/rails opini:review:enable`.
