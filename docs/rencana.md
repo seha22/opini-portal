@@ -20,7 +20,7 @@ Dicatat 6 Des 2026 (keputusan user):
 | F5 Kurasi & moderasi | Implementasi lokal di `staging`, verifikasi RSpec berbasis database tertahan |
 | F6 Deploy staging | **Selesai** (7 Des 2026): HTTPS, backup R2, uji unggah, SMTP Brevo. Sisa di luar F6: URL publik R2 produksi (butuh domain) |
 | F7 Moderasi lanjutan | Implementasi F7a–F7c di `staging` (flag `opini_review` mati; belum di-deploy) |
-| F12 Jenis tulisan, sumber, dan tanggapan | Di-commit di `staging` (F12 (lihat git log)), flag `opini_article_kinds` mati, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f12--jenis-tulisan-sumber-dan-tanggapan) |
+| F12 Jenis tulisan, sumber, dan tanggapan | Di-commit di `staging` (a622f7164), flag `opini_article_kinds` mati, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f12--jenis-tulisan-sumber-dan-tanggapan) |
 | F11 Lencana Penulis Terpercaya | Di-commit di `staging` (376e6ba84), flag `opini_badges` mati, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f11--lencana-penulis-terpercaya) |
 | F10 Topik Pilihan + Kegiatan | Di-commit di `staging` (fd335731d), flag `opini_programs` mati, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f10--topik-pilihan-campaign-dan-kegiatan-ringan) |
 | F9 Reaksi bermakna + Nilai Tertinggi | Di-commit di `staging` (19443508b), flag `opini_reactions` mati, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f9--reaksi-bermakna-berbahasa-indonesia--widget-nilai-tertinggi) |

@@ -449,7 +449,7 @@ Semua di `staging`, flag mati secara bawaan, `opini:setup` hanya melaporkan stat
 | F9 Reaksi bermakna | 19443508b | `opini_reactions` | `opini:reactions:{enable,disable,status}` | tidak ada |
 | F10 Topik Pilihan + Kegiatan | fd335731d | `opini_programs` | `opini:programs:{enable,disable,status,topic[tag,judul,ajakan,minggu],topic_off}` | tidak ada |
 | F11 Lencana Penulis Terpercaya | 376e6ba84 | `opini_badges` | `opini:badges:{setup,enable,disable,status,candidates,award[u],revoke[u,alasan]}` | tidak ada |
-| F12 Jenis tulisan, sumber, tanggapan | (commit F12) | `opini_article_kinds` | `opini:kinds:{enable,disable,status}` | `20261209030000` (4 kolom `articles` + FK tanpa validasi), `20261209030100` (indeks CONCURRENTLY + validasi FK) |
+| F12 Jenis tulisan, sumber, tanggapan | a622f7164 | `opini_article_kinds` | `opini:kinds:{enable,disable,status}` | `20261209030000` (4 kolom `articles` + FK tanpa validasi), `20261209030100` (indeks CONCURRENTLY + validasi FK) |
 
 Langkah deploy (setelah persetujuan user): redeploy staging (migrasi otomatis lewat `AUTO_PREPARE_DB=true`; aset perlu build karena ada SCSS dan JS editor baru), lalu nyalakan per fitur lewat scheduled task Coolify `bin/rails opini:<fitur>:enable`. Untuk F11, jalankan `opini:badges:setup` dulu. Untuk F10, isi topik dengan `opini:programs:topic[...]` atau Admin > Customization > Campaign. Saat F12 dinyalakan, ajuan F7 lama tanpa jenis harus dilengkapi jenisnya sebelum disetujui.
 
