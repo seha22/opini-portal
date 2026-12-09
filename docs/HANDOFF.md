@@ -440,7 +440,9 @@ Keluhan: admin tidak melihat notifikasi saat penulis mengajukan tulisan (notifik
 Tulisan @elon yang menunggu tinjauan (id 9, 10) tidak disentuh dan tetap `menunggu_tinjauan`. Semua scheduled task `f7tmp-*` (21) dihapus; tersisa 10 task lama.
 
 
-## Status malam F8–F12 (9 Des 2026, dikerjakan atas permintaan user; belum di-deploy)
+## Status malam F8–F12 (9 Des 2026, dikerjakan atas permintaan user; ter-deploy di staging)
+
+**Deploy staging & aktivasi (9 Des 2026, 15.45 WIB, disetujui user):** redeploy `opini-portal-staging` (deployment `xaginseqhegyxiaiezbce1js`), commit terdeploy `b2030c12b` (memuat `a622f7164`), `/up` 200. Migrasi `20261209000000`, `20261209030000`, `20261209030100` berstatus `up`; 4 kolom F12 ada di `articles`. Lewat scheduled task sementara: `opini:{curation,reactions,programs,badges,kinds}:enable` dan `opini:badges:setup` sukses. Runner: kelima flag F8–F12 (dan `opini_review`) `true`; label reaksi locale id = Bermanfaat, Inspiratif, Mencerahkan, Setuju, Tajam; Badge `penulis-terpercaya` ("Penulis Terpercaya") ada, 0 penerima; halaman `/kriteria-kurasi`, `/program-topik`, `/lencana-penulis-terpercaya` ada. HTTP: beranda 200, halaman artikel terbit 200 (menampilkan "Beri nilai" dan label Bermanfaat/Inspiratif), `/mod/kurasi` anonim 302 ke login, `/new` 200, 3 halaman bantuan 200. Beranda belum menampilkan blok Diangkat/Topik/Nilai/Kegiatan karena belum ada data kurasi, topik, nilai, atau event. Tidak ada lencana diberikan dan tidak ada Topik Pilihan diisi (menunggu pilihan user). Artikel @elon id 9 dan 10 masih `menunggu_tinjauan` dan **belum punya jenis** (`opini_kind` kosong), jadi sebelum disetujui jenisnya perlu dilengkapi. Scheduled task sementara (22) dihapus; tersisa 10 task lama.
 Semua di `staging`, flag mati secara bawaan, `opini:setup` hanya melaporkan status. Keputusan default yang perlu dikonfirmasi user: [rencana.md](rencana.md#keputusan-default-f8-f12-perlu-konfirmasi-user).
 
 | Fase | Commit | Flag | Rake | Migrasi |
