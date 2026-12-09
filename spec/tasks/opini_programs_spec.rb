@@ -25,7 +25,8 @@ RSpec.describe "Opini programs tasks", type: :task do
   it "creates the help page as a draft on enable, idempotently and without overwriting admin edits" do
     expect { run(:enable) }.to output(/program-topik/).to_stdout
     page = Page.find_by!(slug: "program-topik", subforem_id: nil)
-    expect(page.body_markdown).to include("DRAFT — menunggu review pemilik portal", "Topik Pilihan")
+    expect(page.body_markdown).to include("Topik Pilihan")
+    expect(page.body_markdown).not_to include("DRAFT")
     expect { run(:enable) }.to output(/program-topik/).to_stdout
     expect(Page.where(slug: "program-topik").count).to eq(1)
 

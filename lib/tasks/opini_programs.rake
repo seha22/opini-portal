@@ -2,7 +2,7 @@
 # Flag :opini_programs mati secara bawaan; `opini:setup` tidak menyalakannya, hanya melaporkan statusnya.
 namespace :opini do
   namespace :programs do
-    desc "Nyalakan Topik Pilihan dan widget Kegiatan (flag opini_programs) dan siapkan halaman bantuan (DRAFT)"
+    desc "Nyalakan Topik Pilihan dan widget Kegiatan (flag opini_programs) dan siapkan halaman bantuan"
     task enable: :environment do
       FeatureFlag.enable(Opini::Programs::FLAG)
       Opini::Programs.refresh_caches!

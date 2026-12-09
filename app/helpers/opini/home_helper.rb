@@ -35,7 +35,8 @@ module Opini
       return [] if ids.empty?
 
       articles = Article.where(id: ids).limited_column_select
-      articles = articles.select(:opini_kind) if Opini::ArticleKinds.enabled? # Fork Opini Portal (F12)
+      # Fork Opini Portal (F12; UX2 menambah opini_unverified untuk label "Belum terverifikasi")
+      articles = articles.select(:opini_kind, :opini_unverified) if Opini::ArticleKinds.enabled?
       by_id = articles.index_by(&:id)
       stories = ArticleDecorator.decorate_collection(by_id.values_at(*ids).compact)
       preload_tag_colors(stories) if respond_to?(:preload_tag_colors)

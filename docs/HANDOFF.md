@@ -86,7 +86,7 @@ Berkas baru:
 Konfigurasi (via DB lewat `opini:setup`):
 - 9 Tag terkurasi (`supported`): opini, nasional, ekonomi, teknologi, humaniora, budaya, kesehatan, perjalanan, hiburan. Nama tampilan di `Tag#pretty_name`, ringkasan di `short_summary`, warna latar berbeda per kanal.
 - Navigation Links: 9 kanal (section default, `/t/<slug>`, posisi 11–19) + 5 tautan tata kelola (section other → footer): Tentang Portal `/about`, Pedoman Komunitas & Komentar `/code-of-conduct`, Ketentuan Penggunaan `/terms`, Kebijakan Privasi `/privacy`, Kontak Pengaduan `/contact`.
-- Pages (slug sama dengan route bawaan Forem, top-level) dengan banner **DRAFT — menunggu review pemilik portal** dan penanda `<!-- opini:managed -->`. Halaman yang sudah ada tanpa penanda tidak ditimpa. Footer bawaan sudah merender Navigation Links, jadi tidak ada ubah kode footer.
+- Pages (slug sama dengan route bawaan Forem, top-level) dengan penanda (banner DRAFT di F1 sudah dihapus di UX1, lihat bagian "UX1" di bawah) dan penanda `<!-- opini:managed -->`. Halaman yang sudah ada tanpa penanda tidak ditimpa. Footer bawaan sudah merender Navigation Links, jadi tidak ada ubah kode footer.
 - Batas tag per artikel: sudah 4 bawaan (`Article::MAX_TAG_LIST_SIZE = 4`, `app/models/article.rb`); tidak perlu ubah. Pembagian "1 kanal utama + maks 3 tag tambahan" di form → F4.
 
 Catatan/risiko:
@@ -708,3 +708,51 @@ Setelah verifikasi, commit perubahan dan hasil `db/schema.rb` di `staging`. Saat
 - `yarn build` lulus. SCSS F12 dikompilasi dengan SassC. `bundle exec erb_lint` lulus pada tujuh template yang diubah.
 - `bundle exec rubocop --cache false` dijalankan pada 21 berkas Ruby/Rake yang baru atau diubah. Ada 89 offense bawaan di lima berkas inti dan 0 offense baru, dibandingkan dengan baseline `376e6ba84`.
 - Reviewer terpisah memeriksa parser, prefill, validasi masukan, serta visibilitas dan cache. Masukan kritis dan penting ditangani. Verifikasi visual dengan server Rails masih menunggu database.
+
+## UX1 - Kredibilitas konten publik (UX-01a, UX-01b, UX-02)
+
+Keputusan user: banner DRAFT dihapus dari 8 halaman (teks final); bagian "Catatan Sebelum Menekan Terbitkan" dihapus dari artikel Seha "Penguatan Layanan Primer hingga Imunisasi Heksavalen..." saja; Fakta dengan `opini_unverified` berlabel "Fakta · Belum terverifikasi".
+
+### Berkas baru
+- `app/services/opini/uiux_fixes.rb`: kerangka `Opini::UiuxFixes` (daftar `STEPS`, mode dry-run, mode status, log Indonesia per langkah). Langkah UX1: `strip_draft_banners`, `strip_seha_internal_note`. Fase UX2 dan seterusnya menambah langkah ke `STEPS`.
+- `lib/tasks/opini_uiux.rake`: `opini:uiux:apply` (dry-run lewat `opini:uiux:apply[dry_run]` atau `DRY_RUN=1`) dan `opini:uiux:status`.
+- Spec: `spec/services/opini/uiux_fixes_spec.rb`, `spec/tasks/opini_uiux_spec.rb`, `spec/helpers/opini/article_kinds_helper_spec.rb`.
+
+### Berkas fork yang diubah (bukan inti Forem)
+- `app/services/opini/setup.rb`: konstanta `DRAFT_BANNER` dihapus dan `page_body` tidak lagi memasang banner. `MANAGED_MARKER` tetap, jadi page yang sudah diedit admin (tanpa penanda) tidak ditimpa. Konstanta banner dipindah ke `UiuxFixes` hanya untuk mencocokkan baris yang dihapus.
+- `lib/tasks/opini_{badges,curation,programs}.rake`: teks `desc` tidak menyebut DRAFT.
+- `app/helpers/opini/article_kinds_helper.rb`: `opini_kind_label` memakai locale `opini.kinds.label_unverified` dan kelas `opini-kind--unverified` untuk Fakta dengan `opini_unverified`. Tetap satu `span`.
+- `app/helpers/opini/home_helper.rb` (`opini_load_stories`): `select(:opini_kind)` menjadi `select(:opini_kind, :opini_unverified)`. Tanpa ini kartu beranda memuat kolom parsial dan label unverified tidak muncul (ditemukan lewat spec).
+- `app/assets/stylesheets/opini/_kinds.scss`: modifier `&--unverified` (warna hangat netral yang sudah dipakai `--pengalaman`, kontras AA, `overflow-wrap: anywhere` supaya wrap di kartu sempit).
+- `config/locales/opini/kinds.{id,en,fr,pt}.yml`: kunci `label_unverified`.
+
+### Berkas inti Forem
+Tidak ada yang disentuh. View (`_card`, `_kicker`, `_hero_pick`, `articles/show`) tidak diubah karena semuanya memanggil `opini_kind_label`.
+
+### Langkah rake
+- `strip_draft_banners`: untuk 8 slug (`about`, `code-of-conduct`, `terms`, `privacy`, `contact`, `kriteria-kurasi`, `program-topik`, `lencana-penulis-terpercaya`; `Page` dengan `subforem_id` nil) hanya baris banner persis yang dihapus (toleran spasi akhir dan baris kosong sesudahnya). Disimpan dengan `page.save!` supaya `processed_html` dirender ulang dan `bust_cache` Page berjalan. Page tidak ada: dilewati dengan pesan.
+- `strip_seha_internal_note`: artikel terbit milik user `seha` dengan slug berawalan `penguatan-layanan-primer-hingga-imunisasi-heksavalen`. Heading level apa pun (boleh `*Terbitkan*`, `**Terbitkan**`, atau polos) yang diawali "Catatan Sebelum Menekan" dihapus sampai heading berikutnya dengan level sama atau lebih tinggi (atau akhir dokumen), beserta pemisah `---` mandiri tepat di atasnya. `---` yang menjadi garis bawah heading setext atau penutup front matter tidak dihapus; heading di dalam blok kode diabaikan. `published_at` dan `edited_at` dicatat sebelum `save!` dan dipulihkan dengan `update_columns` bila berubah (di kode saat ini tidak berubah), semuanya di dalam satu transaksi. Jika judul, tag, atau status terbit berubah setelah `save!` (front matter lama di body menimpa kolom), transaksi dibatalkan dan dicatat GAGAL tanpa menyimpan. `Article#bust_cache` (after_save) membersihkan cache artikel. Teks lengkap yang dihapus dan jumlah barisnya dicetak di dry-run dan apply (untuk audit/pemulihan manual); dry-run tidak menyimpan. Artikel lain tidak disentuh. Perhatian: isi di bawah catatan tanpa heading (mis. bio penutup) ikut terhapus sampai heading berikutnya; periksa log dry-run.
+- Kedua langkah idempoten: jalankan kedua kali menghasilkan "tidak ada perubahan".
+
+### Urutan deploy
+1. Deploy kode (staging).
+2. `bin/rails 'opini:uiux:apply[dry_run]'` lalu periksa log (halaman dan potongan teks yang akan dihapus).
+3. `bin/rails opini:uiux:apply`.
+4. Opsional: `bin/rails opini:uiux:status` memastikan tidak ada yang tersisa.
+Rollback konten: tidak ada otomatis; banner dapat ditambahkan manual lewat Admin > Pages, dan teks artikel lewat riwayat/backup DB. Catatan: `opini:setup` pada page ber-`MANAGED_MARKER` menulis ulang isi dari `PageContent` tanpa banner, jadi banner tidak kembali.
+
+### Cache label (UX-02)
+Label dirender di fragment beranda yang berkunci waktu (kartu feed 90 detik, hero dan "diangkat kembali" `HERO_TTL`, sidebar 10 menit), bukan per artikel. Setelah deploy, fragment lama kedaluwarsa sendiri sesuai TTL tanpa purge manual. Halaman artikel tidak memakai fragment untuk label; edge cache mengikuti purge artikel saat `opini:uiux:apply` menyimpan atau saat TTL habis. Peralihan `opini_unverified` oleh penulis memperbarui `updated_at` dan memicu purge artikel seperti biasa. Blok Sumber (peringatan "belum terverifikasi") tidak diubah.
+
+### Risiko
+- Penulis yang mengubah `opini_unverified` melihat label kartu beranda berubah paling lambat setelah TTL fragment (sampai 10 menit).
+- Label lebih panjang di kartu sempit: dibungkus (wrap), tidak overflow.
+- Langkah artikel bergantung pada username `seha` dan awalan slug; bila slug berubah, langkah melaporkan "artikel tidak ditemukan" dan tidak melakukan apa pun.
+- `save!` pada artikel menjalankan validasi model (termasuk validasi F12). Bila gagal, langkah mencatat GAGAL dan melanjutkan.
+
+### Hasil tes
+- `bundle exec rspec spec/services/opini/uiux_fixes_spec.rb spec/tasks/opini_uiux_spec.rb`: 26 contoh, 0 gagal (di antaranya idempotensi, dry-run, status, subforem lain, heading di tengah/akhir, setext, front matter, blok kode).
+- `bundle exec rspec spec/helpers/opini spec/requests/opini/article_kinds_spec.rb`: 28 contoh, 0 gagal (fakta+unverified, fakta terverifikasi, jenis lain, tanpa jenis, flag mati).
+- `bundle exec rspec spec/services/opini spec/helpers/opini spec/tasks/opini_uiux_spec.rb spec/tasks/opini_programs_spec.rb spec/tasks/opini_curation_spec.rb spec/tasks/opini_badges_spec.rb spec/i18n_spec.rb`: 369 contoh, 0 gagal.
+- `bundle exec rspec spec/requests/opini spec/requests/stories spec/requests/stories_index_spec.rb spec/requests/stories_show_spec.rb spec/requests/articles_spec.rb`: 518 contoh, 0 gagal.
+- `bundle exec rubocop` pada berkas Ruby/Rake baru atau diubah: 0 offense. `yarn build` lulus. ERB tidak diubah, jadi erb_lint tidak diperlukan.

@@ -25,7 +25,7 @@ RSpec.describe "Opini badges tasks", sidekiq: :fake, type: :task do
     badge = Badge.find_by!(slug: Opini::WriterBadge::SLUG)
     expect(badge.badge_image).to be_present
     page = Page.where(slug: "lencana-penulis-terpercaya", subforem_id: nil).sole
-    expect(page.body_markdown).to include("DRAFT", "60 hari", "KTP", "Pencabutan")
+    expect(page.body_markdown).to include("60 hari", "KTP", "Pencabutan")
     expect(FeatureFlag.exist?(flag)).to be(false)
   end
 

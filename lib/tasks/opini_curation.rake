@@ -2,7 +2,7 @@
 # Flag :opini_curation mati secara bawaan; `opini:setup` tidak menyalakannya, hanya melaporkan statusnya.
 namespace :opini do
   namespace :curation do
-    desc "Nyalakan kurasi terlihat (flag opini_curation) dan siapkan halaman Kriteria Kurasi (DRAFT)"
+    desc "Nyalakan kurasi terlihat (flag opini_curation) dan siapkan halaman Kriteria Kurasi"
     task enable: :environment do
       FeatureFlag.enable(Opini::Curation::FLAG)
       Opini::Curation.refresh_caches!

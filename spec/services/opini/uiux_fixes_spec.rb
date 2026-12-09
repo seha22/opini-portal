@@ -1,0 +1,194 @@
+require "rails_helper"
+
+RSpec.describe Opini::UiuxFixes, type: :service do
+  let(:banner) { described_class::DRAFT_BANNER }
+  let(:marker) { Opini::Setup::MANAGED_MARKER }
+  let(:io) { StringIO.new }
+
+  def run(**opts)
+    io.truncate(0)
+    io.rewind
+    described_class.call(io: io, **opts)
+  end
+
+  describe "strip_draft_banners" do
+    def make_page(slug, body)
+      create(:page, slug: slug, title: "Judul #{slug}", body_markdown: body, is_top_level_path: true,
+                    template: "contained")
+    end
+
+    it "removes only the banner line, keeping the rest, the marker, and re-rendering html" do
+      page = make_page("about", "#{banner}\n\n## Tentang\n\nIsi **penting**.\n\n#{marker}\n")
+      run
+      page.reload
+      expect(page.body_markdown).to eq("## Tentang\n\nIsi **penting**.\n\n#{marker}\n")
+      expect(page.processed_html).not_to include("DRAFT")
+      expect(page.processed_html).to include("Tentang")
+    end
+
+    it "tolerates trailing spaces and no blank line after the banner" do
+      page = make_page("terms", "#{banner}  \nIsi.\n#{marker}\n")
+      run
+      expect(page.reload.body_markdown).to eq("Isi.\n#{marker}\n")
+    end
+
+    it "does not touch other text that mentions draft" do
+      page = make_page("privacy", "Ini bukan DRAFT lagi.\n\n#{marker}\n")
+      run
+      expect(page.reload.body_markdown).to include("bukan DRAFT lagi")
+      expect(io.string).to include("page privacy tidak ada perubahan")
+    end
+
+    it "is idempotent: the second run reports no change" do
+      make_page("contact", "#{banner}\n\nIsi.\n\n#{marker}\n")
+      run
+      expect(run).to eq(0)
+      expect(io.string).to include("tidak ada perubahan")
+    end
+
+    it "skips pages that do not exist" do
+      run
+      expect(io.string).to include("page about belum ada, dilewati")
+    end
+
+    it "dry-run reports without saving" do
+      page = make_page("about", "#{banner}\n\nIsi.\n\n#{marker}\n")
+      expect(run(dry_run: true)).to eq(1)
+      expect(io.string).to include("page about akan diubah", "dry-run")
+      expect(page.reload.body_markdown).to include(banner)
+    end
+
+    it "status reports pending work without saving" do
+      page = make_page("about", "#{banner}\n\nIsi.\n")
+      described_class.status(io: io)
+      expect(io.string).to include("page about perlu diterapkan", "1 perubahan masih perlu diterapkan")
+      expect(page.reload.body_markdown).to include(banner)
+    end
+
+    it "ignores pages of other subforems" do
+      subforem = create(:subforem, domain: "uiux-#{SecureRandom.hex(3)}.test")
+      other = create(:page, slug: "terms", title: "Lain", body_markdown: "#{banner}\n\nIsi.\n",
+                            is_top_level_path: true, template: "contained", subforem_id: subforem.id)
+      run
+      expect(other.reload.body_markdown).to include(banner)
+    end
+  end
+
+  describe ".remove_internal_note" do
+    it "returns nil without the heading" do
+      expect(described_class.remove_internal_note("## Lain\n\nIsi")).to be_nil
+    end
+
+    it "removes a section in the middle up to the next heading of equal or higher level" do
+      md = "## A\n\nisi A\n\n---\n\n### Catatan Sebelum Menekan *Terbitkan*\n\n- gunakan 4 tag\n\n" \
+           "#### Sub\n\nsubisi\n\n## B\n\nisi B\n"
+      text, removed = described_class.remove_internal_note(md)
+      expect(text).to eq("## A\n\nisi A\n\n## B\n\nisi B\n")
+      expect(removed).to include("gunakan 4 tag", "subisi")
+      expect(removed).to start_with("---")
+    end
+
+    it "removes a section at the end and trims trailing blank lines" do
+      md = "## A\n\nisi A\n\n### Catatan Sebelum Menekan Terbitkan\n"
+      expect(described_class.remove_internal_note(md).first).to eq("## A\n\nisi A\n")
+      md2 = "## A\n\nisi A\n\n---\n\n## Catatan Sebelum Menekan **Terbitkan**\n\ncatatan\n\n\n"
+      expect(described_class.remove_internal_note(md2).first).to eq("## A\n\nisi A\n")
+    end
+
+    it "accepts a plain heading without emphasis and level 1" do
+      md = "intro\n\n# Catatan Sebelum Menekan Terbitkan\n\nx\n\n# Lanjut\n\ny"
+      expect(described_class.remove_internal_note(md).first).to eq("intro\n\n# Lanjut\n\ny")
+    end
+
+    it "keeps a setext underline or front matter closing rule" do
+      md = "Judul\n---\n\n### Catatan Sebelum Menekan Terbitkan\n\nx\n"
+      expect(described_class.remove_internal_note(md).first).to eq("Judul\n---\n")
+      fm = "---\ntitle: T\n---\n\n## Catatan Sebelum Menekan Terbitkan\n\nx\n\n## Isi\n\ny\n"
+      expect(described_class.remove_internal_note(fm).first).to eq("---\ntitle: T\n---\n\n## Isi\n\ny\n")
+    end
+
+    it "ignores headings inside code fences" do
+      md = "```\n## Catatan Sebelum Menekan\n```\n"
+      expect(described_class.remove_internal_note(md)).to be_nil
+    end
+  end
+
+  describe "strip_seha_internal_note" do
+    let(:seha) { create(:user, username: "seha") }
+    let(:slug_prefix) { described_class::SEHA_SLUG_PREFIX }
+    let(:note) { "---\n\n### Catatan Sebelum Menekan *Terbitkan*\n\n- Gunakan 4 tag tanpa spasi.\n" }
+    let(:front) { "---\ntitle: Penguatan Layanan Primer\npublished: true\ntags: kesehatan, opini\n---\n\n" }
+    let(:body) { "#{front}## Bagian Satu\n\nIsi satu.\n\n#{note}\n## Bagian Dua\n\nIsi dua.\n" }
+    let(:published_at) { Time.zone.parse("2026-12-01 10:00:00") }
+    let(:edited_at) { Time.zone.parse("2026-12-02 11:00:00") }
+    let!(:article) do
+      create(:article, user: seha, published: true, body_markdown: body).tap do |a|
+        a.update_columns(slug: "#{slug_prefix}-arah-16g9", published_at: published_at, edited_at: edited_at)
+      end
+    end
+    let!(:other) do
+      create(:article, user: seha, published: true,
+                       body_markdown: "#{front.sub('Penguatan Layanan Primer', 'Tulisan lain')}## X\n\n" \
+                                      "### Catatan Sebelum Menekan Terbitkan\n\nbiarkan\n")
+    end
+
+    it "removes only the note and preserves slug, dates, tags, and other articles" do
+      run
+      article.reload
+      expect(article.body_markdown).to eq("#{front}## Bagian Satu\n\nIsi satu.\n\n## Bagian Dua\n\nIsi dua.\n")
+      expect(article.processed_html).not_to include("Catatan Sebelum")
+      expect(article.processed_html).to include("Isi dua")
+      expect(article).to have_attributes(slug: "#{slug_prefix}-arah-16g9", published: true,
+                                         published_at: published_at, edited_at: edited_at)
+      expect(article.decorate.cached_tag_list_array).to match_array(%w[kesehatan opini])
+      expect(other.reload.body_markdown).to include("Catatan Sebelum Menekan")
+    end
+
+    it "removes a note at the end of the article" do
+      article.update_columns(body_markdown: "#{front}## Satu\n\nIsi.\n\n#{note}")
+      run
+      expect(article.reload.body_markdown).to eq("#{front}## Satu\n\nIsi.\n")
+    end
+
+    it "prints the full removed text on apply for auditing" do
+      run
+      expect(io.string).to include("Gunakan 4 tag tanpa spasi", "menghapus")
+    end
+
+    it "aborts and saves nothing when stale front matter would overwrite the tags" do
+      article.update_columns(cached_tag_list: "kesehatan, lain")
+      expect(run).to eq(0)
+      expect(io.string).to include("GAGAL", "dibatalkan")
+      expect(article.reload.body_markdown).to eq(body)
+      expect(article.cached_tag_list).to eq("kesehatan, lain")
+    end
+
+    it "is idempotent" do
+      run
+      expect(run).to eq(0)
+      expect(io.string).to include("#{slug_prefix}-arah-16g9 tidak ada perubahan")
+    end
+
+    it "dry-run prints the text to be removed and saves nothing" do
+      expect(run(dry_run: true)).to eq(1)
+      expect(io.string).to include("Gunakan 4 tag tanpa spasi", "akan diubah")
+      expect(article.reload.body_markdown).to eq(body)
+    end
+
+    it "skips when the user or the article is missing, and ignores unpublished drafts" do
+      article.update_columns(published: false)
+      run
+      expect(io.string).to include("artikel tidak ditemukan, dilewati")
+      seha.update_columns(username: "bukanseha")
+      run
+      expect(io.string).to include("user seha tidak ada, dilewati")
+    end
+
+    it "does nothing when the heading is absent" do
+      article.update_columns(body_markdown: "#{front}## Saja\n\nIsi.\n")
+      run
+      expect(io.string).to include("tidak ada perubahan")
+      expect(article.reload.body_markdown).to eq("#{front}## Saja\n\nIsi.\n")
+    end
+  end
+end

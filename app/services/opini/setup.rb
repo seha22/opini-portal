@@ -5,7 +5,6 @@ module Opini
   # Logo TIDAK diatur di sini; unggah lewat Admin > Customization > Config.
   class Setup
     MANAGED_MARKER = "<!-- opini:managed -->".freeze
-    DRAFT_BANNER = "> **DRAFT — menunggu review pemilik portal. Bukan teks hukum final.**".freeze
     DEFAULT_NAME = "Opini Portal".freeze
     DEFAULT_TAGLINE = "Ruang opini dan jurnalisme warga".freeze
     DEFAULT_DESCRIPTION = "Portal opini dan jurnalisme warga: tempat warga menulis analisis, " \
@@ -70,14 +69,14 @@ module Opini
       "contact" => { title: "Kontak Pengaduan", icon: "contact" }
     }.freeze
 
-    # Fork Opini Portal (F8): halaman Kriteria Kurasi (DRAFT) hanya dibuat saat kurasi dinyalakan
+    # Fork Opini Portal (F8): halaman Kriteria Kurasi hanya dibuat saat kurasi dinyalakan
     # (`opini:curation:enable`), supaya flag mati tidak menambah halaman publik. Idempoten.
     CURATION_PAGE = { slug: "kriteria-kurasi", title: "Kriteria Kurasi", icon: "thumb-up" }.freeze
 
-    # Fork Opini Portal (F10): halaman bantuan Topik Pilihan & Kegiatan (DRAFT), dibuat saat `opini:programs:enable`.
+    # Fork Opini Portal (F10): halaman bantuan Topik Pilihan & Kegiatan, dibuat saat `opini:programs:enable`.
     PROGRAMS_PAGE = { slug: "program-topik", title: "Program Topik Pilihan & Kegiatan", icon: "smart" }.freeze
 
-    # Fork Opini Portal (F11): halaman kriteria lencana (DRAFT), dibuat saat setup lencana.
+    # Fork Opini Portal (F11): halaman kriteria lencana, dibuat saat setup lencana.
     BADGES_PAGE = { slug: "lencana-penulis-terpercaya", title: "Lencana Penulis Terpercaya", icon: "thumb-up" }.freeze
 
     def self.ensure_badges_page(io = $stdout)
@@ -457,7 +456,8 @@ module Opini
 
     def page_body(slug)
       body = Opini::PageContent.public_send(slug.tr("-", "_"), community_name)
-      "#{DRAFT_BANNER}\n\n#{body.strip}\n\n#{MANAGED_MARKER}\n"
+      # Fork Opini Portal (UX1): banner DRAFT tidak dipasang lagi (teks sudah final, keputusan pemilik).
+      "#{body.strip}\n\n#{MANAGED_MARKER}\n"
     end
   end
 end

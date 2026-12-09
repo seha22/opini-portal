@@ -24,7 +24,8 @@ RSpec.describe "Opini curation tasks", type: :task do
   it "creates the Kriteria Kurasi page as a draft on enable, idempotently and without overwriting admin edits" do
     expect { run(:enable) }.to output(/kriteria-kurasi/).to_stdout
     page = Page.find_by!(slug: "kriteria-kurasi", subforem_id: nil)
-    expect(page.body_markdown).to include("DRAFT — menunggu review pemilik portal", "Artikel Utama")
+    expect(page.body_markdown).to include("Artikel Utama")
+    expect(page.body_markdown).not_to include("DRAFT")
     expect { run(:enable) }.to output(/kriteria-kurasi/).to_stdout
     expect(Page.where(slug: "kriteria-kurasi").count).to eq(1)
 

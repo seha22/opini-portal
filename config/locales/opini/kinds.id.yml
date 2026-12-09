@@ -6,6 +6,7 @@ id:
         fakta: "Fakta"
         pengalaman: "Pengalaman"
         fiksi: "Fiksi"
+      label_unverified: "%{kind} · Belum terverifikasi"
       editor:
         kind: "Jenis tulisan"
         choose: "Pilih jenis"

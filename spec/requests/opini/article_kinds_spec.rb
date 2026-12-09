@@ -157,6 +157,58 @@ RSpec.describe "Opini article kinds" do
     expect(article.reload).to have_attributes(opini_sources: "Catatan lapangan", opini_unverified: false)
   end
 
+  describe "unverified fact label (UX2)" do
+    before do
+      allow(Settings::UserExperience).to receive(:default_locale).and_return("id")
+      FeatureFlag.enable(:opini_home)
+      FeatureFlag.enable(:opini_article)
+    end
+
+    def kind_labels
+      Nokogiri::HTML(response.body).css(".opini-kind").map(&:text)
+    end
+
+    it "labels unverified facts on the article page and the homepage card, keeping the sources warning" do
+      FeatureFlag.enable(flag)
+      article = create(:published_article, featured: true, opini_kind: "fakta", opini_unverified: true)
+
+      get article.path
+      expect(kind_labels).to include("Fakta · Belum terverifikasi")
+      expect(response.body).to include("opini-kind--unverified", "opini-kind-warning")
+
+      get "/"
+      expect(kind_labels).to include("Fakta · Belum terverifikasi")
+    end
+
+    it "keeps 'Fakta' for verified facts and the other kinds unchanged" do
+      FeatureFlag.enable(flag)
+      fact = create(:published_article, opini_kind: "fakta", opini_sources: "Catatan lapangan")
+      get fact.path
+      expect(kind_labels).to eq(["Fakta"])
+      expect(response.body).not_to include("opini-kind--unverified")
+
+      opinion = create(:published_article, opini_kind: "opini")
+      get opinion.path
+      expect(Nokogiri::HTML(response.body).at_css(".opini-kind").text).to eq("Opini")
+      expect(response.body).not_to include("opini-kind--unverified")
+    end
+
+    it "renders no label for articles without a kind" do
+      article = create(:published_article) # artikel lama tanpa jenis, dibuat sebelum flag menyala
+      FeatureFlag.enable(flag)
+      get article.path
+      expect(kind_labels).to be_empty
+    end
+
+    it "renders no label while the flag is off" do
+      article = create(:published_article, featured: true, opini_kind: "fakta", opini_unverified: true)
+      get article.path
+      expect(response.body).not_to include("opini-kind--unverified")
+      get "/"
+      expect(response.body).not_to include('class="opini-kind ')
+    end
+  end
+
   it "shows article kinds on the editorial homepage" do
     create(:published_article, featured: true, opini_kind: "fiksi")
     FeatureFlag.enable(:opini_home)

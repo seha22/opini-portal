@@ -71,11 +71,12 @@ RSpec.describe Opini::Setup do
     expect(NavigationLink.other_section.where(url: %w[/about /code-of-conduct /terms /privacy /contact]).count).to eq(5)
   end
 
-  it "creates Indonesian draft pages" do
+  it "creates Indonesian pages without the draft banner (UX1)" do
     run_setup
     pages = Page.where(slug: described_class::PAGES.keys)
     expect(pages.count).to eq(5)
-    expect(pages.all? { |p| p.body_markdown.include?("DRAFT — menunggu review pemilik portal") }).to be(true)
+    expect(pages.none? { |p| p.body_markdown.include?("DRAFT") }).to be(true)
+    expect(pages.all? { |p| p.body_markdown.include?(described_class::MANAGED_MARKER) }).to be(true)
     expect(pages.all? { |p| p.processed_html.present? }).to be(true)
   end
 

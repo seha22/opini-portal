@@ -4,7 +4,7 @@
 # rubocop:disable Metrics/BlockLength
 namespace :opini do
   namespace :badges do
-    desc "Nyalakan tampilan lencana (flag opini_badges), buat lencana bila belum ada, siapkan halaman kriteria (DRAFT)"
+    desc "Nyalakan tampilan lencana (flag opini_badges), buat lencana bila belum ada, siapkan halaman kriteria"
     task enable: :environment do
       Opini::WriterBadge.setup!
       Opini::Setup.ensure_badges_page($stdout)
@@ -25,7 +25,7 @@ namespace :opini do
       Opini::WriterBadge.status_lines.each { |line| puts "[opini:badges] #{line}" }
     end
 
-    desc "Siapkan lencana Penulis Terpercaya dan halaman kriteria (DRAFT)"
+    desc "Siapkan lencana Penulis Terpercaya dan halaman kriteria"
     task setup: :environment do
       badge, created = Opini::WriterBadge.setup!
       puts "[opini:badges] lencana #{badge.slug} #{created ? 'dibuat' : 'sudah ada; tidak diubah'}"

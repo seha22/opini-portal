@@ -55,7 +55,7 @@ RSpec.describe "Opini writer badges", sidekiq: :fake do
 
     get Opini::WriterBadge::PAGE_PATH
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include("Lencana Penulis Terpercaya", "DRAFT", "60 hari", "KTP")
+    expect(response.body).to include("Lencana Penulis Terpercaya", "60 hari", "KTP")
   end
 
   context "when the badge flag is off" do

@@ -24,6 +24,14 @@
     background: #e8eef8;
     color: #264b80;
   }
+
+  // UX2: Fakta tanpa sumber terverifikasi. Netral-hangat, kontras teks sekitar 8:1 (AA); boleh wrap di kartu sempit.
+  &--unverified {
+    background: #f9edd5;
+    color: #674711;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
 }
 
 .opini-kind-block {

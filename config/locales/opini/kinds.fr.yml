@@ -6,6 +6,7 @@ fr:
         fakta: "Fait"
         pengalaman: "Expérience"
         fiksi: "Fiction"
+      label_unverified: "%{kind} · Non vérifié"
       editor:
         kind: "Type d’article"
         choose: "Choisir un type"
