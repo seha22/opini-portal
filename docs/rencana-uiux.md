@@ -136,6 +136,23 @@ Urutan berdasarkan dampak (kredibilitas dulu) dan ketergantungan (keputusan kont
 11. **Q11 Duplikat footer "Hiburan & Sport" (UX-03c):** hapus entri Navigation Link itu? Apakah label "Hiburan & Sport" memang diinginkan sebagai nama kanal?
 12. **Q12 Urutan fase:** setuju UX1 sampai UX6 seperti di atas? Fase mana yang boleh langsung dikerjakan?
 
+## 6a. Keputusan user (dikonfirmasi 9 Des 2026, malam WIB)
+
+User menyetujui semua usulan default dan meminta fase UX1, UX2, UX3 dikerjakan sekarang. Ringkas:
+
+1. Banner DRAFT dihapus dari 8 halaman bantuan/tata kelola (teks sudah final). (Q1)
+2. Bagian "Catatan Sebelum Menekan Terbitkan" dihapus dari artikel sorotan Seha ("Penguatan Layanan Primer..."). Hanya bagian itu, isi lain tidak diubah. (Q2)
+3. Fakta dengan sumber belum terverifikasi: label menjadi "Fakta · Belum terverifikasi", sejalan dengan blok Sumber. (Q3)
+4. Atribusi Forem di footer dipertahankan, hanya diperkecil (AGPL). (Q4)
+5. Kanal kosong tetap di navigasi, tampil empty state dengan ajakan menulis. (Q5)
+6. Tab Pilihan disembunyikan selama belum ada artikel Pilihan. (Q6)
+7. Identitas visual (warna, logo, font) tidak berubah; branding/logo DikabarinAja tidak boleh ditimpa. (Q7)
+8. Label tombol "Dorong" menjadi "Dukung tulisan ini" (hanya bila perubahan locale sepele; bila tidak, ditunda ke UX4). (Q9)
+9. Istilah tunggal: "Pedoman Komunitas". (Q10)
+10. Tautan footer ganda "Hiburan & Sport" dihapus; "Hiburan & Komunitas" dipertahankan. (Q11)
+
+Aturan data: perubahan yang menyentuh isi database staging (banner di Pages, bagian di artikel Seha, tautan navigasi) diimplementasikan sebagai rake task idempoten `opini:uiux:apply` dengan mode dry-run, dijalankan setelah deploy atas persetujuan user. Perubahan yang berada di kode dikerjakan di kode.
+
 ## 7. Di luar lingkup dokumen ini
 
 Menulis atau menerbitkan konten, media sosial, perubahan DNS, deploy produksi, dan perubahan branding/logo.
