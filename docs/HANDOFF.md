@@ -3,6 +3,7 @@
 Terakhir diperbarui 7 Des 2026 (WIB).
 
 ## Status
+- **Rencana UI/UX (9 Des 2026, malam WIB):** user mengirim audit UI/UX (PDF 7 halaman). Rencana perbaikan ditulis di [rencana-uiux.md](rencana-uiux.md), hanya perencanaan, tanpa perubahan kode/deploy. Verifikasi staging: banner DRAFT di 8 halaman bantuan, catatan internal di artikel sorotan Seha, label Fakta vs "belum terverifikasi", 4 kanal kosong, tab Pilihan kosong, duplikat footer "Hiburan & Sport", duplikasi artikel hero/feed/sidebar, tanggal "Dec" dan "about ... lalu" (locale id tanpa nama bulan dan `datetime.distance_in_words`), `/faq` placeholder Inggris, halaman masuk "Welcome!/Password/Remember me", URL gambar `http://`. Menunggu keputusan user Q1-Q12.
 - **F0 selesai**: fork `seha22/opini-portal` (upstream `forem/forem`), branch `staging`, dev env jalan, smoke test lulus.
 - **F1 selesai** (fondasi konfigurasi): branding sementara, locale `id` (penuh), 9 kanal, navigasi kanal, 5 halaman tata kelola DRAFT, batas 4 tag (sudah bawaan). Detail di bagian "F1" di bawah.
 - **F6 sebagian**: staging live di Coolify, storage R2 (lewat proxy app). Detail di bagian "F6" di bawah.

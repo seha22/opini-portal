@@ -8,6 +8,7 @@ Bagian "Proyek Opini Portal" ini khusus fork ini. Aturan bawaan Forem dipertahan
 ### Dokumen rujukan (baca dulu)
 - `docs/spesifikasi-modifikasi.md` — spesifikasi modifikasi (acuan utama, bagian 1–5 + acceptance criteria).
 - `docs/rencana.md` — fase kerja F0–F7, keputusan user, status.
+- `docs/rencana-uiux.md` — rencana perbaikan UI/UX dari audit 9 Des 2026 (fase UX1-UX6, pertanyaan keputusan).
 - `docs/HANDOFF.md` — status terkini, keputusan, langkah berikutnya. Perbarui setiap selesai sesi kerja.
 
 ### Konvensi kerja

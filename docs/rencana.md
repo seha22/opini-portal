@@ -91,6 +91,9 @@ Spec bag. 3.1–3.2.
 - Acceptance (bag. 3.5): penulis dapat menyimpan draft, mengajukan, dan menerima catatan revisi; moderator meninjau antrean.
 - Status: F7a–F7c sudah di-commit di `staging` (flag `opini_review` mati; belum di-deploy). Rincian di [HANDOFF](HANDOFF.md#f7c) dan [Panduan Moderasi](panduan-moderasi.md).
 
+## Rencana perbaikan UI/UX (audit 9 Des 2026)
+Perencanaan perbaikan dari audit UI/UX user: hasil verifikasi 8 butir backlog (2 kritis, 4 tinggi, 1 sedang, 1 rendah), usulan tambahan T-01 sampai T-11, fase UX1 sampai UX6, dan pertanyaan keputusan Q1 sampai Q12. Belum ada perubahan kode. Lihat [rencana-uiux.md](rencana-uiux.md).
+
 ## Hal yang masih menunggu keputusan user
 - Nama final & domain produksi (sementara "Opini Portal"; branding staging yang sudah dipasang admin adalah DikabarinAja dan tidak boleh ditimpa).
 - Detail kebijakan sanksi bertahap dan isi teks halaman tata kelola (F1/F5).
