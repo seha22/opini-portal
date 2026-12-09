@@ -129,6 +129,7 @@ module Opini
       setup_tags
       setup_navigation_links
       localize_default_navigation_links
+      report_duplicate_channel_links
       setup_pages
       setup_report_link
       setup_home_flag
@@ -267,6 +268,23 @@ module Opini
         NavigationLink.where(name: rule[:name], url: urls).find_each { |link| localize_nav_link(link, rule, urls) }
       end
       say "navigation links bawaan Inggris dilokalkan"
+    end
+
+    # Fork Opini Portal (UX3, UX-03c): hanya melaporkan tautan kanal ganda (nama lain, url kanal sama) yang
+    # dibuat admin; tidak dihapus di sini. Penghapusan "Hiburan & Sport" lewat `opini:uiux:apply`.
+    def report_duplicate_channel_links
+      duplicates = CHANNELS.flat_map do |channel|
+        path = "/t/#{channel[:slug]}"
+        NavigationLink.where(url: [path, URL.url(path)]).where.not(name: channel[:name]).map do |link|
+          "\"#{link.name}\" (#{link.url})"
+        end
+      end
+      if duplicates.empty?
+        say "tautan kanal tidak ada yang ganda"
+      else
+        say "PERHATIAN tautan ke url kanal dengan nama berbeda: #{duplicates.join(', ')}; " \
+            "periksa di Admin > Navigation (\"Hiburan & Sport\" dihapus lewat `opini:uiux:apply`)"
+      end
     end
 
     def localize_nav_link(link, rule, urls)

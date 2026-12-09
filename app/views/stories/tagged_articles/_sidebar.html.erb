@@ -74,7 +74,7 @@
               <%= t("views.tags.sidebar.moderate") %>
             </a>
           </div>
-        <% elsif @tag.supported? %>
+        <% elsif @tag.supported? && !opini_channel_empty?(@tag) %><%# Fork Opini Portal (UX3, UX-03a): tanpa blok "lebih lama" saat kanal kosong %>
           <% number_of_pages = [(@num_published_articles.to_f / @number_of_articles).ceil, 1].max.clamp(1, Stories::TaggedArticlesController::MAX_PAGE) %>
           <% range = number_of_pages < 10 || @page < 4 ? 1..[number_of_pages, 9].min : [@page - 3, 1].max..[@page + 5, number_of_pages].min %>
           <hr />

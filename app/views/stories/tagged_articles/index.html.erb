@@ -144,6 +144,8 @@
           thus by using .present? here we preload the items %>
       <% if @stories.present? %>
         <%= render "stories/tagged_articles/main_feed" %>
+      <% elsif opini_channel_empty?(@tag, listing_blank: @page == 1 && params[:timeframe].blank?) %><%# Fork Opini Portal (UX3, UX-03a): empty state kanal kosong %>
+        <%= render "opini/tags/empty", tag: @tag %>
       <% end %>
     </div>
     <% if !user_signed_in? && @stories.present? %>

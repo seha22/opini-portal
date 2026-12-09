@@ -1,0 +1,21 @@
+<%# Fork Opini Portal (UX3, UX-03a): empty state kanal resmi yang belum punya tulisan terbit.
+    Identik untuk semua pengguna (tanpa data per-pengguna); tombol ke /new/<tag> dialihkan Forem ke halaman masuk bagi anonim.
+    Daftar kanal lain bersumber dari Queries.channel_activity (Rails.cache). %>
+<% others = Opini::Home::Queries.other_channels(except: tag.name) %>
+<section class="opini-channel-empty" data-opini-channel-empty aria-labelledby="opini-channel-empty-title">
+  <h2 class="opini-channel-empty__title" id="opini-channel-empty-title"><%= t("views.opini.channel_empty.title") %></h2>
+  <p class="opini-channel-empty__body"><%= t("views.opini.channel_empty.body") %></p>
+  <p class="opini-channel-empty__actions">
+    <a class="c-cta c-cta--branded" href="/new/<%= tag.name %>" data-no-instant><%= t("views.opini.channel_empty.button") %></a>
+  </p>
+  <% if others.any? %>
+    <div class="opini-channel-empty__others">
+      <h3 class="opini-channel-empty__others-title"><%= t("views.opini.channel_empty.others") %></h3>
+      <ul class="opini-channel-empty__list">
+        <% others.each do |name, pretty_name| %>
+          <li><a href="<%= tag_path(name) %>"><%= pretty_name %></a></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+</section>

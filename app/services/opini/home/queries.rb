@@ -73,13 +73,56 @@ module Opini
 
       # Feed bertab: { ids: [id, ...], has_next: bool } — PER_PAGE + 1 ID diambil agar
       # has_next diketahui tanpa COUNT.
+      # Fork Opini Portal (UX3, UX-04a): halaman 1 tab Terbaru/Terpopuler tidak mengulang artikel hero dan
+      # Diangkat Kembali. Pengurangan dilakukan SETELAH hasil cache diambil dan tidak menggeser offset halaman
+      # 2 dst (tanpa celah). Bila semua ID habis terkurangi (situs kecil), daftar asli dipakai agar tidak kosong.
       def self.feed_ids(filter:, page: 1)
         filter = Opini::Home.normalize_filter(filter)
         page = Opini::Home.normalize_page(page)
-        Rails.cache.fetch(Opini::Home.cache_key("feed", filter, page), expires_in: FEED_TTL) do
+        feed = Rails.cache.fetch(Opini::Home.cache_key("feed", filter, page), expires_in: FEED_TTL) do
           ids = feed_scope(filter, page).ids
           { ids: ids.first(Opini::Home::PER_PAGE), has_next: ids.size > Opini::Home::PER_PAGE }
         end
+        return feed unless page == 1 && filter != "pilihan"
+
+        remaining = feed[:ids] - displayed_ids.values.flatten
+        remaining.empty? ? feed : feed.merge(ids: remaining)
+      end
+
+      # Fork Opini Portal (UX3, UX-04a): ID modul atas beranda yang sudah tampil (ID kecil di Rails.cache):
+      # { hero: [headline, *picks], resurfaced: [...] }. Kunci memuat token kurasi supaya ikut ter-bust.
+      def self.displayed_ids
+        Rails.cache.fetch(Opini::Home.cache_key("displayed-ids", Opini::Curation.cache_token),
+                          expires_in: HERO_TTL) do
+          hero = hero_ids
+          { hero: [hero[:headline], *hero[:picks]].compact, resurfaced: resurfaced_ids }
+        end
+      end
+
+      # Fork Opini Portal (UX3, UX-03b): ada artikel Pilihan (featured)? Query murah ber-cache singkat
+      # (HERO_TTL, kunci ikut token kurasi); tab Pilihan hanya tampil bila true.
+      def self.featured_any?
+        Rails.cache.fetch(Opini::Home.cache_key("featured-any", Opini::Curation.cache_token),
+                          expires_in: HERO_TTL) do
+          base.featured.exists?
+        end
+      end
+
+      CHANNEL_TTL = 5.minutes
+      OTHER_CHANNELS_LIMIT = 4
+
+      # Fork Opini Portal (UX3, UX-03a): kanal (tag) belum punya tulisan terbit? Cache 5 menit.
+      def self.channel_empty?(tag)
+        has = Rails.cache.fetch(Opini::Home.cache_key("channel-has-articles", tag.id), expires_in: CHANNEL_TTL) do
+          tag.articles.published.from_subforem.exists?
+        end
+        !has
+      end
+
+      # Kanal resmi lain yang punya tulisan (30 hari terakhir), maks `limit`: [[name, pretty_name], ...].
+      def self.other_channels(except:, limit: OTHER_CHANNELS_LIMIT)
+        channel_activity.reject { |name, _, _, month| name == except.to_s || month.to_i.zero? }
+          .first(limit).map { |name, pretty, _, _| [name, pretty] }
       end
 
       SIDEBAR_TTL = 10.minutes
@@ -89,10 +132,14 @@ module Opini
       AUTHORS_WINDOW = 30.days
 
       # Tulisan terpopuler 7 hari terakhir (urut skor): [id, ...].
+      # UX-04a: ID hero dibuang; diambil limit + jumlah hero lalu dipotong ke limit.
       def self.popular_week_ids(limit: POPULAR_LIMIT)
-        Rails.cache.fetch(Opini::Home.cache_key("popular-week", limit), expires_in: SIDEBAR_TTL) do
-          weekly_popular_scope(limit: limit).ids
+        hero = displayed_ids[:hero]
+        fetch_limit = limit + hero.size
+        ids = Rails.cache.fetch(Opini::Home.cache_key("popular-week", fetch_limit), expires_in: SIDEBAR_TTL) do
+          weekly_popular_scope(limit: fetch_limit).ids
         end
+        (ids - hero).first(limit)
       end
 
       # Jumlah tulisan terbit per kanal resmi: [[name, pretty_name, count_7d, count_30d], ...],

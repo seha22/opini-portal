@@ -1,9 +1,13 @@
-<% channels = Opini::Home::Queries.channel_activity %>
+<%# Fork Opini Portal (UX3, T-06): kanal bernilai 0 di 7 dan 30 hari disembunyikan; bila semua 0, tampil ajakan. %>
+<% all_channels = Opini::Home::Queries.channel_activity %>
+<% channels = all_channels.select { |_, _, week, month| week.positive? || month.positive? } %>
 <% topics = Opini::Home::Queries.trending_tags.first(6) %>
-<% if channels.any? || topics.any? %>
+<% if all_channels.any? || topics.any? %>
   <section class="opini-widget" aria-labelledby="opini-channels-title">
     <h2 class="opini-widget__title" id="opini-channels-title"><%= t("views.opini.sidebar.channels.title") %></h2>
-    <% if channels.any? %>
+    <% if channels.empty? && all_channels.any? %>
+      <p class="opini-channels__none"><%= t("views.opini.sidebar.channels_none") %></p>
+    <% elsif channels.any? %>
       <table class="opini-channels">
         <caption class="screen-reader-only"><%= t("views.opini.sidebar.channels.caption") %></caption>
         <colgroup>

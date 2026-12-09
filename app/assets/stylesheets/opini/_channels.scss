@@ -1,0 +1,65 @@
+@import 'config/import';
+
+// Fork Opini Portal (UX3): empty state halaman kanal (/t/<kanal>) dan kalimat ajakan sidebar beranda.
+// Memakai token tema Forem (tanpa warna baru) supaya dark theme ikut.
+.opini-channel-empty {
+  padding: var(--su-6) var(--su-4);
+  border: 1px dashed var(--divider);
+  border-radius: var(--radius-auto, 8px);
+  background: var(--card-bg);
+  text-align: center;
+
+  &__title {
+    margin: 0 0 var(--su-2);
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
+    color: var(--body-color);
+  }
+
+  &__body {
+    max-width: 32rem;
+    margin: 0 auto var(--su-4);
+    color: var(--base-70);
+  }
+
+  &__actions {
+    margin: 0 0 var(--su-6);
+  }
+
+  &__others {
+    padding-top: var(--su-4);
+    border-top: 1px solid var(--divider);
+  }
+
+  &__others-title {
+    margin: 0 0 var(--su-2);
+    font-size: var(--fs-s);
+    font-weight: var(--fw-medium);
+    color: var(--base-60);
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--su-2) var(--su-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    a {
+      font-weight: var(--fw-medium);
+    }
+  }
+}
+
+// Kanal kosong: tidak ada feed yang dimuat, sembunyikan indikator "Memuat" untuk pengguna masuk.
+.articles-list:has([data-opini-channel-empty]) .loading-articles {
+  display: none;
+}
+
+.opini-channels__none {
+  margin: 0;
+  color: var(--base-70);
+  font-size: var(--fs-s);
+}

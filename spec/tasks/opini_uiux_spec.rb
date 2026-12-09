@@ -32,6 +32,21 @@ RSpec.describe "Opini uiux tasks", type: :task do
     expect(page.reload.body_markdown).to include(banner)
   end
 
+  it "apply removes the duplicate Hiburan link and links help pages, reporting UX3 steps in dry-run and status" do
+    create(:navigation_link, name: "Hiburan & Komunitas", url: "/t/hiburan", section: :default)
+    dup = create(:navigation_link, name: "Hiburan & Sport", url: "/t/hiburan", section: :default)
+    create(:page, slug: "program-topik", title: "Program Topik", body_markdown: "Isi.", is_top_level_path: true,
+                  template: "contained")
+
+    expected = %r{remove_duplicate_hiburan_nav.*link_help_pages: /program-topik akan}m
+    expect { run(:apply, "dry_run") }.to output(expected).to_stdout
+    expect(NavigationLink.exists?(dup.id)).to be(true)
+    expect { run(:status) }.to output(/perlu diterapkan/).to_stdout
+    expect { run(:apply) }.to output(/remove_duplicate_hiburan_nav: tautan .* dihapus/).to_stdout
+    expect(NavigationLink.exists?(dup.id)).to be(false)
+    expect(NavigationLink.exists?(url: "/program-topik")).to be(true)
+  end
+
   it "apply saves, and the second run reports no change" do
     expect { run(:apply) }.to output(/1 perubahan diterapkan/).to_stdout
     expect(page.reload.body_markdown).not_to include("DRAFT")

@@ -49,6 +49,16 @@ module Opini
       stories
     end
 
+    # Fork Opini Portal (UX3, UX-03a): true bila tag adalah kanal resmi yang belum punya tulisan terbit
+    # (hanya saat flag opini_home menyala). Deteksi ber-cache 5 menit; tanpa data per-pengguna.
+    # `listing_blank: true` (daftar halaman 1 tanpa filter waktu memang kosong) juga dianggap kosong, supaya kanal
+    # yang hanya berisi tulisan di luar jendela/skor feed tidak menampilkan area kosong.
+    def opini_channel_empty?(tag, listing_blank: false)
+      return false unless Opini::Home.enabled? && tag && Opini::Channels.tag_ids.include?(tag.id)
+
+      listing_blank || Opini::Home::Queries.channel_empty?(tag)
+    end
+
     # Kanal resmi pertama pada tag artikel -> { slug:, name: } atau nil.
     def opini_channel_badge(article, tags_by_name)
       slug = Opini::Channels.channel_for(article)

@@ -43,6 +43,7 @@ en:
           month: "30 days"
           week_short: "7d"
           month_short: "30d"
+        channels_none: "Our channels have just opened. Be the first to write."
         authors:
           title: "Active Writers"
           count:
@@ -53,6 +54,11 @@ en:
           body: "Share your perspective on %{community}."
           button: "Start Writing"
           button_signed_out: "Sign up & Write"
+      channel_empty:
+        title: "No posts in this channel yet"
+        body: "Be the first to write here. Share your analysis, experience, or point of view."
+        button: "Write in this channel"
+        others: "Read other channels"
       card:
         ago: "%{distance} ago"
         date_format: "%b %-d, %Y"

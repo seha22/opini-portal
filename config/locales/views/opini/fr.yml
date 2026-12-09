@@ -43,6 +43,7 @@ fr:
           month: "30 jours"
           week_short: "7j"
           month_short: "30j"
+        channels_none: "Nos canaux viennent d'ouvrir. Soyez le premier à écrire."
         authors:
           title: "Auteurs actifs"
           count:
@@ -53,6 +54,11 @@ fr:
           body: "Partagez votre point de vue sur %{community}."
           button: "Commencer à écrire"
           button_signed_out: "S'inscrire et écrire"
+      channel_empty:
+        title: "Aucun article dans ce canal pour le moment"
+        body: "Soyez le premier à écrire ici. Partagez votre analyse, votre expérience ou votre point de vue."
+        button: "Écrire dans ce canal"
+        others: "Lire d'autres canaux"
       card:
         ago: "il y a %{distance}"
         date_format: "%-d %b %Y"

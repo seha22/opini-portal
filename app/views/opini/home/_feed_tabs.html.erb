@@ -1,5 +1,9 @@
+<%# Fork Opini Portal (UX3, UX-03b): tab Pilihan disembunyikan selama belum ada artikel Pilihan (query ber-cache
+    HERO_TTL). Tetap tampil bila pengunjung sedang membuka ?filter=pilihan. %>
+<% show_featured = Opini::Home::Queries.featured_any? || @opini_filter == "pilihan" %>
 <nav class="opini-feed-tabs" aria-label="<%= t("views.opini.feed.tabs.aria_label") %>">
   <% Opini::Home::FILTERS.each do |filter| %>
+    <% next if filter == "pilihan" && !show_featured %>
     <a href="<%= opini_feed_path(filter: filter) %>"<%= ' aria-current="page"'.html_safe if filter == @opini_filter %>>
       <%= t("views.opini.feed.tabs.#{filter}") %>
     </a>

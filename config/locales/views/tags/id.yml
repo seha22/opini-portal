@@ -55,7 +55,7 @@ id:
         about: 'tentang #%{tag}'
         admin: Admin
         edit: Edit
-        guidelines: panduan pengiriman tulisan
+        guidelines: Panduan pengiriman tulisan
         moderate: Moderasi
         mods: moderator tag
         new: Buat Tulisan

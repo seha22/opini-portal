@@ -122,6 +122,9 @@ RSpec.describe Opini::Home::Queries do
   describe ".feed_ids" do
     let(:per) { Opini::Home::PER_PAGE }
 
+    # Mekanika pagination diuji tanpa dedup hero (lihat describe ".feed_ids deduplication").
+    before { allow(described_class).to receive(:displayed_ids).and_return(hero: [], resurfaced: []) }
+
     it "orders terbaru by published_at desc and reports has_next without a COUNT" do
       articles = Array.new(per + 1) { |i| create(:article, :past, past_published_at: (i + 1).hours.ago, score: 5) }
 
@@ -187,7 +190,111 @@ RSpec.describe Opini::Home::Queries do
     end
   end
 
+  describe ".feed_ids deduplication (UX3, UX-04a)" do
+    let(:per) { Opini::Home::PER_PAGE }
+
+    def featured(ago)
+      create(:article, :past, past_published_at: ago, score: 5).tap { |a| a.update_columns(featured: true) }
+    end
+
+    it "removes hero articles from page 1 of terbaru and terpopuler but keeps the rest in order" do
+      hero = featured(1.hour.ago)
+      others = Array.new(3) { |i| create(:article, :past, past_published_at: (i + 2).hours.ago, score: 5) }
+
+      expect(described_class.displayed_ids[:hero]).to eq([hero.id])
+      expect(described_class.feed_ids(filter: "terbaru")[:ids]).to eq(others.map(&:id))
+      expect(described_class.feed_ids(filter: "terpopuler")[:ids]).not_to include(hero.id)
+    end
+
+    it "does not dedupe the pilihan tab or page 2, so page 2 keeps its offset without gaps" do
+      hero = featured(1.hour.ago)
+      articles = Array.new(per + 1) { |i| create(:article, :past, past_published_at: (i + 2).hours.ago, score: 5) }
+
+      expect(described_class.feed_ids(filter: "pilihan")[:ids]).to eq([hero.id])
+      page1 = described_class.feed_ids(filter: "terbaru", page: 1)
+      page2 = described_class.feed_ids(filter: "terbaru", page: 2)
+      expect(page1[:ids]).not_to include(hero.id)
+      expect(page1[:has_next]).to be(true)
+      # Mentah: halaman 1 = hero + (per-1) artikel; halaman 2 (offset per) = 2 artikel terakhir. Tanpa celah.
+      expect(page2[:ids]).to eq(articles.last(2).map(&:id))
+      expect(page1[:ids] + page2[:ids]).to eq(articles.map(&:id))
+    end
+
+    it "keeps the unreduced list when removing hero articles would empty page 1 (small site)" do
+      only = featured(1.hour.ago)
+      expect(described_class.feed_ids(filter: "terbaru")[:ids]).to eq([only.id])
+    end
+
+    it "also removes resurfaced articles (curation on)" do
+      featured(1.hour.ago)
+      resurfaced = create(:article, :past, past_published_at: 2.hours.ago, score: 5)
+      keep = create(:article, :past, past_published_at: 3.hours.ago, score: 5)
+      allow(described_class).to receive(:resurfaced_ids).and_return([resurfaced.id])
+
+      expect(described_class.feed_ids(filter: "terbaru")[:ids]).to eq([keep.id])
+    end
+
+    it "uses curated headline articles as hero when curation is on" do
+      headline = create(:article, :past, past_published_at: 5.hours.ago, score: 5)
+      pick = featured(1.hour.ago)
+      allow(Opini::Curation).to receive_messages(enabled?: true, headline_ids: [headline.id], cache_token: "",
+                                                 resurfaced_ids: [])
+      allow(Opini::Curation).to receive(:clear_stale_headlines!)
+
+      expect(described_class.displayed_ids[:hero]).to eq([headline.id, pick.id])
+      # situs kecil: tanpa pengurangan
+      expect(described_class.feed_ids(filter: "terbaru")[:ids]).to eq([pick.id, headline.id])
+    end
+
+    it "removes hero articles from the popular sidebar and still returns up to the limit" do
+      top = create(:article, :past, past_published_at: 1.day.ago, score: 90)
+      top.update_columns(featured: true)
+      rest = Array.new(3) { |i| create(:article, :past, past_published_at: 2.days.ago, score: 40 - i) }
+
+      ids = described_class.popular_week_ids(limit: 2)
+      expect(ids).to eq(rest.first(2).map(&:id))
+      expect(ids).not_to include(top.id)
+    end
+  end
+
+  describe ".featured_any?" do
+    it "is false without featured articles and true once one is published" do
+      expect(described_class.featured_any?).to be(false)
+      Rails.cache.clear
+      create(:article, :past, past_published_at: 1.day.ago, score: 5).update_columns(featured: true)
+      expect(described_class.featured_any?).to be(true)
+    end
+  end
+
+  describe ".channel_empty? and .other_channels (UX3, UX-03a)" do
+    let(:slugs) { Opini::Setup::CHANNELS.pluck(:slug) }
+
+    it "detects a channel without published articles" do
+      empty = Tag.find_by!(name: slugs[0])
+      filled = Tag.find_by!(name: slugs[1])
+      create(:article, :past, tags: slugs[1], past_published_at: 1.day.ago, score: 5)
+
+      expect(described_class.channel_empty?(empty)).to be(true)
+      expect(described_class.channel_empty?(filled)).to be(false)
+    end
+
+    it "lists at most 4 other channels that have articles, never the current one" do
+      slugs.first(6).each { |slug| create(:article, :past, tags: slug, past_published_at: 1.day.ago, score: 5) }
+
+      others = described_class.other_channels(except: slugs[0])
+      expect(others.size).to eq(4)
+      expect(others.map(&:first)).not_to include(slugs[0])
+      expect(others.first.last).to be_present
+    end
+
+    it "is empty when no other channel has articles" do
+      expect(described_class.other_channels(except: slugs[0])).to eq([])
+    end
+  end
+
   describe ".popular_week_ids" do
+    before { allow(described_class).to receive(:displayed_ids).and_return(hero: [], resurfaced: []) }
+
     it "returns the top articles of the last 7 days by score, capped by the limit" do
       low = create(:article, :past, past_published_at: 1.day.ago, score: 5)
       high = create(:article, :past, past_published_at: 3.days.ago, score: 40)

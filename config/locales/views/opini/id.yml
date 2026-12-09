@@ -43,6 +43,7 @@ id:
           month: "30 hari"
           week_short: "7 hr"
           month_short: "30 hr"
+        channels_none: "Kanal-kanal kami baru dibuka. Jadilah yang pertama menulis."
         authors:
           title: "Penulis Aktif"
           count:
@@ -53,6 +54,11 @@ id:
           body: "Bagikan sudut pandangmu di %{community}."
           button: "Mulai Menulis"
           button_signed_out: "Daftar & Menulis"
+      channel_empty:
+        title: "Belum ada tulisan di kanal ini"
+        body: "Jadilah yang pertama menulis di kanal ini. Bagikan analisis, pengalaman, atau sudut pandangmu."
+        button: "Tulis di kanal ini"
+        others: "Baca kanal lain"
       card:
         ago: "%{distance} lalu"
         date_format: "%-d %b %Y"

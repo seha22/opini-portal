@@ -19,7 +19,19 @@ module Opini
     PEDOMAN_OLD_TITLE = "Pedoman Komunitas & Komentar".freeze
     PEDOMAN_NEW_TITLE = "Pedoman Komunitas".freeze
 
-    STEPS = %i[strip_draft_banners strip_seha_internal_note rename_pedoman].freeze
+    # UX3 (UX-03c): tautan footer ganda ke /t/hiburan; entri kanonik dari Opini::Setup tidak pernah dihapus.
+    HIBURAN_URL = "/t/hiburan".freeze
+    HIBURAN_DUPLICATE_NAME = "Hiburan & Sport".freeze
+    HIBURAN_CANONICAL_NAME = "Hiburan & Komunitas".freeze
+
+    # UX3 (T-02): halaman bantuan program yang ditautkan dari footer (section other) bila Page-nya ada.
+    HELP_PAGES = [
+      Opini::Setup::CURATION_PAGE, Opini::Setup::PROGRAMS_PAGE, Opini::Setup::BADGES_PAGE
+    ].freeze
+
+    STEPS = %i[
+      strip_draft_banners strip_seha_internal_note rename_pedoman remove_duplicate_hiburan_nav link_help_pages
+    ].freeze
 
     BANNER_PATTERN = /^[ \t]*#{Regexp.escape(DRAFT_BANNER)}[ \t]*\r?\n(?:[ \t]*\r?\n)*/
     HEADING_PATTERN = /\A {0,3}(\#{1,6})[ \t]+(.*?)[ \t]*\z/
@@ -220,12 +232,77 @@ module Opini
       return say("rename_pedoman: tautan ##{link.id} #{link.url} #{verb_pending} (#{action})") if @dry_run
 
       duplicate ? link.destroy! : link.update!(name: PEDOMAN_NEW_TITLE)
-      # Kunci cache halaman/footer memuat admin_action_taken_at (sama seperti Opini::Setup saat tautan berubah).
-      Settings::General.admin_action_taken_at = Time.current
+      navigation_changed! # kunci cache halaman/footer memuat admin_action_taken_at; footer di-cache terpisah
       say "rename_pedoman: tautan ##{link.id} #{link.url} #{action}"
     rescue ActiveRecord::RecordInvalid, ActiveRecord::RecordNotDestroyed => e
       @pending -= 1
       say "rename_pedoman: GAGAL tautan ##{link.id}: #{e.message}"
+    end
+
+    # UX-03c: hapus "Hiburan & Sport" HANYA bila tautan kanonik "Hiburan & Komunitas" (url sama, subforem sama) ada.
+    def remove_duplicate_hiburan_nav
+      urls = [HIBURAN_URL, URL.url(HIBURAN_URL)]
+      links = NavigationLink.where(name: HIBURAN_DUPLICATE_NAME, url: urls).to_a
+      return say("remove_duplicate_hiburan_nav: tidak ada perubahan") if links.empty?
+
+      links.each { |link| remove_hiburan_link(link, urls) }
+    end
+
+    def remove_hiburan_link(link, urls)
+      label = "tautan ##{link.id} #{link.name.inspect} #{link.url}"
+      unless NavigationLink.exists?(name: HIBURAN_CANONICAL_NAME, url: urls, subforem_id: link.subforem_id)
+        canonical = HIBURAN_CANONICAL_NAME.inspect
+        return say("remove_duplicate_hiburan_nav: #{label} dilewati (tautan #{canonical} belum ada)")
+      end
+
+      @pending += 1
+      return say("remove_duplicate_hiburan_nav: #{label} #{verb_pending} (dihapus, duplikat kanonik)") if @dry_run
+
+      link.destroy!
+      navigation_changed!
+      say "remove_duplicate_hiburan_nav: #{label} dihapus"
+    rescue ActiveRecord::RecordNotDestroyed => e
+      @pending -= 1
+      say "remove_duplicate_hiburan_nav: GAGAL #{label}: #{e.message}"
+    end
+
+    # T-02: tautan footer ke halaman bantuan program, setelah tautan tata kelola (urutan terakhir section other).
+    def link_help_pages
+      HELP_PAGES.each { |help| link_help_page(help) }
+    end
+
+    def link_help_page(help)
+      path = "/#{help[:slug]}"
+      page = Page.find_by(slug: help[:slug], subforem_id: nil)
+      return say("link_help_pages: page #{help[:slug]} belum ada, dilewati") unless page
+      return say("link_help_pages: #{path} tidak ada perubahan") if NavigationLink.exists?(url: [path, URL.url(path)])
+
+      @pending += 1
+      return say("link_help_pages: #{path} #{verb_pending} (tautan #{page.title.inspect} ditambahkan)") if @dry_run
+
+      create_help_link(page, path, help[:icon])
+      say "link_help_pages: tautan #{page.title.inspect} ke #{path} ditambahkan"
+    rescue ActiveRecord::RecordInvalid => e
+      @pending -= 1
+      say "link_help_pages: GAGAL #{path}: #{e.message}"
+    end
+
+    def create_help_link(page, path, icon)
+      position = NavigationLink.where(section: :other, subforem_id: nil).maximum(:position).to_i + 1
+      svg = Rails.root.join("app/assets/images/twemoji/#{icon}.svg").read.strip
+      NavigationLink.create!(name: page.title, url: path, icon: svg, display_to: :all, position: position,
+                             section: :other)
+      navigation_changed!
+    end
+
+    # Footer di-cache Rails.cache "navigation_links" (15 menit) dan kunci halaman memuat admin_action_taken_at.
+    def navigation_changed!
+      Rails.cache.delete("navigation_links")
+      [true, false].product([nil, *Subforem.ids]).each do |signed, subforem_id|
+        Rails.cache.delete("navigation_links-#{signed}-#{subforem_id}")
+      end
+      Settings::General.admin_action_taken_at = Time.current
+      EdgeCache::PurgeByKey.call("navigation_links", fallback_paths: "/async_info/navigation_links")
     end
 
     def strip_note_from(article)

@@ -252,4 +252,108 @@ RSpec.describe Opini::UiuxFixes, type: :service do
       expect(io.string).to include("page code-of-conduct belum ada, dilewati")
     end
   end
+
+  describe "remove_duplicate_hiburan_nav (UX3, UX-03c)" do
+    let!(:canonical) { create(:navigation_link, name: "Hiburan & Komunitas", url: "/t/hiburan", section: :default) }
+    let!(:duplicate) { create(:navigation_link, name: "Hiburan & Sport", url: "/t/hiburan", section: :default) }
+
+    it "removes only the duplicate and keeps the canonical link" do
+      expect(run).to eq(1)
+      expect(NavigationLink.where(url: "/t/hiburan").pluck(:name)).to eq(["Hiburan & Komunitas"])
+      expect(canonical.reload).to be_present
+      expect(io.string).to include("remove_duplicate_hiburan_nav: tautan ##{duplicate.id}")
+    end
+
+    it "also matches the absolute local url" do
+      duplicate.update_columns(url: URL.url("/t/hiburan"))
+      run
+      expect(NavigationLink.exists?(duplicate.id)).to be(false)
+      expect(NavigationLink.exists?(canonical.id)).to be(true)
+    end
+
+    it "does not delete the duplicate when the canonical link is missing" do
+      canonical.destroy!
+      expect(run).to eq(0)
+      expect(duplicate.reload).to be_present
+      expect(io.string).to include("dilewati")
+    end
+
+    it "leaves a same-name link on another url and the canonical link alone" do
+      other = create(:navigation_link, name: "Hiburan & Sport", url: "/olahraga", section: :default)
+      run
+      expect(other.reload).to be_present
+    end
+
+    it "dry-run reports and saves nothing, and does not clear the footer cache" do
+      store = ActiveSupport::Cache::MemoryStore.new
+      allow(Rails).to receive(:cache).and_return(store)
+      store.write("navigation_links", [:stale])
+      expect(run(dry_run: true)).to eq(1)
+      expect(io.string).to include("akan diubah")
+      expect(NavigationLink.exists?(duplicate.id)).to be(true)
+      expect(store.read("navigation_links")).to eq([:stale])
+    end
+
+    it "clears the footer cache when applying and is idempotent" do
+      store = ActiveSupport::Cache::MemoryStore.new
+      allow(Rails).to receive(:cache).and_return(store)
+      store.write("navigation_links", [:stale])
+      run
+      expect(store.read("navigation_links")).to be_nil
+      expect(run).to eq(0)
+      expect(io.string).to include("remove_duplicate_hiburan_nav: tidak ada perubahan")
+    end
+  end
+
+  describe "link_help_pages (UX3, T-02)" do
+    def make_page(slug, title)
+      create(:page, slug: slug, title: title, body_markdown: "Isi.", is_top_level_path: true, template: "contained")
+    end
+
+    before do
+      create(:navigation_link, name: "Kontak Pengaduan", url: "/contact", section: :other, position: 15)
+    end
+
+    it "adds links for existing pages at the end of section other, titled from Page#title" do
+      make_page("kriteria-kurasi", "Kriteria Kurasi")
+      make_page("program-topik", "Program Topik Pilihan & Kegiatan")
+
+      expect(run).to eq(2)
+      links = NavigationLink.where(section: :other).order(:position)
+      expect(links.pluck(:name, :url)).to eq(
+        [["Kontak Pengaduan", "/contact"], ["Kriteria Kurasi", "/kriteria-kurasi"],
+         ["Program Topik Pilihan & Kegiatan", "/program-topik"]],
+      )
+      expect(links.pluck(:position)).to eq([15, 16, 17])
+      expect(links.last.display_to).to eq("all")
+      expect(links.last.icon).to include("<svg")
+      expect(io.string).to include("link_help_pages: page lencana-penulis-terpercaya belum ada, dilewati")
+    end
+
+    it "skips a page whose link (relative or absolute url) already exists" do
+      make_page("kriteria-kurasi", "Kriteria Kurasi")
+      create(:navigation_link, name: "Kurasi", url: URL.url("/kriteria-kurasi"), section: :other)
+
+      expect { run }.not_to change(NavigationLink, :count)
+      expect(io.string).to include("link_help_pages: /kriteria-kurasi tidak ada perubahan")
+    end
+
+    it "dry-run reports and creates nothing" do
+      make_page("lencana-penulis-terpercaya", "Lencana Penulis Terpercaya")
+      expect { expect(run(dry_run: true)).to eq(1) }.not_to change(NavigationLink, :count)
+      expect(io.string).to include("akan diubah")
+    end
+
+    it "is idempotent and clears the footer cache only on real changes" do
+      make_page("kriteria-kurasi", "Kriteria Kurasi")
+      store = ActiveSupport::Cache::MemoryStore.new
+      allow(Rails).to receive(:cache).and_return(store)
+      store.write("navigation_links", [:stale])
+      run(dry_run: true)
+      expect(store.read("navigation_links")).to eq([:stale])
+      run
+      expect(store.read("navigation_links")).to be_nil
+      expect(run).to eq(0)
+    end
+  end
 end

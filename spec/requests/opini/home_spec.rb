@@ -32,6 +32,7 @@ RSpec.describe "Opini home" do
     end
 
     it "renders the three filter tabs with the active one marked" do
+      create(:article, :past, past_published_at: 1.day.ago, score: 5).update_columns(featured: true)
       get root_path, params: { filter: "pilihan" }
       doc = Nokogiri::HTML(response.body)
       tabs = doc.css(".opini-feed-tabs a")
@@ -68,6 +69,7 @@ RSpec.describe "Opini home" do
     end
 
     it "renders tab labels from i18n in the active locale" do
+      create(:article, :past, past_published_at: 1.day.ago, score: 5).update_columns(featured: true)
       get root_path
       labels = Nokogiri::HTML(response.body).css(".opini-feed-tabs a").map { |a| a.text.strip }
       expect(labels).to eq(%w[terbaru terpopuler pilihan].map { |k| I18n.t("views.opini.feed.tabs.#{k}") })
@@ -292,7 +294,8 @@ RSpec.describe "Opini home" do
           expect(link["href"]).to eq("/?page=2")
           expect(link.text.strip).to eq(I18n.t("views.opini.feed.load_more"))
           expect(doc.at_css('[data-opini-feed-status][aria-live="polite"]')).to be_present
-          expect(story_titles.size).to eq(per)
+          # UX3: hero (fallback populer: headline + 4 pendamping) tidak diulang di feed halaman 1
+          expect(story_titles.size).to eq(per - (Opini::Home::Queries::HERO_PICKS + 1))
 
           get root_path, params: { page: 2 }
           list = Nokogiri::HTML(response.body).at_css("[data-opini-feed-list]")
@@ -384,6 +387,7 @@ RSpec.describe "Opini home" do
       end
 
       def enable_fragment_cache
+        allow(Rails).to receive(:cache).and_return(store) # UX3: query ber-cache (tab Pilihan) memakai Rails.cache
         allow(ActionController::Base).to receive_messages(perform_caching: true, cache_store: store)
         allow_any_instance_of(ActionController::Base).to receive_messages(perform_caching: true, cache_store: store) # rubocop:disable RSpec/AnyInstance
       end
@@ -407,6 +411,8 @@ RSpec.describe "Opini home" do
         create(:article, :past, user: author, title: "Tulisan Populer", tags: "#{slugs.first}, topikaktif",
                                 past_published_at: 1.day.ago, score: 30)
         create(:article, :past, user: author, title: "Tulisan Lain", past_published_at: 2.days.ago, score: 10)
+        # UX3: lepas dari dedup hero
+        allow(Opini::Home::Queries).to receive(:displayed_ids).and_return(hero: [], resurfaced: [])
 
         get root_path
         side = sidebar
@@ -417,7 +423,7 @@ RSpec.describe "Opini home" do
                                   I18n.t("views.opini.sidebar.cta.title"))
         expect(side.css(".opini-popular .opini-card--compact").size).to eq(2)
         expect(side.at_css(".opini-popular .opini-card__link").text).to eq("Tulisan Populer")
-        expect(side.css(".opini-channels tbody tr").size).to eq(slugs.size)
+        expect(side.css(".opini-channels tbody tr").size).to eq(1) # UX3 (T-06): kanal bernilai 0 disembunyikan
         expect(side.at_css(".opini-channels a[href='/t/#{slugs.first}']")).to be_present
         expect(side.at_css(".opini-topics a[href='/t/topikaktif']")).to be_present
         expect(side.at_css(".opini-authors__name[href='#{author.path}']").text).to eq("Penulis Teladan")

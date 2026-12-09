@@ -804,3 +804,56 @@ Page `code-of-conduct` (subforem nil) berjudul "Pedoman Komunitas & Komentar" di
 - `bundle exec rspec spec/requests/opini spec/requests/stories spec/requests/stories_index_spec.rb spec/requests/stories_show_spec.rb spec/requests/articles_spec.rb spec/requests/pages_spec.rb spec/requests/registrations_spec.rb spec/models/user_spec.rb`: 1031 contoh, 0 gagal.
 - Catatan pra-ada: `spec/validators/cross_model_slug_validator_spec.rb` gagal bila dijalankan setelah request spec yang menetapkan locale `id` (mis. `report_abuse_spec.rb`) karena `I18n.locale` bocor antarspec; spec baru memakai `around` dengan `I18n.with_locale` agar tidak menambah kebocoran.
 - `yarn jest app/javascript/profilePreviewCards app/javascript/previewCards`: 5 lulus, 0 gagal. `yarn build` lulus; SCSS dikompilasi (selektor footer terverifikasi di `views.css`). `bundle exec erb_lint` pada 4 ERB: bersih. `bundle exec rubocop` pada berkas Ruby baru/diubah: 0 offense baru (1 offense lama `Performance/StringIdentifierArgument` di `cross_model_slug_validator.rb:47`, tidak diubah).
+
+## UX3 - Beranda dan kanal: penemuan konten (UX-03a/b/c, UX-04a, T-02, T-06)
+
+Keputusan user: kanal kosong tetap di navigasi dan menampilkan empty state dengan ajakan menulis; tab Pilihan disembunyikan selama belum ada artikel Pilihan; tautan footer ganda "Hiburan & Sport" dihapus (kanonik "Hiburan & Komunitas" dipertahankan); identitas visual tidak berubah.
+
+### Berkas baru
+- `app/views/opini/tags/_empty.html.erb`: empty state kanal (judul, ajakan, tombol "Tulis di kanal ini" ke `/new/<kanal>`, maks 4 kanal lain yang punya tulisan).
+- `app/assets/stylesheets/opini/_channels.scss` (diimpor di `views.scss`): gaya empty state, penyembunyi indikator "Memuat" saat kanal kosong (`:has`), kalimat ajakan sidebar kanal. Hanya token tema Forem, tanpa warna baru.
+- `spec/requests/opini/ux3_discovery_spec.rb` (14 contoh).
+
+### Berkas opini yang diubah
+- `app/services/opini/home/queries.rb`: `displayed_ids` (ID hero + Diangkat Kembali, Rails.cache, TTL `HERO_TTL`, kunci memuat `Opini::Curation.cache_token`), `feed_ids` mengurangi ID tampil HANYA di halaman 1 tab Terbaru/Terpopuler setelah hasil cache diambil (halaman 2 dst dan tab Pilihan tidak berubah; offset tidak bergeser sehingga tanpa celah; bila hasil habis terkurangi, daftar asli dipakai; `has_next` tidak diubah), `popular_week_ids` mengambil `limit + jumlah hero` lalu membuang hero dan memotong ke `limit`, `featured_any?` (cache `HERO_TTL`), `channel_empty?` (cache 5 menit), `other_channels`.
+- `app/helpers/opini/home_helper.rb`: `opini_channel_empty?(tag)` (aktif hanya bila flag `opini_home` menyala dan tag kanal resmi).
+- `app/views/opini/home/_feed_tabs.html.erb`: tab Pilihan tersembunyi bila `featured_any?` false (tetap tampil saat `?filter=pilihan` dibuka, pesan kosong lama tetap tampil).
+- `app/views/opini/home/_sidebar_channels.html.erb` (T-06): kanal bernilai 0 di 7 dan 30 hari disembunyikan; semua 0 => satu kalimat ajakan (`views.opini.sidebar.channels_none`).
+- `app/views/opini/home/_sidebar.html.erb`: kunci fragment sidebar memakai `opini_curation_cache_key` (bukan `opini_cache_key`) agar "Terpopuler" ikut ter-bust saat hero berubah lewat kurasi.
+- `app/services/opini/uiux_fixes.rb`: LANGKAH `remove_duplicate_hiburan_nav` dan `link_help_pages`. `app/services/opini/setup.rb`: `report_duplicate_channel_links` (hanya melapor tautan kanal ganda; tidak membuat ulang "Hiburan & Sport" karena upsert hanya nama kanonik).
+- Locale: `config/locales/views/opini/{id,en,fr,pt}.yml` (`channel_empty.*`, `sidebar.channels_none`); `views/tags/id.yml` `sidebar.guidelines` menjadi "Panduan pengiriman tulisan".
+
+### Berkas inti Forem yang disentuh (dengan komentar "Fork Opini Portal (UX3)")
+- `app/views/stories/tagged_articles/index.html.erb`: satu cabang `elsif opini_channel_empty?(@tag)` di `#substories` yang me-render `opini/tags/empty`. Perilaku kanal berisi tidak berubah. Dampak merge: kecil (satu baris + satu cabang).
+- `app/views/stories/tagged_articles/_sidebar.html.erb`: kondisi blok "Tulisan #tag yang lebih lama" + nomor halaman ditambah `&& !opini_channel_empty?(@tag)`. Dampak merge: kecil (satu kondisi).
+
+### Langkah rake baru (tambahan pada `opini:uiux:apply`)
+- `remove_duplicate_hiburan_nav` (UX-03c): hapus NavigationLink "Hiburan & Sport" dengan url `/t/hiburan` atau URL absolut lokal HANYA bila ada "Hiburan & Komunitas" dengan url dan subforem yang sama; bila kanonik tidak ada, dilewati (tidak ada yang dihapus). Tautan kanonik tidak pernah disentuh.
+- `link_help_pages` (T-02): tambah NavigationLink section `other`, `display_to: all`, posisi setelah posisi terbesar di section itu, ikon twemoji, judul dari `Page#title`, untuk Page yang ADA: `/kriteria-kurasi`, `/program-topik`, `/lencana-penulis-terpercaya`. Dilewati bila Page tidak ada atau tautan (url relatif atau absolut) sudah ada.
+- Setelah perubahan nyata: `Rails.cache.delete("navigation_links")` (+ varian signed/subforem), `admin_action_taken_at` diperbarui, dan edge purge key `navigation_links`. Dry-run dan `status` tidak mengubah apa pun. Run kedua: "tidak ada perubahan".
+
+### Urutan deploy
+1. Deploy kode staging dan bangun ulang aset (SCSS berubah).
+2. `bin/rails 'opini:uiux:apply[dry_run]'`, periksa log `remove_duplicate_hiburan_nav` dan `link_help_pages`.
+3. `bin/rails opini:uiux:apply`.
+4. `bin/rails opini:uiux:status` memastikan tidak ada yang tersisa.
+5. Cek halaman: beranda (tab Pilihan hilang bila belum ada Pilihan, hero tidak diulang di feed/sidebar, sidebar kanal tanpa baris nol), `/t/opini`, `/t/nasional`, `/t/budaya`, `/t/perjalanan` (empty state), footer (satu tautan Hiburan, tiga tautan bantuan program).
+Rollback: tambah kembali NavigationLink lewat Admin > Navigation; kode: revert commit.
+
+### Catatan cache dan risiko
+- Tab Pilihan muncul kembali setelah ada Pilihan paling lambat `HERO_TTL` (5 menit) karena Pilihan lewat kurasi F8 mem-bust token kurasi (kunci `featured-any` memakainya), sedangkan penandaan `featured` lewat admin Forem hanya menunggu TTL. Edge cache beranda (60 detik) menambah jeda kecil.
+- Feed fragment (90 detik) bisa menampilkan hero lama sebentar bila hero berubah tanpa token kurasi (flag kurasi mati); sinkron kembali dalam 90 detik.
+- Empty state kanal ikut cache edge halaman tag (24 jam, di-purge saat tulisan terbit di tag itu lewat surrogate key tag); daftar "Baca kanal lain" bisa tertinggal sampai purge berikutnya atau TTL.
+- Halaman 1 feed bisa berisi kurang dari 18 kartu karena hero dikurangi; "Muat lagi" tetap benar karena offset halaman 2 tidak digeser.
+- Spec lama yang mengunci perilaku lama diperbarui: `spec/requests/opini/home_spec.rb` (tab Pilihan perlu artikel featured, jumlah kartu halaman 1, baris kanal sidebar, Rails.cache di spec cache hit) dan `spec/services/opini/home/queries_spec.rb` (stub `displayed_ids` untuk spec pagination/popular murni).
+- Verifikasi orkestrator (setelah interupsi): `yarn build` lulus dan `RAILS_ENV=test bin/rails assets:precompile` lulus; CSS terkompilasi `public/assets/views-*.css` memuat aturan `.opini-channel-empty`. Berkas sementara `.sass-cache/` dari precompile dihapus dan tidak di-commit.
+
+### Hasil tinjauan kode (reviewer terpisah)
+Tidak ada temuan Critical. Ditindaklanjuti: empty state juga tampil bila daftar halaman 1 tanpa filter waktu kosong walau kanal punya tulisan di luar jendela/skor feed (`listing_blank:`); `rename_pedoman_link` memakai `navigation_changed!` (cache footer + edge purge seragam); pesan `opini:setup` untuk tautan ke url kanal dengan nama berbeda dibuat netral. Diterima/dicatat: `displayed_ids` dan fragment hero punya TTL sama tetapi fase beda, jadi saat hero berubah tanpa token kurasi (Pilihan lewat admin Forem) bisa ada duplikat/pengurangan salah sementara maksimal sekitar 5 menit; sidebar Terpopuler membuang ID hero juga di halaman 2+ (daftar sedikit lebih pendek, tak berbahaya); `link_help_pages` akan menambah tautan lagi bila admin sengaja menghapusnya lalu `opini:uiux:apply` dijalankan ulang (hapus Page-nya bila memang tidak ingin ditautkan); perubahan huruf besar "Panduan pengiriman tulisan" bersifat kosmetik.
+
+### Ditunda
+- Tab Pilihan di profil penulis; label hero fallback ("Terpopuler pekan ini" saat hero tanpa Pilihan); kartu editorial di halaman kanal; dedup sidebar penulis/Top Rated terhadap hero; empty state untuk halaman kanal dengan filter waktu kosong (`/t/<kanal>/top/week`) pada kanal berisi.
+
+### Hasil tes
+- `bundle exec rspec spec/requests/opini spec/services/opini spec/helpers/opini spec/requests/stories* spec/i18n_spec.rb spec/tasks/opini* spec/requests/articles_spec.rb spec/requests/tags_spec.rb`: 989 contoh, 0 gagal.
+- `bundle exec rubocop app/services/opini app/helpers/opini spec/services/opini spec/tasks/opini_uiux_spec.rb spec/requests/opini`: 89 berkas, 0 offense. `bundle exec erb_lint` pada 6 ERB: bersih. `yarn build`: lulus.

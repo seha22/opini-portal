@@ -341,6 +341,24 @@ RSpec.describe Opini::Setup do
     end
   end
 
+  describe "duplicate channel links (UX3, UX-03c)" do
+    it "reports a duplicate link to a channel url, does not delete it, and never recreates Hiburan & Sport" do
+      run_setup
+      dup = create(:navigation_link, name: "Hiburan & Sport", url: "/t/hiburan", section: :default)
+      io = StringIO.new
+      described_class.call(io: io)
+      expect(io.string).to include("nama berbeda: \"Hiburan & Sport\" (/t/hiburan)")
+      expect(NavigationLink.exists?(dup.id)).to be(true)
+
+      dup.destroy!
+      io = StringIO.new
+      described_class.call(io: io)
+      expect(NavigationLink.where(name: "Hiburan & Sport")).to be_empty
+      expect(NavigationLink.where(url: "/t/hiburan").pluck(:name)).to eq(["Hiburan & Komunitas"])
+      expect(io.string).to include("tautan kanal tidak ada yang ganda")
+    end
+  end
+
   describe "SMTP from ENV (F6)" do
     def smtp_env(overrides = {})
       base = {
