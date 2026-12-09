@@ -1,0 +1,33 @@
+<%# Fork Opini Portal (UX2): versi Indonesia halaman /faq. Berkas baru (faq.en/fr/pt tidak diubah). Hanya halaman
+    navigasi ke halaman bantuan yang sudah ada, tanpa klaim editorial baru. %>
+<% title "Pertanyaan Umum #{community_name}" %>
+
+<%= content_for :page_meta do %>
+  <link rel="canonical" href="<%= app_url("/faq") %>" />
+  <meta name="description" content="Pertanyaan Umum <%= community_name %>">
+  <%= meta_keywords_default %>
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="<%= app_url("/faq") %>" />
+  <meta property="og:title" content="Pertanyaan Umum <%= community_name %>" />
+  <meta property="og:site_name" content="<%= community_name %>" />
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pertanyaan Umum <%= community_name %>">
+<% end %>
+
+<div class="crayons-layout crayons-layout--limited-l">
+  <div class="crayons-card text-styles text-padding">
+    <h1 class="fs-3xl s:fs-4xl l:fs-5xl fw-bold s:fw-heavy lh-tight mb-4 mt-0">Pertanyaan Umum</h1>
+
+    <p>Jawaban atas pertanyaan seputar <%= community_name %> ada di halaman-halaman berikut.</p>
+
+    <ul>
+      <li><a href="/about">Tentang Portal</a></li>
+      <li><a href="/code-of-conduct">Pedoman Komunitas</a></li>
+      <li><a href="/contact">Kontak Pengaduan</a></li>
+      <li><a href="/terms">Ketentuan Penggunaan</a></li>
+      <li><a href="/privacy">Kebijakan Privasi</a></li>
+      <li><a href="/report-abuse">Laporkan Pelanggaran</a></li>
+    </ul>
+  </div>
+</div>

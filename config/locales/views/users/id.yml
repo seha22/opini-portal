@@ -87,7 +87,7 @@ id:
       logo: "Foto profil %{user}"
       more: Info lebih lanjut tentang @%{user}
       send_pm:
-        code: kode etik
+        code: Pedoman Komunitas
         notice_html: Semua interaksi pribadi <b>harus</b> mematuhi %{code}.
         placeholder: Tulis pesan Anda di sini...
         submit: Kirim

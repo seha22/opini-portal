@@ -37,7 +37,7 @@ id:
         close: Tutup
       conduct:
         aria_label: Kontrol etika
-        code: Kode Etik
+        code: Pedoman Komunitas
         report: Laporkan pelanggaran
       delete:
         heading: Yakin ingin menghapus artikel ini?
@@ -54,8 +54,8 @@ id:
         aria_label: Lompat ke Komentar
         label: Lompat ke Komentar
       boost:
-        label: Dorong
-        aria_label: Dorong
+        label: Dukung tulisan ini
+        aria_label: Dukung tulisan ini
       lock:
         meta:
           title: Konfirmasi Penguncian Diskusi

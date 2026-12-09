@@ -1,4 +1,5 @@
-<% title "Welcome!" %>
+<%# Fork Opini Portal (UX2): judul memakai i18n (sebelumnya hardcode "Welcome!") %>
+<% title t("views.auth.page_title.welcome") %>
 
 <% if params[:state] == "email_signup" && Settings::Authentication.allow_email_password_registration %>
   <%= render "shared/authentication/email_registration_form" %>

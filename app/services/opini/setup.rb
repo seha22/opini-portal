@@ -53,7 +53,7 @@ module Opini
     # :rename = ganti nama jika belum ada padanan; :delete = hanya hapus bila padanan sudah ada.
     LOCALIZED_NAV_LINKS = [
       { name: "Terms of Use", url: "/terms", action: :rename, to: "Ketentuan Penggunaan" },
-      { name: "Code of Conduct", url: "/code-of-conduct", action: :rename, to: "Pedoman Komunitas & Komentar" },
+      { name: "Code of Conduct", url: "/code-of-conduct", action: :rename, to: "Pedoman Komunitas" },
       { name: "Privacy Policy", url: "/privacy", action: :rename, to: "Kebijakan Privasi" },
       { name: "Contact", url: "/contact", action: :delete, to: "Kontak Pengaduan" },
       { name: "Home", url: "/", action: :rename, to: "Beranda" },
@@ -63,7 +63,9 @@ module Opini
     # key = slug Page (route bawaan Forem memakai slug ini); nav = label tautan footer (section other)
     PAGES = {
       "about" => { title: "Tentang Portal", icon: "smart" },
-      "code-of-conduct" => { title: "Pedoman Komunitas & Komentar", icon: "thumb-up" },
+      "code-of-conduct" => {
+        title: "Pedoman Komunitas", icon: "thumb-up", legacy_title: "Pedoman Komunitas & Komentar"
+      },
       "terms" => { title: "Ketentuan Penggunaan", icon: "look" },
       "privacy" => { title: "Kebijakan Privasi", icon: "suspicious" },
       "contact" => { title: "Kontak Pengaduan", icon: "contact" }
@@ -233,8 +235,13 @@ module Opini
       Rails.root.join("app/assets/images/twemoji/#{icon_name}.svg").read.strip
     end
 
-    def upsert_nav(name:, url:, icon:, position:, section:)
-      link = NavigationLink.find_or_initialize_by(name: name, url: url)
+    # Fork Opini Portal (UX2): `legacy_name` = nama lama tautan (sebelum rename ke "Pedoman Komunitas"), supaya
+    # tautan lama dipakai ulang dan tidak muncul ganda sebelum `opini:uiux:apply` dijalankan.
+    def upsert_nav(name:, url:, icon:, position:, section:, legacy_name: nil)
+      link = NavigationLink.find_by(name: name, url: url)
+      link ||= NavigationLink.find_by(name: legacy_name, url: url) if legacy_name
+      link ||= NavigationLink.new(name: name, url: url)
+      link.name = name
       link.assign_attributes(icon: nav_icon(icon), display_to: :all, position: position, section: section)
       save_if_changed(link)
     end
@@ -247,7 +254,7 @@ module Opini
       end
       PAGES.each_with_index do |(slug, page), index|
         upsert_nav(name: page[:title], url: "/#{slug}", icon: page[:icon],
-                   position: NAV_START + index, section: :other)
+                   position: NAV_START + index, section: :other, legacy_name: page[:legacy_title])
       end
       say "navigation links diterapkan"
     end

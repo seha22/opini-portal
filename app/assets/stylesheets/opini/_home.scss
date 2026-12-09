@@ -554,3 +554,21 @@ body:has(.opini-channel-bar) .crayons-footer .footer__nav-links {
     border-top: 1px solid var(--divider);
   }
 }
+
+// Fork Opini Portal (UX2, UX-06a): atribusi Forem/Rails di footer diperkecil dan dirapatkan, bukan dihapus
+// (kewajiban AGPL: teks dan semua tautan tetap ada). Warna base-70 dipakai karena base-60 (#717171) hanya
+// 4.3:1 terhadap latar footer terang (di bawah WCAG AA 4.5:1); base-70 terang 6.4:1, gelap 9.8:1.
+body:has(.opini-channel-bar) .crayons-footer #footer-container > div.fs-s {
+  display: flex;
+  flex-direction: column;
+  gap: var(--su-1);
+  padding-top: var(--su-2);
+  border-top: 1px solid var(--divider);
+
+  > p {
+    margin: 0;
+    font-size: 0.75rem; // 12px
+    line-height: 1.4;
+    color: var(--base-70);
+  }
+}

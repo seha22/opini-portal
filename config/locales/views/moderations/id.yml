@@ -88,7 +88,7 @@ id:
             <br />
             Gunakan <b>Kualitas Rendah</b> untuk menurunkan konten ini karena alasan apa pun (kualitas, kegunaan, dll.).
             <br />
-            Gunakan <b>Laporkan ke Admin</b> untuk pelanggaran kode etik (pelecehan, perilaku tidak pantas, spam, dll.).
+            Gunakan <b>Laporkan ke Admin</b> untuk pelanggaran Pedoman Komunitas (pelecehan, perilaku tidak pantas, spam, dll.).
         other: Hal lain yang dapat Anda lakukan
         add_reaction: Tambahkan reaksi
         score: Skor
@@ -184,7 +184,7 @@ id:
         view_details: Lihat detail
       aside:
         all: Semua tag
-        code_of_conduct: Kode Etik
+        code_of_conduct: Pedoman Komunitas
         external: Tautan eksternal
         feedback:
           subtitle: Punya masukan untuk meningkatkan pengalaman Anda sebagai moderator?
@@ -209,7 +209,7 @@ id:
         desc2_html: Baca %{code} kami serta pelajari %{trusted} dan %{tag}.
         desc3_html: Jika Anda ingin membantu kami sebagai pengguna tepercaya atau moderator tag, silakan kirim email ke %{email} dan beri tahu peran yang Anda minati beserta alasannya. Untuk moderasi tag, mohon sebutkan tag yang ingin Anda moderasi.
         desc4: P.S. Anda belum masuk.
-        code_of_conduct: Kode Etik
+        code_of_conduct: Pedoman Komunitas
         tag: Panduan Moderasi Tag
         trusted: Panduan Pengguna Tepercaya
       post: Tulisan

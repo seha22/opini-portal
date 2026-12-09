@@ -15,7 +15,8 @@ export const UserMetadata = memo(
   ({ email, location, summary, created_at, education, work }) => {
     const joinedOnDate = new Date(created_at);
     const joinedOnDateString = new Intl.DateTimeFormat(
-      navigator.language || 'default',
+      // Fork Opini Portal (UX2): bahasa halaman lebih dulu, lalu peramban
+      document.documentElement.lang || navigator.language || 'default',
       {
         day: 'numeric',
         month: 'long',

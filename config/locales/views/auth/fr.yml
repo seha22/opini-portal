@@ -16,6 +16,10 @@ fr:
           text_html: "%{start}Your username will be\_%{end}%{button}"
         submit: Create my account
       already_have_an_account: Already have an account?
+      page_title:
+        welcome: Welcome!
+        confirm_email: Confirm your email
+        set_password: Set your Password to Join
       sign_in: Sign in
       login:
         aria_label: Log in

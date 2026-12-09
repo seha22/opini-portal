@@ -48,6 +48,9 @@ id:
         name: Nama
         email: Email
         username: Nama pengguna
+        password: Kata sandi
+        password_confirmation: Konfirmasi kata sandi
+        remember_me: Ingat saya
         profile_image: Gambar profil
       users_notification_setting:
         email_newsletter: Kirimi saya email buletin mingguan
@@ -412,18 +415,18 @@ id:
         body: |
           Halo,
 
-          Kami mendapat laporan bahwa Anda telah melanggar Kode Etik dan/atau Ketentuan Penggunaan %{community}.
+          Kami mendapat laporan bahwa Anda telah melanggar Pedoman Komunitas dan/atau Ketentuan Penggunaan %{community}.
 
           Jika perilaku ini berlanjut, kami mungkin perlu menangguhkan akun %{community} Anda.
 
           Jika Anda merasa ada kekeliruan, silakan balas email ini dan kami akan meninjaunya kembali.
 
           Tim %{community}
-        subject: "Pelanggaran Kode Etik %{community}"
+        subject: "Pelanggaran Pedoman Komunitas %{community}"
       reporter:
         body: |
           Halo,
-          Terima kasih telah melaporkan konten yang mungkin melanggar Kode Etik dan/atau Ketentuan Penggunaan %{community}. Kami sedang menelaah laporan Anda dan akan mengambil tindakan yang sesuai.
+          Terima kasih telah melaporkan konten yang mungkin melanggar Pedoman Komunitas dan/atau Ketentuan Penggunaan %{community}. Kami sedang menelaah laporan Anda dan akan mengambil tindakan yang sesuai.
           Kami menghargai bantuan Anda dalam upaya kami membangun lingkungan yang positif dan inklusif bagi semua!
           Tim %{community}
         subject: "Laporan %{community}"
@@ -431,7 +434,7 @@ id:
         body: |
           Halo,
 
-          Kami melihat beberapa komentar (dari pengguna lain) pada tulisan Anda yang melanggar Kode Etik dan/atau Ketentuan Penggunaan %{community}. Kami tidak menoleransi perilaku semacam itu dan sedang mengambil tindakan yang sesuai.
+          Kami melihat beberapa komentar (dari pengguna lain) pada tulisan Anda yang melanggar Pedoman Komunitas dan/atau Ketentuan Penggunaan %{community}. Kami tidak menoleransi perilaku semacam itu dan sedang mengambil tindakan yang sesuai.
 
           Terima kasih telah menjadi bagian yang luar biasa, dan jangan ragu mengirim email kepada kami jika ada pertanyaan! Kami menyambut semua masukan dan gagasan dalam upaya kami membangun komunitas yang terbuka dan inklusif.
 

@@ -202,3 +202,10 @@ pt:
       setting:
         invalid_hex: não é uma cor hex válida
         invalid_rss: não é um feed RSS/Atom válido
+  activerecord:
+    attributes:
+      user:
+        username: Nome de usuário
+        password: Senha
+        password_confirmation: Confirmação da senha
+        email: E-mail

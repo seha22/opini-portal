@@ -202,3 +202,10 @@ fr:
       setting:
         invalid_hex: n'est pas une couleur hexagonale valide
         invalid_rss: n'est pas un flux RSS/Atom valide
+  activerecord:
+    attributes:
+      user:
+        username: Nom d'utilisateur
+        password: Mot de passe
+        password_confirmation: Confirmation du mot de passe
+        email: Email

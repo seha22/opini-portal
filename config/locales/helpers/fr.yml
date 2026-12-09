@@ -48,6 +48,9 @@ fr:
         name: Nom
         email: Email
         username: Nom d'utilisateur
+        password: Mot de passe
+        password_confirmation: Confirmation du mot de passe
+        remember_me: Se souvenir de moi
         profile_image: Image de profil
       users_notification_setting:
         email_newsletter: Envoyez-moi une newsletter hebdomadaire

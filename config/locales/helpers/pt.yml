@@ -48,6 +48,9 @@ pt:
         name: Nome
         email: E-mail
         username: Nome de usuário
+        password: Senha
+        password_confirmation: Confirmação da senha
+        remember_me: Lembrar de mim
         profile_image: Imagem do perfil
       users_notification_setting:
         email_newsletter: Envie-me e-mails de newsletter semanais

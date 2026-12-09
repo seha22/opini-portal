@@ -154,6 +154,44 @@ fr:
     - nov
     - déc
   datetime:
+    distance_in_words: # Fork Opini Portal (UX2)
+      about_x_hours:
+        one: environ une heure
+        other: environ %{count} heures
+      about_x_months:
+        one: environ un mois
+        other: environ %{count} mois
+      about_x_years:
+        one: environ 1 an
+        other: environ %{count} ans
+      almost_x_years:
+        one: presque un an
+        other: presque %{count} ans
+      half_a_minute: une demi-minute
+      less_than_x_seconds:
+        one: moins d’1 seconde
+        other: moins de %{count} secondes
+      less_than_x_minutes:
+        one: moins d’une minute
+        other: moins de %{count} minutes
+      over_x_years:
+        one: plus d’un an
+        other: plus de %{count} ans
+      x_seconds:
+        one: une seconde
+        other: "%{count} secondes"
+      x_minutes:
+        one: une minute
+        other: "%{count} minutes"
+      x_days:
+        one: un jour
+        other: "%{count} jours"
+      x_months:
+        one: un mois
+        other: "%{count} mois"
+      x_years:
+        one: un an
+        other: "%{count} ans"
     distance_in_words_ago: # https://github.com/openstreetmap/openstreetmap-website/issues/2255
       about_x_hours:
         one: il y a environ une heure
@@ -341,6 +379,8 @@ fr:
         one: est la mauvaise longueur (devrait être 1 caractère)
         other: est la mauvaise longueur (devrait être %{count} caractères)
   time:
+    am: am
+    pm: pm
     formats:
       admin_user: "%Y-%m-%d, %H:%M"
       comment: "%B %d, %Y"

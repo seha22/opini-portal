@@ -41,8 +41,8 @@ id:
           channel: "Kanal"
           week: "7 hari"
           month: "30 hari"
-          week_short: "7h"
-          month_short: "30h"
+          week_short: "7 hr"
+          month_short: "30 hr"
         authors:
           title: "Penulis Aktif"
           count:
@@ -153,7 +153,7 @@ id:
         item_topic: "Tetap pada topik dan jangan membanjiri diskusi."
         item_respect: "Hindari ujaran kebencian, penyebaran data pribadi, dan spam."
         item_report: "Temukan komentar bermasalah? Gunakan tombol laporkan."
-        read_more: "Baca Pedoman Komunitas & Komentar selengkapnya"
+        read_more: "Baca Pedoman Komunitas selengkapnya"
       editor:
         page_title: "Tulis Artikel"
         loading_preview: "Memuat pratinjau"

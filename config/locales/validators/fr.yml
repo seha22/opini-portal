@@ -14,6 +14,7 @@ fr:
     cross_model_slug_validator:
       is_taken: est déjà pris
       is_invalid: est invalide
+      is_invalid_username: ne peut contenir que des minuscules, des chiffres, des tirets et des tirets bas, sans espaces
       is_reserved: est réservé
       too_many_subdirectories: a trop de sous-répertoires
     valid_domain_csv_validator:

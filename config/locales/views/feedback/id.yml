@@ -6,7 +6,7 @@ id:
         title: Masukan
       heading: Terima kasih atas laporan Anda.
       home: Kembali ke beranda
-      community_guidelines: "Pedoman Komunitas & Komentar"
+      community_guidelines: "Pedoman Komunitas"
       terms_of_use: "Ketentuan Penggunaan"
       report_intro_html: "Terima kasih telah melaporkan konten atau perilaku yang melanggar %{community} atau %{terms}. Pilih alasan, sertakan tautan tulisan atau komentar, dan jelaskan singkat masalahnya."
       form:

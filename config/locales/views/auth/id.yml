@@ -16,6 +16,10 @@ id:
           text_html: "%{start}Nama pengguna Anda akan menjadi\_%{end}%{button}"
         submit: Buat akun saya
       already_have_an_account: Sudah punya akun?
+      page_title:
+        welcome: Selamat datang!
+        confirm_email: Konfirmasi email Anda
+        set_password: Atur kata sandi untuk bergabung
       sign_in: Masuk
       login:
         aria_label: Masuk

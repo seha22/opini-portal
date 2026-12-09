@@ -48,8 +48,8 @@ id:
       updated_not_active: "Kata sandi Anda berhasil diubah."
     registrations:
       agreement:
-        sign_in_html: "Dengan masuk, Anda menyetujui <a href=\"%{privacy_path}\">kebijakan privasi</a>, <a href=\"%{terms_path}\">ketentuan penggunaan</a>, dan <a href=\"%{code_of_conduct_path}\">kode etik</a> kami."
-        sign_up_html: "Dengan mendaftar, Anda menyetujui <a href=\"%{privacy_path}\">kebijakan privasi</a>, <a href=\"%{terms_path}\">ketentuan penggunaan</a>, dan <a href=\"%{code_of_conduct_path}\">kode etik</a> kami."
+        sign_in_html: "Dengan masuk, Anda menyetujui <a href=\"%{privacy_path}\">kebijakan privasi</a>, <a href=\"%{terms_path}\">ketentuan penggunaan</a>, dan <a href=\"%{code_of_conduct_path}\">Pedoman Komunitas</a> kami."
+        sign_up_html: "Dengan mendaftar, Anda menyetujui <a href=\"%{privacy_path}\">kebijakan privasi</a>, <a href=\"%{terms_path}\">ketentuan penggunaan</a>, dan <a href=\"%{code_of_conduct_path}\">Pedoman Komunitas</a> kami."
       already_have_an_account_html: "Sudah punya akun? <a href=\"%{sign_up_path}\">Masuk</a>."
       create_account_html: "Baru di %{community_name}? <a href=\"%{sign_up_path}\">Buat akun</a>."
       destroyed: "Sampai jumpa! Akun Anda berhasil dibatalkan. Kami berharap dapat bertemu Anda lagi segera."

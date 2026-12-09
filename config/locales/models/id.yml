@@ -203,3 +203,10 @@ id:
       setting:
         invalid_hex: bukan warna hex yang valid
         invalid_rss: bukan umpan RSS/Atom yang valid
+  activerecord:
+    attributes:
+      user:
+        username: Nama pengguna
+        password: Kata sandi
+        password_confirmation: Konfirmasi kata sandi
+        email: Email

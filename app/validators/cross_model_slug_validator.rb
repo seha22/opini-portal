@@ -33,7 +33,13 @@ class CrossModelSlugValidator < ActiveModel::EachValidator
                    end
     return false if value.match?(format_regex)
 
-    record.errors.add(attribute, I18n.t("validators.cross_model_slug_validator.is_invalid"))
+    # Fork Opini Portal (UX2): pesan khusus untuk username User (format salah, mis. berspasi).
+    message = if record.instance_of?(::User) && attribute.to_sym == :username
+                I18n.t("validators.cross_model_slug_validator.is_invalid_username")
+              else
+                I18n.t("validators.cross_model_slug_validator.is_invalid")
+              end
+    record.errors.add(attribute, message)
   end
 
   def unique_across_models?(record, attribute, value)

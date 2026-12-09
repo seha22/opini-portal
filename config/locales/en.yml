@@ -123,6 +123,44 @@ en:
       navigation_blocked: "Navigation inside this embedded widget was blocked for your security."
       preview_error: "Unable to render sandboxed preview right now."
   datetime:
+    distance_in_words: # Fork Opini Portal (UX2): same as the Rails defaults, needed so the id keys have an en base
+      about_x_hours:
+        one: about 1 hour
+        other: about %{count} hours
+      about_x_months:
+        one: about 1 month
+        other: about %{count} months
+      about_x_years:
+        one: about 1 year
+        other: about %{count} years
+      almost_x_years:
+        one: almost 1 year
+        other: almost %{count} years
+      half_a_minute: half a minute
+      less_than_x_seconds:
+        one: less than 1 second
+        other: less than %{count} seconds
+      less_than_x_minutes:
+        one: less than a minute
+        other: less than %{count} minutes
+      over_x_years:
+        one: over 1 year
+        other: over %{count} years
+      x_seconds:
+        one: 1 second
+        other: "%{count} seconds"
+      x_minutes:
+        one: 1 minute
+        other: "%{count} minutes"
+      x_days:
+        one: 1 day
+        other: "%{count} days"
+      x_months:
+        one: 1 month
+        other: "%{count} months"
+      x_years:
+        one: 1 year
+        other: "%{count} years"
     distance_in_words_ago: # https://github.com/openstreetmap/openstreetmap-website/issues/2255
       about_x_hours:
         one: about 1 hour ago
@@ -302,6 +340,8 @@ en:
         one: is the wrong length (should be 1 character)
         other: is the wrong length (should be %{count} characters)
   time:
+    am: am
+    pm: pm
     formats:
       admin_user: "%Y-%m-%d, %H:%M"
       comment: "%B %d, %Y"

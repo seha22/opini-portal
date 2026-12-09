@@ -191,4 +191,65 @@ RSpec.describe Opini::UiuxFixes, type: :service do
       expect(article.reload.body_markdown).to eq("#{front}## Saja\n\nIsi.\n")
     end
   end
+
+  describe "rename_pedoman (UX2)" do
+    let(:old_title) { described_class::PEDOMAN_OLD_TITLE }
+    let!(:page) do
+      create(:page, slug: "code-of-conduct", title: old_title, body_markdown: "## Isi\n\nTeks final.\n",
+                    is_top_level_path: true, template: "contained")
+    end
+    let!(:link) { create(:navigation_link, name: old_title, url: "/code-of-conduct", section: :other) }
+
+    it "renames the page title and the existing link without creating a new link or touching the body" do
+      expect { run }.not_to(change(NavigationLink, :count))
+      expect(page.reload.title).to eq("Pedoman Komunitas")
+      expect(page.body_markdown).to eq("## Isi\n\nTeks final.\n")
+      expect(link.reload.name).to eq("Pedoman Komunitas")
+      expect(io.string).to include("rename_pedoman: page code-of-conduct judul diganti")
+    end
+
+    it "bumps the cache key only when applying" do
+      Settings::General.admin_action_taken_at = 1.day.ago
+      expect { run(dry_run: true) }.not_to change(Settings::General, :admin_action_taken_at)
+      expect { run }.to change(Settings::General, :admin_action_taken_at)
+    end
+
+    it "also matches the absolute local url" do
+      link.update_columns(url: URL.url("/code-of-conduct"))
+      run
+      expect(link.reload.name).to eq("Pedoman Komunitas")
+    end
+
+    it "dry-run reports and saves nothing" do
+      expect(run(dry_run: true)).to eq(2)
+      expect(io.string).to include("akan diubah")
+      expect(page.reload.title).to eq(old_title)
+      expect(link.reload.name).to eq(old_title)
+    end
+
+    it "is idempotent" do
+      run
+      expect(run).to eq(0)
+      expect(io.string).to include("tidak ada perubahan")
+    end
+
+    it "removes the old link when a link with the new name already exists" do
+      create(:navigation_link, name: "Pedoman Komunitas", url: "/code-of-conduct", section: :other)
+      run
+      expect(NavigationLink.where(url: "/code-of-conduct").pluck(:name)).to eq(["Pedoman Komunitas"])
+    end
+
+    it "leaves unrelated links alone" do
+      other = create(:navigation_link, name: old_title, url: "/elsewhere", section: :other)
+      run
+      expect(other.reload.name).to eq(old_title)
+    end
+
+    it "skips when the page does not exist" do
+      page.destroy!
+      link.destroy!
+      expect(run).to eq(0)
+      expect(io.string).to include("page code-of-conduct belum ada, dilewati")
+    end
+  end
 end

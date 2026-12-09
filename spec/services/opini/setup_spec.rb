@@ -144,6 +144,18 @@ RSpec.describe Opini::Setup do
       expect(NavigationLink.where(url: "/contact").pluck(:name)).to eq(["Kontak Pengaduan"])
     end
 
+    it "reuses a link still named with the legacy title instead of adding a duplicate (UX2)" do
+      legacy = create_link("Pedoman Komunitas & Komentar", "/code-of-conduct")
+      run_setup
+      expect(NavigationLink.where(url: "/code-of-conduct").pluck(:id, :name)).to eq([[legacy.id, "Pedoman Komunitas"]])
+    end
+
+    it "creates the link as Pedoman Komunitas on a fresh install (UX2)" do
+      run_setup
+      expect(NavigationLink.where(url: "/code-of-conduct").pluck(:name)).to eq(["Pedoman Komunitas"])
+      expect(Page.find_by(slug: "code-of-conduct").title).to eq("Pedoman Komunitas")
+    end
+
     it "renames Home and Reading List" do
       create_link("Home", "/", section: :default)
       create_link("Reading List", "/readinglist", section: :default)

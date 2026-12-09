@@ -70,7 +70,8 @@ export function buildUserMetadataFragment({
 
   const joinedOnDate = new Date(createdAt);
   const joinedOnDateString = new Intl.DateTimeFormat(
-    navigator.language || 'default',
+    // Fork Opini Portal (UX2): bahasa halaman lebih dulu, lalu peramban
+    document.documentElement.lang || navigator.language || 'default',
     {
       day: 'numeric',
       month: 'long',

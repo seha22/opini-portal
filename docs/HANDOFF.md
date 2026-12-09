@@ -756,3 +756,51 @@ Label dirender di fragment beranda yang berkunci waktu (kartu feed 90 detik, her
 - `bundle exec rspec spec/services/opini spec/helpers/opini spec/tasks/opini_uiux_spec.rb spec/tasks/opini_programs_spec.rb spec/tasks/opini_curation_spec.rb spec/tasks/opini_badges_spec.rb spec/i18n_spec.rb`: 369 contoh, 0 gagal.
 - `bundle exec rspec spec/requests/opini spec/requests/stories spec/requests/stories_index_spec.rb spec/requests/stories_show_spec.rb spec/requests/articles_spec.rb`: 518 contoh, 0 gagal.
 - `bundle exec rubocop` pada berkas Ruby/Rake baru atau diubah: 0 offense. `yarn build` lulus. ERB tidak diubah, jadi erb_lint tidak diperlukan.
+
+## UX2 - Bahasa, footer, dan identitas (UX-05a, UX-06a..e, T-08, T-09, label "Dukung tulisan ini")
+
+Keputusan user: atribusi Forem di footer dipertahankan dan hanya diperkecil (AGPL); istilah tunggal "Pedoman Komunitas"; tombol "Dorong" menjadi "Dukung tulisan ini"; identitas visual tidak berubah.
+
+### Berkas baru
+- `app/views/pages/faq.id.html.erb`: halaman /faq berbahasa Indonesia (judul "Pertanyaan Umum", satu kalimat pengantar, enam tautan: /about, /code-of-conduct, /contact, /terms, /privacy, /report-abuse). `faq.en/fr/pt` tidak diubah. Bila admin membuat Page berslug `faq`, controller tetap memakai Page itu.
+- `docs/microcopy-id.md`: kamus istilah baku dan aturan nada (T-08).
+- `spec/requests/opini/ux2_language_spec.rb`: 18 contoh (tanggal, time_ago, faq, masuk/daftar, istilah, username).
+
+### Berkas fork yang diubah
+- `app/services/opini/uiux_fixes.rb`: LANGKAH baru `rename_pedoman` (lihat bawah). `app/services/opini/setup.rb`: judul Page dan aturan `LOCALIZED_NAV_LINKS` menjadi "Pedoman Komunitas"; `PAGES["code-of-conduct"]` punya `legacy_title`, dan `upsert_nav` menerima `legacy_name:` supaya tautan lama dipakai ulang (tidak ganda sebelum `opini:uiux:apply` dijalankan).
+- `app/assets/stylesheets/opini/_home.scss`: UX-06a, selektor `body:has(.opini-channel-bar) .crayons-footer #footer-container > div.fs-s > p`: 0.75rem, jarak rapat, garis pemisah. Teks dan semua tautan tetap. Warna memakai `--base-70`, bukan `--base-60`: base-60 (#717171) hanya 4.3:1 terhadap latar footer terang (di bawah AA 4.5:1); base-70 6.4:1 (terang) dan 9.8:1 (gelap). Footer view tidak disentuh.
+- `app/javascript/profilePreviewCards/UserMetadata.jsx` dan `app/javascript/previewCards/feedPreviewCards.jsx`: tanggal "Joined" di kartu pratinjau profil memakai `document.documentElement.lang` lebih dulu, baru `navigator.language` (tidak ada 'en' hardcode, tetapi peramban berbahasa Inggris memunculkan bulan Inggris di halaman Indonesia). Label "Joined" pada kartu itu masih Inggris (bawaan upstream), ditunda.
+
+### Berkas inti Forem yang disentuh (komentar "Fork Opini Portal (UX2)")
+- `app/views/devise/registrations/new.html.erb`, `devise/confirmations/new.html.erb`, `devise/invitations/edit.html.erb`: `title` hardcode Inggris menjadi `t("views.auth.page_title.*")`. Dampak merge: satu baris per berkas; konflik hanya bila upstream mengubah baris `title`.
+- `app/validators/cross_model_slug_validator.rb` (`correct_format?`): username `User` yang formatnya salah memakai pesan `validators.cross_model_slug_validator.is_invalid_username` (id: "hanya boleh berisi huruf, angka, dan garis bawah (_), tanpa spasi"). Organisasi, Page, dan lainnya tetap memakai `is_invalid`. Dipilih daripada mengubah `is_invalid` global agar pesan Page/organisasi tidak salah. Dampak merge: satu blok kecil di satu metode.
+- Locale: `en/fr/pt` mendapat kunci baru agar `spec/i18n_spec.rb` lulus (`datetime.distance_in_words`, `time.am/pm`, `helpers.label.user.{password,password_confirmation,remember_me}`, `activerecord.attributes.user.*`, `validators...is_invalid_username`, `views.auth.page_title.*`). Teks en/fr/pt untuk judul auth tetap Inggris (fallback bawaan).
+
+### Perubahan locale `id` (tanpa kode)
+- UX-05a: `date` (hari, bulan, singkatan Jan..Des, order, formats), `time.am/pm`, `datetime.distance_in_words` (tanpa "lalu"). `distance_in_words_ago` tidak berubah. Efek: `l(date, format: "%-d %b %Y")` menjadi "6 Des 2026"; header artikel `local_date` "9 Des" dan "Diedit pada 6 Des"; profil "Bergabung pada 6 Des 2026"; kartu `opini_card_time` "sekitar 2 jam lalu" atau "5 Des 2026"; `time_ago_in_words` tidak jatuh ke Inggris.
+- Label tombol boost: `views.articles.boost.label/aria_label` = "Dukung tulisan ini" (tidak ada "Dorong" lain untuk boost; satu sisanya hanya contoh teks admin di `lib/id.yml`).
+- UX-06c: label "Kata sandi", "Ingat saya", "Konfirmasi kata sandi" lewat `helpers.label.user.*` (dipakai `f.label`) dan `activerecord.attributes.user.*` (nama atribut di pesan galat, mis. "Nama pengguna"). Judul halaman daftar "Selamat datang!", "Konfirmasi email Anda", "Atur kata sandi untuk bergabung". Teks isi halaman konfirmasi/undangan yang masih Inggris hardcode (mis. "Great! Now confirm your email address.") di luar lingkup, ditunda.
+- UX-06d: `week_short` "7 hr", `month_short` "30 hr".
+- UX-06e: semua "Kode Etik"/"kode etik" di locale `id` menjadi "Pedoman Komunitas" (articles, users, comments, main, moderations, helpers, devise, admin); label feedback dan tautan "Baca ... selengkapnya" mengikuti. Isi badan Page (`page_content.rb`) tidak diubah (teks final), jadi judul `# Pedoman Komunitas & Komentar <nama>` di dalam badan halaman tetap sampai pemilik portal mengubahnya. Widget "Pedoman Komentar" tidak diubah.
+- T-09: pesan username salah (mis. "elon m") menjadi "Nama pengguna hanya boleh berisi huruf, angka, dan garis bawah (_), tanpa spasi". Catatan akurasi: regex bawaan juga mengizinkan tanda hubung dan hanya huruf kecil; pesan mengikuti teks keputusan, bisa disesuaikan.
+
+### Langkah rake `rename_pedoman` (tambahan pada `opini:uiux:apply`)
+Page `code-of-conduct` (subforem nil) berjudul "Pedoman Komunitas & Komentar" diganti menjadi "Pedoman Komunitas" lewat `save!` (cache Page dibersihkan). NavigationLink bernama lama dengan url `/code-of-conduct` atau URL absolut lokal diganti namanya (record yang ada, tidak ada tautan baru). Bila tautan bernama baru sudah ada di subforem yang sama, tautan lama dihapus supaya tidak ganda. Badan Page tidak disentuh. Dry-run dan `status` melaporkan tanpa menyimpan; run kedua "tidak ada perubahan".
+
+### Urutan deploy
+1. Deploy kode staging dan bangun ulang aset (SCSS dan JS berubah). Cache edge halaman akan kedaluwarsa sendiri sesuai TTL.
+2. `bin/rails 'opini:uiux:apply[dry_run]'`, periksa log `rename_pedoman`.
+3. `bin/rails opini:uiux:apply`.
+4. `bin/rails opini:uiux:status` memastikan tidak ada yang tersisa.
+`opini:setup` yang dijalankan sebelum langkah 3 memakai ulang tautan lama (tidak ganda). Rollback: ganti nama manual lewat Admin > Pages dan Navigation Links.
+
+### Risiko
+- Tanggal Indonesia berlaku global untuk locale `id` (email, admin, JSON). Format yang dipakai API (`json`, `github`) ikut bulan Indonesia bila dirender di locale `id`; cek bila ada klien yang mem-parse teks tanggal.
+- Atribut `activerecord.attributes.user.*` mengubah nama atribut di pesan galat User untuk en/fr/pt juga (en tetap sama; fr/pt kini berbahasa lokal).
+- Kunci `distance_in_words` en identik dengan bawaan Rails (hanya agar spec i18n lulus).
+
+### Hasil tes
+- `bundle exec rspec spec/services/opini spec/helpers/opini spec/tasks/opini_uiux_spec.rb spec/tasks/opini_programs_spec.rb spec/tasks/opini_curation_spec.rb spec/tasks/opini_badges_spec.rb spec/i18n_spec.rb spec/validators spec/requests/opini/ux2_language_spec.rb`: 443 contoh, 0 gagal.
+- `bundle exec rspec spec/requests/opini spec/requests/stories spec/requests/stories_index_spec.rb spec/requests/stories_show_spec.rb spec/requests/articles_spec.rb spec/requests/pages_spec.rb spec/requests/registrations_spec.rb spec/models/user_spec.rb`: 1031 contoh, 0 gagal.
+- Catatan pra-ada: `spec/validators/cross_model_slug_validator_spec.rb` gagal bila dijalankan setelah request spec yang menetapkan locale `id` (mis. `report_abuse_spec.rb`) karena `I18n.locale` bocor antarspec; spec baru memakai `around` dengan `I18n.with_locale` agar tidak menambah kebocoran.
+- `yarn jest app/javascript/profilePreviewCards app/javascript/previewCards`: 5 lulus, 0 gagal. `yarn build` lulus; SCSS dikompilasi (selektor footer terverifikasi di `views.css`). `bundle exec erb_lint` pada 4 ERB: bersih. `bundle exec rubocop` pada berkas Ruby baru/diubah: 0 offense baru (1 offense lama `Performance/StringIdentifierArgument` di `cross_model_slug_validator.rb:47`, tidak diubah).

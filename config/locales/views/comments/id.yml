@@ -77,7 +77,7 @@ id:
       quality:
         low: Komentar ditandai berkualitas rendah/tidak konstruktif oleh komunitas.
         superlow: Skor komentar di bawah batas penyembunyian, hanya ditampilkan untuk admin
-        conduct: Lihat Kode Etik
+        conduct: Lihat Pedoman Komunitas
         hidden:
           icon: Info
           text:
@@ -133,7 +133,7 @@ id:
           aria_label: Lihat profil admin %{user}
           text: Lihat Profil Admin
         report:
-          aria_label: Laporkan komentar %{user} sebagai kasar atau melanggar kode etik dan/atau syarat dan ketentuan kami
+          aria_label: Laporkan komentar %{user} sebagai kasar atau melanggar Pedoman Komunitas dan/atau syarat dan ketentuan kami
       footer:
         heart:
           aria_label: suka

@@ -1,4 +1,5 @@
-<% title "Confirm your email" %>
+<%# Fork Opini Portal (UX2): judul memakai i18n (sebelumnya hardcode) %>
+<% title t("views.auth.page_title.confirm_email") %>
 <% proper_email = params[:email] || (resource.pending_reconfirmation? ? resource.unconfirmed_email : resource.email) %>
 <main id="main-content" class="flex flex-1 justify-center flex-col crayons-layout">
   <style>

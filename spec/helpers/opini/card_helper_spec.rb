@@ -7,14 +7,15 @@ RSpec.describe Opini::CardHelper do
   describe "#opini_card_time" do
     it "uses a relative label within 24 hours" do
       story.published_at = 3.hours.ago
-      result = helper.opini_card_time(story)
-      expect(result[:label]).to eq(I18n.t("views.opini.card.ago", distance: "sekitar 3 jam")).or include("3")
+      result = I18n.with_locale(:id) { helper.opini_card_time(story) }
+      expect(result[:label]).to eq("sekitar 3 jam lalu")
       expect(result[:iso]).to match(/\A\d{4}-\d\d-\d\dT/)
     end
 
     it "uses a short date after 24 hours" do
       story.published_at = Time.utc(2026, 12, 5, 8)
-      expect(helper.opini_card_time(story, now: Time.utc(2026, 12, 20))[:label]).to include("2026")
+      result = I18n.with_locale(:id) { helper.opini_card_time(story, now: Time.utc(2026, 12, 20)) }
+      expect(result[:label]).to eq("5 Des 2026")
     end
 
     it "is nil without any timestamp" do
