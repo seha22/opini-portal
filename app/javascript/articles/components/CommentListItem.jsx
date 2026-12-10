@@ -1,5 +1,7 @@
 import { h } from 'preact';
 import PropTypes from 'prop-types';
+// Fork Opini Portal (Sprint 1B): teks dari locale.
+import { locale } from '../../utilities/locale';
 
 /* global timeAgo */
 
@@ -32,7 +34,7 @@ function contentAwareComments(comment) {
       text = text + node.outerHTML;
       nodesSelected++;
     } else if (node.outerHTML && nodesSelected < 3) {
-      text = `${text} <div class="crayons-comment__readmore">See more</div>`;
+      text = `${text} <div class="crayons-comment__readmore">${locale('core.see_more')}</div>`;
       nodesSelected++;
     }
   });

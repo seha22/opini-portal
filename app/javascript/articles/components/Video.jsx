@@ -1,5 +1,7 @@
 import { h } from 'preact';
 import { articlePropTypes } from '../../common-prop-types';
+// Fork Opini Portal (Sprint 1B): teks dari locale.
+import { locale } from '../../utilities/locale';
 
 const isYouTubeEmbed = (url) => {
   try {
@@ -64,7 +66,7 @@ export const Video = ({ article }) => {
       className="crayons-story__video"
       style={`background-image:url(${article.cloudinary_video_url})`}
     >
-      <span title="Video duration" className="crayons-story__video__time">
+      <span title={locale('core.video_duration')} className="crayons-story__video__time">
         {article.video_duration_in_minutes}
       </span>
     </a>

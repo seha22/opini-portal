@@ -1,5 +1,7 @@
 import { h } from 'preact';
 import PropTypes from 'prop-types';
+// Fork Opini Portal (Sprint 1B): teks dari locale.
+import { locale } from '../utilities/locale';
 import { articlePropTypes } from '../common-prop-types/article-prop-types';
 import {
   ArticleCoverImage,
@@ -186,7 +188,7 @@ export const Article = ({
                       type="button"
                       className="crayons-btn crayons-btn--ghost crayons-btn--icon-rounded mod-actions-menu-btn"
                       data-article-path={article.path}
-                      aria-label="Moderation"
+                      aria-label={locale('core.moderation')}
                     >
                       <svg width="24" height="24" className="crayons-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <path d="M3.783 2.826L12 1l8.217 1.826a1 1 0 01.783.976v9.987a6 6 0 01-2.672 4.992L12 23l-6.328-4.219A6 6 0 013 13.79V3.802a1 1 0 01.783-.976zM5 4.604v9.185a4 4 0 001.781 3.328L12 20.597l5.219-3.48A4 4 0 0019 13.79V4.604L12 3.05 5 4.604zM13 10h3l-5 7v-5H8l5-7v5z" />

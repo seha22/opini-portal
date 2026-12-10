@@ -74,6 +74,7 @@ en:
           desc: You are still subscribed to all comments in the broader thread, which will mean you will still receive notifications for replies to this comment.
           mute: Mute notifications
           unmute: Unmute notifications
+          unsubscribe_parent: Unsubscribe from parent post
       quality:
         low: Comment marked as low quality/non-constructive by the community.
         superlow: Comment score below hiding threshold, displayed only for admins

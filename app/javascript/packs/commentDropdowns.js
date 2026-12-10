@@ -2,6 +2,7 @@ import {
   initializeDropdown,
   getDropdownRepositionListener,
 } from '@utilities/dropdownUtils';
+// Fork Opini Portal (Sprint 1B): pesan snackbar dari locale (core.copied_to_clipboard).
 import { locale } from '@utilities/locale';
 import { copyToClipboard } from '@utilities/runtime';
 
@@ -10,7 +11,7 @@ const handleCopyPermalink = (closeDropdown) => {
     event.preventDefault();
     const permalink = event.target.href;
     copyToClipboard(permalink).then(() => {
-      top.addSnackbarItem({ message: 'Copied to clipboard' });
+      top.addSnackbarItem({ message: locale('core.copied_to_clipboard') });
     });
     closeDropdown();
   };

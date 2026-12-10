@@ -2,6 +2,8 @@ import { initBlock } from '../profileDropdown/blockButton';
 import { initFlag } from '../profileDropdown/flagButton';
 import { initSpam } from '../profileDropdown/spamButton';
 import { initializeDropdown } from '@utilities/dropdownUtils';
+// Fork Opini Portal (Sprint 1B): teks menu dari locale, bukan hardcode Inggris.
+import { locale } from '@utilities/locale';
 
 /* global userData */
 
@@ -37,7 +39,7 @@ function initDropdown() {
   const reportAbuseLink = profileDropdownDiv.querySelector(
     '.report-abuse-link-wrapper',
   );
-  reportAbuseLink.innerHTML = `<a href="${reportAbuseLink.dataset.path}" class="crayons-link crayons-link--block">Report Abuse</a>`;
+  reportAbuseLink.innerHTML = `<a href="${reportAbuseLink.dataset.path}" class="crayons-link crayons-link--block">${locale('core.report_abuse')}</a>`;
 
   initButtons();
   profileDropdownDiv.dataset.dropdownInitialized = true;

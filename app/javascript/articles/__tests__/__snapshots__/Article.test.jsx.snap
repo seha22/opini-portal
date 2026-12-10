@@ -282,7 +282,7 @@ Object {
                     <span
                       class="hidden s:inline"
                     >
-                      [missing "en.core.add_comment" translation]
+                      Add comment
                     </span>
                   </a>
                 </div>
@@ -557,7 +557,7 @@ Object {
                   <span
                     class="hidden s:inline"
                   >
-                    [missing "en.core.add_comment" translation]
+                    Add comment
                   </span>
                 </a>
               </div>

@@ -3,6 +3,9 @@ import { h } from 'preact';
 import { render } from '@testing-library/preact';
 import { axe } from 'jest-axe';
 import '@testing-library/jest-dom';
+// Fork Opini Portal (Sprint 1B): teks komponen kini dari locale. en.yml dimuat sebelum util locale
+// (terjemahan tersimpan di memori modul), lalu div payload dihapus agar snapshot tidak memuat seluruh en.yml.
+import { i18nSupport } from '../../__support__/i18n';
 import { Article } from '..';
 import { reactionImagesSupport } from '../../__support__/reaction_images';
 import { locale } from '../../utilities/locale';
@@ -21,6 +24,10 @@ import {
 } from './utilities/articleUtilities';
 import '../../../assets/javascripts/lib/xss';
 import '../../../assets/javascripts/utilities/timeAgo';
+
+i18nSupport();
+locale('core.add_comment'); // memuat terjemahan ke memori modul
+document.getElementById('i18n-translations')?.remove();
 
 const commonProps = {
   commentsIcon: assetPath('comments-bubble.png'),

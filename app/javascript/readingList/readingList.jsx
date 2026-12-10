@@ -19,8 +19,10 @@ import { BREAKPOINTS } from '@components/useMediaQuery';
 import { debounceAction } from '@utilities/debounceAction';
 import { ButtonNew as Button, Link } from '@crayons';
 import { request } from '@utilities/http';
+import { locale } from '@utilities/locale';
 
-const NO_RESULTS_WITH_FILTER_MESSAGE = 'Nothing with this filter 🤔';
+// Fork Opini Portal (Sprint 1B): semua teks dari locale (core.reading_list_*).
+const noResultsWithFilterMessage = () => locale('core.reading_list_no_results');
 const STATUS_VIEW_VALID = 'valid,confirmed';
 const STATUS_VIEW_ARCHIVED = 'archived';
 const READING_LIST_ARCHIVE_PATH = '/readinglist/archive';
@@ -152,13 +154,13 @@ export class ReadingList extends Component {
         <section className="align-center p-9 py-10 color-base-80">
           <h2 className="fw-bold fs-l">
             {showMessage
-              ? 'Your reading list is empty'
-              : NO_RESULTS_WITH_FILTER_MESSAGE}
+              ? locale('core.reading_list_empty')
+              : noResultsWithFilterMessage()}
           </h2>
           <p class="color-base-60 pt-2">
-            Click the{' '}
+            {locale('core.reading_list_empty_hint_before')}{' '}
             <span class="fw-bold">
-              bookmark reaction
+              {locale('core.reading_list_empty_hint_reaction')}
               <svg
                 width="24"
                 height="24"
@@ -170,7 +172,7 @@ export class ReadingList extends Component {
                 <path d="M5 2h14a1 1 0 011 1v19.143a.5.5 0 01-.766.424L12 18.03l-7.234 4.536A.5.5 0 014 22.143V3a1 1 0 011-1zm13 2H6v15.432l6-3.761 6 3.761V4z" />
               </svg>
             </span>
-            when viewing a post to add it to your reading list.
+            {locale('core.reading_list_empty_hint_after')}
           </p>
         </section>
       );
@@ -179,8 +181,8 @@ export class ReadingList extends Component {
     return (
       <h2 className="align-center p-9 py-10 color-base-80 fw-bold fs-l">
         {showMessage
-          ? 'Your Archive is empty...'
-          : NO_RESULTS_WITH_FILTER_MESSAGE}
+          ? locale('core.reading_list_archive_empty')
+          : noResultsWithFilterMessage()}
       </h2>
     );
   }
@@ -197,7 +199,9 @@ export class ReadingList extends Component {
     } = this.state;
 
     const isStatusViewValid = this.statusViewValid();
-    const archiveButtonLabel = isStatusViewValid ? 'Archive' : 'Unarchive';
+    const archiveButtonLabel = isStatusViewValid
+      ? locale('core.reading_list_archive')
+      : locale('core.reading_list_unarchive');
 
     return (
       <main
@@ -207,7 +211,9 @@ export class ReadingList extends Component {
         <header className="crayons-page-header block s:flex">
           <div className="flex justify-between items-center flex-1 mb-2 s:mb-0">
             <h1 class="crayons-title flex-1">
-              {isStatusViewValid ? 'Reading list' : 'Archive'}
+              {isStatusViewValid
+                ? locale('core.reading_list_title')
+                : locale('core.reading_list_archive_title')}
               {itemsLoaded ? ` (${itemsTotal})` : ''}
             </h1>
             <Link
@@ -221,16 +227,18 @@ export class ReadingList extends Component {
               block
               data-no-instant
             >
-              {isStatusViewValid ? 'View archive' : 'View reading list'}
+              {isStatusViewValid
+                ? locale('core.reading_list_view_archive')
+                : locale('core.reading_list_view_list')}
             </Link>
           </div>
           <fieldset className="m:flex justify-end s:pl-2 w-100 s:w-auto">
-            <legend className="hidden">Filter</legend>
+            <legend className="hidden">{locale('core.filter')}</legend>
             <input
-              aria-label="Filter reading list by text"
+              aria-label={locale('core.reading_list_filter_label')}
               onKeyUp={this.onSearchBoxType}
               type="text"
-              placeholder="Search..."
+              placeholder={locale('core.search_placeholder')}
               className="crayons-textfield mb-2 s:mb-0"
             />
             <MediaQuery

@@ -1,5 +1,7 @@
 import { h } from 'preact';
 import PropTypes from 'prop-types';
+// Fork Opini Portal (Sprint 1B): teks dari locale.
+import { locale } from '../utilities/locale';
 
 export const LoadingArticle = ({ version }) => {
   const cover = version === 'featured' && (
@@ -12,7 +14,7 @@ export const LoadingArticle = ({ version }) => {
     </div>
   );
   return (
-    <div className="crayons-story" title="Loading posts...">
+    <div className="crayons-story" title={locale('core.loading_posts')}>
       {cover}
       <div className="crayons-story__body">
         <div className="crayons-story__top mb-3">

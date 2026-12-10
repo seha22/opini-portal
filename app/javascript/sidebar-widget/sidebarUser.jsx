@@ -1,6 +1,8 @@
 import { h } from 'preact';
 import PropTypes from 'prop-types';
 import { userPropTypes } from '../common-prop-types';
+// Fork Opini Portal (Sprint 1B): teks dari locale.
+import { locale } from '../utilities/locale';
 
 export const SidebarUser = ({ followUser, user }) => {
   const onClick = () => {
@@ -31,7 +33,7 @@ export const SidebarUser = ({ followUser, user }) => {
           onClick={onClick}
           id={`widget-list-item__follow-button-${user.username}`}
         >
-          {user.following ? 'Following' : 'Follow'}
+          {user.following ? locale('core.following') : locale('core.follow')}
         </button>
       </div>
     </div>

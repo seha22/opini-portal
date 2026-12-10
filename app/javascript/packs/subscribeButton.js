@@ -1,4 +1,5 @@
 // /* global showModalAfterError*/
+import { locale } from '@utilities/locale';
 
 export function updateSubscribeButtonText(
   button,
@@ -20,29 +21,49 @@ export function updateSubscribeButtonText(
   }
 
   const pressed = subscriptionIsActive;
-  const verb = subscriptionIsActive ? 'Subscribed' : 'Subscribe';
+  // Fork Opini Portal (Sprint 1B): semua teks dari locale (core.subscri*).
+  const verb = subscriptionIsActive
+    ? locale('core.subscribed')
+    : locale('core.subscribe');
 
   // comment_id should only be present if there's a subscription, so a button
   // that initially renders as 'Subscribed-to-thread' can be a toggle until refreshed
   if (comment_id && comment_id != '') {
     noun = 'thread';
   }
+  const isThread = noun === 'thread';
 
   // Find the <span> element within the button
   const spanElement = button.querySelector('span');
 
   switch (subscription_config) {
     case 'top_level_comments':
-      label = `${verb} to top-level comments`;
-      mobileLabel = `Top-level ${noun}`;
+      label = `${verb} ${locale('core.subscription_target_top_level')}`;
+      mobileLabel = locale(
+        isThread
+          ? 'core.subscription_short_top_level_thread'
+          : 'core.subscription_short_top_level_comments',
+      );
       break;
     case 'only_author_comments':
-      label = `${verb} to author comments`;
-      mobileLabel = `Author ${noun}`;
+      label = `${verb} ${locale('core.subscription_target_author')}`;
+      mobileLabel = locale(
+        isThread
+          ? 'core.subscription_short_author_thread'
+          : 'core.subscription_short_author_comments',
+      );
       break;
     default:
-      label = `${verb} to ${noun}`;
-      mobileLabel = `${noun}`.charAt(0).toUpperCase() + noun.slice(1);
+      label = `${verb} ${locale(
+        isThread
+          ? 'core.subscription_target_thread'
+          : 'core.subscription_target_comments',
+      )}`;
+      mobileLabel = locale(
+        isThread
+          ? 'core.subscription_short_thread'
+          : 'core.subscription_short_comments',
+      );
   }
 
   button.setAttribute('aria-label', label);

@@ -1,6 +1,7 @@
 import { h } from 'preact';
 import { forwardRef, useState, useEffect, useRef, useMemo, useCallback } from 'preact/compat';
 import PropTypes from 'prop-types';
+// Fork Opini Portal (Sprint 1B): aria-label input/tombol dari locale (core.search_term, core.search).
 import { locale } from '../utilities/locale';
 import { ButtonNew as Button } from '@crayons';
 import SearchIcon from '@images/search.svg';
@@ -253,7 +254,7 @@ export const SearchForm = forwardRef(
                   : locale('core.search_placeholder')
               }
               autoComplete="off"
-              aria-label="Search term"
+              aria-label={locale('core.search_term')}
               value={inputValue}
               onChange={handleInputChange}
               onFocus={handleFocus}
@@ -325,7 +326,7 @@ export const SearchForm = forwardRef(
               type="submit"
               icon={SearchIcon}
               className="absolute inset-px right-auto mt-0 py-0"
-              aria-label="Search"
+              aria-label={locale('core.search')}
             />
             {branding === 'algolia' ? (
               <a

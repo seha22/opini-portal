@@ -1,6 +1,7 @@
 import { h } from 'preact';
 import PropTypes from 'prop-types';
 import { Button } from '../../crayons/Button';
+// Fork Opini Portal (Sprint 1B): title jumlah komentar dari locale (core.number_of_comments).
 import { locale } from '../../utilities/locale';
 
 export const CommentsCount = ({ count, articlePath, articleTitle }) => {
@@ -28,7 +29,7 @@ export const CommentsCount = ({ count, articlePath, articleTitle }) => {
         className="flex items-center"
         aria-label={commentsAriaLabelText}
       >
-        <span title="Number of comments">
+        <span title={locale('core.number_of_comments')}>
           {count}
           <span className="hidden s:inline">
             &nbsp;

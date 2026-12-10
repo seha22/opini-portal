@@ -74,6 +74,7 @@ id:
           desc: Anda masih berlangganan semua komentar di utas yang lebih luas, sehingga Anda tetap menerima notifikasi untuk balasan pada komentar ini.
           mute: Bisukan notifikasi
           unmute: Aktifkan notifikasi
+          unsubscribe_parent: Berhenti berlangganan tulisan induk
       quality:
         low: Komentar ditandai berkualitas rendah/tidak konstruktif oleh komunitas.
         superlow: Skor komentar di bawah batas penyembunyian, hanya ditampilkan untuk admin

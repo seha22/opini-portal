@@ -5,6 +5,10 @@ import {
   updateSubscribeButtonText,
   determinePayloadAndEndpoint,
 } from '../../subscribeButton';
+// Fork Opini Portal (Sprint 1B): teks tombol kini dari locale (en.yml dimuat di tes)
+import { i18nSupport } from '../../../__support__/i18n';
+
+i18nSupport();
 
 describe('subscribeButton', () => {
   let button;

@@ -1,9 +1,11 @@
 import { h } from 'preact';
 import PropTypes from 'prop-types';
+// Fork Opini Portal (Sprint 1B): teks dari locale.
+import { locale } from '@utilities/locale';
 
 function LargeScreenTagList({ availableTags, selectedTag, onSelectTag }) {
   return (
-    <nav aria-label="Filter by tag">
+    <nav aria-label={locale('core.filter_by_tag')}>
       <ul className="list-none">
         <li>
           <a
@@ -14,7 +16,7 @@ function LargeScreenTagList({ availableTags, selectedTag, onSelectTag }) {
             onClick={onSelectTag}
             href="/t"
           >
-            All tags
+            {locale('core.all_tags')}
           </a>
         </li>
         {availableTags.map((tag) => (
@@ -54,10 +56,11 @@ export function TagList({
   return isMobile ? (
     <select
       class="crayons-select"
-      aria-label="Filter by tag"
+      aria-label={locale('core.filter_by_tag')}
       onChange={onSelectTag}
     >
-      <option>all tags</option>
+      {/* value tetap "all tags": dicocokkan regex di selectTag (searchableItemList) */}
+      <option value="all tags">{locale('core.all_tags')}</option>
       {availableTags.map((tag) => (
         <option
           selected={tag === selectedTag}

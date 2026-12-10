@@ -4,6 +4,7 @@
   addLocalizedDateTimeToElementsTitles
 */
 
+// Fork Opini Portal (Sprint 1B): form balasan, tombol suka, menu komentar, dll. dari locale (core.reply*, core.comment_*).
 import { locale } from '@utilities/locale';
 
 function buildCommentFormHTML(commentableId, commentableType, parentId) {
@@ -20,23 +21,23 @@ function buildCommentFormHTML(commentableId, commentableType, parentId) {
       <input value="${parentId}" type="hidden" name="comment[parent_id]" id="comment_parent_id" />
       <div class="comment-form__inner">
         <div class="comment-form__field">
-          <textarea id="textarea-for-${parentId}" class="crayons-textfield crayons-textfield--ghost comment-textarea" name="comment[body_markdown]" data-tracking-name="comment_form_textfield" placeholder="Reply..." aria-label="Reply to a comment..." required="required" onkeydown="handleKeyDown(event)" onfocus="handleFocus(event)" oninput="handleChange(event)" onkeyup="handleKeyUp(event)"></textarea>
+          <textarea id="textarea-for-${parentId}" class="crayons-textfield crayons-textfield--ghost comment-textarea" name="comment[body_markdown]" data-tracking-name="comment_form_textfield" placeholder="${locale('core.reply_placeholder')}" aria-label="${locale('core.reply_label')}" required="required" onkeydown="handleKeyDown(event)" onfocus="handleFocus(event)" oninput="handleChange(event)" onkeyup="handleKeyUp(event)"></textarea>
         </div>
         <div class="response-templates-container crayons-card crayons-card--secondary p-4 mb-4 fs-base comment-form__templates hidden">
           <header>
-            <button type="button" class="personal-template-button active" data-target-type="personal" data-form-id="new_comment">Personal</button>
-            <button type="button" class="moderator-template-button hidden" data-target-type="moderator" data-form-id="new_comment">Trusted User</button>
+            <button type="button" class="personal-template-button active" data-target-type="personal" data-form-id="new_comment">${locale('core.reply_personal_templates')}</button>
+            <button type="button" class="moderator-template-button hidden" data-target-type="moderator" data-form-id="new_comment">${locale('core.reply_trusted_templates')}</button>
           </header>
           <div class="personal-responses-container"></div>
           <div class="moderator-responses-container hidden"></div>
-          <a target="_blank" rel="noopener nofollow" href="/settings/response-templates">Create template</a>
-          <p>Templates let you quickly answer FAQs or store snippets for re-use.</p>
+          <a target="_blank" rel="noopener nofollow" href="/settings/response-templates">${locale('core.reply_create_template')}</a>
+          <p>${locale('core.reply_templates_hint')}</p>
         </div>
         <div class="comment-form__preview text-styles text-styles--secondary"></div>
         <div class="comment-form__buttons mb-4 flex items-center">
-          <button type="submit" class="crayons-btn comment-action-button mr-2 js-btn-enable" name="submit" data-tracking-name="comment_reply_submit_button" disabled>Submit</button>
-          <button type="button" class="preview-toggle crayons-btn crayons-btn--secondary comment-action-button comment-action-preview mr-2 js-btn-enable" data-tracking-name="comment_reply_preview_button" onclick="handleCommentPreview(event)" disabled>Preview</button>
-          <button type="button" class="crayons-btn crayons-btn--ghost ml-auto" data-tracking-name="comment_reply_dismiss_button" onclick="handleFormClose(event)">Dismiss</button>
+          <button type="submit" class="crayons-btn comment-action-button mr-2 js-btn-enable" name="submit" data-tracking-name="comment_reply_submit_button" disabled>${locale('core.reply_submit')}</button>
+          <button type="button" class="preview-toggle crayons-btn crayons-btn--secondary comment-action-button comment-action-preview mr-2 js-btn-enable" data-tracking-name="comment_reply_preview_button" onclick="handleCommentPreview(event)" disabled>${locale('core.comments_preview')}</button>
+          <button type="button" class="crayons-btn crayons-btn--ghost ml-auto" data-tracking-name="comment_reply_dismiss_button" onclick="handleFormClose(event)">${locale('core.reply_dismiss')}</button>
         </div>
       </div>
     </form>`;
@@ -49,7 +50,7 @@ function reply(comment) {
     data-path="${comment.url}"
     data-tracking-name="comment_reply_button">
     ${iconSmallComment}
-    <span class="hidden m:inline-block">Reply</span>
+    <span class="hidden m:inline-block">${locale('core.reply')}</span>
   </button>`;
   if (comment.newly_created) {
     return replyButton;
@@ -82,10 +83,14 @@ function react(comment) {
     <span class="reactions-count" id="reactions-count-${comment.id}">${num}</span>
     ${
       num > 0
-        ? '<span class="reactions-label hidden m:inline-block">like</span>'
+        ? `<span class="reactions-label hidden m:inline-block">${locale(
+            'core.like_label',
+          )}</span>`
         : ''
     }
-    <span data-testid="tooltip" class="crayons-tooltip__content">Like</span>
+    <span data-testid="tooltip" class="crayons-tooltip__content">${locale(
+      'core.like',
+    )}</span>
   </button>`;
 
   return reactButton;
@@ -124,13 +129,13 @@ function buildCommentHTML(comment) {
   }
 
   if (comment.user.cached_base_subscriber) {
-    subscriptionIcon = ` <img class='subscription-icon' src='${document.body.dataset.subscriptionIcon}' alt='Subscriber' />`;
+    subscriptionIcon = ` <img class='subscription-icon' src='${document.body.dataset.subscriptionIcon}' alt='${locale('core.subscriber')}' />`;
   }
   if (
     comment.user.cached_community_leader &&
     globalFeatureFlagEnabled('community_favorites')
   ) {
-    communityLeaderIcon = ` <img class='community-leader-icon' src='${document.body.dataset.communityLeaderIcon}' alt='Community Leader' />`;
+    communityLeaderIcon = ` <img class='community-leader-icon' src='${document.body.dataset.communityLeaderIcon}' alt='${locale('core.community_leader')}' />`;
   }
 
   if (comment.depth < 3) {
@@ -138,7 +143,7 @@ function buildCommentHTML(comment) {
       <details class="comment-wrapper comment-wrapper--deep-${
         comment.depth
       } js-comment-wrapper" open>
-        <summary aria-label="Toggle this comment (and replies)" data-tracking-name="expand_comment_toggle">
+        <summary aria-label="${locale('core.toggle_comment')}" data-tracking-name="expand_comment_toggle">
           <span class="inline-block align-middle ${
             comment.depth > 0 ? 'mx-0' : 'm:mx-1'
           }">
@@ -198,7 +203,7 @@ function buildCommentHTML(comment) {
         comment.id
       }" aria-controls="comment-dropdown-${
     comment.id
-  }" aria-expanded="false" class="dropbtn comment__dropdown-trigger crayons-btn crayons-btn--s crayons-btn--ghost crayons-btn--icon" aria-label="Toggle dropdown menu" aria-haspopup="true">
+  }" aria-expanded="false" class="dropbtn comment__dropdown-trigger crayons-btn crayons-btn--s crayons-btn--ghost crayons-btn--icon" aria-label="${locale('core.comment_actions')}" aria-haspopup="true">
         ${iconSmallOverflowHorizontal}
       </button>
       <div id="comment-dropdown-${
@@ -207,14 +212,14 @@ function buildCommentHTML(comment) {
         <ul class="m-0">
           <li><a href="${
             comment.url
-          }" class="crayons-link crayons-link--block permalink-copybtn" aria-label="Copy link to ${
-    comment.user.name
-  }'s comment" data-no-instant>${I18n.t('core.copy_link')}</a></li>
+          }" class="crayons-link crayons-link--block permalink-copybtn" aria-label="${locale('core.comment_copy_link_label', {
+    name: comment.user.name,
+  })}" data-no-instant>${I18n.t('core.copy_link')}</a></li>
           <li><a href="${
             comment.url
-          }/settings" class="crayons-link crayons-link--block" aria-label="Go to ${
-    comment.user.name
-  }'s comment settings">Settings</a></li>
+          }/settings" class="crayons-link crayons-link--block" aria-label="${locale('core.comment_settings_label', {
+    name: comment.user.name,
+  })}">${locale('core.comment_settings')}</a></li>
           <li><a href="/report-abuse?url=${
             comment.url
           }" class="crayons-link crayons-link--block">${I18n.t(
@@ -222,12 +227,16 @@ function buildCommentHTML(comment) {
   )}</a></li>
           <li class="${comment.newly_created ? '' : 'hidden'}"><a href="${
     comment.url
-  }/edit" class="crayons-link crayons-link--block" rel="nofollow" aria-label="Edit this comment">Edit</a></li>
+  }/edit" class="crayons-link crayons-link--block" rel="nofollow" aria-label="${locale(
+    'core.comment_edit_label',
+  )}">${locale('core.comment_edit')}</a></li>
           <li class="${
             comment.newly_created ? '' : 'hidden'
           }"><a data-no-instant="" href="${
     comment.url
-  }/delete_confirm" class="crayons-link crayons-link--block" rel="nofollow" aria-label="Delete this comment">Delete</a></li>
+  }/delete_confirm" class="crayons-link crayons-link--block" rel="nofollow" aria-label="${locale(
+    'core.comment_delete_label',
+  )}">${locale('core.comment_delete')}</a></li>
         </ul>
       </div>
     </div>
@@ -365,8 +374,8 @@ function initializeCommentsPage() {
                         'button-for-comment-' + allNodes[m].dataset.commentId,
                       );
                       if (userActionsEl && buttEl) {
-                        userActionsEl.innerHTML = `<li><a href="${path}/edit" class="crayons-link crayons-link--block" aria-label="Edit this comment">Edit</a></li>
-                                                  <li><a data-no-instant href="${path}/delete_confirm" class="edit-butt crayons-link crayons-link--block" aria-label="Delete this comment">Delete</a></li>`;
+                        userActionsEl.innerHTML = `<li><a href="${path}/edit" class="crayons-link crayons-link--block" aria-label="${locale('core.comment_edit_label')}">${locale('core.comment_edit')}</a></li>
+                                                  <li><a data-no-instant href="${path}/delete_confirm" class="edit-butt crayons-link crayons-link--block" aria-label="${locale('core.comment_delete_label')}">${locale('core.comment_delete')}</a></li>`;
                         userActionsEl.classList.remove('hidden');
                       }
                     }
@@ -583,7 +592,7 @@ function handleCommentSubmit(event) {
             if (newComment.depth > 3) {
               var replyTrigger =
                 parentComment.getElementsByClassName('toggle-reply-form')[0];
-              var threadIndicator = `<span class="fs-s inline-flex items-center fs-italic color-base-50 pl-1">${iconSmallThread}Thread</span>`;
+              var threadIndicator = `<span class="fs-s inline-flex items-center fs-italic color-base-50 pl-1">${iconSmallThread}${locale('core.comment_thread_indicator')}</span>`;
               replyTrigger.classList.replace('inline-flex', 'hidden');
               replyTrigger.parentNode.innerHTML += threadIndicator;
             }
@@ -615,7 +624,7 @@ function handleCommentSubmit(event) {
             const preview = document.getElementById('preview-div');
             const togglePreview = document.querySelector('.preview-toggle');
             preview.innerHTML = '';
-            togglePreview.innerHTML = 'Preview';
+            togglePreview.innerHTML = locale('core.comments_preview');
             const container = document.getElementById(
               'comment-trees-container',
             );
@@ -623,9 +632,13 @@ function handleCommentSubmit(event) {
           } else if (document.getElementById('notifications-container')) {
             var newDiv = document.createElement('span');
             newDiv.innerHTML =
-              '<div class="crayons-notice align-center p-2 m-2 crayons-notice--success reply-sent-notice reply-sent-notice" aria-live="polite">Reply sent — <a href="' +
+              '<div class="crayons-notice align-center p-2 m-2 crayons-notice--success reply-sent-notice reply-sent-notice" aria-live="polite">' +
+              locale('core.reply_sent') +
+              ' — <a href="' +
               newComment.url +
-              '">Check it out</a></div>';
+              '">' +
+              locale('core.reply_check_it_out') +
+              '</a></div>';
             form.replaceWith(newDiv);
           } else {
             window.location.replace(newComment.url);
@@ -801,7 +814,9 @@ function toggleCommentFromDepthIndicator(commentNode) {
       (depth > 3 ? ' comment-wrapper--too-deep' : '');
     wrapper.open = true;
     wrapper.innerHTML =
-      '<summary aria-label="Toggle this comment (and replies)" data-tracking-name="expand_comment_toggle">' +
+      '<summary aria-label="' +
+      locale('core.toggle_comment') +
+      '" data-tracking-name="expand_comment_toggle">' +
       '<span class="mx-0 inline-block align-middle">' +
       iconExpand +
       '</span>' +

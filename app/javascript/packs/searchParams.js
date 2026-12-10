@@ -4,6 +4,8 @@
 // This is a lightweight version of the client, which we should be fine importing regardless of whether it is set up.
 // Could be optimized for optional inclusion in the future.
 import algoliasearch from 'algoliasearch/lite'
+// Fork Opini Portal (Sprint 1B): teks dari locale.
+import { locale } from '@utilities/locale';
 
 function getQueryParams(qs) {
   qs = qs.split('+').join(' ');
@@ -226,8 +228,9 @@ function search(query, filters, sortBy, sortDirection) {
 
       substoriesElement.classList.add('search-results-loaded');
       if (content.result.length === 0) {
-        substoriesElement.innerHTML =
-          '<div class="p-9 align-center crayons-card">No results match that query</div>';
+        substoriesElement.innerHTML = `<div class="p-9 align-center crayons-card">${locale(
+          'core.no_results_match',
+        )}</div>`;
       }
     });
 }
@@ -267,8 +270,9 @@ function algoliaSearch(searchParams) {
 
       substoriesElement.classList.add('search-results-loaded');
       if (hits.length === 0) {
-        document.getElementById('substories').innerHTML =
-          '<div class="p-9 align-center crayons-card">No results match that query</div>';
+        document.getElementById('substories').innerHTML = `<div class="p-9 align-center crayons-card">${locale(
+          'core.no_results_match',
+        )}</div>`;
       }
     })
   .catch(err => {

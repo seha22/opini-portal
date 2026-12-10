@@ -1,4 +1,6 @@
 /* eslint-disable no-alert */
+// Fork Opini Portal (Sprint 1B): label tombol dari locale.
+import { locale } from '@utilities/locale';
 
 export function initBlock() {
   const blockButton = document.getElementById(
@@ -27,29 +29,22 @@ export function initBlock() {
       .then((response) => response.json())
       .then((response) => {
         if (response.result === 'unblocked') {
-          blockButton.innerText = 'Block';
+          blockButton.innerText = locale('core.block');
           /* eslint-disable-next-line no-use-before-define */
           blockButton.addEventListener('click', block, { once: true });
         } else if (response.status === 422) {
           window.alert(
-            `Something went wrong: ${response.error} -- Please refresh the page to try again.`,
+            locale('core.something_went_wrong', { error: response.error }),
           );
         }
       })
       .catch((e) => {
-        window.alert(
-          `Something went wrong: ${e}. -- Please refresh the page to try again.`,
-        );
+        window.alert(locale('core.something_went_wrong', { error: e }));
       });
   }
 
   function block() {
-    const confirmBlock = window.confirm(
-      `Are you sure you want to block this person? This will:
-      - prevent them from commenting on your posts
-      - block all notifications from them
-      - hide their posts from your feed`,
-    );
+    const confirmBlock = window.confirm(locale('core.block_confirm'));
     if (confirmBlock) {
       fetch(`/user_blocks`, {
         method: 'POST',
@@ -67,18 +62,16 @@ export function initBlock() {
         .then((response) => response.json())
         .then((response) => {
           if (response.result === 'blocked') {
-            blockButton.innerText = 'Unblock';
+            blockButton.innerText = locale('core.unblock');
             blockButton.addEventListener('click', unblock, { once: true });
           } else if (response.status === 422) {
             window.alert(
-              `Something went wrong: ${response.error}. -- Please refresh the page to try again.`,
+              locale('core.something_went_wrong', { error: response.error }),
             );
           }
         })
         .catch((e) => {
-          window.alert(
-            `Something went wrong: ${e}. -- Please refresh the page to try again.`,
-          );
+          window.alert(locale('core.something_went_wrong', { error: e }));
         });
     } else {
       blockButton.addEventListener('click', block, { once: true });
@@ -99,7 +92,7 @@ export function initBlock() {
       .then((response) => response.json())
       .then((response) => {
         if (response.result === 'blocking') {
-          blockButton.innerText = 'Unblock';
+          blockButton.innerText = locale('core.unblock');
           blockButton.addEventListener('click', unblock, { once: true });
         } else {
           blockButton.addEventListener('click', block, { once: true });

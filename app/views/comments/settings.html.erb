@@ -28,7 +28,8 @@
         </div>
         <%= form_for(@notification_subscription, url: "/notification_subscriptions/Article/#{@comment.commentable_id}", method: "post", html: { class: "mute-form" }) do |f| %>
           <input type="hidden" name="config" value="not_subscribed">
-          <%= f.submit "Unsubscribe from parent post", class: "crayons-btn crayons-btn--secondary" %>
+          <%# Fork Opini Portal (Sprint 1B): label dari locale, bukan hardcode. %>
+          <%= f.submit t("views.comments.settings.subscribe.unsubscribe_parent"), class: "crayons-btn crayons-btn--secondary" %>
         <% end %>
       </div>
     <% end %>

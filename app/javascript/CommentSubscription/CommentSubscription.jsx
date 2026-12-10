@@ -9,6 +9,8 @@ import {
   FormField,
   RadioButton,
 } from '@crayons';
+// Fork Opini Portal (Sprint 1B): teks dari locale, bukan hardcode Inggris.
+import { locale } from '@utilities/locale';
 
 export const COMMENT_SUBSCRIPTION_TYPE = Object.freeze({
   ALL: 'all_comments',
@@ -62,7 +64,9 @@ export class CommentSubscription extends Component {
         aria-labelledby="ai2ols8ka2ohfp0z568lj68ic2du21s"
         className="crayons-icon"
       >
-        <title id="ai2ols8ka2ohfp0z568lj68ic2du21s">Preferences</title>
+        <title id="ai2ols8ka2ohfp0z568lj68ic2du21s">
+          {locale('core.subscription_preferences')}
+        </title>
         <path d="M12 1l9.5 5.5v11L12 23l-9.5-5.5v-11L12 1zm0 2.311L4.5 7.653v8.694l7.5 4.342 7.5-4.342V7.653L12 3.311zM12 16a4 4 0 110-8 4 4 0 010 8zm0-2a2 2 0 100-4 2 2 0 000 4z" />
       </svg>
     );
@@ -70,7 +74,7 @@ export class CommentSubscription extends Component {
     return (
       <div className={positionType}>
         <ButtonGroup
-          labelText="Comment subscription options"
+          labelText={locale('core.subscription_options')}
           ref={(element) => {
             this.buttonGroupElement = element;
           }}
@@ -98,7 +102,9 @@ export class CommentSubscription extends Component {
               }
             }}
           >
-            {subscribed ? 'Unsubscribe' : 'Subscribe'}
+            {subscribed
+              ? locale('core.unsubscribe')
+              : locale('core.subscribe')}
           </Button>
           {subscribed ? (
             <Button
@@ -137,9 +143,9 @@ export class CommentSubscription extends Component {
                   onClick={this.commentSubscriptionClick}
                 />
                 <label htmlFor="subscribe-all" className="crayons-field__label">
-                  All comments
+                  {locale('core.subscription_all')}
                   <p className="crayons-field__description">
-                    You’ll receive notifications for all new comments.
+                    {locale('core.subscription_all_desc')}
                   </p>
                 </label>
               </FormField>
@@ -156,10 +162,9 @@ export class CommentSubscription extends Component {
                   htmlFor="subscribe-toplevel"
                   className="crayons-field__label"
                 >
-                  Top-level comments
+                  {locale('core.subscription_short_top_level_comments')}
                   <p className="crayons-field__description">
-                    You’ll receive notifications only for all new top-level
-                    comments.
+                    {locale('core.subscription_top_desc')}
                   </p>
                 </label>
               </FormField>
@@ -178,10 +183,9 @@ export class CommentSubscription extends Component {
                   htmlFor="subscribe-author"
                   className="crayons-field__label"
                 >
-                  Post author comments
+                  {locale('core.subscription_author')}
                   <p className="crayons-field__description">
-                    You’ll receive notifications only if post author sends a new
-                    comment.
+                    {locale('core.subscription_author_desc')}
                   </p>
                 </label>
               </FormField>
@@ -194,7 +198,7 @@ export class CommentSubscription extends Component {
                 onSubscribe(this.state.subscriptionType);
               }}
             >
-              Done
+              {locale('core.subscription_done')}
             </Button>
           </Dropdown>
         )}

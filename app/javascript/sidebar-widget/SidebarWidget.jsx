@@ -2,6 +2,8 @@ import { h } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { sendFollowUser } from '../utilities/sendFollowUser';
 import { SidebarUser } from './sidebarUser';
+// Fork Opini Portal (Sprint 1B): teks dari locale.
+import { locale } from '../utilities/locale';
 
 export const SidebarWidget = () => {
   const [suggestedUsers, setSuggestedUsers] = useState([]);
@@ -39,11 +41,11 @@ export const SidebarWidget = () => {
     );
 
     if (updatedUser.following) {
-      followBtn.innerText = 'Follow';
+      followBtn.innerText = locale('core.follow');
       followBtn.classList.remove('crayons-btn--outlined');
       followBtn.classList.add('crayons-btn--secondary');
     } else {
-      followBtn.innerText = 'Following';
+      followBtn.innerText = locale('core.following');
       followBtn.classList.remove('crayons-btn--secondary');
       followBtn.classList.add('crayons-btn--outlined');
     }

@@ -1,5 +1,6 @@
 import { h } from 'preact';
 import { articlePropTypes } from '../../common-prop-types';
+// Fork Opini Portal (Sprint 1B): title jumlah reaksi dari locale (core.number_of_reactions).
 import { locale } from '../../utilities/locale';
 
 export const ReactionsCount = ({ article }) => {
@@ -53,7 +54,7 @@ export const ReactionsCount = ({ article }) => {
     }`;
     return (
       <span className="aggregate_reactions_counter">
-        <span className="hidden s:inline" title="Number of reactions">
+        <span className="hidden s:inline" title={locale('core.number_of_reactions')}>
           {totalReactions}&nbsp;{reactionText}
         </span>
       </span>

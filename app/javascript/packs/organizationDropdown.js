@@ -1,4 +1,6 @@
 import { initializeDropdown } from '@utilities/dropdownUtils';
+// Fork Opini Portal (Sprint 1B): teks menu dari locale, bukan hardcode Inggris.
+import { locale } from '@utilities/locale';
 
 function initDropdown() {
   const profileDropdownDiv = document.querySelector('.profile-dropdown');
@@ -18,7 +20,7 @@ function initDropdown() {
     '.report-abuse-link-wrapper',
   );
   if (reportAbuseLink) {
-    reportAbuseLink.innerHTML = `<a href="${reportAbuseLink.dataset.path}" class="crayons-link crayons-link--block">Report Abuse</a>`;
+    reportAbuseLink.innerHTML = `<a href="${reportAbuseLink.dataset.path}" class="crayons-link crayons-link--block">${locale('core.report_abuse')}</a>`;
   }
 
   profileDropdownDiv.dataset.dropdownInitialized = true;

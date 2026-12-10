@@ -5,6 +5,8 @@ import { Icon } from '@crayons';
 import { MinimalProfilePreviewCard } from '../../profilePreviewCards/MinimalProfilePreviewCard';
 import { PublishDate } from './PublishDate';
 import RobotIcon from '@images/robot.svg';
+// Fork Opini Portal (Sprint 1B): teks dari locale.
+import { locale } from '../../utilities/locale';
 
 /* global timeAgo */
 
@@ -106,15 +108,15 @@ export const Meta = ({ article, organization }) => {
                 className="crayons-hover-tooltip inline-flex items-center ml-2 color-base-60 cursor-help"
                 data-tooltip={
                   article.ai_disclosure_level === 'fully_autonomous' || article.ai_disclosure_level === 5
-                    ? 'Disclosed as fully AI-generated'
-                    : 'Disclosed as AI-assisted'
+                    ? locale('core.ai_generated')
+                    : locale('core.ai_assisted')
                 }
                 role="img"
                 tabIndex={0}
                 aria-label={
                   article.ai_disclosure_level === 'fully_autonomous' || article.ai_disclosure_level === 5
-                    ? 'Disclosed as fully AI-generated'
-                    : 'Disclosed as AI-assisted'
+                    ? locale('core.ai_generated')
+                    : locale('core.ai_assisted')
                 }
               >
                 <Icon

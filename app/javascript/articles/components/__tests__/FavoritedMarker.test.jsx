@@ -2,6 +2,10 @@ import { h } from 'preact';
 import { render } from '@testing-library/preact';
 import '@testing-library/jest-dom';
 import { FavoritedMarker } from '..';
+// Fork Opini Portal (Sprint 1B): teks komponen kini dari locale (en.yml dimuat di tes)
+import { i18nSupport } from '../../../__support__/i18n';
+
+i18nSupport();
 
 describe('<FavoritedMarker /> component', () => {
   beforeEach(() => {
