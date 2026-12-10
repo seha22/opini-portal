@@ -78,15 +78,8 @@
     }
   }
 
-  &__search,
-  &__write {
+  &__search {
     flex: 0 0 auto;
-  }
-
-  &__write {
-    margin-left: var(--su-1);
-    padding: var(--su-1) var(--su-3);
-    font-size: 0.8125rem;
   }
 }
 
@@ -437,31 +430,6 @@
   }
 }
 
-.opini-topics {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--su-2);
-  margin: var(--su-4) 0 0;
-  padding: 0;
-  list-style: none;
-
-  &__link {
-    display: inline-block;
-    padding: var(--su-1) var(--su-3);
-    border: 1px solid var(--opini-line);
-    border-radius: 999px;
-    color: var(--opini-ink-soft);
-    font-size: var(--fs-s);
-    overflow-wrap: anywhere;
-
-    &:hover,
-    &:focus-visible {
-      border-color: var(--opini-accent);
-      color: var(--opini-accent);
-    }
-  }
-}
-
 .opini-authors {
   display: grid;
   gap: var(--su-4);
@@ -542,6 +510,13 @@
     display: block;
     text-align: center;
   }
+}
+
+// Sprint 1A: footer inti Forem disembunyikan di beranda (.stories-index + #footer { display: none } di
+// views/footer.scss). Di beranda opini footer (Tentang, Pedoman, Privasi, Kontak, Lapor) harus terlihat.
+// Spesifisitas lebih tinggi dari aturan inti (body:has + 2 kelas + id), tanpa !important.
+body:has(.opini-home) .stories-index + #footer.crayons-footer {
+  display: block;
 }
 
 // ---- Footer: kanal & tata kelola rapi (hanya bila baris kanal opini aktif) ----

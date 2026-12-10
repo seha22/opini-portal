@@ -81,8 +81,16 @@ RSpec.describe Opini::CardHelper do
       expect(card.at_css(".opini-card__badge")["href"]).to eq("/t/#{slugs.first}")
       expect(card.at_css(".opini-card__excerpt").text).to eq("Cuplikan aman.")
       expect(card.at_css(".opini-card__author").text).to include(article.user.name)
-      expect(card.at_css(".opini-card__stats").text).to include("4", "2")
       expect(card.css("a.opini-card__link").size).to eq(1)
+    end
+
+    it "renders card stats as visible text (reactions and comments) without icons or sr-only duplicates" do
+      article = create(:article, tags: slugs.first, score: 3)
+      article.update_columns(public_reactions_count: 4, comments_count: 0)
+      stats = render_card(article, "list").at_css(".opini-card__stats")
+      key = Opini::Reactions.enabled? ? "opini.reactions.card.ratings" : "views.opini.card.reactions"
+      expect(stats.text.squish).to eq("#{I18n.t(key, count: 4)} · #{I18n.t('views.opini.card.comments', count: 0)}")
+      expect(stats.css("svg, .screen-reader-only")).to be_empty
     end
 
     it "renders a channel-colored fallback without a cover" do

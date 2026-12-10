@@ -32,7 +32,7 @@ RSpec.describe "Opini UX3 discovery" do
       create(:article, :past, past_published_at: 1.day.ago, score: 5).update_columns(featured: true)
       Rails.cache.clear # setara TTL HERO_TTL (5 menit) habis
       get root_path
-      expect(doc.css(".opini-feed-tabs a").pluck("href")).to include("/?filter=pilihan")
+      expect(doc.css(".opini-feed-tabs a").pluck("href")).to include("/?filter=pilihan#tulisan")
     end
 
     it "still renders the existing empty message when ?filter=pilihan is opened while empty" do

@@ -1,8 +1,8 @@
 <%# Fork Opini Portal (UX3, T-06): kanal bernilai 0 di 7 dan 30 hari disembunyikan; bila semua 0, tampil ajakan. %>
 <% all_channels = Opini::Home::Queries.channel_activity %>
 <% channels = all_channels.select { |_, _, week, month| week.positive? || month.positive? } %>
-<% topics = Opini::Home::Queries.trending_tags.first(6) %>
-<% if all_channels.any? || topics.any? %>
+<%# Sprint 1A: daftar topik tren dihapus dari sidebar (sudah ada sebagai strip chip di atas beranda). %>
+<% if all_channels.any? %>
   <section class="opini-widget" aria-labelledby="opini-channels-title">
     <h2 class="opini-widget__title" id="opini-channels-title"><%= t("views.opini.sidebar.channels.title") %></h2>
     <% if channels.empty? && all_channels.any? %>
@@ -32,13 +32,6 @@
           <% end %>
         </tbody>
       </table>
-    <% end %>
-    <% if topics.any? %>
-      <ul class="opini-topics" aria-label="<%= t("views.opini.trending.aria_label") %>">
-        <% topics.each do |name, pretty_name| %>
-          <li><a class="opini-topics__link" href="<%= tag_path(name) %>"><span aria-hidden="true">#</span><%= pretty_name.presence || name %></a></li>
-        <% end %>
-      </ul>
     <% end %>
   </section>
 <% end %>

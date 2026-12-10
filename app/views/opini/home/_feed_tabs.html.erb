@@ -1,11 +1,14 @@
 <%# Fork Opini Portal (UX3, UX-03b): tab Pilihan disembunyikan selama belum ada artikel Pilihan (query ber-cache
     HERO_TTL). Tetap tampil bila pengunjung sedang membuka ?filter=pilihan. %>
 <% show_featured = Opini::Home::Queries.featured_any? || @opini_filter == "pilihan" %>
-<nav class="opini-feed-tabs" aria-label="<%= t("views.opini.feed.tabs.aria_label") %>">
+<%# Sprint 1A: id "tulisan" + href "#tulisan" menjaga posisi gulir tanpa JS; dengan JS (opiniHome) tab diganti
+    tanpa muat ulang. HTML sama untuk semua pengunjung (aman untuk cache edge). %>
+<nav class="opini-feed-tabs" id="tulisan" data-opini-feed-tabs aria-label="<%= t("views.opini.feed.tabs.aria_label") %>">
   <% Opini::Home::FILTERS.each do |filter| %>
     <% next if filter == "pilihan" && !show_featured %>
-    <a href="<%= opini_feed_path(filter: filter) %>"<%= ' aria-current="page"'.html_safe if filter == @opini_filter %>>
+    <a href="<%= opini_feed_path(filter: filter) %>#tulisan" data-no-instant<%= ' aria-current="page"'.html_safe if filter == @opini_filter %>>
       <%= t("views.opini.feed.tabs.#{filter}") %>
     </a>
   <% end %>
 </nav>
+<p class="screen-reader-only" data-opini-tabs-status aria-live="polite" aria-atomic="true"></p>

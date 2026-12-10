@@ -210,8 +210,11 @@ module Opini
           when "pilihan"
             base.featured.order(published_at: :desc, id: :desc).page(page).per(per)
           else
-            Articles::Feeds::Latest.call(minimum_score: Settings::UserExperience.home_feed_minimum_score,
-                                         page: page, number_of_articles: per)
+            # Sprint 1A: Latest bawaan memakai "score > N", sehingga ambang 0 (situs baru) menyaring semua tulisan
+            # score 0. Ambang admin di sini bermakna "score >= N" (0 = tidak menyaring): Latest dipanggil dengan
+            # batas bawah bawaannya, lalu ambang admin diterapkan sebagai >=.
+            Articles::Feeds::Latest.call(page: page, number_of_articles: per)
+              .where("articles.score >= ?", Settings::UserExperience.home_feed_minimum_score)
               .where("articles.score >= ?", Settings::UserExperience.index_minimum_score)
               .reorder(published_at: :desc, id: :desc)
           end

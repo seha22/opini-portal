@@ -37,14 +37,14 @@ RSpec.describe "Opini home" do
       doc = Nokogiri::HTML(response.body)
       tabs = doc.css(".opini-feed-tabs a")
       expect(tabs.size).to eq(3)
-      expect(doc.css('.opini-feed-tabs a[aria-current="page"]').pluck("href")).to eq(["/?filter=pilihan"])
+      expect(doc.css('.opini-feed-tabs a[aria-current="page"]').pluck("href")).to eq(["/?filter=pilihan#tulisan"])
     end
 
     it "falls back to the default tab on an unknown filter and non-scalar page" do
       get "/?filter=xyz&page[]=2"
       expect(response).to have_http_status(:ok)
       doc = Nokogiri::HTML(response.body)
-      expect(doc.css('.opini-feed-tabs a[aria-current="page"]').pluck("href")).to eq(["/"])
+      expect(doc.css('.opini-feed-tabs a[aria-current="page"]').pluck("href")).to eq(["/#tulisan"])
     end
 
     it "sets the opini surrogate keys" do
@@ -91,9 +91,9 @@ RSpec.describe "Opini home" do
         hrefs = doc.css("#opini-channel-bar a.opini-channel-bar__link").pluck("href")
         expect(hrefs).to eq(["/"] + channel_slugs.map { |slug| "/t/#{slug}" })
         expect(doc.at_css("#opini-channel-bar")["aria-label"]).to eq(I18n.t("views.opini.channel_bar.aria_label"))
-        write = doc.at_css("#opini-channel-bar a.opini-channel-bar__write")
-        expect(write.text.strip).to eq(I18n.t("views.opini.channel_bar.write"))
-        expect(write["href"]).to eq("/new")
+        # Sprint 1A: tombol Tulis hanya di header; baris kanal tidak memilikinya (anonim maupun login).
+        expect(doc.at_css("#opini-channel-bar a[href='/new']")).to be_nil
+        expect(doc.at_css("#opini-channel-bar .opini-channel-bar__write")).to be_nil
         expect(response.body).to include("Portal Uji")
         expect(response.body).not_to include("Opini Portal")
       end
@@ -116,8 +116,8 @@ RSpec.describe "Opini home" do
       describe "write CTA with fragment caching active" do # rubocop:disable RSpec/NestedGroups
         let(:store) { ActiveSupport::Cache::MemoryStore.new }
 
-        def write_href
-          Nokogiri::HTML(response.body).at_css("#opini-channel-bar a.opini-channel-bar__write")["href"]
+        def channel_bar_write_link
+          Nokogiri::HTML(response.body).at_css("#opini-channel-bar a[href='/new']")
         end
 
         before do
@@ -125,12 +125,12 @@ RSpec.describe "Opini home" do
           allow_any_instance_of(ActionController::Base).to receive_messages(perform_caching: true, cache_store: store) # rubocop:disable RSpec/AnyInstance
         end
 
-        it "serves the same correct link to anon and signed-in users, in either order" do
+        it "never renders a write button in the cached channel bar, for anon or signed-in users" do
           get root_path
-          expect(write_href).to eq("/new")
+          expect(channel_bar_write_link).to be_nil
           sign_in create(:user)
           get root_path
-          expect(write_href).to eq("/new")
+          expect(channel_bar_write_link).to be_nil
           expect(store.instance_variable_get(:@data).keys.grep(/channel-bar/)).not_to be_empty
         end
 
@@ -406,7 +406,7 @@ RSpec.describe "Opini home" do
         expect(sidebar.at_css(".opini-cta a[href='/new']").text.strip).to eq(I18n.t("views.opini.sidebar.cta.button"))
       end
 
-      it "shows popular articles numbered, channel counts, active topics and active writers" do
+      it "shows popular articles numbered, channel counts and active writers (topics: see sprint1a_home_spec)" do
         author = create(:user, name: "Penulis Teladan")
         create(:article, :past, user: author, title: "Tulisan Populer", tags: "#{slugs.first}, topikaktif",
                                 past_published_at: 1.day.ago, score: 30)
@@ -425,7 +425,6 @@ RSpec.describe "Opini home" do
         expect(side.at_css(".opini-popular .opini-card__link").text).to eq("Tulisan Populer")
         expect(side.css(".opini-channels tbody tr").size).to eq(1) # UX3 (T-06): kanal bernilai 0 disembunyikan
         expect(side.at_css(".opini-channels a[href='/t/#{slugs.first}']")).to be_present
-        expect(side.at_css(".opini-topics a[href='/t/topikaktif']")).to be_present
         expect(side.at_css(".opini-authors__name[href='#{author.path}']").text).to eq("Penulis Teladan")
         expect(side.at_css(".opini-authors__latest").text).to eq("Tulisan Populer")
       end

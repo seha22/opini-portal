@@ -136,6 +136,34 @@ RSpec.describe Opini::Home::Queries do
       expect(second).to eq(ids: [articles.last.id], has_next: false)
     end
 
+    # Sprint 1A: ambang beranda bersifat "score >= N"; nilai 0 (situs baru) tidak boleh menyaring tulisan score 0.
+    it "shows score 0 articles in terbaru, newest first, when the thresholds are 0" do
+      allow(Settings::UserExperience).to receive_messages(home_feed_minimum_score: 0, index_minimum_score: 0)
+      older = create(:article, :past, past_published_at: 3.hours.ago, score: 0)
+      newest = create(:article, :past, past_published_at: 1.hour.ago, score: 0)
+      scored = create(:article, :past, past_published_at: 2.hours.ago, score: 1)
+
+      expect(described_class.feed_ids(filter: "terbaru")[:ids]).to eq([newest.id, scored.id, older.id])
+    end
+
+    it "still filters score 0 articles when the admin threshold is 5 (>= semantics)" do
+      allow(Settings::UserExperience).to receive_messages(home_feed_minimum_score: 5, index_minimum_score: 0)
+      create(:article, :past, past_published_at: 1.hour.ago, score: 0)
+      create(:article, :past, past_published_at: 2.hours.ago, score: 4)
+      edge = create(:article, :past, past_published_at: 3.hours.ago, score: 5)
+
+      expect(described_class.feed_ids(filter: "terbaru")[:ids]).to eq([edge.id])
+    end
+
+    it "paginates score 0 articles with a correct has_next" do
+      allow(Settings::UserExperience).to receive_messages(home_feed_minimum_score: 0, index_minimum_score: 0)
+      articles = Array.new(per + 1) { |i| create(:article, :past, past_published_at: (i + 1).hours.ago, score: 0) }
+
+      first = described_class.feed_ids(filter: "terbaru", page: 1)
+      expect(first).to eq(ids: articles.first(per).map(&:id), has_next: true)
+      expect(described_class.feed_ids(filter: "terbaru", page: 2)).to eq(ids: [articles.last.id], has_next: false)
+    end
+
     it "limits terpopuler to the last 7 days ordered by score" do
       low = create(:article, :past, past_published_at: 1.day.ago, score: 5)
       high = create(:article, :past, past_published_at: 2.days.ago, score: 40)
@@ -204,6 +232,17 @@ RSpec.describe Opini::Home::Queries do
       expect(described_class.displayed_ids[:hero]).to eq([hero.id])
       expect(described_class.feed_ids(filter: "terbaru")[:ids]).to eq(others.map(&:id))
       expect(described_class.feed_ids(filter: "terpopuler")[:ids]).not_to include(hero.id)
+    end
+
+    it "shows the 4 non-hero articles of 8 score 0 articles when 4 are in the hero (Sprint 1A)" do
+      allow(Settings::UserExperience).to receive_messages(home_feed_minimum_score: 0, index_minimum_score: 0)
+      articles = Array.new(8) { |i| create(:article, :past, past_published_at: (i + 1).hours.ago, score: 0) }
+      allow(described_class).to receive(:displayed_ids)
+        .and_return(hero: articles.first(4).map(&:id), resurfaced: [])
+
+      result = described_class.feed_ids(filter: "terbaru")
+      expect(result[:ids]).to eq(articles.last(4).map(&:id))
+      expect(result[:has_next]).to be(false)
     end
 
     it "does not dedupe the pilihan tab or page 2, so page 2 keeps its offset without gaps" do

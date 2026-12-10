@@ -65,17 +65,11 @@
       <% end %>
       <% unless compact %>
         <span class="opini-card__stats">
-          <span class="opini-card__stat">
-            <%= crayons_icon_tag("small-heart", width: 16, height: 16, class: "opini-card__icon", "aria-hidden": "true") %>
-            <span aria-hidden="true"><%= story.public_reactions_count %></span>
-            <%# Fork Opini Portal (F9): kosakata "nilai" saat flag :opini_reactions nyala (kunci cache ikut token flag) %>
-            <span class="screen-reader-only"><%= Opini::Reactions.enabled? ? t("opini.reactions.card.ratings", count: story.public_reactions_count) : t("views.opini.card.reactions", count: story.public_reactions_count) %></span>
-          </span>
-          <span class="opini-card__stat">
-            <%= crayons_icon_tag("small-comment", width: 16, height: 16, class: "opini-card__icon", "aria-hidden": "true") %>
-            <span aria-hidden="true"><%= story.comments_count %></span>
-            <span class="screen-reader-only"><%= t("views.opini.card.comments", count: story.comments_count) %></span>
-          </span>
+          <%# Sprint 1A: statistik berupa teks terlihat ("3 nilai · 0 komentar"), tanpa ikon SVG dan tanpa teks sr-only ganda. %>
+          <%# Fork Opini Portal (F9): kosakata "nilai" saat flag :opini_reactions nyala (kunci cache ikut token flag) %>
+          <span class="opini-card__stat"><%= Opini::Reactions.enabled? ? t("opini.reactions.card.ratings", count: story.public_reactions_count) : t("views.opini.card.reactions", count: story.public_reactions_count) %></span>
+          <span class="opini-card__sep" aria-hidden="true">·</span>
+          <span class="opini-card__stat"><%= t("views.opini.card.comments", count: story.comments_count) %></span>
         </span>
       <% end %>
     </footer>

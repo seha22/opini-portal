@@ -1,5 +1,5 @@
-<%# Baris kanal global (di luar #page-content). Tautan Tulis = new_path,
-    yang untuk anon dialihkan Forem ke halaman masuk (ArticlesController#new -> authorize). %>
+<%# Baris kanal global (di luar #page-content). Sprint 1A: tombol Tulis dihapus dari baris ini
+    (satu-satunya tombol Tulis ada di header; CTA beranda di blok _write_cta). %>
 <% cache(opini_cache_key("channel-bar", RequestStore.store[:subforem_id]), expires_in: 1.hour) do %>
   <nav class="opini-channel-bar print-hidden" id="opini-channel-bar" aria-label="<%= t("views.opini.channel_bar.aria_label") %>">
     <div class="opini-channel-bar__inner">
@@ -15,7 +15,6 @@
           <%= crayons_icon_tag(:search, aria_hidden: true) %>
         </a>
       <% end %>
-      <a class="c-cta c-cta--branded opini-channel-bar__write whitespace-nowrap" href="<%= new_path %>" data-no-instant><%= t("views.opini.channel_bar.write") %></a>
     </div>
   </nav>
 <% end %>

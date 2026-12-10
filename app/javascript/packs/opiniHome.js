@@ -55,6 +55,81 @@ export async function loadMore(link, fetchFn = window.fetch.bind(window)) {
   }
 }
 
+// Sprint 1A: pengalih tab Terbaru/Terpopuler/Pilihan tanpa muat ulang halaman (progressive enhancement).
+// Tanpa JS tautan tetap bekerja (href berisi #tulisan agar tidak loncat ke atas). Dengan JS: fetch HTML
+// tab, ganti isi [data-opini-feed], perbarui aria-current, pushState; gulir dan fokus tetap di tab.
+const TAB_SELECTOR = '[data-opini-feed-tabs] a';
+let tabRequest = 0;
+let tabPending = false;
+
+export async function switchTab(
+  link,
+  {
+    fetchFn = window.fetch.bind(window),
+    push = true,
+    // Jalur popstate (push: false) memakai replace agar riwayat Back tidak bertambah.
+    navigate = (url) =>
+      push ? window.location.assign(url) : window.location.replace(url),
+  } = {},
+) {
+  const nav = link.closest('[data-opini-feed-tabs]');
+  const feed = document.querySelector('[data-opini-feed]');
+  const url = link.href;
+  if (!nav || !feed) {
+    navigate(url);
+    return;
+  }
+
+  tabRequest += 1;
+  tabPending = true;
+  const request = tabRequest;
+  const { scrollX, scrollY } = window;
+  try {
+    const response = await fetchFn(url, {
+      headers: { Accept: 'text/html' },
+      credentials: 'same-origin',
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const doc = new DOMParser().parseFromString(
+      await response.text(),
+      'text/html',
+    );
+    const nextFeed = doc.querySelector('[data-opini-feed]');
+    if (!nextFeed) throw new Error('feed not found');
+    if (request !== tabRequest) return; // klik tab yang lebih baru sudah berjalan
+
+    feed.replaceWith(document.importNode(nextFeed, true));
+    const currentHref = link.getAttribute('href');
+    nav.querySelectorAll('a').forEach((tab) => {
+      if (tab.getAttribute('href') === currentHref) {
+        tab.setAttribute('aria-current', 'page');
+      } else {
+        tab.removeAttribute('aria-current');
+      }
+    });
+    if (push) window.history.pushState({ opiniFeed: true }, '', url);
+    const status = document.querySelector('[data-opini-tabs-status]');
+    const list = document.querySelector('[data-opini-feed-list]');
+    if (status) {
+      // Kosongkan dulu agar pengumuman yang sama (jumlah sama) tetap dibacakan ulang.
+      status.textContent = '';
+      const message =
+        list?.dataset.loadedText || nextFeed.textContent.trim();
+      setTimeout(() => {
+        status.textContent = `${link.textContent.trim()}: ${message}`;
+      }, 50);
+    }
+    link.focus({ preventScroll: true });
+    window.scrollTo(scrollX, scrollY);
+    tabPending = false;
+  } catch (_error) {
+    if (request === tabRequest) {
+      tabPending = false;
+      navigate(url);
+    }
+  }
+}
+
 export function handleClick(event) {
   if (
     event.defaultPrevented ||
@@ -66,13 +141,48 @@ export function handleClick(event) {
   ) {
     return;
   }
-  const link = event.target.closest && event.target.closest(SELECTOR);
+  const target = event.target.closest ? event.target : null;
+  if (!target) return;
+  const tab = target.closest(TAB_SELECTOR);
+  if (tab) {
+    event.preventDefault();
+    if (tab.getAttribute('aria-current') !== 'page') {
+      switchTab(tab);
+    } else if (tabPending) {
+      // Kembali ke tab aktif saat permintaan tab lain masih berjalan: batalkan permintaan itu.
+      tabRequest += 1;
+      tabPending = false;
+    }
+    return;
+  }
+  const link = target.closest(SELECTOR);
   if (!link) return;
   event.preventDefault();
   loadMore(link);
 }
 
+export function handlePopState(event) {
+  if (!event.state?.opiniFeed) return;
+  // Halaman ini bukan beranda bertab (mis. InstantClick sedang mengganti halaman): biarkan penanganan bawaan.
+  if (!document.querySelector('[data-opini-feed-tabs]')) return;
+  const href = window.location.pathname + window.location.search;
+  const tab = Array.from(document.querySelectorAll(TAB_SELECTOR)).find(
+    (a) => a.pathname + a.search === href,
+  );
+  if (tab) {
+    switchTab(tab, { push: false });
+  } else {
+    window.location.reload();
+  }
+}
+
 if (!window.__opiniHomeBound) {
   window.__opiniHomeBound = true;
   document.addEventListener('click', handleClick);
+  window.addEventListener('popstate', handlePopState);
+}
+
+if (document.querySelector('[data-opini-feed-tabs]')) {
+  // Tandai entri riwayat halaman ini (idempoten) agar popstate dari tab lain dikenali.
+  window.history.replaceState({ ...window.history.state, opiniFeed: true }, '');
 }

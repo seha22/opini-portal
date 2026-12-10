@@ -175,21 +175,17 @@
     white-space: nowrap;
   }
 
+  // Sprint 1A: statistik teks "<n> nilai · <m> komentar" (tanpa ikon).
   &__stats {
     display: inline-flex;
-    gap: var(--su-3);
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--su-2);
     color: var(--opini-card-soft);
   }
 
   &__stat {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--su-1);
-  }
-
-  &__icon {
-    flex: none;
-    fill: currentColor;
+    white-space: nowrap;
   }
 
   // ---- list: gambar di samping pada desktop; di atas pada mobile ----
@@ -221,6 +217,18 @@
 
     .opini-card__media {
       container-type: inline-size;
+    }
+
+    // Sprint 1A: poster/infografik tinggi tidak dipotong dari atas (bagian atas biasanya memuat judul poster).
+    .opini-card__image {
+      object-position: center top;
+    }
+
+    // Sprint 1A: judul headline tidak pernah dipotong (hanya kartu pendamping/daftar boleh dipotong).
+    .opini-card__link {
+      display: inline;
+      -webkit-line-clamp: unset;
+      overflow: visible;
     }
 
     .opini-card__title {
