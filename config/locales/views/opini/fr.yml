@@ -98,7 +98,7 @@ fr:
         author:
           heading: "À propos de l'auteur"
           no_bio: "Cet auteur n'a pas encore ajouté de biographie."
-          profile: "Voir le profil"
+          profile: "Voir le profil et toutes les publications de l'auteur"
           more_from: "Autres publications de %{name}"
         related:
           heading: "Articles associés"

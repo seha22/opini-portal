@@ -98,7 +98,7 @@ en:
         author:
           heading: "About the author"
           no_bio: "This author has not added a bio yet."
-          profile: "View profile"
+          profile: "View profile and all posts by this author"
           more_from: "More from %{name}"
         related:
           heading: "Related posts"

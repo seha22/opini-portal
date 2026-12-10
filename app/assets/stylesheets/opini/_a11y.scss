@@ -24,3 +24,18 @@ button[class*='opini-']:focus-visible,
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
+
+// Fork Opini Portal (Sprint 2A): tombol "Tulis" di header menjadi sekunder (outline kecil, tidak
+// berwarna penuh); pembaca adalah fokus. Memakai token .c-cta non-branded; Daftar (anonim) tetap branded.
+#topbar .opini-write-cta {
+  --bg: transparent;
+  --bg-hover: var(--base-10);
+  --color: var(--body-color);
+  --color-hover: var(--body-color);
+  --border: var(--base-60); // kontras >= 3:1 untuk batas komponen UI; teks memakai warna isi (>= 4,5:1)
+  --border-hover: var(--base-80);
+
+  padding-block: var(--su-1);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-medium);
+}

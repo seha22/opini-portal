@@ -49,12 +49,19 @@
       order: 0;
     }
 
+    // Sprint 2A: cover sesudah judul, dek, dan penulis (di DOM berada di akhir header).
+    > .opini-cover {
+      order: 3;
+      margin: var(--su-2) 0 var(--su-5);
+      padding-inline: 0; // header meta sudah memberi padding
+    }
+
     // UX4 (T-03): dek tepat di bawah judul, lebar baca sama (mengikuti kolom header).
     > .opini-article__dek {
       order: 1;
       margin: 0 0 var(--su-3);
       color: var(--base-70);
-      font-family: var(--opini-serif);
+      font-family: var(--opini-content-font, var(--opini-serif)); // Sprint 2A: Source Serif 4
       font-size: var(--fs-l);
       line-height: 1.45;
       overflow-wrap: anywhere;
@@ -62,7 +69,7 @@
 
     > h1 {
       order: 1;
-      font-family: var(--opini-serif);
+      font-family: var(--opini-content-font, var(--opini-serif)); // Sprint 2A: Source Serif 4
       font-weight: var(--fw-bold);
       line-height: 1.15;
       overflow-wrap: anywhere;
@@ -110,8 +117,9 @@
   }
 
   .crayons-article__body {
-    font-size: 1.125rem; // 18px
-    line-height: 1.75;
+    font-family: var(--opini-content-font, var(--content-font-family)); // Sprint 2A: Source Serif 4 variabel
+    font-size: 1.125rem; // 18px (Sprint 2A; rem agar mengikuti pengaturan ukuran teks pembaca)
+    line-height: 1.7;
     overflow-wrap: break-word;
 
     p,
@@ -125,7 +133,7 @@
     h3,
     h4 {
       margin: 2em 0 0.6em;
-      font-family: var(--opini-serif);
+      font-family: inherit; // Sprint 2A: satu font (mengikuti isi)
       line-height: 1.25;
     }
 
@@ -142,7 +150,7 @@
       padding: 0.2em 0 0.2em 1.2em;
       border-left: 4px solid var(--opini-accent);
       color: var(--opini-soft);
-      font-family: var(--opini-serif);
+      font-family: inherit; // Sprint 2A: satu font
       font-size: 1.2rem;
       font-style: italic;
     }
@@ -509,5 +517,15 @@
 
   .opini-comment-guidelines__more {
     font-weight: 600;
+  }
+}
+
+// Sprint 2A: tanpa kolom kanan, isi terpusat. Rel aksi kiri tipis + kolom isi; kolom kanan kosong
+// selebar rel kiri di layar lebar supaya kolom baca benar-benar di tengah.
+// Spesifisitas dinaikkan (.crayons-layout.) agar tidak bergantung pada urutan impor crayons.css/views.css.
+.crayons-layout.crayons-layout--opini-article {
+  @media (min-width: $breakpoint-l) {
+    --layout-sidebar-right-width: var(--su-9);
+    --layout: var(--layout-sidebar-left-width) minmax(0, 1fr) var(--layout-sidebar-right-width);
   }
 }

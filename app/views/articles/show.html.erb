@@ -77,7 +77,7 @@
       <%= render "articles/fullscreen_embed" %>
       <%= render "moderations/modals/mark_spam_post_modal" if user_signed_in? %>
 <% else %>
-  <div class="crayons-layout crayons-layout--3-cols crayons-layout--article">
+  <div class="crayons-layout crayons-layout--3-cols crayons-layout--article<%= " crayons-layout--opini-article" if opini_article %>"><%# Fork Opini Portal (Sprint 2A): tanpa kolom kanan, isi terpusat %>
     <aside class="crayons-layout__sidebar-left" aria-label="<%= t("views.articles.actions.aria_label") %>">
       <%= render "articles/actions" %>
     </aside>
@@ -145,9 +145,8 @@
               </div>
             <% elsif @article.video.present? %>
               <%= render "articles/video_player", meta_tags: true, article: @article %>
-            <% elsif opini_article && @article.main_image.present? %>
-              <%= render "opini/articles/cover", article: @article %>
-            <% elsif @article.main_image.present? %>
+            <%# Fork Opini Portal (Sprint 2A): pada opini_article cover dirender di dalam header meta, sesudah byline %>
+            <% elsif !opini_article && @article.main_image.present? %>
               <a class="crayons-article__cover" href="<%= cloud_cover_url(@article.main_image) %>">
                 <img
                   src="<%= cloud_cover_url(@article.main_image) %>"
@@ -257,6 +256,8 @@
                   </div>
                 <% end %>
               <% end %>
+              <%# Fork Opini Portal (Sprint 2A): cover tampil sesudah judul dan penulis (urutan visual lewat CSS order, lihat opini/_article.scss) %>
+              <%= render "opini/articles/cover", article: @article if opini_article && @article.video.blank? && @article.main_image.present? %>
             </div>
           </header>
 
@@ -348,9 +349,12 @@
       </div>
     </main>
 
-    <aside class="crayons-layout__sidebar-right" aria-label="<%= t("views.articles.right_nav") %>">
-      <%= render "articles/sticky_nav" %>
-    </aside>
+    <%# Fork Opini Portal (Sprint 2A): kolom kanan (kartu penulis, "lebih banyak dari") dihapus pada opini_article %>
+    <% unless opini_article %>
+      <aside class="crayons-layout__sidebar-right" aria-label="<%= t("views.articles.right_nav") %>">
+        <%= render "articles/sticky_nav" %>
+      </aside>
+    <% end %>
   </div>
 
   <div class="mod-actions-menu print-hidden"></div>

@@ -4,6 +4,9 @@
 <% channel = Opini::Channels.channel_for(article) %>
 <% twitter_site = Settings::General.social_media_handles["twitter"].presence %>
 <link rel="preload" href="/reactions?article_id=<%= article.id %>" as="fetch" crossorigin="same-origin">
+<%# Sprint 2A: font isi artikel (Source Serif 4 latin, self-hosted, same-origin). Italic dan latin-ext dimuat on demand oleh CSS. %>
+<% font_href = font_path("opini/source-serif-4/source-serif-4-latin-wght-normal.woff2") %>
+<link rel="preload" href="<%= font_href %>" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="<%= article.processed_canonical_url %>" />
 <meta name="description" content="<%= description %>">
 <%= meta_keywords_article(article.cached_tag_list) %>

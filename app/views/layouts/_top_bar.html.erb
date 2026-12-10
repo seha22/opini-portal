@@ -66,14 +66,15 @@
           <%= crayons_icon_tag(:search, title: t("views.search.icon.title")) %>
         </a>
         <span class="hidden m:flex ml-auto">
+          <%# Fork Opini Portal (Sprint 2A): kelas opini-write-cta menjadikan Tulis sekunder lewat CSS opini %>
           <% if ArticlePolicy.is_root_subforem? %>
-            <button 
-              class="c-cta c-cta--branded mr-2 whitespace-nowrap" 
+            <button
+              class="c-cta c-cta--branded opini-write-cta mr-2 whitespace-nowrap"
               onclick="window.openSubforemModal()">
               <%= t("views.main.create_post") %>
             </button>
           <% else %>
-            <%= application_policy_content_tag("a", record: Article, query: :create?, href: header_link(new_path), class: "c-cta c-cta--branded mr-2 whitespace-nowrap") do %>
+            <%= application_policy_content_tag("a", record: Article, query: :create?, href: header_link(new_path), class: "c-cta c-cta--branded opini-write-cta mr-2 whitespace-nowrap") do %><%# Fork Opini Portal (Sprint 2A) %>
               <%= t("views.main.create_post") %>
             <% end %>
           <% end %>

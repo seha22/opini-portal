@@ -98,7 +98,7 @@ id:
         author:
           heading: "Tentang penulis"
           no_bio: "Penulis belum menambahkan bio."
-          profile: "Lihat profil"
+          profile: "Lihat profil dan semua tulisan penulis"
           more_from: "Tulisan lain dari %{name}"
         related:
           heading: "Tulisan terkait"
