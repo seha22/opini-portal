@@ -164,3 +164,27 @@ Menulis atau menerbitkan konten, media sosial, perubahan DNS, deploy produksi, d
 - **UX6** `8d77b7573`: UX-08 a11y/performa, **T-01 = data tersimpan `http://`** (ENV sudah https) lewat langkah `https_asset_urls` dan `logo_aspect_ratio`, T-10 `docs/design-tokens.md`, `docs/qa-rilis.md` (skor before; kolom after diisi setelah deploy).
 - **Belum:** UX-08 usability test dengan pengguna nyata, T-09 sudah (pesan username), T-11 (progres baca) tidak dikerjakan.
 - **Urutan deploy:** deploy staging, `opini:uiux:apply[dry_run]`, `opini:uiux:apply` (dua kali; kedua "tidak ada perubahan"), `opini:uiux:status`, lalu Lighthouse "after".
+
+## 9. Review UI/UX tambahan (Seha, 10 Des 2026): Sprint 1 dan Sprint 2
+
+Sumber: review UI/UX staging yang dikirim user (dilihat sebagai admin). Tiap butir diverifikasi terhadap staging terkini (deploy `bb7b017b1`) sebelum dikerjakan.
+
+### 9a. Sprint 1 (bug P0 dan bahasa), selesai, belum di-deploy
+Commit `25c3c72a0` (1A), `693d1fab7`, `08ced34b9`, `c33e44238` (1B). Rincian per butir di HANDOFF "Sprint 1A" dan "Sprint 1B".
+- Terbaru hanya 1 tulisan: akar masalah `Articles::Feeds::Latest` memakai `score > N`; ambang 0 menyaring semua tulisan score 0. Kini ambang admin bermakna `>=`.
+- Footer di beranda: aturan inti `.stories-index + #footer { display: none }` ditimpa dari CSS opini.
+- Satu tombol Tulis (header); tab Terbaru/Terpopuler tanpa muat ulang; statistik kartu berupa teks; Topik Tren satu; judul hero tidak dipotong; alt gambar terisi; teks Inggris hardcode diterjemahkan; sisa a11y Lighthouse; panel moderasi tanpa navigasi situs.
+- Sudah benar saat diverifikasi: placeholder "Cari..." dan "Temukan tulisan terkait..." (anonim).
+
+### 9b. Keputusan user untuk Sprint 2 (10 Des 2026)
+1. **Fokus produk: pembaca, konten dominan (gaya Kumparan).** Tombol "Tulis" hanya di header dan lebih tidak mencolok; blok CTA menulis di badan beranda dihapus (CTA tetap di empty state).
+2. **Halaman artikel:** judul, penulis, dan tanggal DI ATAS gambar sampul.
+3. **Tipografi isi artikel:** 18 px, line-height 1,7, SATU web font self-hosted (tanpa CDN Google Fonts), `font-display: swap`, lisensi terbuka. Dipilih **Source Serif 4** (variabel, SIL OFL 1.1): berkas variabel 51 KB mencakup bobot 400-700, cakupan Latin lengkap untuk bahasa Indonesia, nyaman untuk teks panjang 18 px. Identitas visual dan warna logo tidak berubah.
+4. **Rel reaksi:** jantung diganti kategori "nilai" ala Kompasiana: **Aktual, Inspiratif, Bermanfaat, Menarik, Unik** (dipetakan ke lima slug reaksi Forem yang sudah ada, tanpa migrasi data); istilah dan ikon seragam di rel, kartu, dan bilah mobile.
+5. **Label Fakta:** sumber TIDAK wajib; editor hanya menampilkan saran bila jenis = Fakta dan belum ada tautan sumber.
+6. **Kanal:** 6 kanal utama + dropdown "Lainnya", dapat dikonfigurasi (bukan hardcode). Enam utama menurut urutan prioritas spesifikasi: Opini, Nasional & Publik, Ekonomi & Bisnis, Teknologi & Digital, Humaniora & Sosial, Budaya & Gaya Hidup. Lainnya: Kesehatan & Wellness, Kisah & Perjalanan, Hiburan & Komunitas. Kanal kosong tetap ada di navigasi (keputusan sebelumnya).
+7. **Beranda:** widget peringkat (Terpopuler Pekan Ini, Nilai Tertinggi, Kanal & Topik Aktif, Penulis Aktif) disembunyikan sampai jumlah tulisan terbit mencapai ambang yang dapat dikonfigurasi (default 30); angka statistik "7 hr / 30 hr" dihapus dari tampilan pembaca.
+8. **Kartu:** satu pola meta di semua kartu (penulis, lencana terverifikasi, kanal, tanggal relatif) dan label Fakta/Fiksi di posisi yang sama pada setiap kartu dengan tooltip/tautan penjelasan.
+9. **Kartu penulis:** tidak muncul tiga kali: pertahankan byline dan "Tentang penulis" di akhir artikel; kartu penulis di sidebar dihapus.
+10. **Sidebar kanan artikel:** dihapus agar konten terpusat (fokus pembaca); tulisan terkait tetap di bawah artikel.
+11. **Kedalaman perubahan:** UI diubah seperlunya; utamakan tema/CSS/i18n/partial opini/feature flag; sentuhan inti minimal dan tercatat di HANDOFF.
