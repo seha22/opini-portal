@@ -4,7 +4,8 @@
 <p class="opini-kicker" aria-label="<%= t("views.opini.article.kicker_aria_label") %>">
   <%= render "opini/articles/curation_labels", labels: Opini::Curation.labels_for([article])[article.id] %><%# Fork Opini Portal (F8) %>
   <%= opini_kind_label(article) if local_assigns[:show_kind] %>
-  <% if slug %>
+  <%# UX4 (T-05): kanal sudah ada di breadcrumb di atas kicker; badge hanya bila breadcrumb tidak dirender. %>
+  <% if slug && local_assigns.fetch(:show_channel, true) %>
     <a class="opini-kicker__badge" href="<%= tag_path(slug) %>"><%= tag&.pretty_name.presence || slug %></a>
   <% end %>
   <span class="opini-kicker__read"><%= t("views.opini.card.reading_time", count: opini_reading_minutes(article)) %></span>

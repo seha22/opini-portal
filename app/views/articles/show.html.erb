@@ -160,7 +160,8 @@
             <div class="crayons-article__header__meta">
               <%# Fork Opini Portal (F12): render label juga pada halaman baca bawaan. %>
               <% if opini_article %>
-                <%= render "opini/articles/kicker", article: @article, show_kind: opini_kinds %>
+                <%= render "opini/articles/breadcrumb", article: @article %><%# Fork Opini Portal (UX4, T-05) %>
+                <%= render "opini/articles/kicker", article: @article, show_kind: opini_kinds, show_channel: false %>
               <% elsif opini_kinds %>
                 <%= opini_kind_label(@article) %>
               <% end %>
@@ -199,7 +200,12 @@
                         <span><%= t("views.articles.co_authors_html", names: @article.co_author_name_and_path) %></span>
                       <% end %>
 
-                      <% if should_show_updated_on?(@article) %>
+                      <% if opini_article %><%# Fork Opini Portal (UX4, T-04): "Diperbarui <tanggal>" (> 1 jam setelah terbit) %>
+                        <% if (opini_updated = opini_updated_label(@article)) %>
+                          <span class="mx-0.5 opacity-60" aria-hidden="true">&bull;</span>
+                          <span class="opini-article__updated"><%= opini_updated %></span>
+                        <% end %>
+                      <% elsif should_show_updated_on?(@article) %>
                         <span class="mx-0.5 opacity-60" aria-hidden="true">&bull;</span>
                         <span><%= t("views.articles.edited_html", date: local_date(@article.edited_at, show_year: @article.edited_at.year != Time.current.year)) %></span>
                       <% end %>
@@ -237,7 +243,9 @@
                 <% end %>
                 <%= @article.type_of == "status" ? @article.title_finalized : @article.title %>
               </h1>
-              <%= render "opini/articles/share", article: @article, placement: "header" if opini_article %>
+              <%# Fork Opini Portal (UX4, T-03 dek; UX-05c satu area bagikan di footer, header hanya tombol "Bagikan") %>
+              <%= render "opini/articles/dek", article: @article if opini_article %>
+              <%= render "opini/articles/share_jump" if opini_article %>
 
               <% if @article.type_of == "full_post" %>
                 <% cache("main-article-tags-#{@article.cached_tag_list_array.sort.join('-')}", expires_in: 72.hours) do %>

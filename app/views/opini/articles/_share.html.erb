@@ -2,12 +2,13 @@
     Locals: article, placement (opsional: "header" | "footer" | "profile", default "footer").
     Untuk profil penulis (placement "profile"), beri url:, whatsapp_url:, heading: dan article boleh nil.
     Bisa dirender lebih dari sekali per halaman => id heading unik per penempatan. %>
-<% placement = %w[header profile].include?(local_assigns[:placement].to_s) ? local_assigns[:placement].to_s : "footer" %>
+<%# UX4: varian "header" dihapus; satu area bagikan di akhir tulisan (id="bagikan", sasaran tombol Bagikan di header). %>
+<% placement = local_assigns[:placement].to_s == "profile" ? "profile" : "footer" %>
 <% title_id = "opini-share-title-#{placement}" %>
 <% share_url = local_assigns[:url] || article_url(article) %>
 <% whatsapp_url = local_assigns[:whatsapp_url] || opini_whatsapp_url(article) %>
 <% heading = local_assigns[:heading] || t("views.opini.article.share.heading") %>
-<section class="opini-share opini-share--<%= placement %>" aria-labelledby="<%= title_id %>">
+<section class="opini-share opini-share--<%= placement %>"<% if placement == "footer" %> id="bagikan"<% end %> aria-labelledby="<%= title_id %>">
   <h2 class="opini-share__title<%= " screen-reader-only" if placement != "footer" %>" id="<%= title_id %>"><%= heading %></h2>
   <div class="opini-share__actions">
     <a class="opini-share__button opini-share__button--whatsapp" href="<%= whatsapp_url %>" target="_blank" rel="noopener noreferrer"
@@ -19,6 +20,14 @@
       <%= crayons_icon_tag("link", width: 18, height: 18, class: "opini-share__icon", "aria-hidden": "true") %>
       <span><%= t("views.opini.article.share.copy") %></span>
     </button>
+    <% if placement == "footer" && article %>
+      <% opini_share_networks(article).each do |network| %>
+        <a class="opini-share__button" href="<%= network[:href] %>" target="_blank" rel="noopener noreferrer"
+           aria-label="<%= t("views.opini.article.share.#{network[:key]}_label") %>">
+          <span><%= t("views.opini.article.share.#{network[:key]}") %></span>
+        </a>
+      <% end %>
+    <% end %>
   </div>
   <p class="opini-share__status" role="status" aria-live="polite" data-opini-copy-status></p>
 </section>

@@ -1,0 +1,5 @@
+<%# Fork Opini Portal (UX4, T-03): dek (description tulisan penulis) di bawah judul; kosong bila hanya potongan otomatis body. Locals: article. %>
+<% dek = opini_article_dek(article) %>
+<% if dek %>
+  <p class="opini-article__dek"><%= dek %></p>
+<% end %>

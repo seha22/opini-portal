@@ -59,6 +59,24 @@ module Opini
       listing_blank || Opini::Home::Queries.channel_empty?(tag)
     end
 
+    # Fork Opini Portal (UX4, T-07): halaman /t/<kanal> memakai kartu editorial + tautan halaman berikutnya
+    # (bukan kartu feed forum + infinite scroll JS) untuk kanal resmi, di balik flag :opini_home.
+    def opini_channel_cards?(tag)
+      Opini::Home.enabled? && Opini::Channels.official?(tag)
+    end
+
+    # Tautan "Lihat tulisan lainnya". Dengan filter waktu: path filter + ?page=N (param `page` lolos filter Fastly).
+    def opini_channel_next_path(tag, page:)
+      timeframe = params[:timeframe].to_s
+      base = tag_path(tag.name)
+      # Tanpa filter waktu: bentuk kanonik /t/<kanal>/page/N (sama dengan canonical dan sidebar).
+      return "#{base}/page/#{page}" if timeframe.blank?
+
+      base = "#{base}/#{timeframe}" if timeframe == Timeframe::LATEST_TIMEFRAME
+      base = "#{base}/top/#{timeframe}" if Timeframe::FILTER_TIMEFRAMES.include?(timeframe)
+      "#{base}?page=#{page}"
+    end
+
     # Kanal resmi pertama pada tag artikel -> { slug:, name: } atau nil.
     def opini_channel_badge(article, tags_by_name)
       slug = Opini::Channels.channel_for(article)

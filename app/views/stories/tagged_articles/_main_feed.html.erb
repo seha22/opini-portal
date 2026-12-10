@@ -1,6 +1,10 @@
+<% if opini_channel_cards?(@tag) %><%# Fork Opini Portal (UX4, T-07): kartu editorial untuk kanal resmi (flag :opini_home) %>
+  <%= render "opini/tags/stories", stories: @stories, tag: @tag, page: @page, per_page: @number_of_articles %>
+<% else %>
 <% preload_tag_colors(@stories) %>
 <%= render_story_cards(@stories, featured: false) %>
 <% if @stories.size > 1 %>
   <div class="placeholder-div"></div>
 <% end %>
 <div class="single-article-small-pic" id="article-index-hidden-div" style="display:none"></div>
+<% end %>

@@ -1,0 +1,19 @@
+<%# Fork Opini Portal (UX4, T-05): breadcrumb Beranda > Kanal > judul (halaman saat ini, tidak ditautkan).
+    Tanpa data per-pengguna (halaman di-cache edge). Tanpa kanal resmi: Beranda > judul. Locals: article. %>
+<% items = opini_breadcrumb_items(article) %>
+<nav class="opini-breadcrumb" aria-label="<%= t("views.opini.article.breadcrumb.aria_label") %>">
+  <ol class="opini-breadcrumb__list">
+    <% items.each do |item| %>
+      <% if item[:url] %>
+        <li class="opini-breadcrumb__item"><a class="opini-breadcrumb__link" href="<%= item[:url] %>"><%= item[:name] %></a></li>
+      <% else %>
+        <li class="opini-breadcrumb__item opini-breadcrumb__item--current" aria-current="page"><span><%= item[:name] %></span></li>
+      <% end %>
+    <% end %>
+  </ol>
+</nav>
+<% unless internal_navigation? || user_signed_in? %>
+  <script type="application/ld+json">
+    <%= json_escape(opini_breadcrumb_json_ld(article, items).to_json).html_safe %>
+  </script>
+<% end %>

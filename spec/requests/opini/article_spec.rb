@@ -54,35 +54,33 @@ RSpec.describe "Opini article page" do
       get article.path
       expect(response).to have_http_status(:ok)
       expect(doc.at_css("article#article-show-container.opini-article")).to be_present
-      badge = doc.at_css(".opini-kicker__badge")
-      expect(badge["href"]).to eq("/t/#{slugs.first}")
+      # UX4 (T-05): kanal tampil di breadcrumb (bukan lagi badge kicker), tidak dua kali.
+      expect(doc.at_css(".opini-kicker__badge")).to be_nil
+      crumb = doc.css(".opini-breadcrumb a").last
+      expect(URI(crumb["href"]).path).to eq("/t/#{slugs.first}")
       expect(doc.at_css(".opini-kicker__read").text).to match(/\d+/)
     end
 
-    it "places the top share block right after the title and the other in the footer" do
+    it "has a single share area in the footer and only a small Bagikan jump link under the title" do
       get article.path
-      top = doc.at_css(".crayons-article__header__meta .opini-share--header")
-      expect(top).to be_present
-      expect(top.previous_element.name).to eq("h1")
-      expect(doc.at_css(".opini-article-footer .opini-share--footer")).to be_present
+      expect(doc.css(".opini-share").size).to eq(1)
+      expect(doc.at_css(".opini-article-footer .opini-share--footer#bagikan")).to be_present
+      expect(doc.at_css(".crayons-article__header__meta .opini-share-jump a")["href"]).to eq("#bagikan")
     end
 
-    it "gives each share block a unique heading id referenced by its aria-labelledby" do
+    it "gives the share block a unique heading id referenced by its aria-labelledby" do
       get article.path
       ids = doc.css("[id]").pluck("id")
       expect(ids.size).to eq(ids.uniq.size)
-      blocks = doc.css(".opini-share")
-      expect(blocks.size).to eq(2)
-      blocks.each { |b| expect(doc.css("##{b['aria-labelledby']}").size).to eq(1) }
+      doc.css(".opini-share").each { |b| expect(doc.css("##{b['aria-labelledby']}").size).to eq(1) }
     end
 
-    it "renders the WhatsApp share link safely and the copy button, at the top and the bottom" do
+    it "renders the WhatsApp share link safely and the copy button once, with an aria-live status" do
       get article.path
       links = doc.css(".opini-share__button--whatsapp")
-      expect(links.size).to eq(2)
-      expect(links.pluck("href").uniq.size).to eq(1)
-      expect(doc.css("[data-opini-copy-link]").pluck("data-url")).to eq([article_url(article)] * 2)
-      expect(doc.css(".opini-share [data-opini-copy-status][aria-live]").size).to eq(2)
+      expect(links.size).to eq(1)
+      expect(doc.css("[data-opini-copy-link]").pluck("data-url")).to eq([article_url(article)])
+      expect(doc.css(".opini-share [data-opini-copy-status][aria-live]").size).to eq(1)
       link = links.first
       expect(link["href"]).to start_with("https://wa.me/?text=")
       expect(CGI.unescape(link["href"])).to include("Esai Uji Coba", article_url(article))

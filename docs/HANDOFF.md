@@ -858,3 +858,58 @@ Tidak ada temuan Critical. Ditindaklanjuti: empty state juga tampil bila daftar 
 ### Hasil tes
 - `bundle exec rspec spec/requests/opini spec/services/opini spec/helpers/opini spec/requests/stories* spec/i18n_spec.rb spec/tasks/opini* spec/requests/articles_spec.rb spec/requests/tags_spec.rb`: 989 contoh, 0 gagal.
 - `bundle exec rubocop app/services/opini app/helpers/opini spec/services/opini spec/tasks/opini_uiux_spec.rb spec/requests/opini`: 89 berkas, 0 offense. `bundle exec erb_lint` pada 6 ERB: bersih. `yarn build`: lulus.
+
+## UX4 - Halaman baca artikel (UX-05b, UX-05c, T-03, T-04, T-05, T-07)
+
+Semua perubahan di balik flag `opini_article` (halaman baca) dan `opini_home` (kartu kanal). Tidak ada perubahan data DB dan tidak ada langkah baru di `opini:uiux:apply`.
+
+### Berkas baru
+- `app/views/opini/articles/_dek.html.erb`, `_breadcrumb.html.erb`, `_share_jump.html.erb`, `app/views/opini/tags/_stories.html.erb`.
+- `spec/requests/opini/ux4_reading_spec.rb` (22 contoh).
+
+### Berkas opini yang diubah
+- `app/helpers/opini/reading_helper.rb` (dek, Diperbarui, breadcrumb + JSON-LD, tautan jejaring), `app/helpers/opini/home_helper.rb` (`opini_channel_cards?`, `opini_channel_next_path`), `app/services/opini/channels.rb` (`official?`).
+- `app/views/opini/articles/_share.html.erb` (varian header dihapus, `id="bagikan"`, tombol X/Facebook/LinkedIn), `_kicker.html.erb` (local `show_channel`).
+- `app/assets/stylesheets/opini/_article.scss`, locale `config/locales/views/opini/{id,en,fr,pt}.yml`.
+- `spec/requests/opini/article_spec.rb` disesuaikan (satu blok bagikan, kanal di breadcrumb).
+
+### Berkas inti Forem yang disentuh (semua bertanda "Fork Opini Portal (UX4)")
+| Berkas | Perubahan | Alasan | Dampak merge |
+| --- | --- | --- | --- |
+| `app/views/articles/show.html.erb` | render breadcrumb (+ kicker tanpa badge kanal), dek, tombol "Bagikan" menggantikan blok bagikan header; cabang "Diperbarui" untuk `opini_article` | titik render halaman baca editorial (sudah disentuh F3/F12) | kecil; 3 titik di header |
+| `app/views/stories/tagged_articles/_main_feed.html.erb` | cabang `opini_channel_cards?` ke `opini/tags/stories`, sisanya identik | T-07 | konflik bila upstream mengubah berkas ini (isi 4 baris) |
+| `app/views/stories/tagged_articles/index.html.erb` | `data-disable-infinite-scroll` juga true untuk kanal resmi; placeholder `#loading-articles` tidak dirender | feed JS pengguna masuk memakai kartu forum `buildArticleHTML`, bercampur dengan kartu editorial bila tidak dimatikan | 2 baris |
+| `app/controllers/stories/tagged_articles_controller.rb` | `opini_channel_cards?` (memoized); ukuran halaman 15 (bukan 5) dan jendela 3 bulan halaman 1 berlaku juga untuk pengguna masuk di kanal resmi | tanpa infinite scroll, pengguna masuk butuh halaman penuh dan daftar sama dengan pengunjung (cache edge vary X-Loggedin; hindari scan penuh hotness_score) | 3 baris |
+
+### Keputusan (konservatif; pertanyaan di bawah)
+- **Dek**: tampil bila `description` ada, tidak kosong, dan bukan hasil otomatis. Deteksi otomatis (`Opini::ReadingHelper#opini_article_dek`): setelah squish dan membuang elipsis akhir ("..." atau "…"), description adalah awalan teks body (`Article#body_text`, sumber yang sama dengan `processed_description`), atau sama dengan kalimat cadangan "Tulisan oleh <nama>" di salah satu locale. Konsekuensi: description penulis yang kebetulan sama dengan awal paragraf pertama disembunyikan (dek akan mengulang isi). Teks di-escape oleh ERB.
+- **Bagikan**: satu area di footer (`#bagikan`: WhatsApp, Salin tautan dengan `role=status aria-live=polite` "Tautan disalin", X, Facebook, LinkedIn; tanpa Telegram). Header hanya tautan kecil "Bagikan" ke `#bagikan` (tanpa `navigator.share`; anchor sudah cukup dan tanpa JS). URL pakai `article_url` (kanonik), `target=_blank`, `rel="noopener noreferrer"`, `aria-label`. Menu bawaan di dropdown "..." kiri tidak diubah dan tidak disembunyikan: ia di balik tombol, bukan tombol terlihat ganda. Tidak ada elemen fixed baru. Tombol reaksi/boost tidak disentuh.
+- **Diperbarui**: `Diperbarui <time datetime=ISO8601>6 Des 2026</time>`, hanya bila `should_show_updated_on?` (bawaan) dan `edited_at - published_at > 1 jam`. Teks dari `views.opini.article.updated_html`; format tanggal dari `views.opini.card.date_format` (bulan Indonesia, UX2). Halaman bawaan (flag mati) tetap "Diedit pada".
+- **Breadcrumb**: Beranda > Kanal (tautan `/t/<kanal>`) > judul (`aria-current="page"`, tidak ditautkan, disembunyikan di layar < 640px). Badge kanal di kicker dihapus supaya kanal tidak tampil dua kali (kicker tetap memuat label kurasi, jenis tulisan, estimasi baca). Tanpa kanal resmi: Beranda > judul. JSON-LD `BreadcrumbList` memakai `json_escape(to_json)` dan hanya untuk pengunjung keluar bukan navigasi InstantClick (pola sama dengan JSON-LD artikel). Tanpa data per pengguna.
+
+### Hasil T-07 (halaman kanal): DIIMPLEMENTASIKAN
+Bukti kelayakan: satu titik render (`_main_feed`), `@stories` sudah `ArticleDecorator` dengan kolom yang dibutuhkan kartu, `opini_render_cards` bebas data per pengguna, `page` termasuk param aman Fastly. Risiko utama (feed JS pengguna masuk di `app/assets/javascripts/initializers/initScrolling.js`, `buildArticleHTML`) ditutup dengan `data-disable-infinite-scroll="true"` (dibaca di `initScrolling.js:725`) sehingga tidak ada kartu forum yang ditempel. Cakupan: hanya kanal resmi `Opini::Channels` dan hanya saat `opini_home` menyala; tag lain dan flag mati tetap kartu forum. Halaman 1 + tautan "Lihat tulisan lainnya" (`/t/<kanal>/page/N`; dengan filter waktu `?page=N`), empty state UX3 tetap. Total inti: sekitar 13 baris di 3 berkas (melebihi "1-2 berkas" karena controller perlu jumlah/jendela yang sama; dibenarkan di tabel).
+Risiko/keterbatasan: (1) bila jumlah tulisan tepat kelipatan 15, tombol terakhir mengarah ke halaman kosong (tidak ada hitung total di jalur ini); (2) pengunjung keluar masih melihat daftar angka halaman bawaan di sidebar di samping tombol "Lihat tulisan lainnya"; (3) `/latest` dan `/top/week` ikut kartu editorial; (4) halaman mengubah ukuran per halaman pengguna masuk dari 5 ke 15 hanya pada kanal resmi.
+
+### Cache
+Tidak ada `current_user`/`session_current_user_id` baru. Breadcrumb, dek, bagikan, kartu kanal identik untuk semua penonton (vary X-Loggedin hanya mengubah JSON-LD, pola bawaan). Param `page` ada di `safe_params_list.vcl`.
+
+### Urutan deploy
+1. Deploy kode staging; bangun ulang aset (SCSS berubah). Tanpa rake baru, tanpa migrasi.
+2. Purge cache edge halaman artikel dan tag (atau tunggu TTL; purge otomatis hanya saat artikel terbit/diedit).
+3. Cek: satu artikel dengan dek, breadcrumb, tombol Bagikan menuju footer; `/t/opini`, `/t/nasional` (kartu editorial, "Lihat tulisan lainnya"), tag bebas (kartu forum).
+Rollback: matikan flag `opini_home` (kartu kanal) / `opini_article` (halaman baca), atau revert commit.
+
+### Pertanyaan keputusan untuk user
+1. Dek: sembunyikan description yang sama dengan awal body (sekarang) atau selalu tampilkan bila penulis mengisi?
+2. Menu bagikan bawaan di dropdown kiri (X/LinkedIn/Facebook/Mastodon): biarkan (sekarang) atau sembunyikan lewat CSS?
+3. Telegram di area bagikan: perlu?
+4. Kartu editorial untuk tag non-kanal (tag bebas): tetap kartu forum (sekarang)?
+
+### Hasil tinjauan kode (reviewer terpisah)
+Tidak ada Critical. Ditindaklanjuti: pengguna masuk di kanal resmi kini memakai jendela 3 bulan yang sama dengan pengunjung (daftar sama, tanpa scan penuh); tautan halaman berikutnya memakai bentuk kanonik `/page/N`; `aria-label` tombol Bagikan fr/pt memuat teks terlihat; URL X memakai `x.com/intent/post`. Diterima/dicatat: butir 1-2 di "Risiko/keterbatasan"; heuristik dek (di atas).
+
+### Hasil tes
+- `bundle exec rspec spec/requests/opini/ux4_reading_spec.rb`: 22 contoh, 0 gagal.
+- Regresi: `bundle exec rspec spec/requests/opini spec/helpers/opini spec/services/opini spec/i18n_spec.rb spec/tasks/opini* spec/requests/articles_spec.rb spec/requests/stories_show_spec.rb spec/requests/stories_index_spec.rb spec/requests/tags_spec.rb spec/requests/stories`: 1000 contoh, 0 gagal.
+- `bundle exec rubocop` pada berkas helper/service/controller/spec yang diubah: 0 offense. `bundle exec erb_lint` pada 9 ERB: bersih. `RAILS_ENV=test bin/rails assets:precompile`: lulus (`public/assets` dihapus; tidak di-track). `yarn build`: tidak perlu (tidak ada JS yang disentuh).

@@ -19,6 +19,11 @@ module Opini
       ids.filter_map { |id| by_id[id] }
     end
 
+    # Fork Opini Portal (UX4, T-07): apakah tag adalah kanal resmi (dasar kartu editorial di /t/<kanal>).
+    def self.official?(tag)
+      tag.present? && tag_ids.include?(tag.id)
+    end
+
     def self.channel_for(article)
       (slugs & article.cached_tag_list_array).first
     end

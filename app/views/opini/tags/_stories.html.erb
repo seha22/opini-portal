@@ -1,0 +1,13 @@
+<%# Fork Opini Portal (UX4, T-07): daftar kartu editorial untuk halaman kanal /t/<kanal> (kanal resmi, flag :opini_home).
+    Tanpa data per-pengguna (halaman di-cache edge). Locals: stories, tag, page, per_page. %>
+<% preload_tag_colors(stories) %>
+<section class="opini-feed" data-opini-channel-feed>
+  <div class="opini-feed__list">
+    <%= opini_render_cards(stories, variant: "list") %>
+  </div>
+  <% if stories.size >= per_page && page < Stories::TaggedArticlesController::MAX_PAGE %>
+    <p class="opini-feed__more">
+      <a class="c-cta c-cta--secondary" rel="next" href="<%= opini_channel_next_path(tag, page: page + 1) %>" data-no-instant><%= t("views.opini.article.channel_more") %></a>
+    </p>
+  <% end %>
+</section>

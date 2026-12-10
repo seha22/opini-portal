@@ -53,7 +53,7 @@
     data-params="<%= params.merge(sort_by: "hotness_score", sort_direction: "desc").to_json(only: %i[tag username sort_by sort_direction]) %>" data-which=""
     data-tag="<%= @tag.name %>"
     data-feed="<%= params[:timeframe] || "base-feed" %>"
-    data-disable-infinite-scroll="<%= (!user_signed_in?).to_s %>"
+    data-disable-infinite-scroll="<%= (!user_signed_in? || opini_channel_cards?(@tag)).to_s %>"<%# Fork Opini Portal (UX4, T-07): kanal resmi memakai paginasi "Lihat tulisan lainnya", bukan infinite scroll JS %>
     data-requires-approval="<%= @tag.requires_approval %>"
     data-articles-since="<%= Timeframe.datetime_iso8601(params[:timeframe]) %>">
   <%= render "stories/tagged_articles/sidebar" %>
@@ -153,7 +153,7 @@
         <%= t("views.stories.sort.signin_html", path: subforem_aware_sign_up_url(sign_up_path(signup_subforem: RequestStore.store[:subforem_id]))) %>
       </div>
     <% end %>
-    <% if user_signed_in? %>
+    <% if user_signed_in? && !opini_channel_cards?(@tag) %>
     <div class="loading-articles" id="loading-articles">
       <%= t("core.loading") %>
     </div>

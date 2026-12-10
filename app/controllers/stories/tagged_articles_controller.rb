@@ -53,8 +53,18 @@ module Stories
       end
     end
 
+    # Fork Opini Portal (UX4, T-07): kanal resmi dengan kartu editorial (flag :opini_home).
+    def opini_channel_cards?
+      return @opini_channel_cards if defined?(@opini_channel_cards)
+
+      @opini_channel_cards = Opini::Home.enabled? && Opini::Channels.official?(@tag)
+    end
+
     def set_number_of_articles(tag:)
-      @number_of_articles = user_signed_in? && !agent_page_request? ? 5 : SIGNED_OUT_RECORD_COUNT
+      # Fork Opini Portal (UX4, T-07): kanal resmi (flag :opini_home) tanpa infinite scroll,
+      # jadi ukuran halaman sama untuk semua.
+      paged_by_js = user_signed_in? && !agent_page_request? && !opini_channel_cards?
+      @number_of_articles = paged_by_js ? 5 : SIGNED_OUT_RECORD_COUNT
       # stories/tagged_articles/_sidebar only renders pagination (which reads
       # @num_published_articles) for signed-out requests on supported tags.
       return if user_signed_in? || !tag.supported?
@@ -144,7 +154,7 @@ module Stories
         # can narrow the scan before sorting by hotness_score. Supported tags always
         # have plenty of recent content, so this is safe and avoids scanning the
         # full history of a high-volume tag.
-        if @page == 1 && (!user_signed_in? || agent_page_request?)
+        if @page == 1 && (!user_signed_in? || agent_page_request? || opini_channel_cards?)
           stories = stories.where("published_at > ?", 3.months.ago)
         end
         stories.order(hotness_score: :desc).where(home_feed_eligibility_clause)

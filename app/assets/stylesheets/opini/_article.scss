@@ -41,8 +41,23 @@
       order: 5;
     }
 
+    > .opini-breadcrumb {
+      order: -1; // UX4: di atas kicker
+    }
+
     > .opini-kicker {
       order: 0;
+    }
+
+    // UX4 (T-03): dek tepat di bawah judul, lebar baca sama (mengikuti kolom header).
+    > .opini-article__dek {
+      order: 1;
+      margin: 0 0 var(--su-3);
+      color: var(--base-70);
+      font-family: var(--opini-serif);
+      font-size: var(--fs-l);
+      line-height: 1.45;
+      overflow-wrap: anywhere;
     }
 
     > h1 {
@@ -256,28 +271,86 @@
     font-size: var(--fs-s);
   }
 
-  // Varian atas (di bawah judul): satu deret ringkas, tanpa judul visual.
-  // Status tidak memesan ruang saat kosong; teks muncul tepat di bawah tombol.
-  &--header {
-    margin: var(--su-2) 0 var(--su-3);
+  // UX4: area bagikan dapat dituju lewat #bagikan; beri ruang agar tidak tertutup header lengket.
+  &--footer {
+    scroll-margin-top: var(--su-10, 5rem);
+  }
+}
 
-    .opini-share__actions {
-      flex-wrap: wrap;
-      gap: var(--su-2);
+// UX4 (UX-05c): tombol kecil "Bagikan" di bawah judul, menuju area bagikan di akhir tulisan.
+.opini-share-jump {
+  margin: var(--su-1) 0 var(--su-2);
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--su-1);
+    min-height: 2.75rem; // target sentuh >= 44px
+    color: var(--base-70);
+    font-size: var(--fs-s);
+    font-weight: var(--fw-medium);
+    text-decoration: underline;
+
+    &:hover {
+      color: var(--body-color);
     }
 
-    .opini-share__button {
-      padding: 0 var(--su-3);
-      font-size: var(--fs-s);
+    &:focus-visible {
+      outline: 2px solid var(--accent-brand);
+      outline-offset: 2px;
+    }
+  }
+}
+
+// UX4 (T-05): breadcrumb di atas kicker.
+.opini-breadcrumb {
+  margin: 0 0 var(--su-1);
+  font-size: var(--fs-s);
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    color: var(--base-70);
+
+    + .opini-breadcrumb__item::before {
+      content: '\203A'; // ›
+      margin-inline: var(--su-2);
+      color: var(--base-50);
     }
 
-    .opini-share__status {
-      min-height: 0;
-      margin-top: var(--su-1);
+    &--current {
+      // Judul panjang tidak perlu diulang di layar kecil (h1 tepat di bawahnya).
+      display: none;
 
-      &:empty {
-        margin: 0;
+      @media (min-width: 640px) {
+        display: inline-flex;
+        max-width: 24rem;
+
+        span {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
       }
+    }
+  }
+
+  &__link {
+    color: var(--base-70);
+    text-decoration: underline;
+
+    &:hover {
+      color: var(--body-color);
     }
   }
 }
