@@ -2,7 +2,7 @@
 
 Sumber audit: "Audit UI/UX Portal Berita DikabarinAja" (7 halaman, 9 Desember 2026, benchmark Kompasiana dan Kumparan), dikirim user 9 Des 2026. Audit sendiri menyebut bahwa detail tiap temuan perlu dikonfirmasi ulang terhadap build staging terbaru dan belum ada inspeksi kode/CSS. Dokumen ini adalah hasil konfirmasi tersebut lewat pembacaan HTML staging (HTTP, tanpa browser) dan penelusuran kode di branch `staging`.
 
-Status: **perencanaan saja**. Belum ada perubahan kode, konfigurasi, atau deploy. Rencana kerja umum: [rencana.md](rencana.md).
+Status (10 Des 2026): UX1-UX3 sudah di-deploy ke staging; UX4 (`5ff0e76cc`), UX5 (`d15e0d5c1`), UX6 (`8d77b7573`) sudah di-commit di `staging` dan **belum di-deploy** (menunggu persetujuan user). Dokumen ini awalnya perencanaan saja. Rencana kerja umum: [rencana.md](rencana.md).
 
 Prinsip: fitur bawaan Forem, lalu konfigurasi admin (Pages, Navigation Links, Settings), lalu locale `id`, lalu CSS tema/opini, dan terakhir view/kode inti. Branding dan logo DikabarinAja yang dipasang user tidak diubah. Atribusi Forem di footer dipertahankan (kewajiban AGPL, lihat AGENTS.md butir 6).
 
@@ -156,3 +156,11 @@ Aturan data: perubahan yang menyentuh isi database staging (banner di Pages, bag
 ## 7. Di luar lingkup dokumen ini
 
 Menulis atau menerbitkan konten, media sosial, perubahan DNS, deploy produksi, dan perubahan branding/logo.
+
+## 8. Status pelaksanaan UX4-UX6 (10 Des 2026)
+
+- **UX4** `5ff0e76cc`: dek di bawah judul (disembunyikan bila hanya potongan otomatis body), satu area bagikan `#bagikan` di footer artikel + tautan "Bagikan" di header, "Diperbarui <tanggal>" (> 1 jam setelah terbit), breadcrumb + JSON-LD BreadcrumbList, **T-07 diimplementasikan**: kanal resmi `/t/<kanal>` memakai kartu editorial (flag `opini_home`), infinite scroll JS dimatikan di sana, tombol "Lihat tulisan lainnya". Sentuhan inti: 4 berkas (dicatat di HANDOFF).
+- **UX5** `d15e0d5c1`: UX-07 fallback bio + ajakan "Lengkapi bio Anda" khusus pemilik (dirender tersembunyi, diaktifkan JS karena halaman di-cache edge), terjemahan devise (konfirmasi, undangan, sandi, mailer), "Bergabung" di kartu pratinjau, subjek/isi surel review memakai locale situs (penyebab bahasa Inggris: job Sidekiq berlocale `:en`), pesan username akurat, langkah data `rename_pedoman_heading`.
+- **UX6** `8d77b7573`: UX-08 a11y/performa, **T-01 = data tersimpan `http://`** (ENV sudah https) lewat langkah `https_asset_urls` dan `logo_aspect_ratio`, T-10 `docs/design-tokens.md`, `docs/qa-rilis.md` (skor before; kolom after diisi setelah deploy).
+- **Belum:** UX-08 usability test dengan pengguna nyata, T-09 sudah (pesan username), T-11 (progres baca) tidak dikerjakan.
+- **Urutan deploy:** deploy staging, `opini:uiux:apply[dry_run]`, `opini:uiux:apply` (dua kali; kedua "tidak ada perubahan"), `opini:uiux:status`, lalu Lighthouse "after".
