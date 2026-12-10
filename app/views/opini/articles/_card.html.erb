@@ -7,9 +7,6 @@
     Satu tautan utama = judul, diperluas ke seluruh kartu lewat ::after (stretched link);
     badge dan penulis tetap tautan terpisah di atasnya. Gambar dekoratif => alt="" (judul ada di sebelahnya). %>
 <% heading = heading.to_i.between?(2, 4) ? heading.to_i : 3 %>
-<% user = story.cached_user %>
-<% author = opini_author_name(user) %>
-<% time = opini_card_time(story) %>
 <% compact = variant == "compact" %>
 <article class="opini-card opini-card--<%= variant %>">
   <% if compact %>
@@ -28,22 +25,7 @@
     </div>
   <% end %>
   <div class="opini-card__body">
-    <% if compact && Opini::ArticleKinds.enabled? %>
-      <%= opini_kind_label(story) %>
-    <% end %>
-    <% unless compact %>
-      <p class="opini-card__meta">
-        <%= opini_kind_label(story) if Opini::ArticleKinds.enabled? %>
-        <%= render "opini/articles/curation_labels", labels: local_assigns[:labels] %><%# Fork Opini Portal (F8) %>
-        <% if badge %>
-          <a class="opini-card__badge" href="<%= tag_path(badge[:slug]) %>"><%= badge[:name] %></a>
-        <% end %>
-        <% if time %>
-          <time class="opini-card__time" datetime="<%= time[:iso] %>"><%= time[:label] %></time>
-        <% end %>
-        <span class="opini-card__read"><%= t("views.opini.card.reading_time", count: opini_reading_minutes(story)) %></span>
-      </p>
-    <% end %>
+    <%= render "opini/articles/curation_labels", labels: local_assigns[:labels] unless compact %>
     <%= content_tag("h#{heading}", class: "opini-card__title") do %>
       <a class="opini-card__link" href="<%= story.path %>"><%= story.title %></a>
     <% end %>
@@ -53,25 +35,6 @@
         <p class="opini-card__excerpt"><%= excerpt %></p>
       <% end %>
     <% end %>
-    <footer class="opini-card__footer">
-      <% if user %>
-        <a class="opini-card__author" href="/<%= user.username %>">
-          <% if !compact && user.profile_image_90.present? %>
-            <img class="opini-card__avatar" src="<%= user.profile_image_90 %>" width="28" height="28" alt="" loading="lazy" decoding="async">
-          <% end %>
-          <span class="opini-card__author-name"><%= author %></span>
-        </a>
-        <%= opini_writer_badge(story.user_id, icon_only: true) %><%# Fork Opini Portal (F11) %>
-      <% end %>
-      <% unless compact %>
-        <span class="opini-card__stats">
-          <%# Sprint 1A: statistik berupa teks terlihat ("3 nilai · 0 komentar"), tanpa ikon SVG dan tanpa teks sr-only ganda. %>
-          <%# Fork Opini Portal (F9): kosakata "nilai" saat flag :opini_reactions nyala (kunci cache ikut token flag) %>
-          <span class="opini-card__stat"><%= Opini::Reactions.enabled? ? t("opini.reactions.card.ratings", count: story.public_reactions_count) : t("views.opini.card.reactions", count: story.public_reactions_count) %></span>
-          <span class="opini-card__sep" aria-hidden="true">·</span>
-          <span class="opini-card__stat"><%= t("views.opini.card.comments", count: story.comments_count) %></span>
-        </span>
-      <% end %>
-    </footer>
+    <%= render "opini/articles/card_meta", story: story, badge: badge, avatar: !compact %>
   </div>
 </article>

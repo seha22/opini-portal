@@ -35,7 +35,9 @@ module Stories
         )
       end
 
-      set_surrogate_key_header @stories.map(&:record_key), @tag.record_key, tag_feed_surrogate_key
+      # Fork Opini Portal (Sprint 2C): label dan lencana kanal ikut purge saat flag berubah.
+      metadata_keys = [Opini::ArticleKinds::SURROGATE_KEY, Opini::WriterBadge::SURROGATE_KEY] if opini_channel_cards?
+      set_surrogate_key_header @stories.map(&:record_key), @tag.record_key, tag_feed_surrogate_key, metadata_keys
       set_cache_control_headers(86_400,
                                 stale_while_revalidate: 1000,
                                 stale_if_error: 86_400)
@@ -93,6 +95,8 @@ module Stories
       # Full-post feed cards never read processed_html (only status previews do),
       # so skip hydrating that heavy column for every story on the page.
       stories = stories.reselect(*(stories.select_values - [:processed_html]))
+      # Fork Opini Portal (Sprint 2C): metadata jenis untuk kartu editorial pada kanal resmi.
+      stories = stories.select(:opini_kind, :opini_unverified) if opini_channel_cards? && Opini::ArticleKinds.enabled?
       # Signed-out and agent renders go through URL.article, which reads each org story's
       # organization (custom domain check); batch those into one query.
       stories = stories.preload(:organization) if !user_signed_in? || agent_page_request?

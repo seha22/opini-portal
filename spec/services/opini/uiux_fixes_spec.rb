@@ -11,6 +11,19 @@ RSpec.describe Opini::UiuxFixes, type: :service do
     described_class.call(io: io, **opts)
   end
 
+  it "prepares a public Kriteria Kurasi page if article kinds are enabled without curation setup" do
+    allow(FeatureFlag).to receive(:enabled?).with(:opini_article_kinds).and_return(true)
+
+    run(dry_run: true)
+    expect(Page.exists?(slug: "kriteria-kurasi")).to be(false)
+
+    run
+    page = Page.find_by!(slug: "kriteria-kurasi")
+    expect(page.path).to eq("/kriteria-kurasi")
+    expect(page.processed_html).to include("Jenis tulisan", "Fakta", "Fiksi", "Kriteria Kurasi")
+    expect(run).to eq(0)
+  end
+
   describe "strip_draft_banners" do
     def make_page(slug, body)
       create(:page, slug: slug, title: "Judul #{slug}", body_markdown: body, is_top_level_path: true,

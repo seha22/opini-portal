@@ -1,4 +1,3 @@
-<% user = story.cached_user %>
 <article class="opini-pick">
   <% if story.main_image.present? %>
     <a class="opini-pick__media" href="<%= story.path %>" tabindex="-1" aria-hidden="true">
@@ -6,15 +5,8 @@
     </a>
   <% end %>
   <div class="opini-pick__body">
-    <%= opini_kind_label(story) if Opini::ArticleKinds.enabled? %>
     <%= render "opini/articles/curation_labels", labels: local_assigns[:labels] %><%# Fork Opini Portal (F8) %>
-    <% if badge %>
-      <a class="opini-pick__badge" href="<%= tag_path(badge[:slug]) %>"><%= badge[:name] %></a>
-    <% end %>
     <h3 class="opini-pick__title"><a href="<%= story.path %>"><%= story.title %></a></h3>
-    <p class="opini-pick__byline">
-      <%= t("views.opini.hero.by", name: user&.name.presence || user&.username) %>
-      <%= opini_writer_badge(story.user_id, icon_only: true) %>
-    </p>
+    <%= render "opini/articles/card_meta", story: story, badge: badge, avatar: false %>
   </div>
 </article>

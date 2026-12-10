@@ -37,7 +37,7 @@ module Opini
 
     STEPS = %i[
       strip_draft_banners strip_seha_internal_note rename_pedoman rename_pedoman_heading
-      remove_duplicate_hiburan_nav link_help_pages https_asset_urls logo_aspect_ratio
+      remove_duplicate_hiburan_nav explain_article_kinds link_help_pages https_asset_urls logo_aspect_ratio
     ].freeze
 
     BANNER_PATTERN = /^[ \t]*#{Regexp.escape(DRAFT_BANNER)}[ \t]*\r?\n(?:[ \t]*\r?\n)*/
@@ -301,6 +301,42 @@ module Opini
     # T-02: tautan footer ke halaman bantuan program, setelah tautan tata kelola (urutan terakhir section other).
     def link_help_pages
       HELP_PAGES.each { |help| link_help_page(help) }
+    end
+
+    # Sprint 2C: tautan bantuan kartu memakai halaman Kriteria Kurasi yang sama.
+    def explain_article_kinds
+      return say("explain_article_kinds: tidak ada perubahan") unless Opini::ArticleKinds.enabled?
+
+      meta = Opini::Setup::CURATION_PAGE
+      page = Page.find_or_initialize_by(slug: meta[:slug], subforem_id: nil)
+      if page.persisted?
+        unless page.is_top_level_path?
+          return say("explain_article_kinds: page #{page.slug} bukan halaman tingkat atas, dilewati")
+        end
+
+        if page.body_markdown.blank? || page.uses_page_template? || page.redirect_to_url.present?
+          return say("explain_article_kinds: page #{page.slug} memakai format khusus, dilewati")
+        end
+        if page.body_markdown.lines.any? { |line| line.strip == PageContent::ARTICLE_KINDS_HEADING }
+          return say("explain_article_kinds: tidak ada perubahan")
+        end
+      end
+
+      @pending += 1
+      return say("explain_article_kinds: page #{page.slug} #{verb_pending} (tambah Jenis tulisan)") if @dry_run
+
+      if page.new_record?
+        name = Settings::Community.community_name
+        page.assign_attributes(title: meta[:title], description: "#{meta[:title]} #{name}", template: "contained",
+                               is_top_level_path: true, body_markdown: PageContent.kriteria_kurasi(name))
+      else
+        page.body_markdown = "#{page.body_markdown}\n\n#{PageContent.article_kinds_section}\n"
+      end
+      page.save!
+      say "explain_article_kinds: bagian Jenis tulisan ditambahkan ke page #{page.slug}"
+    rescue ActiveRecord::RecordInvalid => e
+      @pending -= 1
+      say "explain_article_kinds: GAGAL page #{page.slug}: #{e.message}"
     end
 
     def link_help_page(help)

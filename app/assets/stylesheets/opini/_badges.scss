@@ -43,8 +43,8 @@
   }
 }
 
-.opini-card__footer > .opini-writer-badge {
+.opini-card__byline-author > .opini-writer-badge {
   position: relative;
   z-index: 1;
-  margin-inline: calc(var(--su-2) - var(--su-4)) auto;
+  flex: none;
 }

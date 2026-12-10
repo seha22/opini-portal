@@ -3,6 +3,8 @@ module Opini
   module PageContent
     module_function
 
+    ARTICLE_KINDS_HEADING = "## Jenis tulisan".freeze
+
     def about(name)
       <<~MD
         # Tentang #{name}
@@ -124,7 +126,18 @@ module Opini
 
         ## Catatan
         Label dapat dicabut kapan saja. Keberatan dapat disampaikan lewat halaman [Kontak Pengaduan](/contact).
+
+        #{article_kinds_section}
       MD
+    end
+
+    def article_kinds_section
+      kinds = Opini::ArticleKinds::KINDS.map do |kind|
+        label = I18n.t("opini.kinds.options.#{kind}", locale: :id)
+        explanation = I18n.t("opini.kinds.help.#{kind}", locale: :id)
+        "- **#{label}**. #{explanation}"
+      end
+      [ARTICLE_KINDS_HEADING, "", *kinds].join("\n")
     end
 
     # Fork Opini Portal (F10): bantuan Topik Pilihan & Kegiatan. Tanpa hadiah uang atau pendaftaran berbayar.

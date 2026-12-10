@@ -12,6 +12,8 @@ const config = {
     kind: 'Jenis tulisan',
     choose: 'Pilih jenis',
     sources: 'Sumber',
+    sources_hint: 'Satu tautan atau rujukan per baris.',
+    sources_suggestion: 'Disarankan mencantumkan sumber.',
     unverified: 'Belum terverifikasi',
     remove_origin: 'Hapus tautan',
     origin: 'Menanggapi: %{title}',
@@ -21,7 +23,9 @@ const config = {
 
 it('edits metadata, clears the origin and sends only article values', () => {
   const Harness = () => {
-    const [values, setValues] = useState(articleKindValues(config));
+    const [values, setValues] = useState(
+      articleKindValues({ ...config, kind: 'fakta', unverified: true }),
+    );
     return (
       <div>
         <ArticleKinds
@@ -39,8 +43,6 @@ it('edits metadata, clears the origin and sends only article values', () => {
 
   expect(getByText('Menanggapi: <Tulisan asal>')).toBeInTheDocument();
   expect(queryByLabelText('Belum terverifikasi')).toBeNull();
-  fireEvent.change(getByLabelText('Jenis tulisan'), { target: { value: 'fakta' } });
-  fireEvent.click(getByLabelText('Belum terverifikasi'));
   fireEvent.input(getByLabelText('Sumber'), { target: { value: 'Catatan' } });
   fireEvent.click(getByRole('button', { name: 'Hapus tautan' }));
   expect(JSON.parse(getByRole('status').textContent)).toEqual({
@@ -55,6 +57,33 @@ it('passes F12 config through without the F4 editor or with F7 review alone', ()
   const review = { labels: { submit: 'Ajukan' } };
   expect(parseOpiniConfig(JSON.stringify({ kinds: config }))).toEqual({ kinds: config });
   expect(parseOpiniConfig(JSON.stringify({ review, kinds: config }))).toEqual({ review, kinds: config });
+});
+
+it('suggests a source only for facts without an HTTP(S) source line', () => {
+  const props = { config, onChange: jest.fn() };
+  const values = articleKindValues(config);
+  const suggestion = config.labels.sources_suggestion;
+  const { getByLabelText, queryByText, rerender } = render(
+    <ArticleKinds {...props} values={{ ...values, opiniKind: 'opini' }} />,
+  );
+
+  expect(queryByText(suggestion)).toBeNull();
+  rerender(<ArticleKinds {...props} values={{ ...values, opiniKind: 'fakta' }} />);
+  expect(getByLabelText('Sumber')).toHaveAccessibleDescription(`${config.labels.sources_hint} ${suggestion}`);
+  rerender(
+    <ArticleKinds
+      {...props}
+      values={{ ...values, opiniKind: 'fakta', opiniSources: 'Catatan\nhttps://\nhttps://contoh.id/%ZZ' }}
+    />,
+  );
+  expect(queryByText(suggestion)).toBeInTheDocument();
+  rerender(
+    <ArticleKinds
+      {...props}
+      values={{ ...values, opiniKind: 'fakta', opiniSources: 'Catatan\n https://contoh.id/data ' }}
+    />,
+  );
+  expect(queryByText(suggestion)).toBeNull();
 });
 
 it('honors removal in a locally saved draft and ignores stale origin IDs', () => {

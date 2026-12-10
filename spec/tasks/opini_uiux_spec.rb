@@ -82,4 +82,18 @@ RSpec.describe "Opini uiux tasks", type: :task do
     expect { run(:apply) }.to output(/tidak ada perubahan/).to_stdout
     expect { run(:status) }.to output(/tidak ada perubahan/).to_stdout
   end
+
+  it "adds kind explanations to Kriteria Kurasi once and preserves the existing copy" do
+    allow(FeatureFlag).to receive(:enabled?).with(:opini_article_kinds).and_return(true)
+    criteria = create(:page, slug: "kriteria-kurasi", title: "Kriteria Kurasi", body_markdown: "Teks redaksi.",
+                             template: "contained", is_top_level_path: true)
+
+    expect { run(:apply, "dry_run") }.to output(/explain_article_kinds:.*akan diubah/).to_stdout
+    expect { run(:status) }.to output(/explain_article_kinds:.*perlu diterapkan/).to_stdout
+    expect(criteria.reload.body_markdown).to eq("Teks redaksi.")
+    expect { run(:apply) }.to output(/explain_article_kinds:.*ditambahkan/).to_stdout
+    expect(criteria.reload.body_markdown).to start_with("Teks redaksi.")
+    expect(criteria.processed_html).to include("Jenis tulisan", "Fakta", "Fiksi")
+    expect { run(:apply) }.to output(/explain_article_kinds: tidak ada perubahan/).to_stdout
+  end
 end

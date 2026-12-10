@@ -233,16 +233,12 @@
     grid-column: 1;
     grid-row: 1;
     min-width: 0;
+    display: grid;
+    gap: var(--su-2);
   }
 
   &:not(:has(.opini-pick__media)) {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  &__badge {
-    color: var(--opini-accent);
-    font-size: var(--fs-s);
-    font-weight: var(--fw-medium);
   }
 
   &__title {
@@ -261,12 +257,6 @@
         color: var(--opini-accent);
       }
     }
-  }
-
-  &__byline {
-    margin: var(--su-1) 0 0;
-    color: var(--opini-ink-soft);
-    font-size: var(--fs-s);
   }
 }
 

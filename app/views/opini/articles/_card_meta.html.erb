@@ -1,0 +1,48 @@
+<%# Fork Opini Portal (Sprint 2C): metadata publik yang sama untuk setiap kartu editorial. %>
+<% user = story.cached_user %>
+<% time = opini_card_time(story) %>
+<footer class="opini-card__meta">
+  <% if Opini::ArticleKinds.enabled? && (kind_label = opini_kind_label(story)) %>
+    <% help_id = "opini-kind-help-#{SecureRandom.hex(8)}" %>
+    <% explanation = t("opini.kinds.help.#{story.opini_kind}") %>
+    <% help_description = t("opini.kinds.help_aria", kind: t("opini.kinds.options.#{story.opini_kind}")) %>
+    <% help_label = t("opini.kinds.help_link") %>
+    <div class="opini-card__kind-row">
+      <%= kind_label %>
+      <details class="opini-card__kind-help">
+        <summary title="<%= explanation %>"
+                 aria-label="<%= "#{help_label} #{help_description}" %>"
+                 aria-describedby="<%= help_id %>"><%= help_label %></summary>
+        <div class="opini-card__kind-explanation">
+          <p id="<%= help_id %>"><%= explanation %></p>
+          <a href="/kriteria-kurasi"><%= t("opini.curation.index.criteria") %></a>
+        </div>
+      </details>
+    </div>
+  <% end %>
+  <div class="opini-card__byline">
+    <% if user %>
+      <span class="opini-card__byline-author">
+        <a class="opini-card__author" href="/<%= user.username %>">
+          <% if avatar && user.profile_image_90.present? %>
+            <img class="opini-card__avatar" src="<%= user.profile_image_90 %>" width="28" height="28" alt="" loading="lazy" decoding="async">
+          <% end %>
+          <span class="opini-card__author-name"><%= opini_author_name(user) %></span>
+        </a>
+        <%= opini_writer_badge(story.user_id, icon_only: true) %>
+      </span>
+    <% end %>
+    <% if badge %>
+      <a class="opini-card__badge" href="<%= tag_path(badge[:slug]) %>"><%= badge[:name] %></a>
+    <% end %>
+    <% if time %>
+      <time class="opini-card__time" datetime="<%= time[:iso] %>"><%= time[:label] %></time>
+    <% end %>
+  </div>
+  <div class="opini-card__stats">
+    <%# Fork Opini Portal (F9/Sprint 1A): kosakata "nilai" hanya saat flag :opini_reactions nyala. %>
+    <span class="opini-card__stat"><%= Opini::Reactions.enabled? ? t("opini.reactions.card.ratings", count: story.public_reactions_count) : t("views.opini.card.reactions", count: story.public_reactions_count) %></span>
+    <span class="opini-card__sep" aria-hidden="true">·</span>
+    <span class="opini-card__stat"><%= t("views.opini.card.comments", count: story.comments_count) %></span>
+  </div>
+</footer>

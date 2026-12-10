@@ -3,7 +3,6 @@ module Opini
     extend ActiveSupport::Concern
 
     included do
-      before_validation :normalize_opini_unverified, if: :opini_article_meta_applicable?
       validate :validate_opini_article_meta, if: :opini_article_meta_applicable?
     end
 
@@ -14,10 +13,13 @@ module Opini
     end
 
     def normalize_opini_unverified
-      self.opini_unverified = opini_kind == "fakta" && opini_unverified?
+      without_public_sources = opini_sources.blank? && (published? || opini_review_staged?)
+      self.opini_unverified = opini_kind == "fakta" && (opini_unverified? || without_public_sources)
     end
 
     def validate_opini_article_meta
+      # Gerbang tinjauan dapat mengubah status terbit dalam before_validation.
+      normalize_opini_unverified
       requires_kind = opini_publication_requested? || (published? && opini_kind_in_database.present?)
       if requires_kind && opini_kind.blank?
         errors.add(:base, I18n.t("opini.kinds.errors.kind_required"))
@@ -46,13 +48,9 @@ module Opini
       if lines.any? { |line| line.length > Opini::ArticleKinds::MAX_SOURCE_LENGTH }
         errors.add(:base, I18n.t("opini.kinds.errors.source_too_long", count: Opini::ArticleKinds::MAX_SOURCE_LENGTH))
       end
-      return unless opini_kind == "fakta"
+      return unless opini_kind == "fakta" && opini_unverified? && opini_sources.present?
 
-      if opini_unverified && opini_sources.present?
-        errors.add(:base, I18n.t("opini.kinds.errors.unverified_with_sources"))
-      elsif !opini_unverified && opini_sources.blank? && (published? || opini_publication_requested?)
-        errors.add(:base, I18n.t("opini.kinds.errors.sources_required"))
-      end
+      errors.add(:base, I18n.t("opini.kinds.errors.unverified_with_sources"))
     end
 
     def validate_opini_origin

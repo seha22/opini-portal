@@ -12,9 +12,26 @@ export function articleKindValues(config, saved = {}) {
   };
 }
 
+function hasSourceLink(sources) {
+  return sources.split(/\r?\n/).some((line) => {
+    const source = line.trim();
+    if (!/^https?:\/\/(?!\/)[!-~]+$/i.test(source) || /\\|%(?![a-f0-9]{2})/i.test(source)) {
+      return false;
+    }
+
+    try {
+      return Boolean(new URL(source).hostname);
+    } catch {
+      return false;
+    }
+  });
+}
+
 export const ArticleKinds = ({ config, values, onChange }) => {
   const { labels, options, origin } = config;
   const { opiniKind, opiniSources, opiniUnverified, opiniRespondsToId } = values;
+  const showSourceSuggestion =
+    opiniKind === 'fakta' && labels.sources_suggestion && !hasSourceLink(opiniSources);
 
   return (
     <div className="opini-kind-editor text-padding">
@@ -64,26 +81,21 @@ export const ArticleKinds = ({ config, values, onChange }) => {
           className="crayons-textfield"
           rows={3}
           value={opiniSources}
-          aria-describedby="opini-sources-hint"
+          aria-describedby={showSourceSuggestion
+            ? 'opini-sources-hint opini-sources-suggestion'
+            : 'opini-sources-hint'}
           onInput={(event) => {
             const sources = event.currentTarget.value;
             onChange({ opiniSources: sources, opiniUnverified: !sources.trim() && opiniUnverified });
           }}
         />
         <p id="opini-sources-hint" className="crayons-field__description">{labels.sources_hint}</p>
+        {showSourceSuggestion && (
+          <p id="opini-sources-suggestion" className="crayons-field__description" aria-live="polite">
+            {labels.sources_suggestion}
+          </p>
+        )}
       </div>
-      {opiniKind === 'fakta' && (
-        <label className="opini-kind-editor__unverified">
-          <input
-            type="checkbox"
-            className="crayons-checkbox"
-            checked={opiniUnverified}
-            disabled={Boolean(opiniSources.trim())}
-            onChange={(event) => onChange({ opiniUnverified: event.currentTarget.checked })}
-          />
-          {labels.unverified}
-        </label>
-      )}
     </div>
   );
 };

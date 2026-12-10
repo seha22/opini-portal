@@ -66,10 +66,10 @@ RSpec.describe "Opini article kinds" do
     expect(response).to have_http_status(:unprocessable_entity)
     expect(response.parsed_body["base"]).to include("Pilih jenis tulisan sebelum menerbitkan.")
 
-    post "/articles", params: { article: params_v2.merge(opiniKind: "opini") }, as: :json
+    post "/articles", params: { article: params_v2.merge(opiniKind: "fakta") }, as: :json
     expect(response).to have_http_status(:ok)
     article = Article.find(response.parsed_body["id"])
-    expect(article).to have_attributes(published: false, opini_kind: "opini")
+    expect(article).to have_attributes(published: false, opini_kind: "fakta", opini_unverified: true)
     expect(article.opini_review).to be_menunggu_tinjauan
 
     admin = create(:user, :admin)
@@ -144,7 +144,7 @@ RSpec.describe "Opini article kinds" do
 
     post "/api/articles", headers: headers, as: :json, params: {
       article: { title: "Laporan API", body_markdown: "Isi laporan API.", published: true,
-                 opini_kind: "fakta", opini_unverified: true }
+                 opini_kind: "fakta" }
     }
     expect(response).to have_http_status(:created)
     article = Article.find(response.parsed_body["id"])

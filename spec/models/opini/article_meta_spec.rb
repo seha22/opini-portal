@@ -22,14 +22,29 @@ RSpec.describe Opini::ArticleMeta do
     expect(legacy.update(opini_kind: "")).to be(false)
   end
 
-  it "requires a source or an explicit unverified declaration for facts at publication" do
+  it "publishes facts without sources and marks them as unverified" do
+    FeatureFlag.enable(flag)
+
+    expect(draft.update(published: true, opini_kind: "fakta", opini_sources: "  \n")).to be(true)
+    expect(draft.reload).to be_opini_unverified
+  end
+
+  it "still rejects an explicit unverified declaration alongside sources" do
     FeatureFlag.enable(flag)
 
     expect(draft.update(opini_kind: "fakta")).to be(true)
-    expect(draft.update(published: true)).to be(false)
     expect(draft.update(published: true, opini_unverified: true)).to be(true)
     expect(draft.update(opini_sources: "Rujukan tertulis")).to be(false)
     expect(draft.update(opini_sources: "Rujukan tertulis", opini_unverified: false)).to be(true)
+  end
+
+  it "allows a source to be added to a regular fact draft without changing a verification flag" do
+    FeatureFlag.enable(flag)
+
+    draft.update!(opini_kind: "fakta")
+
+    expect(draft.reload).not_to be_opini_unverified
+    expect(draft.update(opini_sources: "https://example.com/source")).to be(true)
   end
 
   it "bounds source lines and rejects unknown kinds" do
