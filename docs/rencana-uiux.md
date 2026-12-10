@@ -2,7 +2,7 @@
 
 Sumber audit: "Audit UI/UX Portal Berita DikabarinAja" (7 halaman, 9 Desember 2026, benchmark Kompasiana dan Kumparan), dikirim user 9 Des 2026. Audit sendiri menyebut bahwa detail tiap temuan perlu dikonfirmasi ulang terhadap build staging terbaru dan belum ada inspeksi kode/CSS. Dokumen ini adalah hasil konfirmasi tersebut lewat pembacaan HTML staging (HTTP, tanpa browser) dan penelusuran kode di branch `staging`.
 
-Status (10 Des 2026): UX1-UX3 sudah di-deploy ke staging; UX4 (`5ff0e76cc`), UX5 (`d15e0d5c1`), UX6 (`8d77b7573`) sudah di-commit di `staging` dan **belum di-deploy** (menunggu persetujuan user). Dokumen ini awalnya perencanaan saja. Rencana kerja umum: [rencana.md](rencana.md).
+Status (10 Des 2026): UX1-UX3 sudah di-deploy ke staging; UX4 (`5ff0e76cc`), UX5 (`d15e0d5c1`), UX6 (`8d77b7573`) serta perbaikan T-01 (`bb7b017b1`) sudah di-deploy ke staging 10 Des 2026 (lihat HANDOFF). Dokumen ini awalnya perencanaan saja. Rencana kerja umum: [rencana.md](rencana.md).
 
 Prinsip: fitur bawaan Forem, lalu konfigurasi admin (Pages, Navigation Links, Settings), lalu locale `id`, lalu CSS tema/opini, dan terakhir view/kode inti. Branding dan logo DikabarinAja yang dipasang user tidak diubah. Atribusi Forem di footer dipertahankan (kewajiban AGPL, lihat AGENTS.md butir 6).
 

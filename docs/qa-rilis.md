@@ -8,16 +8,18 @@ Format sel: skor. Kolom LCP dalam detik.
 
 | Halaman | Perangkat | Perf (before) | Perf (after) | A11y (before) | A11y (after) | Best Pract. (before) | Best Pract. (after) | SEO (before) | SEO (after) | LCP (before) | LCP (after) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Artikel | desktop | 55 | | 96 | | 78 | | 100 | | 9,3 | |
-| Artikel | mobile | 81 | | 100 | | 79 | | 100 | | 3,8 | |
-| Beranda | desktop | 94 | | 97 | | 78 | | 100 | | n/a | |
-| Beranda | mobile | 92 | | 100 | | 79 | | 100 | | 2,7 | |
-| Kanal `/t/<kanal>` | desktop | 95 | | 91 | | 78 | | 100 | | n/a | |
-| Kanal `/t/<kanal>` | mobile | 97 | | 96 | | 79 | | 100 | | n/a | |
-| Masuk `/enter` | desktop | 97 | | 92 | | 78 | | 92 | | n/a | |
-| Masuk `/enter` | mobile | 81 | | 92 | | 79 | | 92 | | 4,4 | |
-| Profil | desktop | 93 | | 97 | | 78 | | 100 | | n/a | |
-| Profil | mobile | 88 | | 100 | | 79 | | 100 | | 3,4 | |
+| Artikel | desktop | 55 | 83 (93) | 96 | 96 | 78 | 100 | 100 | 100 | 9,3 | 2,1 (1,3) |
+| Artikel | mobile | 81 | 65 (85) | 100 | 100 | 79 | 100 | 100 | 100 | 3,8 | 8,7 (3,8) |
+| Beranda | desktop | 94 | 99 | 97 | 97 | 78 | 100 | 100 | 100 | 1,1 | 0,6 |
+| Beranda | mobile | 92 | 92 | 100 | 100 | 79 | 100 | 100 | 100 | 2,7 | 2,7 |
+| Kanal `/t/<kanal>` | desktop | 95 | 99 | 91 | 96 | 78 | 100 | 100 | 100 | 0,9 | 0,5 |
+| Kanal `/t/<kanal>` | mobile | 97 | 92 | 96 | 100 | 79 | 100 | 100 | 100 | 1,8 | 2,5 |
+| Masuk `/enter` | desktop | 97 | 98 | 92 | 100 | 78 | 100 | 92 | 100 | 0,7 | 0,4 |
+| Masuk `/enter` | mobile | 81 | 98 | 92 | 100 | 79 | 100 | 92 | 100 | 4,4 | 1,8 |
+| Profil | desktop | 93 | 98 | 97 | 97 | 78 | 100 | 100 | 100 | 1,1 | 0,6 |
+| Profil | mobile | 88 | 89 (94) | 100 | 100 | 79 | 100 | 100 | 100 | 3,4 | 3,4 (2,9) |
+
+Catatan pengukuran "after": 10 Des 2026 sekitar 13.40 WIB, setelah deploy staging `bb7b017b1` dan `opini:uiux:apply`. Satu run per halaman; artikel dan profil diukur ulang (after2) karena run pertama artikel mobile menurun tajam (perf 65, LCP 8,7 dtk) dan profil desktop gagal (PROTOCOL_TIMEOUT). Angka dalam kurung = run ulang. Variasi antar-run besar (jaringan/server staging), jadi skor performa satu run tidak boleh dibaca sebagai regresi atau peningkatan pasti. JSON: `/workspace/uiux-a11y/after/` dan `/workspace/uiux-a11y/after2/`.
 
 Target kelulusan UX6 (bukan jaminan): Best Practices >= 95 (hilangnya mixed content `http://`), SEO `/enter` 100 (meta description), Accessibility >= 98 di semua halaman.
 
@@ -25,16 +27,16 @@ Target kelulusan UX6 (bukan jaminan): Best Practices >= 95 (hilangnya mixed cont
 
 | Audit | Temuan sebelum | Perbaikan UX6 | Terverifikasi (after) |
 | :--- | :--- | :--- | :--- |
-| `is-on-https` / mixed content | logo, cover artikel 1-5, avatar user 1 memakai `http://` | langkah data `https_asset_urls` (`opini:uiux:apply`) | [ ] |
-| `link-name` | tautan Algolia di form pencarian tanpa nama | `aria-label` di `SearchForm.jsx` | [ ] |
-| `label-content-name-mismatch` | tombol ikuti dan tombol aksi artikel | label ikuti diawali teks terlihat; aria-label tombol aksi dihapus (nama dari teks terlihat) | [ ] |
-| `heading-order` `/t/<kanal>` | h3 sidebar langsung setelah h1 | h3 menjadi h2 (kelas sama) | [ ] |
-| `link-in-text-block` | tautan dalam teks hanya beda warna | garis bawah lewat `_a11y.scss` | [ ] |
-| `color-contrast` `/enter` | teks keterangan grey-500 | `--card-color-secondary` lewat `_a11y.scss` | [ ] |
-| `meta-description` `/enter` | kosong | `content_for :page_meta` dari locale | [ ] |
-| `unsized-images` logo | `img.site-logo__img` tanpa width/height | width/height dari rasio logo; langkah `logo_aspect_ratio` mengisi rasio bila kosong | [ ] |
-| `lcp-lazy-loaded` profil | kartu pertama `loading="lazy"` | kartu pertama eager + `fetchpriority="high"` | [ ] |
-| `total-byte-weight` / `uses-optimized-images` | avatar user 4 asli 1,98 MB; cover PNG 600 KB | unggahan avatar baru dibatasi 1600 px. Berkas lama TIDAK diubah (butuh unggah ulang atau imgproxy) | [ ] |
+| `is-on-https` / mixed content | logo, cover artikel 1-5, avatar user 1 memakai `http://` | langkah data `https_asset_urls` (`opini:uiux:apply`) | [x] lulus di semua halaman; curl: 0 kemunculan `http://opini-staging` di 19 halaman |
+| `link-name` | tautan Algolia di form pencarian tanpa nama | `aria-label` di `SearchForm.jsx` | [ ] **belum**: tautan server-rendered di `app/views/layouts/_top_bar.html.erb` (baris 51) masih tanpa aria-label dan tanpa teks (branding Algolia mati); hanya komponen JS `SearchForm.jsx` yang diperbaiki. Perbaikan kecil tersisa (belum dikerjakan/deploy) |
+| `label-content-name-mismatch` | tombol ikuti dan tombol aksi artikel | label ikuti diawali teks terlihat; aria-label tombol aksi dihapus (nama dari teks terlihat) | [x] tidak muncul lagi |
+| `heading-order` `/t/<kanal>` | h3 sidebar langsung setelah h1 | h3 menjadi h2 (kelas sama) | [x] tidak muncul lagi |
+| `link-in-text-block` | tautan dalam teks hanya beda warna | garis bawah lewat `_a11y.scss` | [x] tidak muncul lagi |
+| `color-contrast` `/enter` | teks keterangan grey-500 | `--card-color-secondary` lewat `_a11y.scss` | [x] tidak muncul lagi |
+| `meta-description` `/enter` | kosong | `content_for :page_meta` dari locale | [x] SEO /enter 100 |
+| `unsized-images` logo | `img.site-logo__img` tanpa width/height | width/height dari rasio logo; langkah `logo_aspect_ratio` mengisi rasio bila kosong | [x] logo header 160x80. Sisa: logo halaman `/enter` (`img.registration__logo`) masih tanpa ukuran |
+| `lcp-lazy-loaded` profil | kartu pertama `loading="lazy"` | kartu pertama eager + `fetchpriority="high"` | [x] tidak muncul lagi |
+| `total-byte-weight` / `uses-optimized-images` | avatar user 4 asli 1,98 MB; cover PNG 600 KB | unggahan avatar baru dibatasi 1600 px. Berkas lama TIDAK diubah (butuh unggah ulang atau imgproxy) | [ ] masih: avatar 1,98 MB dan cover PNG 600 KB lama |
 
 ## 3. Responsif (lebar 360, 390, 768, 1280 px)
 
