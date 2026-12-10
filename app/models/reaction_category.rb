@@ -45,7 +45,7 @@ class ReactionCategory
     end
   end
 
-  attr_reader :color, :icon, :position, :privileged, :published, :score, :slug
+  attr_reader :color, :privileged, :published, :score, :slug
   alias privileged? privileged
   alias published? published
 
@@ -65,6 +65,15 @@ class ReactionCategory
   # Flag mati => nama bawaan Forem persis.
   def name
     Opini::Reactions.display_name(slug) || @name
+  end
+
+  # Fork Opini Portal (Sprint 2B): urutan dan ikon kategori nilai saat flag :opini_reactions nyala; flag mati = bawaan.
+  def position
+    Opini::Reactions.display_position(slug) || @position
+  end
+
+  def icon
+    Opini::Reactions.display_icon(slug) || @icon
   end
 
   def positive?

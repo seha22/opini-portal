@@ -5,14 +5,18 @@ id:
       labels:
         like: Bermanfaat
         unicorn: Inspiratif
-        exploding_head: Mencerahkan
-        raised_hands: Setuju
-        fire: Tajam
+        exploding_head: Unik
+        raised_hands: Menarik
+        fire: Aktual
       card:
         ratings:
           one: "%{count} nilai"
           other: "%{count} nilai"
       drawer_button: Beri nilai
+      notification:
+        verb_html:
+          one: "%{start}%{actors} memberi nilai pada %{title}%{end} %{reactions}"
+          other: "%{start}%{actors} memberi nilai pada %{title}%{end} %{reactions}"
       top_rated:
         title: Nilai Tertinggi
         aria_label: Tulisan dengan nilai terbanyak dalam 24 jam terakhir

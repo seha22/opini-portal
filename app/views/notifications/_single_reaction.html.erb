@@ -18,15 +18,18 @@
       <%# Fork Opini Portal (F9): label Indonesia saat flag :opini_reactions nyala; bila mati, terjemahan bawaan %>
       <% stock_title = t("views.reactions.category.#{notification.reaction_category}") %>
       <% reaction_title = Opini::Reactions.display_name(notification.reaction_category) || stock_title %>
-      <%= t("views.notifications.reacted.verb_html",
+      <%# Fork Opini Portal (Sprint 2B): "memberi nilai pada ..." + ikon dan label terlihat saat flag nyala %>
+      <% reaction_icon = image_tag(reaction_image(notification.reaction_category),
+                                   class: "reaction-image mx-1 reaction-icon--#{notification.reaction_category}",
+                                   title: reaction_title,
+                                   alt: (Opini::Reactions.enabled? ? "" : nil)) %>
+      <%= t(Opini::Reactions.enabled? ? "opini.reactions.notification.verb_html" : "views.notifications.reacted.verb_html",
             count: 1,
             start: "",
             actors: link_to(notification.user_name, notification.user_path, class: "crayons-link fw-bold"),
             title: title_link,
             end: "",
-            reactions: tag.span(image_tag(reaction_image(notification.reaction_category),
-                                          class: "reaction-image mx-1 reaction-icon--#{notification.reaction_category}",
-                                          title: reaction_title))) %>
+            reactions: tag.span(Opini::Reactions.enabled? ? safe_join([reaction_icon, tag.strong(reaction_title)], " ") : reaction_icon)) %>
     </div>
   </div>
 </div>

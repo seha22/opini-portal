@@ -5,14 +5,18 @@ en:
       labels:
         like: Useful
         unicorn: Inspiring
-        exploding_head: Enlightening
-        raised_hands: Agree
-        fire: Sharp
+        exploding_head: Unique
+        raised_hands: Interesting
+        fire: Timely
       card:
         ratings:
           one: "%{count} rating"
           other: "%{count} ratings"
       drawer_button: Rate this
+      notification:
+        verb_html:
+          one: "%{start}%{actors} rated %{title}%{end} %{reactions}"
+          other: "%{start}%{actors} rated %{title}%{end} %{reactions}"
       top_rated:
         title: Top Rated
         aria_label: Posts with the most ratings in the last 24 hours

@@ -18,7 +18,9 @@
   </div>
 
   <div class="notification__content pt-2">
-    <%= t("views.notifications.reacted.verb_html",
+    <%# Fork Opini Portal (Sprint 2B): "memberi nilai pada ..." + label terlihat saat flag :opini_reactions nyala %>
+    <% opini_ratings = Opini::Reactions.enabled? %>
+    <%= t(opini_ratings ? "opini.reactions.notification.verb_html" : "views.notifications.reacted.verb_html",
           count: notification.actors.size,
           start: tag("span", { class: %w[inline-block py-1] }, true),
           actors: if notification.actors.size == 1
@@ -38,7 +40,12 @@
           reactions: safe_join(
             notification.unique_reaction_categories.filter_map do |category|
               image_path = reaction_image(category)
-              if image_path.present?
+              if image_path.present? && opini_ratings
+                tag.span(safe_join([image_tag(image_path, class: "reaction-image mx-1 my-1 reaction-icon--#{category}", alt: ""),
+                                    tag.strong(reaction_category_name(category))], " "),
+                         class: "crayons-hover-tooltip inline-block mr-1",
+                         data: { tooltip: reaction_category_name(category) })
+              elsif image_path.present?
                 "<span class='crayons-hover-tooltip inline-block' data-tooltip='#{reaction_category_name(category)}'>
                   #{image_tag image_path, class: "reaction-image mx-1 my-1 reaction-icon--#{category}"}
                 </span>".html_safe

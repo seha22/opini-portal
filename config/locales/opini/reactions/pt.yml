@@ -5,14 +5,18 @@ pt:
       labels:
         like: Útil
         unicorn: Inspirador
-        exploding_head: Esclarecedor
-        raised_hands: Concordo
-        fire: Afiado
+        exploding_head: Único
+        raised_hands: Interessante
+        fire: Atual
       card:
         ratings:
           one: "%{count} avaliação"
           other: "%{count} avaliações"
       drawer_button: Avaliar
+      notification:
+        verb_html:
+          one: "%{start}%{actors} avaliou %{title}%{end} %{reactions}"
+          other: "%{start}%{actors} avaliaram %{title}%{end} %{reactions}"
       top_rated:
         title: Mais bem avaliados
         aria_label: Textos mais avaliados nas últimas 24 horas

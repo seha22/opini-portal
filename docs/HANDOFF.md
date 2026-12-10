@@ -1158,3 +1158,44 @@ Tanggal: 10 Des 2026. Belum di-commit/deploy (orkestrator). Keputusan user: `doc
 ### Sprint 2A: hasil review terpisah
 - Tidak ada temuan Critical. Important (kolom tengah bergantung urutan impor CSS) diperbaiki: selector `.crayons-layout.crayons-layout--opini-article`; `.article-wrapper { max-width }` yang tidak perlu dihapus.
 - Diterima/dicatat: tanpa `.crayons-layout__sidebar-right`, `billboardInteractivity.jsx` dan `shared/_billboard.html.erb` jatuh ke cabang `document.body.appendChild` (billboard minimized muncul di akhir body atau tidak ada; tidak error). Preload font berlaku juga bagi pembaca yang memilih font comic/mono (sedikit boros). `local('Georgia')` tidak ada di Android/Linux, jadi fallback ber-size-adjust hanya membantu sebagian platform. Heading isi mengikuti font pilihan pembaca (satu font).
+
+## Sprint 2B - Kategori nilai
+
+Keputusan user: jantung diganti kategori nilai ala Kompasiana (Aktual, Inspiratif, Bermanfaat, Menarik, Unik). Tanpa slug baru dan tanpa migrasi; semua di balik flag `:opini_reactions` (flag mati = tampilan bawaan Forem persis).
+
+### Pemetaan akhir (slug tetap, hanya label/ikon/urutan)
+| Urutan | Slug | id | en | Ikon di drawer |
+| --- | --- | --- | --- | --- |
+| 1 | fire | Aktual | Timely | `fire.svg` (bawaan) |
+| 2 | unicorn | Inspiratif | Inspiring | `multi-unicorn.svg` (bawaan) |
+| 3 | like | Bermanfaat | Useful | `opini/reaction-bermanfaat.svg` (baru, bohlam; menggantikan sparkle-heart) |
+| 4 | raised_hands | Menarik | Interesting | `raised-hands.svg` (bawaan) |
+| 5 | exploding_head | Unik | Unique | `exploding-head.svg` (bawaan) |
+
+- fr/pt diisi sederhana (D'actualité/Atual, Intéressant/Interessante, Unique/Único, dst).
+- Label lama Mencerahkan, Setuju, Tajam hilang. Data reaksi lama tidak berubah: reaksi `exploding_head` yang dulu "Mencerahkan" kini tampil "Unik", `raised_hands` "Setuju" menjadi "Menarik", `fire` "Tajam" menjadi "Aktual". Makna agak bergeser untuk reaksi lama (staging hanya data uji).
+- Tombol utama "Beri nilai": ikon `sparkles.svg` (bawaan crayons, mengikuti warna teks) dan varian aktif `opini/sparkles-active.svg` (baru, kuning, `image_tag`). Bukan jantung. Teks tetap menyertai ikon (tooltip "Beri nilai", aria-label tiap kategori).
+- Urutan lewat `ReactionCategory#position` (override saat flag nyala, `Opini::Reactions::DISPLAY_POSITIONS`); `config/reactions.yml` tidak diubah. Ikon lewat `ReactionCategory#icon` (`Opini::Reactions::ICON_OVERRIDES`). Satu titik, otomatis berlaku di drawer, rincian per kategori (`_multiple_engagements`), `reaction-category-resources` (ikon ringkasan kartu JS), notifikasi, dan serializer feed.
+- Notifikasi (flag nyala): "X memberi nilai pada <judul> [ikon] **Label**" (kunci `opini.reactions.notification.verb_html`, 4 locale); label kini terlihat, bukan hanya tooltip.
+- Cache: `CACHE_VERSION` menjadi `opini-reactions-v2`, `cache_token` menjadi `r2-<locale>` sehingga fragmen beranda lama terbuang saat deploy. Setelah deploy: `bin/rails opini:reactions:enable` (purge beranda), tanpa migrasi.
+
+### Berkas inti Forem yang disentuh (semua bergerbang flag, berkomentar "Sprint 2B")
+- `app/models/reaction_category.rb`: `position` dan `icon` kini method dengan override (attr_reader dikurangi). Dampak merge kecil.
+- `app/views/articles/_multiple_reactions.html.erb`: ikon tombol utama bersyarat flag.
+- `app/views/notifications/_single_reaction.html.erb`, `_aggregated_reactions.html.erb`: kunci verb dan label terlihat bersyarat flag.
+
+### Yang sengaja tidak diubah / sisa
+- Reaksi komentar tetap jantung bawaan ("Suka", `views.comments.footer.heart.*`): mengubahnya menyentuh helper komentar dan JS; dipertahankan.
+- Teks JS kartu lama (`core.reaction` "Reaksi", `ReactionsCount.jsx`) dan `views.reactions.summary` masih "reaksi" di halaman non-opini (tag/profil memakai kartu JS legacy). JS menambah "s" pada kata, jadi mengganti kata di locale perlu perubahan JS; belum dikerjakan.
+- Bilah sticky mobile memakai partial yang sama (`_multiple_reactions`), jadi otomatis ikut.
+- Tidak ada SCSS/JS disentuh: `yarn build` dan `assets:precompile` tidak diperlukan.
+
+### Tes
+- `spec/services/opini spec/requests/opini spec/helpers/opini spec/i18n_spec.rb spec/tasks/opini_reactions_spec.rb`: 858 contoh, 0 gagal.
+- `spec/requests/reactions_spec.rb spec/requests/notifications_spec.rb spec/models/reaction_spec.rb spec/models/reaction_category_spec.rb spec/views spec/requests/articles_spec.rb spec/requests/stories_show_spec.rb`: 234 contoh, 0 gagal, 1 pending lama.
+- rubocop (4 berkas) dan erb_lint (3 ERB) bersih.
+
+### Sprint 2B: hasil review terpisah
+- Tidak ada Critical. Important diperbaiki: spec notifikasi agregat (2 aktor, 2 kategori) plus escape judul berisi `<script>`; ikon `alt=""` pada notifikasi saat flag nyala (label sudah terlihat). Minor diperbaiki: `app/views/shared/_stats.html.erb` memakai `image_path` (ikon `opini/*` ber-digest; berkas inti, dampak merge kecil, berkomentar Sprint 2B).
+- Dicatat: `Opini::Reactions.refresh_caches!` hanya mem-purge beranda. Halaman artikel (drawer dan resource kategori) mengikuti TTL edge, jadi setelah flag diubah/deploy, artikel yang di-cache Fastly bisa menampilkan label lama sampai TTL habis; bila perlu purge manual artikel di Fastly. Kontras warna ikon bohlam/kilau aktif agak terang (tidak memblokir, label selalu menyertai).
+- Tes ulang: `spec/requests/opini/reactions_spec.rb spec/requests/notifications_spec.rb spec/views`: 108 contoh, 0 gagal, 1 pending lama.

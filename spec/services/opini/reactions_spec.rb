@@ -29,10 +29,31 @@ RSpec.describe Opini::Reactions do
     it "maps the five public slugs to Indonesian labels when the flag is on, leaving slugs untouched" do
       FeatureFlag.enable(described_class::FLAG)
       names = ReactionCategory.for_view.to_h { |category| [category.slug, category.name] }
-      expect(names).to eq(like: "Bermanfaat", unicorn: "Inspiratif", exploding_head: "Mencerahkan",
-                          raised_hands: "Setuju", fire: "Tajam")
+      expect(names).to eq(fire: "Aktual", unicorn: "Inspiratif", like: "Bermanfaat",
+                          raised_hands: "Menarik", exploding_head: "Unik")
       expect(ReactionCategory[:like].as_json).to include(slug: :like, name: "Bermanfaat")
-      expect(described_class.cache_token).to eq("r1-id")
+      expect(described_class.cache_token).to eq("r2-id")
+    end
+
+    it "orders the drawer Aktual, Inspiratif, Bermanfaat, Menarik, Unik without touching config positions" do
+      FeatureFlag.enable(described_class::FLAG)
+      expect(ReactionCategory.for_view.map(&:slug)).to eq(%i[fire unicorn like raised_hands exploding_head])
+      FeatureFlag.disable(described_class::FLAG)
+      expect(ReactionCategory[:like].position).to eq(1)
+    end
+
+    it "keeps the stock order and icons when the flag is off" do
+      expect(ReactionCategory.for_view.map(&:slug)).to eq(%i[like unicorn exploding_head raised_hands fire])
+      expect(ReactionCategory[:like].icon).to eq("sparkle-heart")
+      expect(described_class.display_icon(:like)).to be_nil
+    end
+
+    it "swaps the heart icon of Bermanfaat for a non-heart icon when the flag is on" do
+      FeatureFlag.enable(described_class::FLAG)
+      icons = ReactionCategory.for_view.to_h { |category| [category.slug, category.icon] }
+      expect(icons[:like]).to eq("opini/reaction-bermanfaat")
+      expect(icons.values.join).not_to include("heart")
+      expect(ReactionCategory[:readinglist].icon).to eq("save")
     end
 
     it "does not rename unmapped or privileged categories" do
@@ -43,7 +64,9 @@ RSpec.describe Opini::Reactions do
 
     it "follows the locale" do
       FeatureFlag.enable(described_class::FLAG)
-      I18n.with_locale(:en) { expect(ReactionCategory[:like].name).to eq("Useful") }
+      I18n.with_locale(:en) do
+        expect(ReactionCategory.for_view.map(&:name)).to eq(%w[Timely Inspiring Useful Interesting Unique])
+      end
     end
   end
 

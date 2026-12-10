@@ -7,12 +7,20 @@ module Opini
     # slug => kunci i18n label (opini.reactions.labels.<kunci>)
     LABEL_KEYS = { like: :like, unicorn: :unicorn, exploding_head: :exploding_head,
                    raised_hands: :raised_hands, fire: :fire }.freeze
+    # Sprint 2B: urutan tampil di drawer/rincian (Aktual, Inspiratif, Bermanfaat, Menarik, Unik). Hanya saat flag
+    # nyala; config/reactions.yml tidak berubah.
+    DISPLAY_POSITIONS = { fire: 1, unicorn: 2, like: 3, raised_hands: 4, exploding_head: 5 }.freeze
+    # Sprint 2B: ikon aset (tanpa .svg) yang menggantikan ikon bawaan hanya untuk like (jantung -> bohlam).
+    ICON_OVERRIDES = { like: "opini/reaction-bermanfaat" }.freeze
+    # Sprint 2B: ikon tombol utama "Beri nilai" (bukan jantung): bawaan crayons "sparkles" + varian aktif.
+    MAIN_ICON = "sparkles.svg".freeze
+    MAIN_ICON_ACTIVE = "opini/sparkles-active.svg".freeze
     TOP_RATED_LIMIT = 5
     TOP_RATED_WINDOW = 24.hours # jendela pemberian nilai; Kompasiana memakai 12 jam, situs kecil butuh lebih longgar
     TOP_RATED_ARTICLE_AGE = 7.days # hanya artikel yang terbit dalam rentang ini
     TOP_RATED_MIN = 1
     TOP_RATED_TTL = 10.minutes
-    CACHE_VERSION = "opini-reactions-v1".freeze
+    CACHE_VERSION = "opini-reactions-v2".freeze
 
     module_function
 
@@ -28,9 +36,24 @@ module Opini
       key && I18n.t("opini.reactions.labels.#{key}")
     end
 
+    # Urutan tampilan; nil bila flag mati (posisi bawaan dipakai).
+    def display_position(slug)
+      return unless enabled?
+
+      DISPLAY_POSITIONS[slug.to_s.to_sym]
+    end
+
+    # Ikon pengganti; nil bila flag mati atau slug tidak diganti (ikon bawaan dipakai).
+    def display_icon(slug)
+      return unless enabled?
+
+      ICON_OVERRIDES[slug.to_s.to_sym]
+    end
+
     # Token kunci fragment cache; kosong bila flag mati (kunci lama tetap persis sama).
+    # r2 (Sprint 2B): label/ikon/urutan baru; membuang fragmen r1 saat deploy.
     def cache_token
-      enabled? ? "r1-#{I18n.locale}" : ""
+      enabled? ? "r2-#{I18n.locale}" : ""
     end
 
     # Kategori publik yang dihitung sebagai "nilai": tanpa readinglist (published: false) dan tanpa privileged.

@@ -6,10 +6,11 @@
     aria-pressed="false"
     class="hoverdown-trigger crayons-reaction pseudo-reaction crayons-tooltip__activator relative">
       <span class="crayons-reaction__icon crayons-reaction__icon--borderless crayons-reaction--like crayons-reaction__icon--inactive" style="width: 40px; height: 40px">
-        <%= crayons_icon_tag("heart-plus.svg", aria_hidden: true, height: 24, width: 24) %>
+        <%# Fork Opini Portal (Sprint 2B): ikon kilau (bukan jantung) saat flag :opini_reactions nyala %>
+        <%= crayons_icon_tag(Opini::Reactions.enabled? ? Opini::Reactions::MAIN_ICON : "heart-plus.svg", aria_hidden: true, height: 24, width: 24) %>
       </span>
       <span class="crayons-reaction__icon crayons-reaction__icon--borderless crayons-reaction__icon--active" style="width: 40px; height: 40px">
-        <%= image_tag "heart-plus-active.svg", aria_hidden: true, height: 24, width: 24 %>
+        <%= image_tag(Opini::Reactions.enabled? ? Opini::Reactions::MAIN_ICON_ACTIVE : "heart-plus-active.svg", aria_hidden: true, height: 24, width: 24) %>
       </span>
       <span class="crayons-reaction__count" id="reaction_total_count">
         <span class="bg-base-40 opacity-25 inline-block radius-default" style="height: 16px; width: 16px;"></span>
