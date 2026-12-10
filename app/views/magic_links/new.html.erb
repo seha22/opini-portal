@@ -36,7 +36,8 @@ body {
       <% if Settings::General.original_logo.present? %>
         <div class="logo-area">
           <a href="/">
-          <img class="registration__logo" src="<%= Settings::General.original_logo %>" alt="<%= community_name %>">
+          <%# Fork Opini Portal (Sprint 1B): width/height dari rasio logo + decoding async %>
+          <img class="registration__logo" src="<%= Settings::General.original_logo %>" <%= tag.attributes(opini_logo_size_attributes) %> decoding="async" alt="<%= community_name %>">
           </a>
         </div>
       <% end %>

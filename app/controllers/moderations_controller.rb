@@ -65,6 +65,12 @@ class ModerationsController < ApplicationController
 
   private
 
+  # Fork Opini Portal (Sprint 1B): panel aksi dimuat di iframe (actionsPanel). Dengan mode embed layout
+  # tidak merender top bar, baris kanal opini, dan side bar (body ber-kelas hidden-shell).
+  def embedded_view?
+    action_name == "actions_panel" || super
+  end
+
   def load_article
     authorize(Article, :moderate?)
 

@@ -51,7 +51,8 @@
             data-category="vomit"
             data-reactable-type="<%= @moderatable.class.name %>">
       <%= crayons_icon_tag("twemoji/flag", native: true, class: "mr-1", title: t("views.opini.moderation.panel.flag_icon")) %>
-      <span></span>
+      <%# Fork Opini Portal (Sprint 1B): teks dari locale; sebelumnya CSS ::after hardcode "Flag to Admins". %>
+      <span><%= t("views.moderations.actions.flag_to_admins") %></span>
       <%= crayons_icon_tag(:checkmark, class: "vomit-checkmark", title: t("views.moderations.actions.checkmark")) %>
     </button>
     <% if policy(@moderatable).revoke_publication? %>

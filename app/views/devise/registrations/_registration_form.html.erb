@@ -3,7 +3,8 @@
     <div class="registration__content">
       <% if Settings::General.resized_logo.present? %>
         <a href="/">
-          <img class="registration__logo" src="<%= Settings::General.original_logo %>" alt="<%= community_name %>">
+          <%# Fork Opini Portal (Sprint 1B): width/height dari rasio logo + decoding async (Lighthouse unsized-images); tampilan tetap diatur CSS %>
+          <img class="registration__logo" src="<%= Settings::General.original_logo %>" <%= tag.attributes(opini_logo_size_attributes) %> decoding="async" alt="<%= community_name %>">
         </a>
       <% end %>
 

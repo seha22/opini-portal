@@ -190,10 +190,8 @@
       font-size: var(--fs-s);
       line-height: var(--lh-tight);
       color: var(--base-90);
-
-      &:after {
-        content: 'Flag to Admins';
-      }
+      // Fork Opini Portal (Sprint 1B): teks "Flag to Admins" (::after hardcode)
+      // dipindah ke actions_panel.html.erb agar bisa diterjemahkan.
     }
 
     .vomit-checkmark {

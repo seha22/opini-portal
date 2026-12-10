@@ -48,12 +48,13 @@
               <%= crayons_icon_tag(:search, aria_hidden: true, title: t("views.search.icon.title")) %>
             </button>
 
-            <a class="crayons-header--search-brand-indicator" href="https://www.algolia.com/developers/?utm_source=devto&utm_medium=referral" target="_blank" rel="noopener noreferrer">
-              <% if Settings::General.display_algolia_branding %>
+            <%# Fork Opini Portal (Sprint 1B): tautan Algolia hanya dirender bila branding aktif (sebelumnya tautan kosong tanpa nama aksesibel) dan diberi aria-label. %>
+            <% if Settings::General.display_algolia_branding %>
+              <a class="crayons-header--search-brand-indicator" href="https://www.algolia.com/developers/?utm_source=devto&utm_medium=referral" target="_blank" rel="noopener noreferrer" aria-label="<%= t("views.search.powered_by") %>">
                 <%= t("views.search.powered_by") %>
                 <%= crayons_icon_tag(:algolia, aria_hidden: true, title: t("views.search.icon.title")) %>
-              <% end %>
-            </a>
+              </a>
+            <% end %>
           </div>
         </div>
       </form>
