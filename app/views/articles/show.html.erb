@@ -279,6 +279,7 @@
               <% end %>
               id="article-body">
               <% article_body_html = @article.processed_html_final %>
+              <% article_body_html = opini_fill_image_alts(article_body_html, @article.title) if opini_article %><%# Fork Opini Portal (Sprint 1B): alt gambar body kosong diisi saat render %>
               <% if @article.type_of == "status" && article_body_html.present? %>
                 <% if user_signed_in? %>
                   <div class="pt-2">

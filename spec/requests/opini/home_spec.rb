@@ -194,7 +194,7 @@ RSpec.describe "Opini home" do
         expect(doc.at_css(".opini-hero .opini-card--large h2.opini-card__title")).to be_present
         expect(image["src"]).to include("hero.jpg")
         expect(image["fetchpriority"]).to eq("high")
-        expect(image["alt"]).to eq("")
+        expect(image["alt"]).to eq(with_image.title) # Sprint 1B: alt gambar kartu/hero = judul
         expect(doc.at_css(".opini-hero__label").text).to eq(I18n.t("views.opini.hero.label_featured"))
         expect(doc.css(".opini-pick__title a").map(&:text)).to eq([no_image.title])
       end

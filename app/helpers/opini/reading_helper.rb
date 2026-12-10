@@ -96,5 +96,37 @@ module Opini
     def opini_author_bio(user)
       user.profile&.summary.presence
     end
+
+    ALT_MAX_LENGTH = 125
+
+    # Fork Opini Portal (Sprint 1B): isi alt gambar kosong/hilang di body artikel saat render (isi database
+    # tidak diubah). Prioritas: figcaption pada <figure> induk, selain itu judul artikel. Alt yang sudah ada
+    # tidak ditimpa. HTML masuk sudah disanitasi Forem; hasilnya string biasa (pemanggil tetap memakai
+    # html_safe seperti semula) dan nilai alt di-escape oleh serializer Nokogiri. Murah: tanpa "<img" atau
+    # tanpa gambar beralt kosong, string asli dikembalikan apa adanya (objek yang sama).
+    def opini_fill_image_alts(html, title)
+      return html if html.blank? || html.exclude?("<img")
+
+      fragment = Nokogiri::HTML.fragment(html)
+      blank_images = fragment.css("img").select { |img| img["alt"].to_s.strip.empty? }
+      return html if blank_images.empty?
+
+      fallback = title.to_s.squish.truncate(ALT_MAX_LENGTH)
+      changed = false
+      blank_images.each do |img|
+        alt = opini_image_caption(img).presence || fallback
+        next if alt.blank?
+
+        img["alt"] = alt
+        changed = true
+      end
+      changed ? fragment.to_html : html
+    end
+
+    def opini_image_caption(img)
+      figure = img.ancestors("figure").first
+      caption = figure&.at_css("figcaption")&.text.to_s.squish
+      caption.truncate(ALT_MAX_LENGTH) if caption.present?
+    end
   end
 end

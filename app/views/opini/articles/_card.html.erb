@@ -18,7 +18,7 @@
     <% width, height = Opini::CardHelper::COVER_SIZES.fetch(variant) %>
     <div class="opini-card__media">
       <% if story.main_image.present? %>
-        <img class="opini-card__image" src="<%= cloud_cover_url(story.main_image) %>" width="<%= width %>" height="<%= height %>" alt=""
+        <img class="opini-card__image" src="<%= cloud_cover_url(story.main_image) %>" width="<%= width %>" height="<%= height %>" alt="<%= story.title %>"
              loading="<%= variant == "large" || local_assigns[:eager] ? "eager" : "lazy" %>"<% if local_assigns[:priority] || local_assigns[:eager] %> fetchpriority="high"<% end %> decoding="async">
       <% else %>
         <div class="opini-card__fallback" aria-hidden="true"<% if (style = opini_cover_fallback_style(badge)) %> style="<%= style %>"<% end %>>
