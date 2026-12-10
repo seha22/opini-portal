@@ -15,6 +15,35 @@ pt:
           icon: Edit username
           text_html: "%{start}Your username will be\_%{end}%{button}"
         submit: Create my account
+      confirmation:
+        title: "Ótimo! Agora confirme seu endereço de e-mail."
+        sent_html: "Enviamos um e-mail para %{email}. Clique no botão dentro dele para confirmar seu e-mail."
+        click_here: "Clique aqui"
+        if_not_received: "se você não recebeu o e-mail."
+        reenter: "Digite novamente o endereço de e-mail abaixo para reenviar o link de confirmação"
+        icon_title: "E-mail"
+        email_label: "Endereço de e-mail de confirmação"
+        resend: "Reenviar"
+        dismiss: "Fechar"
+        background: "plano de fundo do forem"
+      invitation:
+        welcome: "Bem-vindo ao %{name}"
+        finish: "Conclua a configuração da sua conta"
+      password_edit:
+        title: "Altere sua senha"
+        new_password: "Nova senha"
+        minimum: "(mínimo de %{count} caracteres)"
+        confirm_password: "Confirme a nova senha"
+        submit: "Alterar minha senha"
+      mailer:
+        welcome: "Bem-vindo%{name}!"
+        confirm_text: "Você pode confirmar o e-mail da sua conta pelo link abaixo:"
+        confirm_button: "Confirmar minha conta"
+        hello: "Olá %{email}!"
+        reset_text: "Alguém solicitou um link para alterar sua senha. Você pode fazer isso pelo link abaixo."
+        reset_button: "Alterar minha senha"
+        ignore: "Se você não solicitou isso, ignore este e-mail."
+        no_change: "Sua senha não será alterada até que você acesse o link acima e crie uma nova."
       already_have_an_account: Already have an account?
       page_title:
         welcome: Welcome!

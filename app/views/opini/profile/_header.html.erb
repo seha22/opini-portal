@@ -21,6 +21,10 @@
     </ul>
     <% if bio %>
       <p class="opini-profile__bio"><%= bio %></p>
+    <% else %>
+      <%# Fork Opini Portal (UX5, UX-07): fallback netral untuk pengunjung; ajakan pemilik diaktifkan JS %>
+      <p class="opini-profile__bio opini-profile__bio--empty"><%= t("views.opini.profile.about.no_bio") %>
+        <%= render "opini/profile/owner_prompt", user: user %></p>
     <% end %>
   </div>
 

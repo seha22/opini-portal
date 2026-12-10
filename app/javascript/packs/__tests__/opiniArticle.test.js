@@ -1,4 +1,9 @@
-import { copyText, handleCopy, handleClick } from '../opiniArticle';
+import {
+  copyText,
+  handleCopy,
+  handleClick,
+  revealOwnerPrompts,
+} from '../opiniArticle';
 
 function renderShare() {
   document.body.innerHTML = `
@@ -93,5 +98,39 @@ describe('opiniArticle copy link', () => {
     const other = jest.fn();
     handleClick({ target: document.body, preventDefault: other });
     expect(other).not.toHaveBeenCalled();
+  });
+});
+
+// Fork Opini Portal (UX5, UX-07): ajakan "Lengkapi bio Anda" hanya muncul bagi pemilik profil.
+describe('opiniArticle revealOwnerPrompts', () => {
+  const prompt = (id) =>
+    `<a data-opini-owner-id="${id}" href="/settings/profile" hidden>Lengkapi bio Anda</a>`;
+
+  afterEach(() => {
+    document.body.innerHTML = '';
+    document.body.removeAttribute('data-user');
+  });
+
+  it('shows the prompt when the logged-in user id matches the owner', () => {
+    document.body.innerHTML = prompt(7);
+    document.body.dataset.user = JSON.stringify({ id: 7 });
+    revealOwnerPrompts();
+    expect(document.querySelector('a').hidden).toBe(false);
+  });
+
+  it('keeps the prompt hidden for another user', () => {
+    document.body.innerHTML = prompt(7);
+    document.body.dataset.user = JSON.stringify({ id: 8 });
+    revealOwnerPrompts();
+    expect(document.querySelector('a').hidden).toBe(true);
+  });
+
+  it('keeps the prompt hidden for signed-out visitors and bad data', () => {
+    document.body.innerHTML = prompt(7);
+    revealOwnerPrompts();
+    expect(document.querySelector('a').hidden).toBe(true);
+    document.body.dataset.user = 'bukan json';
+    revealOwnerPrompts();
+    expect(document.querySelector('a').hidden).toBe(true);
   });
 });

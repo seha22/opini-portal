@@ -28,7 +28,7 @@ module Opini
 
     def code_of_conduct(name)
       <<~MD
-        # Pedoman Komunitas & Komentar #{name}
+        # Pedoman Komunitas #{name}
 
         ## Etika Menulis
         - Tulis dengan sudut pandang sendiri; sebutkan sumber data, kutipan, dan gambar.

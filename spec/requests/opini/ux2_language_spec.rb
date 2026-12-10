@@ -129,7 +129,7 @@ RSpec.describe "Opini UX2 bahasa dan identitas" do
       I18n.with_locale(:id) do
         expect(user).not_to be_valid
         expect(user.errors.full_messages).to include(
-          "Nama pengguna hanya boleh berisi huruf, angka, dan garis bawah (_), tanpa spasi",
+          "Nama pengguna hanya boleh berisi huruf kecil, angka, tanda hubung (-), dan garis bawah (_), tanpa spasi",
         )
       end
     end

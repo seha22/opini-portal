@@ -105,6 +105,7 @@ id:
       profile:
         joined: "Bergabung %{date}"
         joined_format: "%-d %b %Y"
+        complete_bio: "Lengkapi bio Anda"
         meta:
           description: "Tulisan dan profil %{name} di %{community}."
         stats:

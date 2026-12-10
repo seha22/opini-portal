@@ -2,13 +2,14 @@
 <% title t("views.auth.page_title.set_password") %>
 <div class="crayons-layout crayons-layout--limited-l mb-10" style="max-width:640px">
   <div class="crayons-notice mt-4" aria-live="polite">
-    <h1>Welcome to <%= community_name %></h1>
+    <%# Fork Opini Portal (UX5): teks lewat i18n %>
+    <h1><%= t("views.auth.invitation.welcome", name: community_name) %></h1>
     <% if Settings::Community.tagline.present? %>
       <h3><%= Settings::Community.tagline %></h3>
     <% end %>
   </div>
   <div class="mt-3 crayons-card p-7 align-left">
-    <h2>Finish setting up your account</h2>
+    <h2><%= t("views.auth.invitation.finish") %></h2>
 
     <%= form_for(resource, as: resource_name, url: invitation_path(resource_name), html: { method: :put }) do |f| %>
       <%= render "devise/shared/error_messages", resource: resource %>

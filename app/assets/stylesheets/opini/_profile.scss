@@ -93,6 +93,12 @@
     font-size: var(--fs-l);
     line-height: 1.55;
     overflow-wrap: anywhere;
+
+    // UX5 (UX-07): bio kosong, teks sekunder
+    &--empty {
+      color: var(--opini-ink-soft);
+      font-size: var(--fs-base);
+    }
   }
 
   // Aksi: Ikuti + menu, lalu Bagikan. Di mobile turun satu baris penuh di bawah identitas.
@@ -225,5 +231,17 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--su-1) var(--su-4);
+  }
+}
+
+// UX5 (UX-07): ajakan "Lengkapi bio Anda", disembunyikan (atribut hidden) dan diaktifkan JS hanya untuk pemilik profil.
+.opini-owner-prompt {
+  display: inline-block;
+  margin-top: var(--su-1);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-medium);
+
+  &[hidden] {
+    display: none;
   }
 }

@@ -9,6 +9,10 @@ module Opini
 
     helper Opini::ReviewHelper
 
+    # Fork Opini Portal (UX5): job Sidekiq berjalan dengan I18n.locale bawaan (:en), sehingga subjek dan isi
+    # surel keluar berbahasa Inggris. Pakai bahasa situs (Settings::UserExperience.default_locale), fallback :id.
+    around_action :with_site_locale
+
     # Fork Opini Portal (F7): periksa kembali izin dan antrean saat job surel dijalankan.
     def ringkasan_harian
       @user = params[:user]
@@ -27,6 +31,15 @@ module Opini
     end
 
     private
+
+    def with_site_locale(&block)
+      I18n.with_locale(site_locale, &block)
+    end
+
+    def site_locale
+      configured = Settings::UserExperience.default_locale.to_s
+      I18n.available_locales.map(&:to_s).include?(configured) ? configured.to_sym : :id
+    end
 
     def prepare(name)
       @event = params[:event]

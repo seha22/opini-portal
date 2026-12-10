@@ -1,0 +1,5 @@
+<%# Fork Opini Portal (UX5, UX-07): ajakan "Lengkapi bio Anda" untuk pemilik profil.
+    Halaman profil dan artikel di-cache di edge/fragment, jadi server TIDAK tahu siapa penontonnya: tautan dirender
+    tersembunyi untuk semua orang dan diaktifkan JS (opiniArticle.js) hanya bila id pengguna login sama dengan
+    data-opini-owner-id. Locals: user. %>
+<a class="opini-owner-prompt print-hidden" href="/settings/profile" data-opini-owner-id="<%= user.id %>" hidden><%= t("views.opini.profile.complete_bio") %></a>

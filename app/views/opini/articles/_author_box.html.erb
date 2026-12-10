@@ -12,7 +12,9 @@
         <a href="<%= user.path %>"><%= user.name %></a>
         <%= opini_writer_badge(user.id) %>
       </p>
-      <p class="opini-author__bio"><%= bio ? truncate(bio, length: 280, separator: " ") : t("views.opini.article.author.no_bio") %></p>
+      <p class="opini-author__bio"><%= bio ? truncate(bio, length: 280, separator: " ") : t("views.opini.article.author.no_bio") %>
+        <%# Fork Opini Portal (UX5, UX-07): ajakan pemilik, tersembunyi sampai JS mengenali pemilik %>
+        <% unless bio %><%= render "opini/profile/owner_prompt", user: user %><% end %></p>
       <p class="opini-author__links">
         <a class="opini-author__profile" href="<%= user.path %>"><%= t("views.opini.article.author.profile") %></a>
       </p>

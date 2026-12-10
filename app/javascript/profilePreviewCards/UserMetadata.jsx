@@ -1,5 +1,6 @@
 import { h, Fragment } from 'preact';
 import { memo } from 'preact/compat';
+import { locale } from '@utilities/locale'; // Fork Opini Portal (UX5): label "Joined" dari i18n
 
 /**
  * Component which renders the user metadata detail in a profile preview card.
@@ -56,7 +57,7 @@ export const UserMetadata = memo(
               </li>
             )}
             <li>
-              <div class="key">Joined</div>
+              <div class="key">{locale('core.joined')}</div>
               <div class="value">
                 <time datetime={created_at} class="date">
                   {joinedOnDateString}

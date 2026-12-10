@@ -15,6 +15,35 @@ fr:
           icon: Edit username
           text_html: "%{start}Your username will be\_%{end}%{button}"
         submit: Create my account
+      confirmation:
+        title: "Parfait ! Confirmez maintenant votre adresse e-mail."
+        sent_html: "Nous avons envoyé un e-mail à %{email}. Cliquez sur le bouton à l'intérieur pour confirmer votre e-mail."
+        click_here: "Cliquez ici"
+        if_not_received: "si vous n'avez pas reçu l'e-mail."
+        reenter: "Saisissez à nouveau l'adresse e-mail ci-dessous pour renvoyer le lien de confirmation"
+        icon_title: "E-mail"
+        email_label: "Adresse e-mail de confirmation"
+        resend: "Renvoyer"
+        dismiss: "Fermer"
+        background: "arrière-plan forem"
+      invitation:
+        welcome: "Bienvenue sur %{name}"
+        finish: "Terminez la configuration de votre compte"
+      password_edit:
+        title: "Changer votre mot de passe"
+        new_password: "Nouveau mot de passe"
+        minimum: "(%{count} caractères minimum)"
+        confirm_password: "Confirmer le nouveau mot de passe"
+        submit: "Changer mon mot de passe"
+      mailer:
+        welcome: "Bienvenue%{name} !"
+        confirm_text: "Vous pouvez confirmer l'e-mail de votre compte via le lien ci-dessous :"
+        confirm_button: "Confirmer mon compte"
+        hello: "Bonjour %{email} !"
+        reset_text: "Quelqu'un a demandé un lien pour changer votre mot de passe. Vous pouvez le faire via le lien ci-dessous."
+        reset_button: "Changer mon mot de passe"
+        ignore: "Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail."
+        no_change: "Votre mot de passe ne changera pas tant que vous n'aurez pas ouvert le lien ci-dessus et créé un nouveau mot de passe."
       already_have_an_account: Already have an account?
       page_title:
         welcome: Welcome!

@@ -192,6 +192,51 @@ RSpec.describe Opini::UiuxFixes, type: :service do
     end
   end
 
+  describe "rename_pedoman_heading (UX5)" do
+    let(:body) do
+      "# Pedoman Komunitas & Komentar DikabarinAja\n\n## Etika Menulis\n\n- Santun.\n\n" \
+        "Lihat [Pedoman Komunitas & Komentar](/code-of-conduct).\n"
+    end
+    let!(:page) do
+      create(:page, slug: "code-of-conduct", title: "Pedoman Komunitas", body_markdown: body,
+                    is_top_level_path: true, template: "contained")
+    end
+
+    it "changes only the heading line and re-renders the html" do
+      expect(run).to eq(1)
+      page.reload
+      expect(page.body_markdown).to eq(body.sub("# Pedoman Komunitas & Komentar DikabarinAja",
+                                                "# Pedoman Komunitas DikabarinAja"))
+      expect(page.body_markdown).to include("Lihat [Pedoman Komunitas & Komentar](/code-of-conduct).")
+      expect(page.processed_html).to include("Pedoman Komunitas DikabarinAja")
+      expect(page.processed_html).not_to include("Komunitas &amp; Komentar DikabarinAja")
+      expect(io.string).to include("rename_pedoman_heading: page code-of-conduct heading diganti")
+    end
+
+    it "dry-run reports and saves nothing" do
+      expect(run(dry_run: true)).to eq(1)
+      expect(io.string).to include("rename_pedoman_heading: page code-of-conduct akan diubah")
+      expect(page.reload.body_markdown).to eq(body)
+    end
+
+    it "is idempotent and status reports pending work" do
+      expect(described_class.status(io: io)).to eq(1)
+      run
+      expect(run).to eq(0)
+      expect(io.string).to include("rename_pedoman_heading: page code-of-conduct tidak ada perubahan")
+    end
+
+    it "skips when the page does not exist" do
+      page.destroy!
+      run
+      expect(io.string).to include("rename_pedoman_heading: page code-of-conduct belum ada, dilewati")
+    end
+
+    it "builds new setups with the new heading" do
+      expect(Opini::PageContent.code_of_conduct("DikabarinAja")).to start_with("# Pedoman Komunitas DikabarinAja\n")
+    end
+  end
+
   describe "rename_pedoman (UX2)" do
     let(:old_title) { described_class::PEDOMAN_OLD_TITLE }
     let!(:page) do

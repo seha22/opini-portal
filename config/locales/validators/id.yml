@@ -14,7 +14,7 @@ id:
     cross_model_slug_validator:
       is_taken: sudah digunakan
       is_invalid: tidak valid
-      is_invalid_username: hanya boleh berisi huruf, angka, dan garis bawah (_), tanpa spasi
+      is_invalid_username: hanya boleh berisi huruf kecil, angka, tanda hubung (-), dan garis bawah (_), tanpa spasi
       is_reserved: sudah dicadangkan
       too_many_subdirectories: memiliki terlalu banyak subdirektori
     valid_domain_csv_validator:

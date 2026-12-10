@@ -913,3 +913,53 @@ Tidak ada Critical. Ditindaklanjuti: pengguna masuk di kanal resmi kini memakai 
 - `bundle exec rspec spec/requests/opini/ux4_reading_spec.rb`: 22 contoh, 0 gagal.
 - Regresi: `bundle exec rspec spec/requests/opini spec/helpers/opini spec/services/opini spec/i18n_spec.rb spec/tasks/opini* spec/requests/articles_spec.rb spec/requests/stories_show_spec.rb spec/requests/stories_index_spec.rb spec/requests/tags_spec.rb spec/requests/stories`: 1000 contoh, 0 gagal.
 - `bundle exec rubocop` pada berkas helper/service/controller/spec yang diubah: 0 offense. `bundle exec erb_lint` pada 9 ERB: bersih. `RAILS_ENV=test bin/rails assets:precompile`: lulus (`public/assets` dihapus; tidak di-track). `yarn build`: tidak perlu (tidak ada JS yang disentuh).
+
+## UX5 - Profil dan alur kontributor
+
+Fase UX5 dari `docs/rencana-uiux.md` (UX-07 dan sisa terjemahan/pesan). Tidak ada migrasi. Satu langkah data baru di `opini:uiux:apply`.
+
+### Berkas baru
+- `app/views/opini/profile/_owner_prompt.html.erb`: tautan "Lengkapi bio Anda" (ke `/settings/profile`), dirender tersembunyi (`hidden`, `data-opini-owner-id`).
+- `spec/requests/opini/ux5_translations_spec.rb`: konfirmasi email, ubah sandi, mailer devise, kunci `core.joined`.
+
+### Temuan UX-07 dan keputusan cache
+- Halaman profil (`opini/profile/show`) di-cache di edge (vary `X-Loggedin`, bukan per pengguna), begitu juga halaman artikel. Server TIDAK boleh tahu siapa pemiliknya. Pilihan paling sederhana dan aman: ajakan dirender tersembunyi dan identik untuk semua penonton, lalu `app/javascript/packs/opiniArticle.js` (`revealOwnerPrompts`) menampilkannya bila `document.body.dataset.user.id` sama dengan `data-opini-owner-id`. Pack ini sudah dimuat di profil dan artikel, jadi tidak ada pack baru. Aman untuk InstantClick: fungsi dijalankan tiap eksekusi pack, listener klik lama tetap terikat sekali. Tanpa JS atau bagi pengunjung: ajakan tetap tersembunyi.
+- Pengunjung kini melihat fallback "Penulis belum menambahkan bio." (teks sekunder, `.opini-profile__bio--empty`) di header profil; tab Tentang dan kotak penulis artikel sudah punya fallback sebelumnya.
+- Profil berbio tidak berubah (tidak ada fallback, tidak ada ajakan).
+- CSS: `app/assets/stylesheets/opini/_profile.scss` (modifier `--empty`, `.opini-owner-prompt`). Identitas visual tidak diubah.
+
+### Audit alur menulis (tugas 2)
+Editor (`app/javascript/article-form`, `opini/*`) tidak diubah: panduan jenis tulisan/sumber F12 (`ArticleKinds`, `OpiniFields`, `ReviewBanner`) tetap ada dan Jest terkaitnya lulus. Pemeriksaan ini tidak menemukan microcopy Inggris baru di locale `id` pada alur menulis/publish (pemeriksaan sebatas telaah berkas; tanpa browser). Perubahan JS besar tidak dilakukan.
+
+### Terjemahan sisa
+- `devise/confirmations/new`, `devise/invitations/edit`, `devise/passwords/edit`, serta mailer devise `confirmation_instructions` dan `reset_password_instructions` (bagian HTML): teks hardcode Inggris diganti `t("views.auth.confirmation|invitation|password_edit|mailer.*")` di `config/locales/views/auth/{id,en,fr,pt}.yml` (en = teks asli). Komentar "Fork Opini Portal (UX5)" di tiap ERB. Perubahan sampingan: `!@name.include?("http")` menjadi `@name.exclude?("http")` (erb_lint Rails/NegateInclude, perilaku sama). Alamat email di kalimat "kami telah mengirim" tetap di-escape (`tag.span`).
+- Label "Joined" kartu pratinjau: `UserMetadata.jsx` dan `feedPreviewCards.jsx` memakai `locale('core.joined')` (mekanisme i18n JS Forem; blok `core` sudah diekspor ke `#i18n-translations`). Kunci `core.joined` ditambah di `config/locales/{id,en,fr,pt}.yml` ("Bergabung" / "Joined" / "Inscrit le" / "Entrou em"). Format tanggal sudah memakai bahasa halaman sejak UX2.
+- Pesan username: `is_invalid_username` (id) menjadi "hanya boleh berisi huruf kecil, angka, tanda hubung (-), dan garis bawah (_), tanpa spasi", sesuai regex asli `FORMAT_REGEX = /\A[0-9a-z\-_]+\z/` (huruf besar ditolak, tanda hubung diizinkan). Spec UX2 disesuaikan.
+
+### Temuan email review berbahasa Inggris (tugas 3c)
+Penyebab (dari kode): `Opini::ReviewMailer` dikirim via `deliver_later` (Sidekiq); job tidak melewati `ApplicationController#determine_locale`, sehingga `I18n.locale` = default `:en` dan subjek serta isi jatuh ke en. Perbaikan di `app/mailers/opini/review_mailer.rb` (berkas fork): `around_action :with_site_locale` membungkus aksi dengan `I18n.with_locale(Settings::UserExperience.default_locale)`, fallback `:id` bila nilai tidak dikenal. Subjek dan isi tercakup. Syarat: Settings admin "Default locale" di staging/produksi harus `id` (situs sudah tampil Indonesia, jadi seharusnya sudah). Mailer opini lain: tidak ada (`app/mailers/opini` hanya `review_mailer.rb`). RISIKO TERCATAT, tidak diubah (di luar lingkup): mailer Forem bawaan (notifikasi, `DeviseMailer`) juga berjalan di Sidekiq dengan locale `:en`, jadi terjemahan view devise di atas hanya tampil di email bila locale job `id`. Saran: satu `around_action` serupa di `ApplicationMailer` (berkas inti, perlu persetujuan).
+
+### Langkah data baru: `rename_pedoman_heading` (di `Opini::UiuxFixes`)
+- Page `code-of-conduct`: baris heading `# Pedoman Komunitas & Komentar <nama situs>` menjadi `# Pedoman Komunitas <nama situs>`. Hanya baris heading level 1 (`PEDOMAN_HEADING_PATTERN`), isi lain tidak berubah. Tautan "Lihat [Pedoman Komunitas & Komentar](/code-of-conduct)." di halaman lain (`page_content.rb`, sekitar baris 75) SENGAJA tidak diubah (di luar tugas; lihat pertanyaan). `save!` merender ulang `processed_html`. Dry-run, status, idempoten, log Indonesia (`rename_pedoman_heading: ...`).
+- `Opini::PageContent.code_of_conduct` memakai heading baru untuk setup baru.
+
+### Berkas inti Forem yang disentuh
+Semua dengan komentar "Fork Opini Portal (UX5)": `app/views/devise/confirmations/new.html.erb`, `devise/invitations/edit.html.erb`, `devise/passwords/edit.html.erb`, `devise/mailer/confirmation_instructions.html.erb`, `devise/mailer/reset_password_instructions.html.erb`, `app/javascript/profilePreviewCards/UserMetadata.jsx`, `app/javascript/previewCards/feedPreviewCards.jsx`, `config/locales/{id,en,fr,pt}.yml` (satu kunci `core.joined`), `config/locales/validators/id.yml`. Dampak merge: perubahan kecil per baris; konflik hanya bila upstream mengubah teks yang sama (selesaikan dengan menjaga pemanggilan `t(...)`).
+
+### Urutan deploy
+1. Deploy kode; bangun ulang aset (SCSS dan JS berubah).
+2. Pastikan Settings admin "Default locale" = `id`.
+3. `bin/rails opini:uiux:apply[dry_run]`, periksa baris `rename_pedoman_heading`, lalu `bin/rails opini:uiux:apply` (kedua kali: "tidak ada perubahan"). `opini:uiux:status` melaporkan sisa.
+4. Cek: profil tanpa bio (pengunjung: fallback; login sebagai pemilik: tautan "Lengkapi bio Anda"), `/confirm-email`, `/code-of-conduct` (heading), email review (subjek Indonesia).
+Rollback: revert commit; heading dapat dikembalikan manual (log mencetak baris lama dan baru).
+
+### Pertanyaan keputusan untuk user
+1. Tautan "Pedoman Komunitas & Komentar" di badan halaman lain (`page_content.rb`): ikut diganti lewat langkah data berikutnya?
+2. Pasang `around_action` locale situs di `ApplicationMailer` agar semua email bawaan ikut berbahasa situs?
+
+### Hasil tes
+- `bundle exec rspec spec/requests/opini spec/mailers spec/helpers/opini`: 639 contoh, 0 gagal.
+- `bundle exec rspec spec/services/opini spec/tasks spec/validators spec/requests/registrations_spec.rb spec/requests/passwords_spec.rb spec/requests/stories_show_spec.rb spec/requests/user`: 682 contoh, 2 gagal (lama, `user_suggestions_spec.rb`).
+- `spec/i18n_spec.rb`: 4 contoh, 0 gagal. Spec baru/ubahan (mailer, ux5, uiux_fixes, tasks, profile, article, i18n): 122 contoh, 0 gagal.
+- Jest: `opiniArticle.test.js` lulus (3 contoh baru), `MinimalProfilePreviewCard` lulus. `yarn test` penuh: 45 gagal di 8 suite (ArticleCoverImage, Options, Title yang sudah dikenal, plus Article, Onboarding, ProfileForm, keyboardShortcuts, `bin/` generate-css) yang tidak menyentuh berkas UX5 (penyebab: `new URL(undefined)`, `dataset` null, dynamic import tanpa `--experimental-vm-modules`); tidak dibandingkan dengan baseline bersih karena `git stash` tidak diizinkan di sesi ini.
+- `bundle exec rubocop` berkas Ruby yang diubah: 0 offense. `erb_lint`: bersih. `yarn build`: lulus. `RAILS_ENV=test bin/rails assets:precompile`: lulus (`public/assets` dihapus). ESLint tidak sempat dijalankan (perintah butuh persetujuan di sesi ini).

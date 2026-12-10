@@ -47,6 +47,18 @@ RSpec.describe "Opini uiux tasks", type: :task do
     expect(NavigationLink.exists?(url: "/program-topik")).to be(true)
   end
 
+  it "apply renames the Pedoman heading (UX5): dry-run and status report, apply saves, second run is a no-op" do
+    coc = create(:page, slug: "code-of-conduct", title: "Pedoman Komunitas", is_top_level_path: true,
+                        template: "contained", body_markdown: "# Pedoman Komunitas & Komentar Situs\n\nIsi.\n")
+
+    expect { run(:apply, "dry_run") }.to output(/rename_pedoman_heading: page code-of-conduct akan diubah/).to_stdout
+    expect { run(:status) }.to output(/rename_pedoman_heading: page code-of-conduct perlu diterapkan/).to_stdout
+    expect(coc.reload.body_markdown).to start_with("# Pedoman Komunitas & Komentar")
+    expect { run(:apply) }.to output(/rename_pedoman_heading: page code-of-conduct heading diganti/).to_stdout
+    expect(coc.reload.body_markdown).to eq("# Pedoman Komunitas Situs\n\nIsi.\n")
+    expect { run(:apply) }.to output(/rename_pedoman_heading: page code-of-conduct tidak ada perubahan/).to_stdout
+  end
+
   it "apply saves, and the second run reports no change" do
     expect { run(:apply) }.to output(/1 perubahan diterapkan/).to_stdout
     expect(page.reload.body_markdown).not_to include("DRAFT")

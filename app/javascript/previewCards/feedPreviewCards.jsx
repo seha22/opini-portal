@@ -3,6 +3,7 @@ import {
   getDropdownRepositionListener,
 } from '@utilities/dropdownUtils';
 import { request } from '@utilities/http/request';
+import { locale } from '@utilities/locale'; // Fork Opini Portal (UX5)
 
 const cachedAuthorMetadata = {};
 
@@ -83,7 +84,8 @@ export function buildUserMetadataFragment({
   timeEl.setAttribute('datetime', createdAt);
   timeEl.className = 'date';
   timeEl.textContent = joinedOnDateString;
-  ul.appendChild(createMetadataItem('Joined', timeEl));
+  // Fork Opini Portal (UX5): label dari i18n
+  ul.appendChild(createMetadataItem(locale('core.joined'), timeEl));
 
   detailsDiv.appendChild(ul);
   fragment.appendChild(detailsDiv);

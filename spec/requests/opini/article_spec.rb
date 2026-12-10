@@ -98,6 +98,22 @@ RSpec.describe "Opini article page" do
       expect(box.css(".opini-card--compact .opini-card__link").map(&:text)).to eq([other.title])
     end
 
+    it "renders a neutral bio fallback and a hidden owner prompt when the author has no bio (UX5)" do
+      get article.path
+      box = doc.at_css(".opini-author")
+      expect(box.at_css(".opini-author__bio").text).to include(I18n.t("views.opini.article.author.no_bio"))
+      prompt = box.at_css("a[data-opini-owner-id]")
+      expect(prompt["data-opini-owner-id"]).to eq(author.id.to_s)
+      expect(prompt["href"]).to eq("/settings/profile")
+      expect(prompt.has_attribute?("hidden")).to be(true)
+    end
+
+    it "renders no owner prompt when the author has a bio (UX5)" do
+      author.profile.update!(summary: "Penulis lepas soal ekonomi.")
+      get article.path
+      expect(doc.at_css(".opini-author [data-opini-owner-id]")).to be_nil
+    end
+
     it "renders related articles from the same channel, excluding the article itself" do
       same = create(:article, title: "Sekanal", tags: slugs.first, score: 20)
       create(:article, title: "Beda Kanal", tags: slugs.second, score: 90)

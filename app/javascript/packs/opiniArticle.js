@@ -55,6 +55,48 @@ export function handleClick(event) {
   handleCopy(button);
 }
 
+// UX5 (UX-07): halaman di-cache untuk semua penonton, jadi ajakan "Lengkapi bio Anda" dirender tersembunyi dan
+// diaktifkan di sini bila id pengguna login (body[data-user], diisi inisialisasi Forem) sama dengan pemiliknya.
+const OWNER_SELECTOR = '[data-opini-owner-id]';
+
+export function revealOwnerPrompts(root = document) {
+  const prompts = root.querySelectorAll(OWNER_SELECTOR);
+  if (!prompts.length) return;
+  let userId;
+  try {
+    userId = JSON.parse(document.body.dataset.user || 'null')?.id;
+  } catch (_error) {
+    return;
+  }
+  if (userId === undefined || userId === null) return;
+  prompts.forEach((node) => {
+    if (String(node.dataset.opiniOwnerId) === String(userId)) {
+      node.hidden = false; // eslint-disable-line no-param-reassign
+    }
+  });
+}
+
+function revealWhenReady() {
+  if (document.body?.dataset?.userStatus !== 'logged-in') return;
+  if (document.body.getAttribute('data-loaded') === 'true') {
+    revealOwnerPrompts();
+    return;
+  }
+  // Data pengguna belum siap: tunggu inisialisasi dasar Forem (sekali, dengan batas waktu 10 detik).
+  let tries = 0;
+  const timer = setInterval(() => {
+    tries += 1;
+    if (document.body.getAttribute('data-loaded') === 'true') {
+      clearInterval(timer);
+      revealOwnerPrompts();
+    } else if (tries > 100) {
+      clearInterval(timer);
+    }
+  }, 100);
+}
+
+if (typeof document !== 'undefined' && document.body) revealWhenReady();
+
 if (!window.__opiniArticleBound) {
   window.__opiniArticleBound = true;
   document.addEventListener('click', handleClick);

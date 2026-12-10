@@ -29,8 +29,12 @@ module Opini
       Opini::Setup::CURATION_PAGE, Opini::Setup::PROGRAMS_PAGE, Opini::Setup::BADGES_PAGE
     ].freeze
 
+    # UX5: heading "# Pedoman Komunitas & Komentar <nama situs>" di body Page code-of-conduct (hanya baris heading).
+    PEDOMAN_HEADING_PATTERN = /^# #{Regexp.escape(PEDOMAN_OLD_TITLE)}(?=[ \t]|\r?$)/
+
     STEPS = %i[
-      strip_draft_banners strip_seha_internal_note rename_pedoman remove_duplicate_hiburan_nav link_help_pages
+      strip_draft_banners strip_seha_internal_note rename_pedoman rename_pedoman_heading
+      remove_duplicate_hiburan_nav link_help_pages
     ].freeze
 
     BANNER_PATTERN = /^[ \t]*#{Regexp.escape(DRAFT_BANNER)}[ \t]*\r?\n(?:[ \t]*\r?\n)*/
@@ -237,6 +241,31 @@ module Opini
     rescue ActiveRecord::RecordInvalid, ActiveRecord::RecordNotDestroyed => e
       @pending -= 1
       say "rename_pedoman: GAGAL tautan ##{link.id}: #{e.message}"
+    end
+
+    # UX5: ganti HANYA baris heading level 1 di body_markdown Page code-of-conduct; isi lain tidak berubah.
+    # save! merender ulang body_html (processed_html) lewat callback model Page.
+    def rename_pedoman_heading
+      page = Page.find_by(slug: PEDOMAN_SLUG, subforem_id: nil)
+      return say("rename_pedoman_heading: page #{PEDOMAN_SLUG} belum ada, dilewati") unless page
+
+      markdown = page.body_markdown.to_s
+      unless markdown.match?(PEDOMAN_HEADING_PATTERN)
+        return say("rename_pedoman_heading: page #{PEDOMAN_SLUG} tidak ada perubahan")
+      end
+
+      @pending += 1
+      old_line = markdown[/#{PEDOMAN_HEADING_PATTERN.source}.*$/, 0].to_s.chomp("\r")
+      new_line = old_line.sub(PEDOMAN_HEADING_PATTERN, "# #{PEDOMAN_NEW_TITLE}")
+      change = "#{old_line.inspect} menjadi #{new_line.inspect}"
+      return say("rename_pedoman_heading: page #{PEDOMAN_SLUG} #{verb_pending} (#{change})") if @dry_run
+
+      page.body_markdown = markdown.sub(PEDOMAN_HEADING_PATTERN, "# #{PEDOMAN_NEW_TITLE}")
+      page.save!
+      say "rename_pedoman_heading: page #{PEDOMAN_SLUG} heading diganti (#{change})"
+    rescue ActiveRecord::RecordInvalid => e
+      @pending -= 1
+      say "rename_pedoman_heading: GAGAL page #{PEDOMAN_SLUG}: #{e.message}"
     end
 
     # UX-03c: hapus "Hiburan & Sport" HANYA bila tautan kanonik "Hiburan & Komunitas" (url sama, subforem sama) ada.

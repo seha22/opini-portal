@@ -8,6 +8,7 @@
 <section class="opini-about" aria-labelledby="opini-about-title">
   <h2 class="opini-about__title" id="opini-about-title"><%= t("views.opini.profile.about.heading", name: user.name) %></h2>
   <p class="opini-about__bio"><%= bio || t("views.opini.profile.about.no_bio") %></p>
+  <% unless bio %><%# Fork Opini Portal (UX5, UX-07) %><p><%= render "opini/profile/owner_prompt", user: user %></p><% end %>
 
   <dl class="opini-about__facts">
     <div>

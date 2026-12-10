@@ -76,11 +76,35 @@ RSpec.describe "Opini author profile" do
       expect(stats[I18n.t("views.opini.profile.stats.reactions")]).to eq("4")
     end
 
-    it "omits role and place when the profile has none, and shows no bio paragraph" do
+    it "omits role and place when the profile has none, and shows a neutral bio fallback (UX5)" do
       get "/#{author.username}"
       facts = doc.css(".opini-profile__facts li")
       expect(facts.size).to eq(1)
-      expect(doc.at_css(".opini-profile__bio")).to be_nil
+      bio = doc.at_css(".opini-profile__bio--empty")
+      expect(bio.text).to include(I18n.t("views.opini.profile.about.no_bio"))
+    end
+
+    it "renders the owner bio prompt hidden and identical for every viewer, never per-viewer data (UX5)" do
+      get "/#{author.username}"
+      prompt = doc.at_css(".opini-profile__bio--empty a[data-opini-owner-id]")
+      expect(prompt["data-opini-owner-id"]).to eq(author.id.to_s)
+      expect(prompt["href"]).to eq("/settings/profile")
+      expect(prompt.has_attribute?("hidden")).to be(true)
+      expect(prompt.text).to eq(I18n.t("views.opini.profile.complete_bio"))
+      anonymous_body = response.body
+
+      sign_in author
+      get "/#{author.username}"
+      expect(response.body.gsub(/csrf-token[^>]*>/, "")).to include(prompt.to_html)
+      expect(anonymous_body).to include(prompt.to_html)
+    end
+
+    it "does not render fallback or prompt when the profile has a bio (UX5)" do
+      author.profile.update!(summary: "Penulis lepas soal ekonomi.")
+      get "/#{author.username}"
+      expect(doc.at_css(".opini-profile__bio--empty")).to be_nil
+      expect(doc.at_css("[data-opini-owner-id]")).to be_nil
+      expect(doc.at_css(".opini-profile__bio").text).to eq("Penulis lepas soal ekonomi.")
     end
 
     it "counts the follower total and the reactions received" do
@@ -190,6 +214,7 @@ RSpec.describe "Opini author profile" do
       it "shows a friendly note in About when there is no bio" do
         get "/#{author.username}", params: { filter: "tentang" }
         expect(doc.at_css(".opini-about__bio").text).to eq(I18n.t("views.opini.profile.about.no_bio"))
+        expect(doc.at_css("[data-opini-owner-id='#{author.id}'][hidden]")).to be_present # UX5
       end
     end
 

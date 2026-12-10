@@ -8,6 +8,8 @@ RSpec.describe Opini::ReviewMailer do
   let(:internal) { "CATATAN-INTERNAL-JANGAN-BOCOR" }
 
   before do
+    # Fork Opini Portal (UX5): surel memakai bahasa situs; produksi memakai "id".
+    allow(Settings::UserExperience).to receive(:default_locale).and_return("id")
     opini_create_channels!
     opini_enable_review!
   end
@@ -90,6 +92,44 @@ RSpec.describe Opini::ReviewMailer do
 
     it "is enqueued with deliver_later" do
       expect { mail.deliver_later }.to have_enqueued_mail(described_class, :perlu_revisi)
+    end
+  end
+
+  # Fork Opini Portal (UX5): job Sidekiq berjalan dengan I18n.locale :en, subjek dan isi tetap bahasa situs.
+  describe "locale surel (UX5)" do
+    let(:event) { last_event(Opini::Review::RequestRevision) }
+
+    def deliver_in(locale)
+      I18n.with_locale(locale) do
+        mail = described_class.with(event: event, user: author).perlu_revisi
+        [mail.subject, body_of(mail)]
+      end
+    end
+
+    it "tetap berbahasa Indonesia bila I18n.locale :en dan bahasa situs id" do
+      allow(Settings::UserExperience).to receive(:default_locale).and_return("id")
+      subject_line, body = deliver_in(:en)
+
+      community = Settings::Community.community_name
+      expect(subject_line).to eq(I18n.t("opini.review.mailer.perlu_revisi.subject", title: article.title,
+                                                                                    community: community, locale: :id))
+      expect(subject_line).not_to include("Needs revision")
+      expect(body).to include(Opini::Review::Reasons.label("sumber_kurang"))
+    end
+
+    it "memakai :id bila bahasa situs tidak dikenal" do
+      allow(Settings::UserExperience).to receive(:default_locale).and_return("xx")
+      subject_line, = deliver_in(:en)
+
+      expect(subject_line).not_to include("Needs revision")
+    end
+
+    it "mengembalikan I18n.locale pemanggil setelah surel dibuat" do
+      allow(Settings::UserExperience).to receive(:default_locale).and_return("id")
+      I18n.with_locale(:en) do
+        described_class.with(event: event, user: author).perlu_revisi.subject
+        expect(I18n.locale).to eq(:en)
+      end
     end
   end
 

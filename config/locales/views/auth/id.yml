@@ -15,6 +15,35 @@ id:
           icon: Edit nama pengguna
           text_html: "%{start}Nama pengguna Anda akan menjadi\_%{end}%{button}"
         submit: Buat akun saya
+      confirmation:
+        title: "Hampir selesai! Konfirmasi alamat email Anda."
+        sent_html: "Kami telah mengirim email ke %{email}. Klik tombol di dalamnya untuk mengonfirmasi email Anda."
+        click_here: "Klik di sini"
+        if_not_received: "jika Anda belum menerima email."
+        reenter: "Masukkan ulang alamat email di bawah ini untuk mengirim ulang tautan konfirmasi"
+        icon_title: "Email"
+        email_label: "Alamat email konfirmasi"
+        resend: "Kirim ulang"
+        dismiss: "Tutup"
+        background: "latar belakang forem"
+      invitation:
+        welcome: "Selamat datang di %{name}"
+        finish: "Selesaikan pengaturan akun Anda"
+      password_edit:
+        title: "Ubah kata sandi Anda"
+        new_password: "Kata sandi baru"
+        minimum: "(minimal %{count} karakter)"
+        confirm_password: "Konfirmasi kata sandi baru"
+        submit: "Ubah kata sandi saya"
+      mailer:
+        welcome: "Selamat datang%{name}!"
+        confirm_text: "Anda dapat mengonfirmasi email akun Anda lewat tautan di bawah ini:"
+        confirm_button: "Konfirmasi akun saya"
+        hello: "Halo %{email}!"
+        reset_text: "Seseorang meminta tautan untuk mengubah kata sandi Anda. Anda dapat mengubahnya lewat tautan di bawah ini."
+        reset_button: "Ubah kata sandi saya"
+        ignore: "Jika Anda tidak memintanya, abaikan email ini."
+        no_change: "Kata sandi Anda tidak berubah sampai Anda membuka tautan di atas dan membuat kata sandi baru."
       already_have_an_account: Sudah punya akun?
       page_title:
         welcome: Selamat datang!

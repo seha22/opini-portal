@@ -105,6 +105,7 @@ fr:
       profile:
         joined: "Inscrit le %{date}"
         joined_format: "%-d %b %Y"
+        complete_bio: "Complétez votre biographie"
         meta:
           description: "Articles et profil de %{name} sur %{community}."
         stats:
