@@ -7,6 +7,7 @@
       src="<%= cover_url %>"
       style="aspect-ratio: auto 1000 / <%= article.main_image_height %>;"
       width="1000" height="<%= article.main_image_height %>"
+      fetchpriority="high" decoding="async"
       class="crayons-article__cover__image" alt="<%= t("views.opini.article.cover_alt", title: article.title) %>">
   </a>
   <% if caption %>

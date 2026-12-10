@@ -2,7 +2,7 @@
 <div class="reaction-drawer__outer hoverdown" style="">
   <button
     id="reaction-drawer-trigger"
-    aria-label="reaction-drawer-trigger"
+    <%# Fork Opini Portal (UX6): tanpa aria-label; nama aksesibel dari teks terlihat (jumlah + label tooltip), WCAG 2.5.3 %>
     aria-pressed="false"
     class="hoverdown-trigger crayons-reaction pseudo-reaction crayons-tooltip__activator relative">
       <span class="crayons-reaction__icon crayons-reaction__icon--borderless crayons-reaction--like crayons-reaction__icon--inactive" style="width: 40px; height: 40px">
@@ -29,7 +29,7 @@
 
 <button
   id="reaction-butt-comment"
-  aria-label="<%= t("views.articles.jump_to_comments.aria_label") %>"
+  <%# Fork Opini Portal (UX6): tanpa aria-label; nama dari teks terlihat (jumlah + "Lompat ke Komentar") %>
   aria-pressed="false"
   class="crayons-reaction crayons-reaction--comment crayons-tooltip__activator relative"
   data-category="comment">
@@ -51,7 +51,7 @@
              description: t("views.reactions.readingList.title"),
              image_path: "save.svg",
              image_active_path: "save-filled.svg",
-             aria_label: t("views.reactions.readingList.aria_label")
+             aria_label: nil # Fork Opini Portal (UX6): nama dari teks terlihat (WCAG 2.5.3)
            } %>
 
 <button

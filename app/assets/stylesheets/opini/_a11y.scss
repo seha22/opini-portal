@@ -1,0 +1,26 @@
+// Fork Opini Portal (UX6): perbaikan aksesibilitas kecil hasil audit Lighthouse/axe.
+// Hanya memakai token yang sudah ada; warna brand, logo, dan font tidak diubah.
+
+// link-in-text-block (WCAG 1.4.1): tautan di dalam kalimat tidak boleh dibedakan hanya oleh warna.
+// Notice (mis. ajakan masuk di kanal), kalimat persetujuan, dan ajakan daftar/masuk di halaman /enter.
+.crayons-notice a:not(.crayons-btn),
+.registration__actions .crayons-subtitle-3 a:not(.crayons-btn),
+.registration__actions .fs-italic a:not(.crayons-btn),
+.registration__description a:not(.crayons-btn) {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+// color-contrast: teks keterangan (persetujuan, italik) di halaman masuk memakai grey-500 yang kurang kontras.
+// Pakai token sekunder kartu yang sudah ada (grey-700 terang, grey-300 gelap).
+.registration__actions .color-secondary {
+  color: var(--card-color-secondary);
+}
+
+// Fokus keyboard yang selalu terlihat pada tautan/tombol opini (cadangan bila polyfill .js-focus-visible tidak aktif).
+a[class*='opini-']:focus-visible,
+button[class*='opini-']:focus-visible,
+[class*='opini-'] :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

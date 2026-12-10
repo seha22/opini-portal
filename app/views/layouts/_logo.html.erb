@@ -2,6 +2,9 @@
   <% if Settings::General.resized_logo.present? %>
     <img class="site-logo__img"
          src="<%= Settings::General.resized_logo %>"
+         <%# Fork Opini Portal (UX6): width/height dari rasio logo (cegah CLS, Lighthouse unsized-images); tampilan tetap diatur CSS %>
+         <%= tag.attributes(opini_logo_size_attributes) %>
+         decoding="async"
          style="<%= "aspect-ratio: #{Settings::General.resized_logo_aspect_ratio}" if Settings::General.resized_logo_aspect_ratio.present? %>"
          alt="<%= community_name %>">
   <% else %>

@@ -330,6 +330,8 @@ export const SearchForm = forwardRef(
             {branding === 'algolia' ? (
               <a
                 class="crayons-header--search-brand-indicator"
+                /* Fork Opini Portal (UX6): nama aksesibel eksplisit (axe link-name); ikon SVG tidak punya teks */
+                aria-label={locale('core.search_powered_by') || 'Algolia'}
                 href="https://www.algolia.com/developers/?utm_source=devto&utm_medium=referral"
                 target="_blank"
                 rel="noopener noreferrer"

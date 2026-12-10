@@ -5,6 +5,9 @@ module Opini
   # jalur model bawaan (save!) supaya body_html dirender ulang dan cache dibersihkan.
   # Fase berikutnya menambah LANGKAH baru ke STEPS.
   class UiuxFixes
+    # UX6 (T-01): langkah https_asset_urls dan logo_aspect_ratio ada di UiuxFixes::HttpsAssets.
+    include HttpsAssets
+
     DRAFT_BANNER = "> **DRAFT — menunggu review pemilik portal. Bukan teks hukum final.**".freeze
     BANNER_SLUGS = %w[
       about code-of-conduct terms privacy contact kriteria-kurasi program-topik lencana-penulis-terpercaya
@@ -34,7 +37,7 @@ module Opini
 
     STEPS = %i[
       strip_draft_banners strip_seha_internal_note rename_pedoman rename_pedoman_heading
-      remove_duplicate_hiburan_nav link_help_pages
+      remove_duplicate_hiburan_nav link_help_pages https_asset_urls logo_aspect_ratio
     ].freeze
 
     BANNER_PATTERN = /^[ \t]*#{Regexp.escape(DRAFT_BANNER)}[ \t]*\r?\n(?:[ \t]*\r?\n)*/

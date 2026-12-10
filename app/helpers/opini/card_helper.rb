@@ -9,7 +9,9 @@ module Opini
     RELATIVE_WINDOW = 1.day
 
     # Merender kartu untuk banyak artikel; badge kanal dihitung dari satu query tag.
-    def opini_render_cards(stories, variant: "list", heading: 3, numbered: false)
+    # eager_first (UX6): kartu pertama dimuat langsung (loading eager + fetchpriority high) karena sering menjadi
+    # elemen LCP (profil, kanal); kartu lain tetap lazy.
+    def opini_render_cards(stories, variant: "list", heading: 3, numbered: false, eager_first: false)
       tags_by_name = Opini::Channels.tags.index_by(&:name)
       labels = Opini::Curation.labels_for(stories.to_a) # Fork Opini Portal (F8): satu query untuk seluruh daftar
       safe_join(
@@ -17,9 +19,18 @@ module Opini
           render "opini/articles/card",
                  story: story, variant: opini_card_variant(variant), heading: heading,
                  badge: opini_channel_badge(story, tags_by_name), rank: (index + 1 if numbered),
-                 labels: labels[story.id]
+                 labels: labels[story.id], eager: eager_first && index.zero?
         end,
       )
+    end
+
+    # Atribut width/height logo header dari rasio tersimpan ("w / h"); kosong bila rasio belum diketahui.
+    # CSS (.site-logo__img) tetap menentukan ukuran tampil; atribut hanya mencadangkan ruang (cegah CLS).
+    def opini_logo_size_attributes(ratio = Settings::General.resized_logo_aspect_ratio)
+      width, height = ratio.to_s.scan(/\d+/).map(&:to_i)
+      return {} unless width&.positive? && height&.positive?
+
+      { width: width, height: height }
     end
 
     def opini_card_variant(variant)

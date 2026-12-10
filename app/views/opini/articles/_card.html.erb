@@ -1,6 +1,7 @@
 <%# Kartu artikel bergaya berita. Locals: story (ArticleDecorator), variant (large|list|compact),
     badge ({slug:, name:, bg:, fg:} atau nil), heading (2..4), rank (opsional, hanya compact),
     priority (opsional; true => cover fetchpriority="high", hanya untuk kartu hero),
+    eager (opsional, UX6; true => loading eager + fetchpriority high untuk kartu pertama yang menjadi LCP),
     labels (opsional; label kurasi F8, array simbol; kosong saat flag :opini_curation mati).
     TANPA data per-pengguna: dipakai di dalam fragment cache bersama.
     Satu tautan utama = judul, diperluas ke seluruh kartu lewat ::after (stretched link);
@@ -18,7 +19,7 @@
     <div class="opini-card__media">
       <% if story.main_image.present? %>
         <img class="opini-card__image" src="<%= cloud_cover_url(story.main_image) %>" width="<%= width %>" height="<%= height %>" alt=""
-             loading="<%= variant == "large" ? "eager" : "lazy" %>"<% if local_assigns[:priority] %> fetchpriority="high"<% end %> decoding="async">
+             loading="<%= variant == "large" || local_assigns[:eager] ? "eager" : "lazy" %>"<% if local_assigns[:priority] || local_assigns[:eager] %> fetchpriority="high"<% end %> decoding="async">
       <% else %>
         <div class="opini-card__fallback" aria-hidden="true"<% if (style = opini_cover_fallback_style(badge)) %> style="<%= style %>"<% end %>>
           <span class="opini-card__initial"><%= opini_cover_fallback_initial(badge, story) %></span>

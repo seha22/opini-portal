@@ -47,6 +47,7 @@ id:
       already_have_an_account: Sudah punya akun?
       page_title:
         welcome: Selamat datang!
+        meta_description: "Masuk atau daftar di %{community} untuk menulis, menilai, dan mengikuti penulis favorit Anda."
         confirm_email: Konfirmasi email Anda
         set_password: Atur kata sandi untuk bergabung
       sign_in: Masuk

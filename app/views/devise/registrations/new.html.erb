@@ -1,5 +1,9 @@
 <%# Fork Opini Portal (UX2): judul memakai i18n (sebelumnya hardcode "Welcome!") %>
 <% title t("views.auth.page_title.welcome") %>
+<%# Fork Opini Portal (UX6): meta description untuk /enter (sebelumnya kosong, Lighthouse meta-description) %>
+<% content_for :page_meta do %>
+  <meta name="description" content="<%= t("views.auth.page_title.meta_description", community: community_name) %>">
+<% end %>
 
 <% if params[:state] == "email_signup" && Settings::Authentication.allow_email_password_registration %>
   <%= render "shared/authentication/email_registration_form" %>

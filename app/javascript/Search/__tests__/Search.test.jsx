@@ -31,6 +31,22 @@ describe('<Search />', () => {
     expect(results).toHaveNoViolations();
   });
 
+  // Fork Opini Portal (UX6): tautan merek Algolia harus punya nama aksesibel (axe link-name).
+  it('gives the Algolia brand link an accessible name', async () => {
+    const props = {
+      searchTerm: 'fish',
+      setSearchTerm: jest.fn(),
+      branding: 'algolia',
+    };
+    const { container, getByRole } = render(<Search {...props} />);
+
+    const link = container.querySelector('.crayons-header--search-brand-indicator');
+    expect(link).not.toBeNull();
+    expect(link.getAttribute('aria-label')).toBeTruthy();
+    expect(getByRole('link', { name: link.getAttribute('aria-label') })).toBe(link);
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
   it('should have a search textbox', () => {
     const props = {
       searchTerm: 'fish',

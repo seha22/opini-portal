@@ -73,6 +73,47 @@ describe ProfileImageUploader, type: :uploader do
     end
   end
 
+  # Fork Opini Portal (UX6): unggahan baru dikecilkan ke maksimal 1600 px, tanpa upscale.
+  describe "dimension limit" do
+    def dimensions_of(path)
+      info = ForemNative.image_inspect(File.binread(path))
+      [info[:width], info[:height]]
+    end
+
+    def oversized_png(width, height)
+      source = File.binread(image_png.path)
+      font_path = BaseUploader::DEFAULT_SVG_FONT_PATH
+      encoded, = ForemNative.image_resize_to_fill(source, width, height, "Center", font_path: font_path)
+      Tempfile.new(["oversized", ".png"]).tap do |file|
+        file.binmode
+        file.write(encoded)
+        file.flush
+      end
+    end
+
+    it "shrinks an image larger than the limit and keeps the aspect ratio" do
+      file = oversized_png(2400, 1800)
+      expect(dimensions_of(file.path)).to eq([2400, 1800])
+      uploader.store!(file)
+      expect(dimensions_of(uploader.path)).to eq([1600, 1200])
+    ensure
+      file&.close!
+    end
+
+    it "leaves animated GIFs untouched (resizing would keep a single frame)" do
+      animated = Rack::Test::UploadedFile.new(Rails.root.join("spec/support/fixtures/images/image.gif"), "image/gif")
+      frames_before = ForemNative.image_frame_count(animated.path)
+      expect(frames_before).to be > 1
+      uploader.store!(animated)
+      expect(ForemNative.image_frame_count(uploader.path)).to eq(frames_before)
+    end
+
+    it "does not upscale smaller images" do
+      uploader.store!(image_png)
+      expect(dimensions_of(uploader.path)).to eq([800, 600])
+    end
+  end
+
   describe "exif removal" do
     it "removes EXIF and GPS data on upload" do
       expect(EXIFR::JPEG.new(image_with_gps.path).exif?).to be(true)

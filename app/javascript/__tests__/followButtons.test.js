@@ -134,4 +134,33 @@ describe('followButtons', () => {
 
     await flushPromises();
   });
+
+  // Fork Opini Portal (UX6): WCAG 2.5.3, nama aksesibel memuat teks yang terlihat.
+  it('starts the aria-label with the visible button text', async () => {
+    global.fetch.mockResolvedValue({
+      json: () => Promise.resolve({ 42: 'false' }),
+    });
+
+    require('../packs/followButtons');
+    const button = document.querySelector('.follow-action-button');
+    await flushPromises();
+
+    expect(button).toHaveTextContent('Follow');
+    expect(button.getAttribute('aria-label')).toBe('Follow Sloan');
+    expect(button.getAttribute('aria-label').startsWith(button.textContent.trim())).toBe(true);
+  });
+
+  it('uses the "Following" text in the aria-label of an already followed button', async () => {
+    global.fetch.mockResolvedValue({
+      json: () => Promise.resolve({ 42: 'true' }),
+    });
+
+    require('../packs/followButtons');
+    const button = document.querySelector('.follow-action-button');
+    await flushPromises();
+
+    expect(button).toHaveTextContent('Following');
+    expect(button.getAttribute('aria-label')).toBe('Following Sloan');
+    expect(button.getAttribute('aria-pressed')).toBe('true');
+  });
 });

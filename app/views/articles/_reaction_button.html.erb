@@ -1,6 +1,7 @@
 <button
   id="reaction-butt-<%= category %>"
-  aria-label="<%= aria_label %>"
+  <%# Fork Opini Portal (UX6): aria-label opsional; kosong berarti nama aksesibel dari teks terlihat %>
+  <%= tag.attributes("aria-label": aria_label.presence) %>
   aria-pressed="false"
   class="crayons-reaction crayons-reaction--<%= category %> crayons-tooltip__activator relative"
   data-category="<%= category %>">

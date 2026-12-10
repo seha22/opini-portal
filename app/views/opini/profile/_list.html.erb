@@ -8,7 +8,8 @@
     <h2 class="screen-reader-only" id="opini-profile-list-title"><%= t("views.opini.profile.tabs.#{tab}") %></h2>
     <% if stories.any? %>
       <div class="opini-feed__list" data-opini-feed-list data-loaded-text="<%= t("views.opini.feed.loaded", count: stories.size) %>">
-        <%= opini_render_cards(stories, variant: "list") %>
+        <%# Fork Opini Portal (UX6): kartu pertama halaman 1 adalah LCP, dimuat eager %>
+        <%= opini_render_cards(stories, variant: "list", eager_first: page.to_i <= 1) %>
       </div>
     <% else %>
       <p class="opini-feed__empty"><%= t("views.opini.profile.empty.#{tab}", name: user.name) %></p>

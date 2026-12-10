@@ -401,4 +401,195 @@ RSpec.describe Opini::UiuxFixes, type: :service do
       expect(run).to eq(0)
     end
   end
+
+  # UX6 (T-01): URL gambar http:// tersimpan di DB diseragamkan ke https:// (hanya domain sendiri).
+  describe "https_asset_urls" do
+    let(:domain) { "portal.example.test" }
+    let(:http_url) { "http://#{domain}/storage/uploads/articles/a.png" }
+    let(:https_url) { "https://#{domain}/storage/uploads/articles/a.png" }
+    let(:foreign_url) { "http://cdn.other.test/storage/uploads/articles/a.png" }
+    let(:store) { ActiveSupport::Cache::MemoryStore.new }
+    let(:protocol) { "https://" }
+
+    before do
+      allow(ApplicationConfig).to receive(:[]).and_call_original
+      allow(ApplicationConfig).to receive(:[]).with("APP_PROTOCOL").and_return(protocol)
+      allow(Rails).to receive(:cache).and_return(store)
+      Settings::General.app_domain = domain
+    end
+
+    def make_article(**attrs)
+      create(:article, published: true).tap { |article| article.update_columns(**attrs) }
+    end
+
+    context "when APP_PROTOCOL is https://" do
+      it "rewrites main_image, social_image and video_thumbnail_url but leaves other domains alone" do
+        a = make_article(main_image: http_url, social_image: http_url, video_thumbnail_url: http_url)
+        b = make_article(main_image: foreign_url)
+        run
+        expect(a.reload.slice(:main_image, :social_image, :video_thumbnail_url).values).to all(eq(https_url))
+        expect(b.reload.main_image).to eq(foreign_url)
+        expect(io.string).to include("articles.main_image diperbarui (1 baris)")
+      end
+
+      it "rewrites the avatar URL inside the serialized cached_user" do
+        article = create(:article, published: true)
+        yaml = article.read_attribute_before_type_cast(:cached_user).to_s
+        old_url = "http://#{domain}/storage/uploads/user/profile_image/1/x.jpg"
+        stale = yaml.sub(/profile_image_url: ".*"/, %(profile_image_url: "#{old_url}"))
+        expect(stale).to include(old_url)
+        # SQL mentah: update_columns lewat serializer YAML akan meng-encode ulang string menjadi YAML ganda.
+        Article.where(id: article.id).update_all(["cached_user = ?", stale])
+        run
+        article.reload
+        expect(article.cached_user.profile_image_url).to eq("https://#{domain}/storage/uploads/user/profile_image/1/x.jpg")
+        expect(article.cached_user.username).to eq(article.user.username)
+      end
+
+      it "rewrites own-domain links in body_markdown, re-renders html, and keeps title and dates" do
+        front = "---\ntitle: Judul Lama\npublished: true\ntags: opini\n---\n\n"
+        text = "![x](#{http_url})\n\nLihat [profil](http://#{domain}/seha) dan [lain](#{foreign_url}).\n"
+        article = create(:article, published: true, body_markdown: front + text)
+        published_at = Time.zone.parse("2026-12-01 10:00")
+        edited_at = Time.zone.parse("2026-12-02 11:00")
+        article.update_columns(published_at: published_at, edited_at: edited_at)
+        title = article.reload.title
+        run
+        article.reload
+        expect(article.body_markdown).to include("![x](#{https_url})", "(https://#{domain}/seha)", "(#{foreign_url})")
+        expect(article.processed_html).to include(https_url)
+        expect(article.processed_html).not_to include("http://#{domain}/")
+        expect(article.title).to eq(title)
+        expect(article.published_at).to eq(published_at)
+        expect(article.edited_at).to eq(edited_at)
+      end
+
+      it "rewrites string settings that use the own domain (logo keys) without touching other values" do
+        Settings::General.resized_logo = nil
+        Settings::General.original_logo = http_url
+        Settings::General.main_social_image = foreign_url
+        Settings::General.logo_png = http_url
+        run
+        expect(Settings::General.original_logo).to eq(https_url)
+        expect(Settings::General.logo_png).to eq(https_url)
+        expect(Settings::General.main_social_image).to eq(foreign_url)
+        expect(io.string).to include("Settings::General.original_logo diperbarui")
+      end
+
+      it "does not call the logo setter, so the logo and its aspect ratio are untouched" do
+        Settings::General.resized_logo = nil
+        Settings::General.set_resized_logo_aspect_ratio("10 / 4")
+        Settings::General.original_logo = http_url
+        allow(Settings::General).to receive(:set_resized_logo).and_call_original
+        run
+        expect(Settings::General).not_to have_received(:set_resized_logo)
+        expect(Settings::General.resized_logo_aspect_ratio).to eq("10 / 4")
+      end
+
+      it "rewrites a profile_image column that stores a full URL" do
+        user = create(:user)
+        user.update_columns(profile_image: http_url)
+        run
+        expect(user.reload.read_attribute_before_type_cast(:profile_image)).to eq(https_url)
+      end
+
+      it "is idempotent: the second run reports no change" do
+        make_article(main_image: http_url)
+        Settings::General.original_logo = http_url
+        run
+        expect(run).to eq(0)
+        expect(io.string).to include("articles.main_image tidak ada perubahan", "Settings::General tidak ada perubahan")
+      end
+
+      it "dry-run reports counts per model/key and saves nothing" do
+        article = make_article(main_image: http_url)
+        Settings::General.original_logo = http_url
+        expect(run(dry_run: true)).to eq(2)
+        expect(io.string).to include("articles.main_image akan diubah (1 baris)",
+                                     "Settings::General.original_logo akan diubah")
+        expect(article.reload.main_image).to eq(http_url)
+        expect(Settings::General.original_logo).to eq(http_url)
+      end
+
+      it "status reports the pending change" do
+        make_article(main_image: http_url)
+        described_class.status(io: io)
+        expect(io.string).to include("articles.main_image perlu diterapkan")
+      end
+
+      it "does not bust caches or bump admin_action_taken_at on a dry-run" do
+        make_article(main_image: http_url)
+        allow(EdgeCache::BustArticle).to receive(:call)
+        allow(Settings::General).to receive(:admin_action_taken_at=)
+        run(dry_run: true)
+        expect(EdgeCache::BustArticle).not_to have_received(:call)
+        expect(Settings::General).not_to have_received(:admin_action_taken_at=)
+      end
+
+      it "busts the article edge cache and bumps admin_action_taken_at after a real change" do
+        article = make_article(main_image: http_url)
+        allow(EdgeCache::BustArticle).to receive(:call)
+        Settings::General.admin_action_taken_at = 1.day.ago
+        run
+        expect(EdgeCache::BustArticle).to have_received(:call).with(article)
+        expect(Settings::General.admin_action_taken_at).to be > 1.minute.ago
+      end
+    end
+
+    context "when APP_PROTOCOL is http://" do
+      let(:protocol) { "http://" }
+
+      it "skips the step and changes nothing" do
+        article = make_article(main_image: http_url)
+        Settings::General.original_logo = http_url
+        expect(run).to eq(0)
+        expect(io.string).to include("https_asset_urls: APP_PROTOCOL bukan https://, dilewati")
+        expect(article.reload.main_image).to eq(http_url)
+        expect(Settings::General.original_logo).to eq(http_url)
+      end
+    end
+  end
+
+  # UX6: logo tanpa rasio tersimpan diisi dari ukuran logo (mencegah CLS pada img.site-logo__img).
+  describe "logo_aspect_ratio" do
+    let(:logo) { "https://portal.example.test/storage/uploads/logos/resized.png" }
+
+    before do
+      Settings::General.set_resized_logo_aspect_ratio(nil)
+      Settings::General.resized_logo = nil
+    end
+
+    it "skips without a logo" do
+      run
+      expect(io.string).to include("logo_aspect_ratio: tidak ada logo, dilewati")
+    end
+
+    it "fills the ratio from the logo size, then is idempotent" do
+      Settings::General.resized_logo = logo
+      Settings::General.set_resized_logo_aspect_ratio(nil)
+      allow(SafeFastImage).to receive(:size).with(logo, timeout: 5).and_return([200, 50])
+      run
+      expect(Settings::General.resized_logo_aspect_ratio).to eq("200 / 50")
+      expect(run).to eq(0)
+      expect(io.string).to include("logo_aspect_ratio: tidak ada perubahan")
+    end
+
+    it "reports and skips when the size cannot be read" do
+      Settings::General.resized_logo = logo
+      Settings::General.set_resized_logo_aspect_ratio(nil)
+      allow(SafeFastImage).to receive(:size).and_return(nil)
+      expect(run).to eq(0)
+      expect(io.string).to include("ukuran logo tidak terbaca, dilewati")
+      expect(Settings::General.resized_logo_aspect_ratio).to be_blank
+    end
+
+    it "dry-run does not fetch or save" do
+      Settings::General.resized_logo = logo
+      Settings::General.set_resized_logo_aspect_ratio(nil)
+      allow(SafeFastImage).to receive(:size)
+      expect(run(dry_run: true)).to eq(1)
+      expect(SafeFastImage).not_to have_received(:size)
+      expect(Settings::General.resized_logo_aspect_ratio).to be_blank
+    end
+  end
 end

@@ -47,6 +47,7 @@ en:
       already_have_an_account: Already have an account?
       page_title:
         welcome: Welcome!
+        meta_description: "Sign in or sign up to %{community} to write, rate, and follow your favorite authors."
         confirm_email: Confirm your email
         set_password: Set your Password to Join
       sign_in: Sign in

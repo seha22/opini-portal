@@ -59,6 +59,23 @@ RSpec.describe "Opini uiux tasks", type: :task do
     expect { run(:apply) }.to output(/rename_pedoman_heading: page code-of-conduct tidak ada perubahan/).to_stdout
   end
 
+  it "apply rewrites http:// own-domain image URLs to https:// (UX6), idempotent, with dry-run and status" do
+    allow(ApplicationConfig).to receive(:[]).and_call_original
+    allow(ApplicationConfig).to receive(:[]).with("APP_PROTOCOL").and_return("https://")
+    Settings::General.app_domain = "portal.example.test"
+    article = create(:article, published: true)
+    article.update_columns(main_image: "http://portal.example.test/storage/uploads/articles/a.png")
+
+    dry = /https_asset_urls: articles.main_image akan diubah \(1 baris\)/
+    done = /https_asset_urls: articles.main_image diperbarui \(1 baris\)/
+    expect { run(:apply, "dry_run") }.to output(dry).to_stdout
+    expect { run(:status) }.to output(/https_asset_urls: articles.main_image perlu diterapkan/).to_stdout
+    expect(article.reload.main_image).to start_with("http://")
+    expect { run(:apply) }.to output(done).to_stdout
+    expect(article.reload.main_image).to eq("https://portal.example.test/storage/uploads/articles/a.png")
+    expect { run(:apply) }.to output(/articles.main_image tidak ada perubahan/).to_stdout
+  end
+
   it "apply saves, and the second run reports no change" do
     expect { run(:apply) }.to output(/1 perubahan diterapkan/).to_stdout
     expect(page.reload.body_markdown).not_to include("DRAFT")

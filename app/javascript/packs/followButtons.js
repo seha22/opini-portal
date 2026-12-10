@@ -62,26 +62,29 @@ function addButtonFollowText(button, style) {
  * @param {string} style The style of the button from its "info" data attribute
  */
 function addAriaLabelToButton({ button, followType, followName, style = '' }) {
+  // Fork Opini Portal (UX6): nama aksesibel diawali teks yang terlihat pada tombol
+  // ("Ikuti <nama>", "Mengikuti <nama>") supaya sesuai WCAG 2.5.3 (label in name)
+  // dan memakai locale halaman, bukan bahasa Inggris tetap. followType tidak lagi dipakai.
   let label = '';
   let pressed = '';
   switch (style) {
     case 'follow':
-      label = `Follow ${followType.toLowerCase()}: ${followName}`;
+      label = `${locale('core.follow')} ${followName}`;
       pressed = 'false';
       break;
     case 'follow-back':
-      label = `Follow ${followType.toLowerCase()} back: ${followName}`;
+      label = `${locale('core.follow_back')} ${followName}`;
       pressed = 'false';
       break;
     case 'following':
-      label = `Follow ${followType.toLowerCase()}: ${followName}`;
+      label = `${locale('core.following')} ${followName}`;
       pressed = 'true';
       break;
     case 'self':
-      label = `Edit profile`;
+      label = locale('core.edit_profile');
       break;
     default:
-      label = `Follow ${followType.toLowerCase()}: ${followName}`;
+      label = `${locale('core.follow')} ${followName}`;
       pressed = 'false';
   }
   button.setAttribute('aria-label', label);

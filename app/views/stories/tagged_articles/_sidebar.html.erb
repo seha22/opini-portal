@@ -11,7 +11,8 @@
         <% if @tag.rules_html.present? %>
           <section class="crayons-card crayons-card--secondary crayons-layout__content mb-4">
             <header class="crayons-card__header">
-              <h3 class="crayons-subtitle-3"><%= t("views.tags.sidebar.guidelines") %></h3>
+              <%# Fork Opini Portal (UX6): h2 (bukan h3) agar urutan heading tidak melompat dari h1 kanal; kelas tetap %>
+              <h2 class="crayons-subtitle-3"><%= t("views.tags.sidebar.guidelines") %></h2>
             </header>
             <div class="crayons-card__body fs-s">
               <%= sanitize @tag.rules_html %>
@@ -21,7 +22,7 @@
         <% if @tag.wiki_body_html.present? %>
           <section class="crayons-card crayons-card--secondary crayons-layout__content mb-4">
             <header class="crayons-card__header">
-              <h3 class="crayons-subtitle-3"><%= t("views.tags.sidebar.about", tag: @tag.name) %></h3>
+              <h2 class="crayons-subtitle-3"><%= t("views.tags.sidebar.about", tag: @tag.name) %></h2>
             </header>
             <div class="crayons-card__body fs-s">
               <%= sanitize @tag.wiki_body_html %>
@@ -34,7 +35,7 @@
         <% if @moderators.present? %>
           <section class="crayons-card crayons-card--secondary crayons-layout__content org-sidebar-widget mb-4">
             <header class="crayons-card__header">
-              <h3 class="crayons-subtitle-3"><%= t("views.tags.sidebar.mods") %></h3>
+              <h2 class="crayons-subtitle-3"><%= t("views.tags.sidebar.mods") %></h2>
             </header>
             <div class="org-sidebar-widget-body">
               <% @moderators.each do |user| %>
