@@ -96,4 +96,17 @@ RSpec.describe "Opini uiux tasks", type: :task do
     expect(criteria.processed_html).to include("Jenis tulisan", "Fakta", "Fiksi")
     expect { run(:apply) }.to output(/explain_article_kinds: tidak ada perubahan/).to_stdout
   end
+
+  it "reports the outdated Program Topik instructions before applying the change" do
+    old = "## Cara Ikut Topik Pilihan\n- Buka tombol **Tulis tentang topik ini** di beranda; " \
+          "editor akan terisi tag topik."
+    topic = create(:page, slug: "program-topik", is_top_level_path: true, template: "contained", body_markdown: old)
+
+    expect { run(:status) }.to output(/update_program_topic_instructions: .*perlu diterapkan/).to_stdout
+    expect { run(:apply, "dry_run") }.to output(/update_program_topic_instructions: .*akan diubah/).to_stdout
+    expect(topic.reload.body_markdown).to eq(old)
+    expect { run(:apply) }.to output(/update_program_topic_instructions: .*diperbarui/).to_stdout
+    expect(topic.reload.body_markdown).to include("tambahkan tag topik di editor")
+    expect { run(:apply) }.to output(/update_program_topic_instructions: tidak ada perubahan/).to_stdout
+  end
 end

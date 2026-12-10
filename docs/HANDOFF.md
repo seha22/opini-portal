@@ -1223,3 +1223,40 @@ Keputusan user: jantung diganti kategori nilai ala Kompasiana (Aktual, Inspirati
 - `yarn test --runInBand --coverage=false --runTestsByPath app/javascript/article-form/opini/__tests__/ArticleKinds.test.jsx app/javascript/article-form/opini/__tests__/ReviewBanner.test.jsx app/javascript/article-form/opini/__tests__/validation.test.js` lulus dengan 27 tes dan 0 gagal. Uji saran sumber terbukti gagal saat dijalankan dengan komponen sebelum perubahan.
 - `yarn test --runInBand` menghasilkan 1.704 tes lulus dan 45 gagal pada tujuh suite baseline (`Article`, `ArticleCoverImage`, `Onboarding`, `Options`, `ProfileForm`, `Title`, dan `generate-css-utility-classes-docs`).
 - `yarn build` dan `RAILS_ENV=test bin/rails assets:precompile` lulus. Keluaran `public/assets` dan `.sass-cache` yang tidak dilacak dibersihkan.
+
+## Sprint 2D - Kanal, ambang widget, CTA
+
+### Perubahan dan keputusan
+
+- Navigasi global menampilkan Beranda, enam kanal utama, dan tombol Lainnya untuk tiga kanal sisanya. Baris utama tetap dapat digeser horizontal. Panel berada di luar area gulir agar tautan dapat dibuka di layar sempit. Tombol memiliki `aria-expanded`, mendukung Tab dan Escape, mengembalikan fokus saat Escape, serta menandai kanal aktif termasuk saat berpindah via InstantClick. Kanal kosong tetap dapat dibuka. Footer tetap memuat sembilan kanal.
+- Empat widget peringkat baru boleh tampil ketika jumlah `Article.published.from_subforem` mencapai ambang. Jumlah tulisan terbit disimpan selama 90 detik per subforem melalui `Opini::Home.cache_key`. Kunci fragmen sidebar mencakup status ambang. Kegiatan dapat tampil sendiri. Saat tak ada widget, elemen sidebar dihilangkan dan feed memakai satu kolom selebar badan beranda. Tab Terpopuler tetap tersedia.
+- Kanal & Topik Aktif menjadi daftar tautan sesuai urutan aktivitas dengan kanal tanpa aktivitas dilewati. Kolom 7 dan 30 hari serta jumlah tulisan pada Penulis Aktif dihapus. Posisi peringkat dan metrik nilai/komentar per kartu dari Sprint 2C tetap dipakai.
+- Blok ajakan menulis dan ajakan dari banner Topik Pilihan di badan beranda dihapus. Tautan baca Topik Pilihan, ajakan di editor, dan CTA kanal kosong tetap tersedia. Instruksi Page bantuan Program Topik mengarahkan penulis ke tombol Tulis di header untuk menambah tag topik.
+
+### Berkas dan dampak merge
+
+- Baru: `app/models/settings/opini.rb`, `app/services/opini/config.rb`, `lib/tasks/opini_config.rake`, `spec/requests/opini/sprint2d_home_spec.rb`, `spec/services/opini/config_spec.rb`, `spec/tasks/opini_config_spec.rb`, dan `app/javascript/packs/__tests__/opiniChannelBar.test.js`.
+- Berkas fork yang diubah: `app/views/opini/_channel_bar.html.erb`, `home/{index,_sidebar,_sidebar_authors,_sidebar_channels,_topic}.html.erb` (dalam `app/views/opini`), `app/javascript/packs/opiniChannelBar.js`, `app/assets/stylesheets/opini/_{home,channels,programs}.scss`, `app/helpers/opini/home_helper.rb`, `app/services/opini/home/queries.rb`, `page_content.rb` dan `uiux_fixes.rb` (dalam `app/services/opini`), beserta locale id/en/fr/pt dan spec regresi. Partial `_write_cta.html.erb` dihapus.
+- Perubahan produksi terbatas pada berkas fork. Integrasi memakai tabel dan DSL Settings yang ada, serta surrogate key respons yang diberi tag dari partial navigasi. Aset JS perlu dibangun ulang dan SCSS diprecompile.
+
+### Konfigurasi dan urutan deploy
+
+- `primary_channels` berupa tepat enam slug kanal resmi yang berbeda, diurutkan sesuai masukan. Bawaan: `opini nasional ekonomi teknologi humaniora budaya`. Lainnya berisi sisa kanal menurut urutan resmi.
+- `ranking_widgets_min_articles` menerima bilangan bulat nol atau lebih. Bawaan: `30`. Nol mengizinkan peringkat segera ketika widget memiliki konten. Keduanya tersimpan di `site_configs`. Pengaturan bisa diubah tanpa deploy melalui rake. UI admin dapat dipertimbangkan jika operator perlu sering mengganti susunan.
+- Setelah orkestrator men-deploy kode dan aset, lihat konfigurasi dengan `bin/rails opini:config:status`. Jika diperlukan, contoh perubahan: `bin/rails 'opini:config:set[primary_channels,opini nasional ekonomi teknologi humaniora hiburan]'` atau `bin/rails 'opini:config:set[ranking_widgets_min_articles,40]'`. Slug juga dapat dipisah dengan koma. Menjalankan ulang nilai yang sama melaporkan "tidak ada perubahan" dan meminta purge ulang di lingkungan deploy. Penulisan lewat rake diserialkan dengan advisory lock PostgreSQL.
+- Jalankan `bin/rails 'opini:uiux:apply[dry_run]'`, tinjau semua langkah yang muncul, lalu `bin/rails opini:uiux:apply` dan `bin/rails opini:uiux:status`. Langkah `update_program_topic_instructions` hanya mengganti butir lama yang persis cocok di bawah heading "Cara Ikut Topik Pilihan" pada Page tingkat atas `program-topik`; format khusus dan pengalihan dilewati. Jalankan kedua kali untuk memastikan "tidak ada perubahan". Tidak ada migrasi. Belum ada aksi terhadap staging atau produksi.
+- Token konfigurasi memisahkan fragmen kanal dan sidebar. Fastly dapat membersihkan respons yang sudah membawa surrogate key `opini-channel-bar`. Respons lama sebelum rilis atau di luar cakupan fallback Nginx (beranda dan sembilan URL dasar kanal) mengikuti TTL atau purge operator. Tab yang terbuka melihat susunan kanal baru setelah muat ulang penuh karena navigasi global bertahan selama InstantClick. Tampilan mobile belum diperiksa di browser.
+
+### Verifikasi
+
+- `bundle exec rspec spec/i18n_spec.rb`: 4 contoh, 0 gagal.
+- `bundle exec rspec spec/requests/opini spec/services/opini spec/helpers/opini spec/tasks spec/views spec/requests/stories* spec/requests/tags_spec.rb`: 0 contoh berjalan, 103 galat pemuatan karena sandbox menolak soket PostgreSQL. PostgreSQL sementara di `/tmp` juga ditolak saat membuka soket. Smoke test Rails dengan pengganti penyimpanan lulus 7 pemeriksaan, termasuk HTML, urutan kanal, ambang 29/30, dan instruksi bantuan. Simpan konfigurasi di PostgreSQL dan request penuh masih perlu diverifikasi.
+- `yarn test --runInBand --coverage=false --runTestsByPath app/javascript/packs/__tests__/opiniChannelBar.test.js app/javascript/packs/__tests__/opiniHome.test.js app/javascript/packs/__tests__/opiniArticle.test.js`: 25 tes, 0 gagal.
+- `yarn test --runInBand --coverage=false app/javascript/packs/__tests__` menjalankan suite luas karena skrip package menambahkan path bawaan. Hasilnya 1.705 lulus dan 46 gagal, yakni 45 baseline di tujuh suite dan satu timeout `DateRangePicker`. Ulang terarah `yarn test --runInBand --coverage=false --runTestsByPath app/javascript/crayons/formElements/DateRangePicker/__tests__/DateRangePicker.test.jsx`: 16 lulus, 0 gagal.
+- `bundle exec rubocop --cache false` pada 18 berkas lulus tanpa offense. `bundle exec erb_lint` pada 6 ERB lulus. `yarn build` dan `RAILS_ENV=test bin/rails assets:precompile` lulus. CSS hasil precompile memuat satu kolom secara default dan dua kolom saat sidebar ada pada layar lebar. Aset precompile yang tidak dilacak dibersihkan.
+- Review terpisah tidak menemukan Critical. Tiga temuan Important diperbaiki dan diperiksa kembali, yaitu serialisasi penulisan konfigurasi, pengulangan purge, dan instruksi Program Topik.
+
+### Verifikasi orkestrator (setelah worker)
+- `bundle exec rspec spec/requests/opini spec/services/opini spec/helpers/opini spec/views spec/i18n_spec.rb spec/requests/stories* spec/models/article_spec.rb spec/models/opini spec/validators spec/tasks spec/requests/articles_spec.rb spec/requests/tags_spec.rb`: 1901 contoh, 0 gagal, 1 pending lama.
+- Perbaikan orkestrator: spec Sprint 2C (`sprint2c_cards_spec.rb`) kini men-stub `Opini::Home::Queries.ranking_widgets_visible?` agar widget peringkat sidebar tampil; spec Sprint 2D memakai `include ActiveSupport::Testing::TimeHelpers` (sebelumnya `travel` tidak tersedia).
+- RuboCop 18 berkas bersih; erb_lint bersih; `yarn build` ok; `RAILS_ENV=test bin/rails assets:precompile` ok; Jest 45 gagal pada 7 suite = baseline.

@@ -7,7 +7,7 @@ fr:
       channel_bar:
         aria_label: "Rubriques"
         home: "Accueil"
-        write: "Écrire"
+        more: "Autres"
       trending:
         label: "Sujets tendance"
         aria_label: "Sujets du moment"
@@ -37,23 +37,8 @@ fr:
           title: "Populaires cette semaine"
         channels:
           title: "Rubriques et sujets actifs"
-          caption: "Publications par rubrique"
-          channel: "Rubrique"
-          week: "7 jours"
-          month: "30 jours"
-          week_short: "7j"
-          month_short: "30j"
-        channels_none: "Nos canaux viennent d'ouvrir. Soyez le premier à écrire."
         authors:
           title: "Auteurs actifs"
-          count:
-            one: "%{count} publication ce mois-ci"
-            other: "%{count} publications ce mois-ci"
-        cta:
-          title: "Une idée ?"
-          body: "Partagez votre point de vue sur %{community}."
-          button: "Commencer à écrire"
-          button_signed_out: "S'inscrire et écrire"
       channel_empty:
         title: "Aucun article dans ce canal pour le moment"
         body: "Soyez le premier à écrire ici. Partagez votre analyse, votre expérience ou votre point de vue."

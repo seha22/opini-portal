@@ -10,6 +10,8 @@ module Opini
       key = "#{key}-#{programs}" unless programs.empty?
       badge = Opini::WriterBadge.cache_token # Fork Opini Portal (F11): versi lencana di kartu
       key = "#{key}-#{badge}" unless badge.empty?
+      # Fork Opini Portal (Sprint 2D): pengaturan hanya memengaruhi navigasi kanal dan sidebar.
+      key = "#{key}-#{Opini::Config.cache_token}" if parts.first.in?(%w[channel-bar sidebar])
       Opini::ArticleKinds.enabled? ? "#{key}-article-kinds" : key # Fork Opini Portal (F12)
     end
 

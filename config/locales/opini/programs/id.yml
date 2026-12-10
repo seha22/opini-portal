@@ -7,7 +7,6 @@ id:
     programs:
       topic:
         kicker: Topik Pilihan
-        write: Tulis tentang topik ini
         view_all: Lihat semua tulisan
         about: Tentang topik
         latest: Tulisan terbaru tentang topik ini

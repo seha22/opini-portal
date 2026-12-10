@@ -36,17 +36,18 @@ RSpec.describe "Opini programs" do
   context "when the opini_programs flag is on" do
     before { flag(Opini::Programs::FLAG, true) }
 
-    it "shows the topic banner with title, call to action, write and view-all links and latest posts" do
+    it "shows the topic banner with a title, a link to read more, and the latest posts" do
       configure_topic
       create(:article, :past, past_published_at: 1.day.ago, tags: "lingkungan", score: 5,
                               title: "Air Naik di Gang Kami")
       get "/"
       banner = doc.at_css("[data-opini-topic]")
       expect(banner).to be_present
-      expect(banner.text).to include("Topik Pilihan", "Banjir Kota", "Ceritakan banjir di lingkunganmu",
-                                     "Air Naik di Gang Kami")
+      expect(banner.text).to include("Topik Pilihan", "Banjir Kota", "Air Naik di Gang Kami")
       hrefs = banner.css("a").pluck("href")
-      expect(hrefs).to include("/new/lingkungan", "/t/lingkungan")
+      expect(hrefs).to include("/t/lingkungan")
+      expect(hrefs).not_to include("/new/lingkungan")
+      expect(banner.text).not_to include("Ceritakan banjir di lingkunganmu")
     end
 
     it "escapes the title" do
@@ -82,6 +83,8 @@ RSpec.describe "Opini programs" do
       Rails.cache.clear
       get "/"
       widget = doc.at_css("#opini-events-title")&.parent
+      expect(doc.at_css(".opini-home__body--with-sidebar")).to be_present
+      expect(doc.css(".opini-sidebar h2").pluck("id")).to eq(["opini-events-title"])
       expect(widget.text).to include("Kegiatan", "Lomba Esai Warga", "Tantangan")
       expect(widget.text).not_to include("Acara Lewat", "Acara Draf")
       expect(widget.css("a").pluck("href")).to include(a_string_starting_with("/events/"))

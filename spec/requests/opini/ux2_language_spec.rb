@@ -117,10 +117,6 @@ RSpec.describe "Opini UX2 bahasa dan identitas" do
       offenders = files.select { |file| file.read.match?(/kode etik/i) }
       expect(offenders).to be_empty
     end
-
-    it "sidebar channel labels use hr with a space (UX-06d)" do
-      expect(I18n.t("views.opini.home.sidebar.channels.week_short", locale: :id, default: "7 hr")).to eq("7 hr")
-    end
   end
 
   describe "pesan error username (T-09)" do

@@ -188,3 +188,9 @@ Commit `25c3c72a0` (1A), `693d1fab7`, `08ced34b9`, `c33e44238` (1B). Rincian per
 9. **Kartu penulis:** tidak muncul tiga kali: pertahankan byline dan "Tentang penulis" di akhir artikel; kartu penulis di sidebar dihapus.
 10. **Sidebar kanan artikel:** dihapus agar konten terpusat (fokus pembaca); tulisan terkait tetap di bawah artikel.
 11. **Kedalaman perubahan:** UI diubah seperlunya; utamakan tema/CSS/i18n/partial opini/feature flag; sentuhan inti minimal dan tercatat di HANDOFF.
+
+### 9c. Status pelaksanaan Sprint 2 (10 Des 2026), selesai di kode, belum di-deploy
+- Sprint 2A `4ac2ac1ec`: judul/dek/byline di atas sampul; Source Serif 4 self-hosted (18 px, line-height 1,7, `font-display: swap`); sidebar kanan artikel dihapus (konten terpusat), kartu penulis hanya byline + "Tentang penulis"; Tulis di header bergaya sekunder.
+- Sprint 2B `1a6227958`: lima kategori nilai **Aktual, Inspiratif, Bermanfaat, Menarik, Unik** (pemetaan: fire=Aktual, unicorn=Inspiratif, like=Bermanfaat, raised_hands=Menarik, exploding_head=Unik) menggantikan jantung; seragam di rel, kartu, bilah mobile, notifikasi.
+- Sprint 2C `aeab57533`: partial bersama `_card_meta.html.erb` (label jenis, penulis, lencana, kanal, tanggal relatif, "N nilai · M komentar"); "Apa ini?" membuka penjelasan + tautan `/kriteria-kurasi`; sumber Fakta tidak wajib, editor menampilkan saran.
+- Sprint 2D: 6 kanal utama (Opini, Nasional & Publik, Ekonomi & Bisnis, Teknologi & Digital, Humaniora & Sosial, Budaya & Gaya Hidup) + "Lainnya" (Kesehatan & Wellness, Kisah & Perjalanan, Hiburan & Komunitas), dikonfigurasi lewat `Settings::Opini` dan rake `opini:config:status`/`opini:config:set`; widget peringkat tampil mulai **30** tulisan terbit; angka 7/30 hari dan jumlah tulisan penulis dihapus; CTA menulis di badan beranda dihapus.

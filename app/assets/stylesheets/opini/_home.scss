@@ -28,7 +28,7 @@
     min-width: 0;
   }
 
-  // Hanya daftar ini yang bergulir. Cari dan Tulis tetap terlihat di 390px.
+  // Kanal utama dapat digeser. Lainnya dan Cari selalu dapat dijangkau.
   &__list {
     display: flex;
     flex: 1 1 auto;
@@ -61,7 +61,7 @@
     display: block;
     padding: var(--su-3) var(--su-2);
     color: var(--opini-ink-soft);
-    font-size: 0.8125rem; // 13px: 9 kanal + Beranda + Tulis muat di >=1280px
+    font-size: 0.8125rem;
     font-weight: var(--fw-medium);
     white-space: nowrap;
     border-bottom: var(--opini-accent-underline) solid transparent;
@@ -71,10 +71,58 @@
       color: var(--opini-ink);
     }
 
-    &[aria-current='page'] {
+    &[aria-current='page'],
+    &--active {
       color: var(--opini-ink);
       font-weight: var(--fw-bold);
       border-bottom-color: var(--opini-accent);
+    }
+  }
+
+  &__more {
+    position: relative;
+    flex: 0 0 auto;
+  }
+
+  &__toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--su-1);
+    background: transparent;
+    border: 0;
+    border-bottom: var(--opini-accent-underline) solid transparent;
+    cursor: pointer;
+
+    &.opini-channel-bar__link--active {
+      border-bottom-color: var(--opini-accent);
+    }
+  }
+
+  &__chevron {
+    width: 1rem;
+    height: 1rem;
+    fill: currentColor;
+  }
+
+  &__dropdown {
+    position: absolute;
+    z-index: var(--z-dropdown);
+    inset-block-start: 100%;
+    inset-inline-end: 0;
+    width: 16rem;
+    max-width: calc(100vw - 4rem);
+    max-height: 50vh;
+    overflow-y: auto;
+    margin: 0;
+    padding: var(--su-1);
+    list-style: none;
+    background: var(--card-bg);
+    border: 1px solid var(--opini-line);
+    border-radius: var(--radius);
+
+    a {
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
   }
 
@@ -333,10 +381,12 @@
   gap: var(--su-6);
   min-width: 0;
 
-  @media (min-width: $breakpoint-l) {
-    grid-template-columns: minmax(0, 1fr) 320px;
-    gap: var(--su-8);
-    align-items: start;
+  &--with-sidebar {
+    @media (min-width: $breakpoint-l) {
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: var(--su-8);
+      align-items: start;
+    }
   }
 }
 
@@ -371,52 +421,26 @@
   min-width: 0;
 }
 
-// Kanal: tabel kecil (nama | 7 hari | 30 hari).
+// Tautan kanal menurut aktivitas.
 .opini-channels {
-  width: 100%;
-  border-collapse: collapse;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   font-size: var(--fs-s);
-  table-layout: fixed;
 
-  &__num {
-    width: 3.5rem;
-  }
-
-  thead th {
-    padding: 0 0 var(--su-1);
-    color: var(--opini-ink-soft);
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-medium);
-    text-align: right;
-  }
-
-  th[scope='row'] {
-    font-weight: var(--fw-medium);
-    text-align: left;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-
-    a {
-      color: var(--opini-ink);
-
-      &:hover,
-      &:focus-visible {
-        color: var(--opini-accent);
-      }
-    }
-  }
-
-  td {
-    color: var(--opini-ink-soft);
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-  }
-
-  tbody th,
-  tbody td {
+  li {
     padding: var(--su-2) 0;
     border-top: 1px solid var(--opini-line);
+  }
+
+  a {
+    color: var(--opini-ink);
+    font-weight: var(--fw-medium);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--opini-accent);
+    }
   }
 }
 
@@ -469,36 +493,6 @@
     &:focus-visible {
       color: var(--opini-accent);
     }
-  }
-
-  &__count {
-    color: var(--opini-ink-soft);
-    font-size: var(--fs-xs);
-  }
-}
-
-// Ajakan menulis: blok berlatar kartu, garis aksen, tombol brand.
-.opini-cta {
-  padding: var(--su-4);
-  border: 1px solid var(--opini-line);
-  border-top: 2px solid var(--opini-accent);
-  border-radius: var(--radius);
-  background: var(--card-bg);
-
-  &__title {
-    margin-bottom: var(--su-2);
-  }
-
-  &__body {
-    margin: 0 0 var(--su-4);
-    color: var(--opini-ink-soft);
-    font-family: var(--opini-serif);
-    line-height: 1.5;
-  }
-
-  &__button {
-    display: block;
-    text-align: center;
   }
 }
 

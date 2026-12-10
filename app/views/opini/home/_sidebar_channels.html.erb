@@ -1,37 +1,12 @@
-<%# Fork Opini Portal (UX3, T-06): kanal bernilai 0 di 7 dan 30 hari disembunyikan; bila semua 0, tampil ajakan. %>
-<% all_channels = Opini::Home::Queries.channel_activity %>
-<% channels = all_channels.select { |_, _, week, month| week.positive? || month.positive? } %>
-<%# Sprint 1A: daftar topik tren dihapus dari sidebar (sudah ada sebagai strip chip di atas beranda). %>
-<% if all_channels.any? %>
+<%# Fork Opini Portal (Sprint 2D): pertahankan urutan aktivitas dan sembunyikan kanal tanpa aktivitas. %>
+<% channels = Opini::Home::Queries.channel_activity.select { |_, _, week, month| week.positive? || month.positive? } %>
+<% if channels.any? %>
   <section class="opini-widget" aria-labelledby="opini-channels-title">
     <h2 class="opini-widget__title" id="opini-channels-title"><%= t("views.opini.sidebar.channels.title") %></h2>
-    <% if channels.empty? && all_channels.any? %>
-      <p class="opini-channels__none"><%= t("views.opini.sidebar.channels_none") %></p>
-    <% elsif channels.any? %>
-      <table class="opini-channels">
-        <caption class="screen-reader-only"><%= t("views.opini.sidebar.channels.caption") %></caption>
-        <colgroup>
-          <col>
-          <col class="opini-channels__num">
-          <col class="opini-channels__num">
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col"><span class="screen-reader-only"><%= t("views.opini.sidebar.channels.channel") %></span></th>
-            <th scope="col" title="<%= t("views.opini.sidebar.channels.week") %>"><span aria-hidden="true"><%= t("views.opini.sidebar.channels.week_short") %></span><span class="screen-reader-only"><%= t("views.opini.sidebar.channels.week") %></span></th>
-            <th scope="col" title="<%= t("views.opini.sidebar.channels.month") %>"><span aria-hidden="true"><%= t("views.opini.sidebar.channels.month_short") %></span><span class="screen-reader-only"><%= t("views.opini.sidebar.channels.month") %></span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <% channels.each do |name, pretty_name, week, month| %>
-            <tr>
-              <th scope="row"><a href="<%= tag_path(name) %>"><%= pretty_name %></a></th>
-              <td><%= week %></td>
-              <td><%= month %></td>
-            </tr>
-          <% end %>
-        </tbody>
-      </table>
-    <% end %>
+    <ul class="opini-channels">
+      <% channels.each do |name, pretty_name, _, _| %>
+        <li><%= link_to pretty_name, tag_path(name) %></li>
+      <% end %>
+    </ul>
   </section>
 <% end %>

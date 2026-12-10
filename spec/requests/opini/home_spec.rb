@@ -49,7 +49,8 @@ RSpec.describe "Opini home" do
 
     it "sets the opini surrogate keys" do
       get root_path
-      expect(response.headers["Surrogate-Key"]).to include("main_app_home_page", "opini-home")
+      expect(response.headers["Surrogate-Key"].split).to include("main_app_home_page", "opini-home",
+                                                                 "opini-channel-bar")
     end
 
     it "renders for signed-in users without the feed preloads" do
@@ -84,7 +85,7 @@ RSpec.describe "Opini home" do
         Rails.cache.clear
       end
 
-      it "renders the 9 official channels, the write CTA and the configured community name" do
+      it "renders the official channel links and the configured community name" do
         allow(Settings::Community).to receive(:community_name).and_return("Portal Uji")
         get root_path
         doc = Nokogiri::HTML(response.body)
@@ -134,7 +135,7 @@ RSpec.describe "Opini home" do
           expect(store.instance_variable_get(:@data).keys.grep(/channel-bar/)).not_to be_empty
         end
 
-        it "shows anonymous visitors Forem's registration form (not the editor) at the CTA target" do
+        it "shows anonymous visitors Forem's registration form at the write target" do
           get "/new"
           expect(response).to have_http_status(:ok)
           expect(response.body).not_to include("article-form")
@@ -392,21 +393,7 @@ RSpec.describe "Opini home" do
         allow_any_instance_of(ActionController::Base).to receive_messages(perform_caching: true, cache_store: store) # rubocop:disable RSpec/AnyInstance
       end
 
-      it "renders without error and without data, for anonymous and signed-in visitors" do
-        get root_path
-        expect(response).to have_http_status(:ok)
-        cta = sidebar.at_css(".opini-cta a[href='/new']")
-        expect(cta.text.strip).to eq(I18n.t("views.opini.sidebar.cta.button_signed_out"))
-        expect(sidebar.at_css(".opini-popular")).to be_nil
-        expect(sidebar.at_css(".opini-authors")).to be_nil
-
-        sign_in create(:user)
-        get root_path
-        expect(response).to have_http_status(:ok)
-        expect(sidebar.at_css(".opini-cta a[href='/new']").text.strip).to eq(I18n.t("views.opini.sidebar.cta.button"))
-      end
-
-      it "shows popular articles numbered, channel counts and active writers (topics: see sprint1a_home_spec)" do
+      it "shows popular articles numbered, active channels and active writers (topics: see sprint1a_home_spec)" do
         author = create(:user, name: "Penulis Teladan")
         create(:article, :past, user: author, title: "Tulisan Populer", tags: "#{slugs.first}, topikaktif",
                                 past_published_at: 1.day.ago, score: 30)
@@ -414,43 +401,32 @@ RSpec.describe "Opini home" do
         # UX3: lepas dari dedup hero
         allow(Opini::Home::Queries).to receive(:displayed_ids).and_return(hero: [], resurfaced: [])
 
+        allow(Settings::Opini).to receive(:ranking_widgets_min_articles).and_return(2)
+
         get root_path
         side = sidebar
         titles = side.css(".opini-widget__title").map { |node| node.text.strip }
         expect(titles).to include(I18n.t("views.opini.sidebar.popular.title"),
                                   I18n.t("views.opini.sidebar.channels.title"),
-                                  I18n.t("views.opini.sidebar.authors.title"),
-                                  I18n.t("views.opini.sidebar.cta.title"))
+                                  I18n.t("views.opini.sidebar.authors.title"))
         expect(side.css(".opini-popular .opini-card--compact").size).to eq(2)
         expect(side.at_css(".opini-popular .opini-card__link").text).to eq("Tulisan Populer")
-        expect(side.css(".opini-channels tbody tr").size).to eq(1) # UX3 (T-06): kanal bernilai 0 disembunyikan
+        expect(side.css(".opini-channels li").size).to eq(1) # UX3 (T-06): kanal bernilai 0 disembunyikan
         expect(side.at_css(".opini-channels a[href='/t/#{slugs.first}']")).to be_present
         expect(side.at_css(".opini-authors__name[href='#{author.path}']").text).to eq("Penulis Teladan")
         expect(side.at_css(".opini-authors__latest").text).to eq("Tulisan Populer")
       end
 
-      it "omits suspended writers" do
-        bad = create(:user, name: "Penulis Terblokir")
-        bad.add_role(:suspended)
-        create(:article, :past, user: bad, past_published_at: 1.day.ago, score: 5)
-        get root_path
-        expect(sidebar.at_css(".opini-authors")).to be_nil
-      end
+      it "omits suspended writers when the rankings are enabled" do
+        allow(Settings::Opini).to receive(:ranking_widgets_min_articles).and_return(1)
+        good = create(:user)
+        suspended = create(:user)
+        suspended.add_role(:suspended)
+        create(:article, :past, user: good, past_published_at: 1.day.ago, score: 5)
+        create(:article, :past, user: suspended, past_published_at: 1.day.ago, score: 5)
 
-      it "names the portal from settings in the call to action" do
-        allow(Settings::Community).to receive(:community_name).and_return("Portal Uji")
         get root_path
-        expect(sidebar.at_css(".opini-cta__body").text).to include("Portal Uji")
-        expect(response.body).not_to include("Opini Portal")
-      end
-
-      it "keeps the call to action outside the cached block" do
-        enable_fragment_cache
-        get root_path
-        sign_in create(:user)
-        get root_path
-        expect(sidebar.at_css(".opini-cta a").text.strip).to eq(I18n.t("views.opini.sidebar.cta.button"))
-        expect(store.instance_variable_get(:@data).keys.grep(/opini-sidebar/)).not_to be_empty
+        expect(sidebar.css(".opini-authors__name").pluck("href")).to eq([good.path])
       end
 
       it "serves a cache hit without running any home query" do

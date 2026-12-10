@@ -1,6 +1,6 @@
 @import 'config/import';
 
-// Fork Opini Portal (UX3): empty state halaman kanal (/t/<kanal>) dan kalimat ajakan sidebar beranda.
+// Fork Opini Portal (UX3): empty state halaman kanal (/t/<kanal>).
 // Memakai token tema Forem (tanpa warna baru) supaya dark theme ikut.
 .opini-channel-empty {
   padding: var(--su-6) var(--su-4);
@@ -56,10 +56,4 @@
 // Kanal kosong: tidak ada feed yang dimuat, sembunyikan indikator "Memuat" untuk pengguna masuk.
 .articles-list:has([data-opini-channel-empty]) .loading-articles {
   display: none;
-}
-
-.opini-channels__none {
-  margin: 0;
-  color: var(--base-70);
-  font-size: var(--fs-s);
 }

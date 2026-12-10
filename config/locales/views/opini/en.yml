@@ -7,7 +7,7 @@ en:
       channel_bar:
         aria_label: "Channels"
         home: "Home"
-        write: "Write"
+        more: "More"
       trending:
         label: "Trending Topics"
         aria_label: "Trending topics"
@@ -37,23 +37,8 @@ en:
           title: "Popular This Week"
         channels:
           title: "Active Channels & Topics"
-          caption: "Posts per channel"
-          channel: "Channel"
-          week: "7 days"
-          month: "30 days"
-          week_short: "7d"
-          month_short: "30d"
-        channels_none: "Our channels have just opened. Be the first to write."
         authors:
           title: "Active Writers"
-          count:
-            one: "%{count} post this month"
-            other: "%{count} posts this month"
-        cta:
-          title: "Have an idea?"
-          body: "Share your perspective on %{community}."
-          button: "Start Writing"
-          button_signed_out: "Sign up & Write"
       channel_empty:
         title: "No posts in this channel yet"
         body: "Be the first to write here. Share your analysis, experience, or point of view."

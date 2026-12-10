@@ -137,6 +137,7 @@ RSpec.describe "Opini meaningful reactions" do
     let!(:rated) { create(:article, score: 10, title: "Tulisan Banyak Nilai") }
 
     before do
+      allow(Settings::Opini).to receive(:ranking_widgets_min_articles).and_return(1)
       reaction = create(:reaction, reactable: rated, category: "like", user: create(:user))
       reaction.update_columns(created_at: 1.hour.ago)
     end

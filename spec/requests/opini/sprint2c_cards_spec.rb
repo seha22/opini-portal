@@ -46,6 +46,8 @@ RSpec.describe "Opini card metadata" do
       popular_week_ids: [fact.id], resurfaced_ids: [fact.id]
     )
     allow(Opini::Reactions).to receive(:top_rated_ids).and_return([fact.id])
+    # Sprint 2D: widget peringkat sidebar hanya tampil bila jumlah tulisan terbit >= ambang (default 30).
+    allow(Opini::Home::Queries).to receive(:ranking_widgets_visible?).and_return(true)
 
     get root_path
 

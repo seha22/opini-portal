@@ -25,12 +25,13 @@
   <%= render "opini/home/resurfaced" if @opini_page == 1 %><%# Fork Opini Portal (F8) %>
   <%= render "opini/home/topic" if @opini_page == 1 %><%# Fork Opini Portal (F10) %>
 
-  <div class="opini-home__body">
+  <% sidebar = render("opini/home/sidebar") %>
+  <div class="<%= class_names("opini-home__body", "opini-home__body--with-sidebar": sidebar.present?) %>">
     <div class="opini-home__main">
       <%= render "opini/home/feed_tabs" %>
       <%= render "opini/home/feed" %>
     </div>
-    <%= render "opini/home/sidebar" %>
+    <%= sidebar %>
   </div>
 </main>
 <%= javascript_include_tag "opiniHome", defer: true, onerror: "this.remove()" %>

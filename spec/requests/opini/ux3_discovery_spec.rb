@@ -44,6 +44,7 @@ RSpec.describe "Opini UX3 discovery" do
 
   describe "hero deduplication (UX-04a)" do
     it "does not repeat hero articles in the feed or the popular sidebar on page 1" do
+      allow(Settings::Opini).to receive(:ranking_widgets_min_articles).and_return(2)
       hero = create(:article, :past, title: "Judul Hero Unik", past_published_at: 1.hour.ago, score: 50)
       hero.update_columns(featured: true)
       other = create(:article, :past, title: "Judul Biasa Unik", past_published_at: 2.hours.ago, score: 10)
@@ -65,10 +66,12 @@ RSpec.describe "Opini UX3 discovery" do
   end
 
   describe "sidebar Kanal & Topik Aktif (T-06)" do
+    before { allow(Settings::Opini).to receive(:ranking_widgets_min_articles).and_return(0) }
+
     it "hides channels with zero in both windows" do
       create(:article, :past, tags: slugs[2], past_published_at: 1.day.ago, score: 5)
       get root_path
-      rows = doc.css(".opini-channels tbody tr")
+      rows = doc.css(".opini-channels li")
       expect(rows.size).to eq(1)
       expect(rows.first.at_css("a")["href"]).to eq("/t/#{slugs[2]}")
     end
@@ -76,13 +79,13 @@ RSpec.describe "Opini UX3 discovery" do
     it "keeps a channel that is active only in the 30-day window" do
       create(:article, :past, tags: slugs[3], past_published_at: 20.days.ago, score: 5)
       get root_path
-      expect(doc.css(".opini-channels tbody tr a").pluck("href")).to eq(["/t/#{slugs[3]}"])
+      expect(doc.css(".opini-channels li a").pluck("href")).to eq(["/t/#{slugs[3]}"])
     end
 
-    it "shows a single invitation sentence instead of a zero table when every channel is zero" do
+    it "omits the widget when no channel has activity" do
       get root_path
       expect(doc.at_css(".opini-channels")).to be_nil
-      expect(doc.at_css(".opini-channels__none").text).to eq(I18n.t("views.opini.sidebar.channels_none"))
+      expect(doc.at_css("#opini-channels-title")).to be_nil
     end
   end
 

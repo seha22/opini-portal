@@ -7,7 +7,7 @@ id:
       channel_bar:
         aria_label: "Kanal"
         home: "Beranda"
-        write: "Tulis"
+        more: "Lainnya"
       trending:
         label: "Topik Tren"
         aria_label: "Topik yang sedang ramai"
@@ -37,23 +37,8 @@ id:
           title: "Terpopuler Pekan Ini"
         channels:
           title: "Kanal & Topik Aktif"
-          caption: "Jumlah tulisan per kanal"
-          channel: "Kanal"
-          week: "7 hari"
-          month: "30 hari"
-          week_short: "7 hr"
-          month_short: "30 hr"
-        channels_none: "Kanal-kanal kami baru dibuka. Jadilah yang pertama menulis."
         authors:
           title: "Penulis Aktif"
-          count:
-            one: "%{count} tulisan bulan ini"
-            other: "%{count} tulisan bulan ini"
-        cta:
-          title: "Punya gagasan?"
-          body: "Bagikan sudut pandangmu di %{community}."
-          button: "Mulai Menulis"
-          button_signed_out: "Daftar & Menulis"
       channel_empty:
         title: "Belum ada tulisan di kanal ini"
         body: "Jadilah yang pertama menulis di kanal ini. Bagikan analisis, pengalaman, atau sudut pandangmu."

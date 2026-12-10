@@ -1,8 +1,0 @@
-<%# Di luar blok cache: teks tombol beda untuk anonim/login; sasaran sama (/new, anonim dialihkan Forem ke pendaftaran). %>
-<section class="opini-widget opini-cta" aria-labelledby="opini-cta-title">
-  <h2 class="opini-widget__title opini-cta__title" id="opini-cta-title"><%= t("views.opini.sidebar.cta.title") %></h2>
-  <p class="opini-cta__body"><%= t("views.opini.sidebar.cta.body", community: community_name) %></p>
-  <a class="c-cta c-cta--branded opini-cta__button" href="<%= new_path %>" data-no-instant>
-    <%= t(user_signed_in? ? "views.opini.sidebar.cta.button" : "views.opini.sidebar.cta.button_signed_out") %>
-  </a>
-</section>

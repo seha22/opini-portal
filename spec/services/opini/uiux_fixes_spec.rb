@@ -24,6 +24,24 @@ RSpec.describe Opini::UiuxFixes, type: :service do
     expect(run).to eq(0)
   end
 
+  it "updates only the old writing instruction on the top-level Program Topik page" do
+    intro = "## Cara Ikut Topik Pilihan\n- Buka tombol **Tulis tentang topik ini** di beranda; " \
+            "editor akan terisi tag topik.\n"
+    body = "#{intro}- Catatan redaksi.\n"
+    page = create(:page, slug: "program-topik", body_markdown: body, is_top_level_path: true, template: "contained")
+    create(:navigation_link, name: "Program Topik", url: "/program-topik", section: :other)
+
+    expect(run(dry_run: true)).to eq(1)
+    expect(io.string).to include("update_program_topic_instructions: page program-topik akan diubah")
+    expect(page.reload.body_markdown).to eq(body)
+
+    expect(run).to eq(1)
+    expect(page.reload.body_markdown).to eq(
+      "## Cara Ikut Topik Pilihan\n- Buka **Tulis** di header dan tambahkan tag topik di editor.\n- Catatan redaksi.\n",
+    )
+    expect(run).to eq(0)
+  end
+
   describe "strip_draft_banners" do
     def make_page(slug, body)
       create(:page, slug: slug, title: "Judul #{slug}", body_markdown: body, is_top_level_path: true,

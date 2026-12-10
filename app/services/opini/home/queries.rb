@@ -131,6 +131,14 @@ module Opini
       AUTHORS_LIMIT = 5
       AUTHORS_WINDOW = 30.days
 
+      def self.ranking_widgets_visible?
+        minimum = Settings::Opini.ranking_widgets_min_articles
+        count = Rails.cache.fetch(Opini::Home.cache_key("published-count"), expires_in: FEED_TTL) do
+          Article.published.from_subforem.count
+        end
+        count >= minimum
+      end
+
       # Tulisan terpopuler 7 hari terakhir (urut skor): [id, ...].
       # UX-04a: ID hero dibuang; diambil limit + jumlah hero lalu dipotong ke limit.
       def self.popular_week_ids(limit: POPULAR_LIMIT)

@@ -12,7 +12,6 @@
           <div class="opini-authors__body">
             <a class="opini-authors__name" href="<%= user.path %>"><%= user.name.presence || user.username %></a>
             <a class="opini-authors__latest" href="<%= author[:article].path %>"><%= author[:article].title %></a>
-            <span class="opini-authors__count"><%= t("views.opini.sidebar.authors.count", count: author[:count]) %></span>
           </div>
         </li>
       <% end %>

@@ -35,9 +35,16 @@ module Opini
     # UX5: heading "# Pedoman Komunitas & Komentar <nama situs>" di body Page code-of-conduct (hanya baris heading).
     PEDOMAN_HEADING_PATTERN = /^# #{Regexp.escape(PEDOMAN_OLD_TITLE)}(?=[ \t]|\r?$)/
 
+    # Fork Opini Portal (Sprint 2D): cocokkan hanya butir kanonik tepat di bawah heading bantuan.
+    PROGRAM_TOPIC_OLD_LINE = "- Buka tombol **Tulis tentang topik ini** di beranda; " \
+                             "editor akan terisi tag topik.".freeze
+    PROGRAM_TOPIC_OLD_INSTRUCTIONS =
+      /^## Cara Ikut Topik Pilihan\r?\n\K#{Regexp.escape(PROGRAM_TOPIC_OLD_LINE)}(?=\r?$)/
+
     STEPS = %i[
       strip_draft_banners strip_seha_internal_note rename_pedoman rename_pedoman_heading
       remove_duplicate_hiburan_nav explain_article_kinds link_help_pages https_asset_urls logo_aspect_ratio
+      update_program_topic_instructions
     ].freeze
 
     BANNER_PATTERN = /^[ \t]*#{Regexp.escape(DRAFT_BANNER)}[ \t]*\r?\n(?:[ \t]*\r?\n)*/
@@ -301,6 +308,36 @@ module Opini
     # T-02: tautan footer ke halaman bantuan program, setelah tautan tata kelola (urutan terakhir section other).
     def link_help_pages
       HELP_PAGES.each { |help| link_help_page(help) }
+    end
+
+    def update_program_topic_instructions
+      slug = Opini::Setup::PROGRAMS_PAGE[:slug]
+      page = Page.find_by(slug: slug, subforem_id: nil, is_top_level_path: true)
+      unless page && !page.uses_page_template? && page.redirect_to_url.blank? &&
+          page.body_markdown.to_s.match?(PROGRAM_TOPIC_OLD_INSTRUCTIONS)
+        return say("update_program_topic_instructions: tidak ada perubahan")
+      end
+
+      if @dry_run
+        @pending += 1
+        return say("update_program_topic_instructions: page #{slug} #{verb_pending}")
+      end
+
+      changed = page.with_lock do
+        next false if page.uses_page_template? || page.redirect_to_url.present?
+
+        body = page.body_markdown.to_s
+        next false unless body.match?(PROGRAM_TOPIC_OLD_INSTRUCTIONS)
+
+        updated = body.sub(PROGRAM_TOPIC_OLD_INSTRUCTIONS, PageContent::PROGRAM_TOPIC_WRITE_INSTRUCTIONS)
+        page.update!(body_markdown: updated)
+      end
+      return say("update_program_topic_instructions: tidak ada perubahan") unless changed
+
+      @pending += 1
+      say "update_program_topic_instructions: page #{slug} diperbarui"
+    rescue ActiveRecord::RecordInvalid => e
+      say "update_program_topic_instructions: GAGAL page #{slug}: #{e.message}"
     end
 
     # Sprint 2C: tautan bantuan kartu memakai halaman Kriteria Kurasi yang sama.

@@ -1,13 +1,20 @@
-<%# Sidebar kanan. Data dimuat DI DALAM blok cache (10 mnt) dan identik untuk semua pengguna;
-    CTA berada DI LUAR blok karena teksnya beda anon/login. %>
-<aside class="opini-sidebar" aria-label="<%= t("views.opini.sidebar.aria_label") %>">
-  <%# Fork Opini Portal (UX3): kunci memuat token kurasi karena "Terpopuler" membuang ID hero (UX-04a). %>
-  <% cache(opini_curation_cache_key("sidebar", RequestStore.store[:subforem_id]), expires_in: 10.minutes) do %>
-    <%= render "opini/home/sidebar_popular" %>
-    <%= render "opini/home/sidebar_top_rated" %><%# Fork Opini Portal (F9) %>
+<%# Fork Opini Portal (Sprint 2D): perubahan status ambang langsung memakai fragmen sidebar yang sesuai. %>
+<% show_rankings = Opini::Home::Queries.ranking_widgets_visible? %>
+<% widgets = capture do %>
+  <% cache(opini_curation_cache_key("sidebar", RequestStore.store[:subforem_id], show_rankings), expires_in: 10.minutes) do %>
+    <% if show_rankings %>
+      <%= render "opini/home/sidebar_popular" %>
+      <%= render "opini/home/sidebar_top_rated" %><%# Fork Opini Portal (F9) %>
+    <% end %>
     <%= render "opini/home/sidebar_events" %><%# Fork Opini Portal (F10) %>
-    <%= render "opini/home/sidebar_channels" %>
-    <%= render "opini/home/sidebar_authors" %>
+    <% if show_rankings %>
+      <%= render "opini/home/sidebar_channels" %>
+      <%= render "opini/home/sidebar_authors" %>
+    <% end %>
   <% end %>
-  <%= render "opini/home/write_cta" %>
-</aside>
+<% end %>
+<% if widgets.present? %>
+  <aside class="opini-sidebar" aria-label="<%= t("views.opini.sidebar.aria_label") %>">
+    <%= widgets %>
+  </aside>
+<% end %>

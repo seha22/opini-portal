@@ -1,14 +1,37 @@
-<%# Baris kanal global (di luar #page-content). Sprint 1A: tombol Tulis dihapus dari baris ini
-    (satu-satunya tombol Tulis ada di header; CTA beranda di blok _write_cta). %>
+<%# Fork Opini Portal (Sprint 2D): tandai respons edge yang memuat navigasi saat pertama dirender. %>
+<% if RequestStore.store[:edge_caching_in_place] %>
+  <% response.headers["Surrogate-Key"] = [response.headers["Surrogate-Key"], Opini::Config::SURROGATE_KEY].compact.join(" ") %>
+<% end %>
 <% cache(opini_cache_key("channel-bar", RequestStore.store[:subforem_id]), expires_in: 1.hour) do %>
+  <% tags = Opini::Channels.tags.index_by(&:name) %>
+  <% primary_slugs = Settings::Opini.primary_channels %>
+  <% other_tags = tags.except(*primary_slugs).values %>
   <nav class="opini-channel-bar print-hidden" id="opini-channel-bar" aria-label="<%= t("views.opini.channel_bar.aria_label") %>">
     <div class="opini-channel-bar__inner">
       <ul class="opini-channel-bar__list">
         <li><a class="opini-channel-bar__link" href="<%= root_path %>"><%= t("views.opini.channel_bar.home") %></a></li>
-        <% Opini::Channels.tags.each do |tag| %>
+        <% tags.values_at(*primary_slugs).compact.each do |tag| %>
           <li><a class="opini-channel-bar__link" href="<%= tag_path(tag.name) %>"><%= tag.pretty_name.presence || tag.name %></a></li>
         <% end %>
       </ul>
+      <% if other_tags.any? %>
+        <div class="opini-channel-bar__more" data-opini-channel-more>
+          <button type="button" class="opini-channel-bar__link opini-channel-bar__toggle"
+                  aria-expanded="false" aria-controls="opini-channel-more-links" data-opini-channel-toggle>
+            <%= t("views.opini.channel_bar.more") %>
+            <%= crayons_icon_tag("chevron-down", aria_hidden: true, class: "opini-channel-bar__chevron") %>
+          </button>
+          <ul id="opini-channel-more-links" class="opini-channel-bar__dropdown" hidden>
+            <% other_tags.each do |tag| %>
+              <li>
+                <a class="opini-channel-bar__link" id="opini-other-channel-<%= tag.name %>" href="<%= tag_path(tag.name) %>">
+                  <%= tag.pretty_name.presence || tag.name %>
+                </a>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
       <% unless user_signed_in? %>
         <a class="c-link c-link--icon-alone c-link--block m:hidden opini-channel-bar__search"
            href="<%= header_link(search_path) %>" aria-label="<%= t("views.search.icon.aria_label") %>">

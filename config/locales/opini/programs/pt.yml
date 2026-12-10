@@ -7,7 +7,6 @@ pt:
     programs:
       topic:
         kicker: Tema em destaque
-        write: Escrever sobre este tema
         view_all: Ver todas as publicações
         about: Sobre o tema
         latest: Últimas publicações sobre este tema

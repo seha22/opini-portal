@@ -140,6 +140,9 @@ module Opini
       [ARTICLE_KINDS_HEADING, "", *kinds].join("\n")
     end
 
+    # Fork Opini Portal (Sprint 2D): tombol Tulis berada di header.
+    PROGRAM_TOPIC_WRITE_INSTRUCTIONS = "- Buka **Tulis** di header dan tambahkan tag topik di editor.".freeze
+
     # Fork Opini Portal (F10): bantuan Topik Pilihan & Kegiatan. Tanpa hadiah uang atau pendaftaran berbayar.
     def program_topik(name)
       <<~MD
@@ -148,7 +151,7 @@ module Opini
         #{name} menyorot satu **Topik Pilihan** pada satu waktu agar penulis dan pembaca berkumpul di tema yang sama.
 
         ## Cara Ikut Topik Pilihan
-        - Buka tombol **Tulis tentang topik ini** di beranda; editor akan terisi tag topik.
+        #{PROGRAM_TOPIC_WRITE_INSTRUCTIONS}
         - Tulis sesuai pedoman komunitas. Menambahkan tag topik bersifat sukarela.
         - Semua tulisan bertag topik terkumpul pada halaman tag topik, lewat tautan **Lihat semua tulisan**.
         - Topik tayang selama beberapa pekan, lalu diganti topik berikutnya.

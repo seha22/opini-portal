@@ -34,7 +34,8 @@ RSpec.describe "Opini Sprint 1A home" do
     sign_in create(:user)
     get root_path
     expect(doc.css("#opini-channel-bar a[href='/new']")).to be_empty
-    expect(doc.css(".opini-cta a[href='/new']").size).to eq(1)
+    expect(doc.css(".opini-home .opini-cta")).to be_empty
+    expect(doc.css(".opini-write-cta").size).to eq(1)
   end
 
   it "makes tab links anchor-safe and exposes the hooks used by the tab switcher" do
