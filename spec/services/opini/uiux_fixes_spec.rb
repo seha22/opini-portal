@@ -464,6 +464,26 @@ RSpec.describe Opini::UiuxFixes, type: :service do
         expect(article.edited_at).to eq(edited_at)
       end
 
+      it "rewrites the profile social_image stored in profiles.data and organization social_image" do
+        profile = create(:user).profile
+        Profile.where(id: profile.id).update_all(["data = ?", { "social_image" => http_url }.to_json])
+        foreign_profile = create(:user).profile
+        Profile.where(id: foreign_profile.id).update_all(["data = ?", { "social_image" => foreign_url }.to_json])
+        org = create(:organization)
+        Organization.where(id: org.id).update_all(social_image: http_url)
+
+        run
+        expect(Profile.find(profile.id).social_image).to eq(https_url)
+        expect(Profile.find(foreign_profile.id).social_image).to eq(foreign_url)
+        expect(org.reload.social_image).to eq(https_url)
+
+        io.truncate(0)
+        io.rewind
+        run
+        expect(io.string).to include("profiles.data (social_image) tidak ada perubahan")
+        expect(io.string).to include("organizations.social_image tidak ada perubahan")
+      end
+
       it "rewrites string settings that use the own domain (logo keys) without touching other values" do
         Settings::General.resized_logo = nil
         Settings::General.original_logo = http_url

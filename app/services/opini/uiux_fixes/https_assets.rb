@@ -31,6 +31,8 @@ module Opini
         https_article_bodies
         https_settings_values
         https_user_images
+        https_profile_data
+        https_organization_social_images
         bust_https_caches! if @pending > before && !@dry_run
       end
 
@@ -132,6 +134,35 @@ module Opini
 
         scope.update_all(["profile_image = replace(profile_image, ?, ?)", @http_prefix, @https_prefix])
         say "https_asset_urls: users.profile_image diperbarui (#{count} baris)"
+      end
+
+      # Fork Opini Portal (deploy UX4-UX6): og:image profil penulis tersimpan di profiles.data (store_accessor
+      # :social_image) dengan skema http; langkah UX6 tidak mencakupnya. update_all melewati callback (tanpa
+      # regenerasi gambar sosial). JSON tidak rusak karena hanya skema URL domain sendiri yang diganti.
+      def https_profile_data
+        scope = Profile.where("profiles.data::text LIKE ?", http_like)
+        count = scope.count
+        return say("https_asset_urls: profiles.data (social_image) tidak ada perubahan") if count.zero?
+
+        @pending += count
+        return say("https_asset_urls: profiles.data (social_image) #{verb_pending} (#{count} baris)") if @dry_run
+
+        scope.update_all(["data = replace(data::text, ?, ?)::jsonb, updated_at = ?", @http_prefix, @https_prefix,
+                          Time.current])
+        say "https_asset_urls: profiles.data (social_image) diperbarui (#{count} baris)"
+      end
+
+      # og:image organisasi tersimpan di organizations.social_image dengan skema http.
+      def https_organization_social_images
+        scope = Organization.where("organizations.social_image LIKE ?", http_like)
+        count = scope.count
+        return say("https_asset_urls: organizations.social_image tidak ada perubahan") if count.zero?
+
+        @pending += count
+        return say("https_asset_urls: organizations.social_image #{verb_pending} (#{count} baris)") if @dry_run
+
+        scope.update_all(["social_image = replace(social_image, ?, ?)", @http_prefix, @https_prefix])
+        say "https_asset_urls: organizations.social_image diperbarui (#{count} baris)"
       end
 
       # Edge dan fragment cache memuat URL lama: bust tiap artikel yang berubah + naikkan admin_action_taken_at
