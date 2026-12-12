@@ -207,6 +207,76 @@ RSpec.describe "/admin/customization/billboards" do
       end
     end
 
+    # Fork Opini Portal (OD-17): input admin yang dulu memicu HTTP 500.
+    describe "OD-17 regression: blank enum/boolean fields and nonexistent relations" do
+      blank_fields = %i[browser_context special_behavior isolate_content display_to]
+
+      it "renders index and new" do
+        get admin_billboards_path
+        expect(response).to have_http_status(:ok)
+
+        get new_admin_billboard_path
+        expect(response).to have_http_status(:ok)
+      end
+
+      it "creates with column defaults when enum/boolean fields are blank", :aggregate_failures do
+        blank_params = blank_fields.index_with { "" }
+
+        expect { post admin_billboards_path, params: params.merge(blank_params) }
+          .to change(Billboard, :count).by(1)
+
+        expect(response).to have_http_status(:redirect)
+        expect(Billboard.last).to have_attributes(
+          browser_context: "all_browsers", special_behavior: "nothing", isolate_content: false, display_to: "all",
+        )
+      end
+
+      blank_fields.each do |field|
+        it "does not raise when only #{field} is blank on create" do
+          expect { post admin_billboards_path, params: params.merge(field => "") }
+            .to change(Billboard, :count).by(1)
+          expect(response).to have_http_status(:redirect)
+        end
+      end
+
+      it "keeps previous values when enum/boolean fields are blank on update", :aggregate_failures do
+        billboard = create(:billboard, organization: nil, browser_context: :mobile_web, display_to: :logged_in,
+                                       special_behavior: :delayed, isolate_content: true, render_mode: :raw)
+
+        patch admin_billboard_path(billboard), params: blank_fields.index_with { "" }.merge(name: "Renamed")
+
+        expect(response).to redirect_to(edit_admin_billboard_path(billboard))
+        expect(billboard.reload).to have_attributes(
+          name: "Renamed", browser_context: "mobile_web", display_to: "logged_in",
+          special_behavior: "delayed", isolate_content: true
+        )
+      end
+
+      it "re-renders the form instead of 500 for a nonexistent organization on create", :aggregate_failures do
+        expect { post admin_billboards_path, params: params.merge(organization_id: 999_999) }
+          .not_to change(Billboard, :count)
+
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include("Organization")
+      end
+
+      it "re-renders the form instead of 500 for a nonexistent organization on update", :aggregate_failures do
+        billboard = create(:billboard, organization: nil)
+
+        patch admin_billboard_path(billboard), params: { organization_id: 999_999 }
+
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include("Organization")
+        expect(billboard.reload.organization_id).to be_nil
+      end
+
+      it "does not 500 for a nonexistent audience segment" do
+        post admin_billboards_path, params: params.merge(audience_segment_id: 999_999)
+
+        expect(response).not_to have_http_status(:internal_server_error)
+      end
+    end
+
     describe "PUT /admin/customization/billboards" do
       let!(:billboard) { create(:billboard, approved: false, organization: nil) }
 

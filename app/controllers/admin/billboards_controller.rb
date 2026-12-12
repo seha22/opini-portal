@@ -12,6 +12,10 @@ module Admin
     EVENT_COLUMNS = %i[id display_ad_id user_id category created_at].freeze
     RECENT_EVENTS_WINDOW = 30.days
     CAMPAIGN_FILTER_LIMIT = 200
+    # Fork Opini Portal (OD-17): kolom NOT NULL ber-default; nilai "" dari form di-cast ke nil
+    # dan memicu PG::NotNullViolation (HTTP 500). Nilai kosong diabaikan agar dipakai default
+    # kolom (create) atau nilai lama (update).
+    NON_NULLABLE_BLANKABLE_PARAMS = %w[browser_context display_to isolate_content special_behavior].freeze
 
     SORT_CLAUSES = {
       "newest" => { id: :desc },
@@ -290,6 +294,14 @@ module Admin
                     :render_mode, :isolate_content, :template, :custom_display_label, :requires_cookies, :expires_at,
                     :special_behavior, :minimized_body_markdown, :billboard_campaign_id,
                     :max_impressions_count, :max_clicks_count)
+        .tap { |permitted| drop_blank_non_nullable_params(permitted) } # Fork Opini Portal (OD-17)
+    end
+
+    # Fork Opini Portal (OD-17)
+    def drop_blank_non_nullable_params(permitted)
+      NON_NULLABLE_BLANKABLE_PARAMS.each do |key|
+        permitted.delete(key) if permitted.key?(key) && permitted[key].blank?
+      end
     end
 
     def authorize_admin

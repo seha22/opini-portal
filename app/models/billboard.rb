@@ -113,6 +113,9 @@ class Billboard < ApplicationRecord
   validates :body_markdown, presence: true
   validates :minimized_body_markdown, presence: true, if: :persistent?
   validates :organization, presence: true, if: :community?
+  # Fork Opini Portal (OD-17): organization_id yang tidak ada memicu PG::ForeignKeyViolation (HTTP 500).
+  validates :organization, presence: true,
+                           if: -> { organization_id.present? && will_save_change_to_organization_id? }
   validates :billboard_campaign, presence: true,
                                  if: -> { billboard_campaign_id.present? && will_save_change_to_billboard_campaign_id? }
   validates :weight, numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: 10_000 }

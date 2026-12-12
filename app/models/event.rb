@@ -40,6 +40,12 @@ class Event < ApplicationRecord
   validates :primary_stream_url,
             format: { with: %r{\Ahttps://(www\.)?(youtube\.com|youtu\.be|twitch\.tv|player\.twitch\.tv|streamyard\.com)/.*\z}, message: "must be a valid HTTPS YouTube, Twitch, or Streamyard URL" }, allow_blank: true
   validates :page, presence: true, if: :delegate_to_page?
+  # Fork Opini Portal (OD-17): ID relasi yang tidak ada memicu PG::ForeignKeyViolation (HTTP 500)
+  # dari form admin; tampilkan sebagai error validasi.
+  validates :user, presence: true, if: -> { user_id.present? && will_save_change_to_user_id? }
+  validates :organization, presence: true,
+                           if: -> { organization_id.present? && will_save_change_to_organization_id? }
+  validates :page, presence: true, if: -> { page_id.present? && will_save_change_to_page_id? }
   validates :bg_color_hex,
             format: { with: /\A#[0-9a-fA-F]{6}\z/, message: "must be a valid 6-digit hex color (e.g. #3B49DF)" },
             allow_blank: true

@@ -1,9 +1,19 @@
 # HANDOFF — Opini Portal
 
-Terakhir diperbarui 7 Des 2026 (WIB).
+Terakhir diperbarui 13 Des 2026 (WIB).
 
 ## Status
-- **OD-17: error 500 admin billboard/event di staging (13 Des 2026), belum tereproduksi, belum ada perubahan kode.**
+- **OD-17 perbaikan (13 Des 2026, di-push ke `staging`, BELUM di-deploy):** error 500 ditemukan pada POST create/PATCH update dengan input tertentu, bukan pada halaman index/new (keduanya 200 di staging, dicek ulang 13 Des 05.50 WIB).
+  - Direproduksi di staging (runner + sesi integrasi sebagai admin) dan lokal: billboard dengan `browser_context`/`special_behavior`/`isolate_content`/`display_to` = "" memberi 500 (`PG::NotNullViolation`); billboard dengan `organization_id` yang tidak ada memberi 500 (`PG::ForeignKeyViolation fk_rails_ca571cb23e`); event dengan `organization_id` atau `page_id` yang tidak ada memberi 500 (`fk_rails_163b5130b5`, `fk_rails_4fb4636be6`). Create dengan input normal tetap 302.
+  - Catatan: belum terbukti bahwa user memang mengirim input seperti ini. Form normal mengirim nilai default yang terpilih, jadi mohon konfirmasi langkah/isian user bila error masih muncul setelah deploy. Log web tidak tersedia lewat API Coolify (hanya log Sidekiq).
+  - Masih bisa 500 (di luar perbaikan ini, hanya lewat request yang dimanipulasi, bukan dari form normal): `type_of` billboard kosong, dan nilai enum yang tidak dikenal (`ArgumentError`, mis. `browser_context=zzz`).
+  - `app/controllers/admin/billboards_controller.rb` (inti): `billboard_params` membuang nilai kosong untuk `browser_context`, `display_to`, `isolate_content`, `special_behavior` (kolom NOT NULL ber-default). Kalau dibiarkan, `""` di-cast ke nil dan memicu `PG::NotNullViolation`. Hasilnya: create memakai default kolom, update mempertahankan nilai lama.
+  - `app/models/billboard.rb` (inti): validasi `organization` harus ada bila `organization_id` diisi atau berubah, supaya ID yang tidak ada tidak memicu `PG::ForeignKeyViolation`. Form dirender ulang dengan status 200.
+  - `app/models/event.rb` (inti): validasi yang sama untuk `user`, `organization`, `page`. Form dirender ulang dengan status 422.
+  - Sudah dicek: `billboard_campaign_id` sudah divalidasi bawaan; `audience_segment_id` tidak punya FK, jadi tidak 500.
+  - Dampak merge upstream kecil: tambahan beberapa baris, semua diberi komentar `Fork Opini Portal (OD-17)`. Tidak ada migrasi.
+  - Spec regresi ada di `spec/requests/admin/billboards_spec.rb` dan `spec/requests/admin/events_spec.rb`.
+- **OD-17: investigasi awal (lihat perbaikan di atas).**
   - Log Coolify yang tersedia hanya berisi log Sidekiq (tidak ada baris request web), `log/production.log` kosong, jadi stack trace tidak bisa diambil dari log.
   - Reproduksi di staging lewat `bin/rails runner` + sesi integrasi sebagai admin (user id 1, satu-satunya admin), tanpa mengubah kode: `GET` index, new, edit, show untuk `/admin/customization/billboards` dan `/admin/content_manager/events` semuanya **200**; `POST` create billboard **302**; `POST` create event valid **302**, event/billboard tidak valid **422/200** (render ulang form). Lokal (branch `staging`, seed dev) juga 200/302/422 untuk index, new, create.
   - Data staging sebelum uji: 0 billboard, 0 event, 24 placement area config. Tidak ada indikasi penyebab dari Sprint 1/2 (tidak ada berkas admin yang diubah sejak `bb7b017b1`).

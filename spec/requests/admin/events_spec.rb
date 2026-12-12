@@ -171,6 +171,29 @@ RSpec.describe "Admin::Events" do
       end
     end
 
+    # Fork Opini Portal (OD-17): relasi yang tidak ada dulu memicu HTTP 500 (InvalidForeignKey).
+    context "with nonexistent related records (OD-17 regression)" do
+      %i[organization_id page_id user_id].each do |field|
+        it "re-renders the form with 422 for a nonexistent #{field}", :aggregate_failures do
+          expect do
+            post admin_events_path, params: { event: valid_attributes.merge(field => 999_999) }
+          end.not_to change(Event, :count)
+
+          expect(response).to have_http_status(:unprocessable_entity)
+          expect(response.body).to include("prohibited this event from being saved")
+        end
+      end
+
+      it "re-renders the edit form with 422 for a nonexistent organization_id on update", :aggregate_failures do
+        event = create(:event)
+
+        patch admin_event_path(event), params: { event: { organization_id: 999_999 } }
+
+        expect(response).to have_http_status(:unprocessable_entity)
+        expect(event.reload.organization_id).to be_nil
+      end
+    end
+
     context "with manual_broadcast_end config" do
       let(:attributes_with_manual) { valid_attributes.merge(manual_broadcast_end: true) }
 
