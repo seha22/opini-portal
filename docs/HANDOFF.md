@@ -3,6 +3,12 @@
 Terakhir diperbarui 7 Des 2026 (WIB).
 
 ## Status
+- **OD-17: error 500 admin billboard/event di staging (13 Des 2026), belum tereproduksi, belum ada perubahan kode.**
+  - Log Coolify yang tersedia hanya berisi log Sidekiq (tidak ada baris request web), `log/production.log` kosong, jadi stack trace tidak bisa diambil dari log.
+  - Reproduksi di staging lewat `bin/rails runner` + sesi integrasi sebagai admin (user id 1, satu-satunya admin), tanpa mengubah kode: `GET` index, new, edit, show untuk `/admin/customization/billboards` dan `/admin/content_manager/events` semuanya **200**; `POST` create billboard **302**; `POST` create event valid **302**, event/billboard tidak valid **422/200** (render ulang form). Lokal (branch `staging`, seed dev) juga 200/302/422 untuk index, new, create.
+  - Data staging sebelum uji: 0 billboard, 0 event, 24 placement area config. Tidak ada indikasi penyebab dari Sprint 1/2 (tidak ada berkas admin yang diubah sejak `bb7b017b1`).
+  - Record uji yang dibuat saat diagnosis (3 billboard "od17p", 1 event "od17ev") sudah dihapus; jumlah kembali 0. 69 scheduled task sementara diagnosis dihapus, tersisa 10 task lama.
+  - Perlu dari user: waktu kejadian, URL persis (index, new, atau setelah submit), langkah yang dilakukan, dan tangkapan layar. Bila error muncul lagi, ambil stack trace segera.
 - **Deploy staging Sprint 1 + Sprint 2 (11 Des 2026, selesai 08.13 WIB, disetujui user):** deployment `ukiptxutr4gjigptdkdkvkxx`, commit terdeploy `1a4b3f8dd` (Sprint 1A/1B + Sprint 2A-2D). `/up` 200, home 200. Tidak ada migrasi baru (semua migrasi `up`).
   - `opini:uiux:apply[dry_run]`: 2 perubahan akan diterapkan (`explain_article_kinds`: bagian Jenis tulisan di `/kriteria-kurasi`; `update_program_topic_instructions`: `/program-topik`). Apply: **2 perubahan diterapkan**. Apply kedua dan `opini:uiux:status`: "tidak ada perubahan".
   - `opini:config:status`: `primary_channels = opini, nasional, ekonomi, teknologi, humaniora, budaya`; `ranking_widgets_min_articles = 30`. Cache Rails dibersihkan (`Rails.cache.clear`).
