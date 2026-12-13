@@ -14,7 +14,15 @@
   <% end %>
 <% end %>
 <% if widgets.present? %>
+  <%# Fork Opini Portal (OD-18): slot billboard di luar blok cache. sidebar_right di sini hanya bila hero punya picks
+      (tanpa picks slot itu ada di kolom kanan hero). Kondisi dari ID ter-cache, bukan data pengguna. %>
+  <% hero_has_picks = Opini::Home::Queries.displayed_ids[:hero].size > 1 %>
   <aside class="opini-sidebar" aria-label="<%= t("views.opini.sidebar.aria_label") %>">
+    <% if hero_has_picks || @opini_page != 1 %><%# halaman >= 2 tanpa hero: slot ini tidak ada di tempat lain %>
+      <div class="sidebar-bb" data-async-url="<%= billboard_path(placement_area: :sidebar_right) %>"></div>
+    <% end %>
     <%= widgets %>
+    <div class="sidebar-bb" data-async-url="<%= billboard_path(placement_area: :sidebar_right_second) %>"></div>
+    <div class="sidebar-bb" data-async-url="<%= billboard_path(placement_area: :sidebar_right_third) %>"></div>
   </aside>
 <% end %>

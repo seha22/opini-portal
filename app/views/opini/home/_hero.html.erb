@@ -14,7 +14,11 @@
       <% tags_by_name = Opini::Channels.tags.index_by(&:name) %>
       <% curation_labels = Opini::Curation.labels_for(stories.to_a) %><%# Fork Opini Portal (F8): kosong saat flag mati %>
       <% headline_badge = opini_channel_badge(headline, tags_by_name) %>
-      <section class="opini-hero" aria-label="<%= t("views.opini.hero.aria_label") %>">
+      <%# Fork Opini Portal (OD-18): tanpa picks, kolom kanan diisi slot billboard + cadangan server-side. %>
+      <% side_fallback = stories.size > 1 ? nil : Opini::Home::Queries.hero_side_fallback %>
+      <% side_fallback_stories = side_fallback ? opini_load_stories(side_fallback[:ids]) : [] %>
+      <% solo = stories.size <= 1 && side_fallback_stories.blank? %>
+      <section class="<%= class_names("opini-hero", "opini-hero--solo": solo) %>" aria-label="<%= t("views.opini.hero.aria_label") %>">
         <div class="opini-hero__main">
           <p class="opini-hero__label"><%= hero_label %></p>
           <%= render "opini/articles/card", story: headline, variant: "large", heading: 2, badge: headline_badge, priority: true,
@@ -26,6 +30,19 @@
               <li class="opini-hero__pick"><%= render "opini/home/hero_pick", story: story, badge: opini_channel_badge(story, tags_by_name), labels: curation_labels[story.id] %></li>
             <% end %>
           </ul>
+        <% else %>
+          <aside class="opini-hero__side">
+            <div class="sidebar-bb" data-async-url="<%= billboard_path(placement_area: :sidebar_right) %>"></div>
+            <% if side_fallback_stories.present? %>
+              <% fallback_title = side_fallback[:kind] == :popular ? t("views.opini.sidebar.popular.title") : t("views.opini.hero.latest_title") %>
+              <section class="opini-hero__fallback" aria-labelledby="opini-hero-fallback-title">
+                <h2 class="opini-widget__title" id="opini-hero-fallback-title"><%= fallback_title %></h2>
+                <div class="opini-popular">
+                  <%= opini_render_cards(side_fallback_stories, variant: "compact", heading: 3, numbered: true) %>
+                </div>
+              </section>
+            <% end %>
+          </aside>
         <% end %>
       </section>
     <% end %>

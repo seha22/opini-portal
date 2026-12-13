@@ -486,6 +486,98 @@ RSpec.describe "Opini home" do
       end
     end
 
+    # Fork Opini Portal (OD-18): slot billboard async di beranda Opini.
+    describe "billboard slots (OD-18)" do
+      def doc
+        Nokogiri::HTML(response.body)
+      end
+
+      def slot(area)
+        doc.css(%([data-async-url="#{billboard_path(placement_area: area)}"]))
+      end
+
+      def feature(count)
+        Array.new(count) do |i|
+          article = create(:article, :past, past_published_at: (i + 1).hours.ago, score: 10 + i)
+          article.update_columns(featured: true)
+          article
+        end
+      end
+
+      before { Rails.cache.clear }
+
+      it "loads the billboard pack and renders feed_first outside the swappable feed on page 1 only" do
+        get root_path
+        expect(doc.css("script[src*='billboard']")).to be_present
+        expect(slot("feed_first").size).to eq(1)
+        expect(doc.css("[data-opini-feed] [data-async-url]")).to be_empty
+        expect(doc.at_css(".opini-home__feed-bb")["class"]).to include("feed-bb-c")
+
+        get root_path, params: { page: 2 }
+        expect(slot("feed_first")).to be_empty
+      end
+
+      it "renders the hero side with sidebar_right and a compact fallback without the hero article (no picks)" do
+        hero = feature(1).first
+        other = create(:article, :past, past_published_at: 3.hours.ago, score: 7)
+        get root_path
+        side = doc.at_css(".opini-hero__side")
+        expect(side).to be_present
+        expect(side.css(%([data-async-url="#{billboard_path(placement_area: :sidebar_right)}"])).size).to eq(1)
+        fallback = side.at_css(".opini-hero__fallback")
+        expect(fallback.text).to include(I18n.t("views.opini.sidebar.popular.title"))
+        expect(fallback.css("a").pluck("href").join).to include(other.path)
+        expect(fallback.css("a").pluck("href").join).not_to include(hero.path)
+        expect(slot("sidebar_right").size).to eq(1)
+      end
+
+      it "falls back to the latest title when no article is scored this week" do
+        feature(1)
+        old = create(:article, :past, past_published_at: 20.days.ago, score: 7)
+        get root_path
+        fallback = doc.at_css(".opini-hero__side .opini-hero__fallback")
+        expect(fallback.text).to include(I18n.t("views.opini.hero.latest_title"))
+        expect(fallback.css("a").pluck("href").join).to include(old.path)
+      end
+
+      it "omits the hero side but fills the sidebar when the hero has picks" do
+        feature(3)
+        # Sidebar hanya ada bila ada widget.
+        allow(Opini::Home::Queries).to receive(:ranking_widgets_visible?).and_return(true)
+        get root_path
+        expect(doc.at_css(".opini-hero__side")).to be_nil
+        expect(slot("sidebar_right").size).to eq(1)
+        expect(slot("sidebar_right_second").size).to eq(1)
+        expect(slot("sidebar_right_third").size).to eq(1)
+        expect(doc.css(".opini-sidebar [data-async-url]").size).to eq(3)
+      end
+
+      it "never renders sidebar_right twice, and not in the sidebar without picks" do
+        feature(1)
+        create(:article, :past, past_published_at: 3.hours.ago, score: 7)
+        get root_path
+        expect(slot("sidebar_right").size).to eq(1)
+        sidebar_url = billboard_path(placement_area: :sidebar_right)
+        expect(doc.css(".opini-sidebar").css(%([data-async-url="#{sidebar_url}"]))).to be_empty
+      end
+
+      it "renders identical HTML for signed-in and signed-out visitors" do
+        feature(3)
+        get root_path
+        anon = doc.css("main.opini-home").to_html
+        sign_in create(:user)
+        get root_path
+        expect(doc.css("main.opini-home").to_html).to eq(anon)
+      end
+
+      it "uses a single column hero without picks or fallback" do
+        feature(1)
+        get root_path
+        expect(doc.at_css(".opini-hero")["class"]).to include("opini-hero--solo")
+        expect(doc.at_css(".opini-hero__fallback")).to be_nil
+      end
+    end
+
     %w[/latest /top/week /curated].each do |path|
       it "keeps #{path} on the stock feed" do
         get path

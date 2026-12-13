@@ -15,6 +15,7 @@ fr:
         aria_label: "À la une"
         label_featured: "Choix de la rédaction"
         label_fallback: "Les temps forts de la semaine"
+        latest_title: "Derniers articles"
         by: "par %{name}"
       feed:
         load_more: "Voir plus"

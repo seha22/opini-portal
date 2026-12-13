@@ -150,6 +150,21 @@ module Opini
         (ids - hero).first(limit)
       end
 
+      SIDE_FALLBACK_LIMIT = 4
+
+      # Fork Opini Portal (OD-18): isi cadangan kolom kanan hero saat tidak ada picks.
+      # { ids: [...], kind: :popular | :latest }; ID hero dibuang. Hanya ID kecil di Rails.cache.
+      def self.hero_side_fallback(limit: SIDE_FALLBACK_LIMIT)
+        popular = popular_week_ids(limit: limit)
+        return { ids: popular, kind: :popular } if popular.any?
+
+        hero = displayed_ids[:hero]
+        ids = Rails.cache.fetch(Opini::Home.cache_key("side-latest", limit + hero.size), expires_in: SIDEBAR_TTL) do
+          base.order(published_at: :desc, id: :desc).limit(limit + hero.size).ids
+        end
+        { ids: (ids - hero).first(limit), kind: :latest }
+      end
+
       # Jumlah tulisan terbit per kanal resmi: [[name, pretty_name, count_7d, count_30d], ...],
       # urut menurut aktivitas 7 hari (lalu 30 hari, lalu urutan kanal resmi). Kanal tanpa tulisan tetap muncul.
       def self.channel_activity

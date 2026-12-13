@@ -15,6 +15,7 @@ en:
         aria_label: "Top stories"
         label_featured: "Editors' Pick"
         label_fallback: "This Week's Highlights"
+        latest_title: "Latest Articles"
         by: "by %{name}"
       feed:
         load_more: "Load more"

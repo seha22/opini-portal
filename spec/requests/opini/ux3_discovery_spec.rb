@@ -53,7 +53,7 @@ RSpec.describe "Opini UX3 discovery" do
       expect(doc.css(".opini-hero .opini-card__title a").map(&:text)).to include("Judul Hero Unik")
       feed_titles = doc.css(".opini-feed .opini-card__title a").map(&:text)
       expect(feed_titles).to eq(["Judul Biasa Unik"])
-      expect(doc.css(".opini-popular .opini-card__link").map(&:text)).to eq([other.title])
+      expect(doc.css(".opini-sidebar .opini-popular .opini-card__link").map(&:text)).to eq([other.title])
     end
 
     it "still shows the feed on a small site that only has hero articles" do

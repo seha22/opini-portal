@@ -1284,3 +1284,26 @@ Keputusan user: jantung diganti kategori nilai ala Kompasiana (Aktual, Inspirati
 - `bundle exec rspec spec/requests/opini spec/services/opini spec/helpers/opini spec/views spec/i18n_spec.rb spec/requests/stories* spec/models/article_spec.rb spec/models/opini spec/validators spec/tasks spec/requests/articles_spec.rb spec/requests/tags_spec.rb`: 1901 contoh, 0 gagal, 1 pending lama.
 - Perbaikan orkestrator: spec Sprint 2C (`sprint2c_cards_spec.rb`) kini men-stub `Opini::Home::Queries.ranking_widgets_visible?` agar widget peringkat sidebar tampil; spec Sprint 2D memakai `include ActiveSupport::Testing::TimeHelpers` (sebelumnya `travel` tidak tersedia).
 - RuboCop 18 berkas bersih; erb_lint bersih; `yarn build` ok; `RAILS_ENV=test bin/rails assets:precompile` ok; Jest 45 gagal pada 7 suite = baseline.
+
+## OD-18 - billboard di beranda Opini
+
+**Akar masalah.** Beranda Opini memakai `app/views/opini/home/index.html.erb`, bukan `articles/index.html.erb` bawaan Forem. Template Opini tidak punya slot billboard dan tidak memuat pack `billboard`, sehingga billboard yang sudah benar di data (mis. `/bb/feed_first` mengembalikan unit) tidak pernah dirender. Selain itu hero tanpa picks (hanya headline) menyisakan kolom kanan kosong karena grid tetap dua kolom.
+
+**Berkas yang diubah (semua ditandai "Fork Opini Portal (OD-18)").** Semuanya berkas fork Opini, tidak ada inti Forem selain tidak menyentuh `BillboardsController`:
+- `app/views/opini/home/index.html.erb`: pack `billboard` dan slot `feed_first` (hanya halaman 1, di luar `[data-opini-feed]` agar tidak diganti pengalih tab).
+- `app/views/opini/home/_hero.html.erb`: tanpa picks, render `<aside class="opini-hero__side">` berisi slot `sidebar_right` dan cadangan server-side "Terpopuler Pekan Ini" (atau "Tulisan Terbaru"), kartu compact, maks 4, tanpa tulisan hero. Modifier `opini-hero--solo` bila cadangan juga kosong.
+- `app/views/opini/home/_sidebar.html.erb`: slot `sidebar_right_second` dan `sidebar_right_third` di luar blok `cache`; `sidebar_right` di atas sidebar hanya bila hero punya picks (dari `Queries.displayed_ids[:hero].size > 1`) atau pada halaman >= 2 (hero tidak ada).
+- `app/services/opini/home/queries.rb`: `hero_side_fallback` (hanya ID kecil di Rails.cache).
+- `app/assets/stylesheets/opini/_home.scss`: `.opini-hero__side`, `--solo`, `.opini-home__feed-bb`, dan gaya billboard di sidebar/mobile. Cadangan disembunyikan murni CSS lewat `:has([data-display-unit])`.
+- `config/locales/views/opini/{id,en,fr,pt}.yml`: kunci `views.opini.hero.latest_title`.
+- Spec: `spec/requests/opini/home_spec.rb` (7 contoh baru), `ux3_discovery_spec.rb` (selektor dipersempit ke `.opini-sidebar`, karena cadangan hero kini juga memuat daftar populer).
+
+**Keputusan.** Mekanisme async Forem (`data-async-url` + pack `billboard`) dipakai, jadi HTML identik untuk semua pengunjung dan aman di cache edge/fragment. Tidak ada migrasi dan tidak ada rake task data.
+
+**Dampak merge.** Rendah: hanya berkas `opini/*` dan locale fork. Tidak ada perubahan inti Forem.
+
+**Belum didukung di beranda Opini:** `feed_second`, `feed_third`, `home_hero`.
+
+**Risiko.** Sidebar (`<aside>`) hanya dirender bila ada widget; bila tidak ada widget, slot `sidebar_right*` di sidebar juga tidak tampil. Placement `/bb/...` tergantung ENV `BILLBOARD_URL_COMPONENT`.
+
+**Hasil tes.** `bundle exec rspec spec/requests/opini spec/services/opini spec/helpers/opini spec/requests/stories* spec/requests/billboards_spec.rb spec/i18n_spec.rb`: 1114 contoh, 1 gagal (spec UX-04a, selektor diperbaiki). Dijalankan ulang oleh orkestrator: `spec/requests/opini spec/services/opini spec/helpers/opini spec/requests/stories spec/requests/stories_show_spec.rb spec/i18n_spec.rb` 1007 contoh, 0 gagal; `spec/requests/billboards_spec.rb spec/requests/articles_spec.rb` 38 contoh, 0 gagal. Belum diverifikasi visual di browser; BELUM di-deploy (menunggu persetujuan user). RuboCop dan erb_lint bersih; `yarn build` dan `RAILS_ENV=test bin/rails assets:precompile` ok.

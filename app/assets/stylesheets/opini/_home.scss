@@ -240,6 +240,43 @@
     }
   }
 
+  // Fork Opini Portal (OD-18): kolom kanan saat tidak ada picks = slot billboard + cadangan server-side.
+  &__side {
+    display: grid;
+    gap: var(--su-5);
+    align-content: start;
+    min-width: 0;
+
+    @media (min-width: $breakpoint-l) {
+      padding-left: var(--opini-hero-gap);
+      border-left: 1px solid var(--opini-line);
+    }
+
+    // Billboard terisi menggantikan cadangan.
+    &:has([data-display-unit]) .opini-hero__fallback {
+      display: none;
+    }
+  }
+
+  &__fallback {
+    min-width: 0;
+  }
+
+  // Tanpa picks dan tanpa cadangan: satu kolom, dua kolom hanya bila billboard terisi.
+  &--solo {
+    @media (min-width: $breakpoint-l) {
+      grid-template-columns: minmax(0, 1fr);
+
+      &:has([data-display-unit]) {
+        grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+      }
+    }
+
+    .opini-hero__side:not(:has([data-display-unit])) {
+      display: none;
+    }
+  }
+
   &__pick {
     padding: var(--su-4) 0;
     border-top: 1px solid var(--opini-line);
@@ -392,6 +429,36 @@
 
 .opini-home__main {
   min-width: 0;
+}
+
+// Fork Opini Portal (OD-18): slot billboard async. Kosong = tanpa tinggi/jarak; margin hanya bila terisi.
+.opini-home__feed-bb,
+.opini-hero__side .sidebar-bb,
+.opini-sidebar .sidebar-bb {
+  min-width: 0;
+  max-width: 100%;
+
+  &:has([data-display-unit]) {
+    margin-bottom: var(--su-4);
+  }
+
+  .crayons-card,
+  .crayons-story__billboard {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+.opini-hero__side .sidebar-bb:has([data-display-unit]),
+.opini-sidebar .sidebar-bb:has([data-display-unit]) {
+  margin-bottom: 0;
 }
 
 .opini-sidebar {

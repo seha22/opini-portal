@@ -15,6 +15,7 @@ pt:
         aria_label: "Destaques"
         label_featured: "Escolha da redação"
         label_fallback: "Destaques da semana"
+        latest_title: "Artigos recentes"
         by: "por %{name}"
       feed:
         load_more: "Carregar mais"

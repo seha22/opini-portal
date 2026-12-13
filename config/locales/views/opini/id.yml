@@ -15,6 +15,7 @@ id:
         aria_label: "Sorotan utama"
         label_featured: "Pilihan Redaksi"
         label_fallback: "Sorotan Pekan Ini"
+        latest_title: "Tulisan Terbaru"
         by: "oleh %{name}"
       feed:
         load_more: "Muat lagi"

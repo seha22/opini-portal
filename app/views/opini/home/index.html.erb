@@ -29,9 +29,15 @@
   <div class="<%= class_names("opini-home__body", "opini-home__body--with-sidebar": sidebar.present?) %>">
     <div class="opini-home__main">
       <%= render "opini/home/feed_tabs" %>
+      <%# Fork Opini Portal (OD-18): di luar [data-opini-feed] agar tidak ikut diganti pengalih tab; sama untuk semua pengunjung. %>
+      <% if @opini_page == 1 %>
+        <div class="opini-home__feed-bb feed-bb-c" data-async-url="<%= billboard_path(placement_area: :feed_first) %>"></div>
+      <% end %>
       <%= render "opini/home/feed" %>
     </div>
     <%= sidebar %>
   </div>
 </main>
 <%= javascript_include_tag "opiniHome", defer: true, onerror: "this.remove()" %>
+<%# Fork Opini Portal (OD-18): mengisi slot billboard async (placeholder data-async-url). %>
+<%= javascript_include_tag "billboard", defer: true, onerror: "this.remove()" %>
