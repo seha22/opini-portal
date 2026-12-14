@@ -1,0 +1,27 @@
+<%# Fork Opini Portal (OD-19): lingkaran story di atas beranda. story_tags admin; kosong => kanal utama. Tag yang tidak ada di-skip. %>
+<% cache(opini_cache_key("stories", RequestStore.store[:subforem_id], Opini::Config.cache_token), expires_in: Opini::Home::Queries::SECTION_TTL) do %>
+  <% slugs = Settings::Opini.story_tags.presence || Settings::Opini.primary_channels %>
+  <% tags = Opini::Home::Queries.tags_by_slugs(slugs) %>
+  <% if tags.any? %>
+    <nav class="opini-stories" aria-label="<%= t("views.opini.stories.aria_label") %>">
+      <ul class="opini-stories__list">
+        <% tags.each do |tag| %>
+          <% label = tag.pretty_name.presence || tag.name %>
+          <% image = tag.profile_image.url.presence %>
+          <% bg = opini_safe_hex(tag.bg_color_hex) %>
+          <% fg = opini_safe_hex(tag.text_color_hex) %>
+          <li class="opini-stories__item">
+            <a class="opini-stories__link" href="<%= tag_path(tag.name) %>">
+              <% if image %>
+                <span class="opini-stories__ring"><img class="opini-stories__image" src="<%= image %>" width="64" height="64" alt="" loading="lazy" decoding="async"></span>
+              <% else %>
+                <span class="opini-stories__ring"><span class="opini-stories__initial" aria-hidden="true"<% if bg && fg %> style="background-color: <%= bg %>; color: <%= fg %>"<% end %>><%= label.strip[0].to_s.upcase %></span></span>
+              <% end %>
+              <span class="opini-stories__label"><%= label %></span>
+            </a>
+          </li>
+        <% end %>
+      </ul>
+    </nav>
+  <% end %>
+<% end %>

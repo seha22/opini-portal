@@ -20,6 +20,7 @@
 <main id="main-content" class="opini-home" data-opini-home>
   <h1 class="screen-reader-only"><%= t("views.opini.home.heading", community: community_name) %></h1>
 
+  <%= render "opini/home/stories" if @opini_page == 1 %><%# Fork Opini Portal (OD-19) %>
   <%= render "opini/home/trending" if @opini_page == 1 %>
   <%= render "opini/home/hero" if @opini_page == 1 %>
   <%= render "opini/home/resurfaced" if @opini_page == 1 %><%# Fork Opini Portal (F8) %>
@@ -37,6 +38,7 @@
     </div>
     <%= sidebar %>
   </div>
+  <%= render "opini/home/sections" if @opini_page == 1 %><%# Fork Opini Portal (OD-19) %>
 </main>
 <%= javascript_include_tag "opiniHome", defer: true, onerror: "this.remove()" %>
 <%# Fork Opini Portal (OD-18): mengisi slot billboard async (placeholder data-async-url). %>

@@ -197,6 +197,7 @@ namespace :admin do
         patch :update_cta
       end
     end
+    resource :opini_home, only: %i[show update], controller: "opini_home" # Fork Opini Portal (OD-19)
     resources :billboards
     resources :billboard_campaigns, only: %i[index show new create edit update]
     resources :billboard_placement_area_configs, only: %i[index edit update]

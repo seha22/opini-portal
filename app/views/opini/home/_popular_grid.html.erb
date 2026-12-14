@@ -1,0 +1,10 @@
+<%# Fork Opini Portal (OD-19): Konten Populer, grid 2x3 kartu kompak bernomor. %>
+<% cache(opini_cache_key("popular-grid", RequestStore.store[:subforem_id]), expires_in: Opini::Home::Queries::SECTION_TTL) do %>
+  <% ids = Opini::Home::Queries.popular_grid_ids %>
+  <% if ids.any? %>
+    <section class="opini-section opini-popular-grid" aria-labelledby="opini-popular-grid-title">
+      <%= render "opini/home/section_header", id: "opini-popular-grid-title", title: t("views.opini.popular_grid.title") %>
+      <div class="opini-popular-grid__grid"><%= opini_render_cards(opini_load_stories(ids), variant: "compact", heading: 3, numbered: true) %></div>
+    </section>
+  <% end %>
+<% end %>

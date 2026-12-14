@@ -424,4 +424,93 @@ RSpec.describe Opini::Home::Queries do
       expect(statements).to be_empty
     end
   end
+
+  # Fork Opini Portal (OD-19)
+  describe "OD-19 section queries" do
+    let(:channel) { Opini::Setup::CHANNELS.first[:slug] }
+    let(:other) { Opini::Setup::CHANNELS.second[:slug] }
+
+    # Hero otomatis memakai artikel yang sama; isolasi dari hero kecuali spec yang menguji pengecualiannya.
+    before { allow(described_class).to receive(:displayed_ids).and_return({ hero: [], resurfaced: [] }) }
+
+    def article(tags:, ago: 1.day, score: 5, featured: false)
+      create(:article, :past, tags: tags, past_published_at: ago.ago, score: score).tap do |a|
+        a.update_columns(featured: true) if featured
+      end
+    end
+
+    describe ".channel_block_ids" do
+      it "returns newest tagged published articles, excluding hero ids and low scores" do
+        old = article(tags: channel, ago: 3.days)
+        fresh = article(tags: channel, ago: 1.day)
+        article(tags: other)
+        article(tags: channel, score: -50)
+
+        expect(described_class.channel_block_ids(channel)).to eq([fresh.id, old.id])
+        allow(described_class).to receive(:displayed_ids).and_return({ hero: [fresh.id], resurfaced: [] })
+        expect(described_class.channel_block_ids(channel)).to eq([old.id])
+      end
+
+      it "limits the block" do
+        6.times { |i| article(tags: channel, ago: (i + 1).hours) }
+        expect(described_class.channel_block_ids(channel, limit: 4).size).to eq(4)
+      end
+    end
+
+    describe ".popular_grid_ids" do
+      it "ranks the week by score" do
+        low = article(tags: channel, score: 3)
+        high = article(tags: channel, score: 30)
+        expect(described_class.popular_grid_ids).to eq([high.id, low.id])
+      end
+
+      it "tops up with the month when fewer than three weekly articles exist" do
+        week = article(tags: channel, ago: 1.day, score: 5)
+        older = article(tags: channel, ago: 20.days, score: 50)
+        older2 = article(tags: channel, ago: 15.days, score: 40)
+        expect(described_class.popular_grid_ids).to contain_exactly(week.id, older.id, older2.id)
+      end
+
+      it "caps at six" do
+        8.times { |i| article(tags: channel, score: 10 + i) }
+        expect(described_class.popular_grid_ids.size).to eq(6)
+      end
+    end
+
+    describe ".picks_ids" do
+      it "takes the newest featured article per official channel, newest first, max six" do
+        a1 = article(tags: channel, ago: 5.hours, featured: true)
+        article(tags: channel, ago: 9.hours, featured: true)
+        a2 = article(tags: other, ago: 2.hours, featured: true)
+        article(tags: "bebas", ago: 1.hour, featured: true)
+        article(tags: channel, ago: 1.hour)
+
+        expect(described_class.picks_ids).to eq([a2.id, a1.id])
+      end
+
+      it "is empty without featured articles and skips hero articles" do
+        article(tags: channel)
+        expect(described_class.picks_ids).to eq([])
+        hero = article(tags: channel, featured: true)
+        allow(described_class).to receive(:displayed_ids).and_return({ hero: [hero.id], resurfaced: [] })
+        expect(described_class.picks_ids).to eq([])
+      end
+    end
+
+    describe ".tags_by_slugs and .topic_tags" do
+      it "keeps slug order and skips unknown tags" do
+        create(:tag, name: "satu")
+        create(:tag, name: "dua")
+        expect(described_class.tags_by_slugs(%w[dua hilang satu]).map(&:name)).to eq(%w[dua satu])
+      end
+
+      it "uses configured topic tags, else supported non-channel tags by hotness" do
+        create(:tag, name: "panas", supported: true, hotness_score: 10)
+        create(:tag, name: "dingin", supported: true, hotness_score: 1)
+        create(:tag, name: "tersembunyi", supported: false, hotness_score: 99)
+        expect(described_class.topic_tags(slugs: []).map(&:name)).to eq(%w[panas dingin])
+        expect(described_class.topic_tags(slugs: %w[tersembunyi]).map(&:name)).to eq(%w[tersembunyi])
+      end
+    end
+  end
 end

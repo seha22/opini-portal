@@ -1,0 +1,19 @@
+<%# Fork Opini Portal (OD-19): Simak Topik Pilihan (topic_tags; fallback tag supported non-kanal). Beda dari banner F10 (_topic). %>
+<% cache(opini_cache_key("topics", RequestStore.store[:subforem_id], Opini::Config.cache_token), expires_in: Opini::Home::Queries::SECTION_TTL) do %>
+  <% tags = Opini::Home::Queries.topic_tags %>
+  <% if tags.any? %>
+    <section class="opini-section opini-topics" aria-labelledby="opini-topics-title">
+      <%= render "opini/home/section_header", id: "opini-topics-title", title: t("views.opini.topics.title") %>
+      <ul class="opini-topics__list">
+        <% tags.each do |tag| %>
+          <li class="opini-topics__item">
+            <a class="opini-topics__link" href="<%= tag_path(tag.name) %>">
+              <span class="opini-topics__name"><span aria-hidden="true">#</span><%= tag.pretty_name.presence || tag.name %></span>
+              <% if tag.short_summary.present? %><span class="opini-topics__summary"><%= truncate(tag.short_summary, length: 90) %></span><% end %>
+            </a>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+<% end %>

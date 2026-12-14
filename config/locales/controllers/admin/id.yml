@@ -169,6 +169,9 @@ id:
         not_found: "Pengguna tidak ditemukan: %{usernames}."
         failed: "Gagal menambahkan %{count} pengguna: %{errors}."
         empty_input: "Silakan berikan setidaknya satu nama pengguna."
+    opini_home_controller:
+      saved: "Pengaturan beranda opini disimpan."
+      invalid: "Pengaturan belum disimpan. Periksa isian yang ditandai."
     org_features_controller:
       invalid_feature: "Fitur yang ditentukan tidak valid."
       global_enabled: "%{feature} telah diaktifkan untuk semua organisasi."

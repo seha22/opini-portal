@@ -598,3 +598,186 @@ body:has(.opini-channel-bar) .crayons-footer #footer-container > div.fs-s {
     color: var(--base-70);
   }
 }
+
+// ---- Fork Opini Portal (OD-19): section kurasi di bawah feed + lingkaran story ----
+.opini-section {
+  --opini-section-accent: var(--opini-ink);
+  min-width: 0;
+  margin-top: var(--su-8);
+  padding-top: var(--su-3);
+  border-top: 2px solid var(--opini-ink);
+
+  &__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--su-3);
+    margin-bottom: var(--su-4);
+  }
+
+  &__title {
+    margin: 0;
+    padding-bottom: var(--su-1);
+    border-bottom: 3px solid var(--opini-section-accent);
+    font-family: var(--opini-serif);
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
+    line-height: 1.2;
+  }
+
+  &__more {
+    flex: 0 0 auto;
+    color: var(--opini-accent);
+    font-size: var(--fs-s);
+    font-weight: var(--fw-medium);
+    text-decoration: none;
+
+    &:hover { text-decoration: underline; }
+    &:focus-visible { outline: 2px solid var(--opini-accent); outline-offset: 2px; }
+  }
+}
+
+.opini-channel__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--su-4);
+  min-width: 0;
+
+  @media (min-width: $breakpoint-m) {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--su-6);
+  }
+}
+
+.opini-channel__lead,
+.opini-channel__more { min-width: 0; }
+
+.opini-liputan__item { margin-bottom: var(--su-6); }
+
+.opini-liputan__name {
+  margin: 0 0 var(--su-1);
+  font-family: var(--opini-serif);
+  font-size: var(--fs-l);
+
+  a { color: inherit; text-decoration: none; &:hover { text-decoration: underline; } }
+}
+
+.opini-liputan__summary {
+  margin: 0 0 var(--su-3);
+  color: var(--opini-ink-soft);
+  font-size: var(--fs-s);
+}
+
+.opini-picks__grid,
+.opini-popular-grid__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--su-4) var(--su-6);
+  min-width: 0;
+
+  @media (min-width: $breakpoint-m) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.opini-topics__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--su-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.opini-topics__link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--su-1);
+  height: 100%;
+  padding: var(--su-3);
+  border: 1px solid var(--opini-line);
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+
+  &:hover { border-color: var(--opini-ink); }
+  &:focus-visible { outline: 2px solid var(--opini-accent); outline-offset: 2px; }
+}
+
+.opini-topics__name { font-weight: var(--fw-bold); }
+
+.opini-topics__summary {
+  color: var(--opini-ink-soft);
+  font-size: var(--fs-s);
+}
+
+// Lingkaran story: satu baris, scroll-snap horizontal di layar sempit.
+.opini-stories {
+  min-width: 0;
+  padding: var(--su-3) 0;
+  border-bottom: 1px solid var(--opini-line);
+
+  &__list {
+    display: flex;
+    gap: var(--su-4);
+    margin: 0;
+    padding: 0 0 var(--su-1);
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  &__item { flex: 0 0 auto; scroll-snap-align: start; }
+
+  &__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--su-1);
+    width: 76px;
+    color: inherit;
+    text-decoration: none;
+
+    &:focus-visible { outline: 2px solid var(--opini-accent); outline-offset: 2px; }
+  }
+
+  &__ring {
+    display: block;
+    width: 68px;
+    height: 68px;
+    padding: 2px;
+    border: 2px solid var(--opini-accent);
+    border-radius: 50%;
+    overflow: hidden;
+  }
+
+  &__image,
+  &__initial {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  &__initial {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--opini-ink);
+    color: var(--card-bg);
+    font-family: var(--opini-serif);
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
+  }
+
+  &__label {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: var(--fs-xs);
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

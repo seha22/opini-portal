@@ -1,0 +1,25 @@
+<%# Fork Opini Portal (OD-19): Liputan Khusus dari liputan_tags (maks 3). Kosong/tanpa tulisan => disembunyikan. %>
+<% cache(opini_cache_key("liputan", RequestStore.store[:subforem_id], Opini::Config.cache_token), expires_in: Opini::Home::Queries::SECTION_TTL) do %>
+  <% tags = Opini::Home::Queries.tags_by_slugs(Settings::Opini.liputan_tags.first(Opini::Config::TAG_LIST_LIMITS["liputan_tags"])) %>
+  <% blocks = tags.map { |tag| [tag, Opini::Home::Queries.channel_block_ids(tag.name)] }.select { |_, ids| ids.any? } %>
+  <% if blocks.any? %>
+    <section class="opini-section opini-liputan" aria-labelledby="opini-liputan-title">
+      <%= render "opini/home/section_header", id: "opini-liputan-title", title: t("views.opini.liputan.title") %>
+      <% blocks.each do |tag, ids| %>
+        <% stories = opini_load_stories(ids) %>
+        <% next if stories.empty? %>
+        <div class="opini-liputan__item">
+          <h3 class="opini-liputan__name"><%= link_to(tag.pretty_name.presence || tag.name, tag_path(tag.name)) %></h3>
+          <% if tag.short_summary.present? %><p class="opini-liputan__summary"><%= tag.short_summary %></p><% end %>
+          <div class="opini-channel__grid">
+            <div class="opini-channel__lead"><%= opini_render_cards([stories.first], variant: "large", heading: 4) %></div>
+            <% if stories.size > 1 %>
+              <div class="opini-channel__more"><%= opini_render_cards(stories.drop(1), variant: "compact", heading: 4) %></div>
+            <% end %>
+          </div>
+          <%= link_to t("views.opini.sections.view_all"), tag_path(tag.name), class: "opini-section__more" %>
+        </div>
+      <% end %>
+    </section>
+  <% end %>
+<% end %>

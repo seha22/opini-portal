@@ -1307,3 +1307,33 @@ Keputusan user: jantung diganti kategori nilai ala Kompasiana (Aktual, Inspirati
 **Risiko.** Sidebar (`<aside>`) hanya dirender bila ada widget; bila tidak ada widget, slot `sidebar_right*` di sidebar juga tidak tampil. Placement `/bb/...` tergantung ENV `BILLBOARD_URL_COMPONENT`.
 
 **Hasil tes.** `bundle exec rspec spec/requests/opini spec/services/opini spec/helpers/opini spec/requests/stories* spec/requests/billboards_spec.rb spec/i18n_spec.rb`: 1114 contoh, 1 gagal (spec UX-04a, selektor diperbaiki). Dijalankan ulang oleh orkestrator: `spec/requests/opini spec/services/opini spec/helpers/opini spec/requests/stories spec/requests/stories_show_spec.rb spec/i18n_spec.rb` 1007 contoh, 0 gagal; `spec/requests/billboards_spec.rb spec/requests/articles_spec.rb` 38 contoh, 0 gagal. Belum diverifikasi visual di browser; BELUM di-deploy (menunggu persetujuan user). RuboCop dan erb_lint bersih; `yarn build` dan `RAILS_ENV=test bin/rails assets:precompile` ok.
+
+## OD-19 Fase 1 - section beranda dan pengaturan admin
+
+Lingkaran story di atas beranda dan section kurasi di bawah feed (hanya halaman 1). Polling dan video menyusul di Fase 2 (slot sudah disiapkan).
+
+### Berkas baru (namespace opini / admin baru)
+- Partial `app/views/opini/home/`: `_stories`, `_sections` (pembungkus urutan), `_picks`, `_channels`, `_liputan`, `_popular_grid`, `_topics`, `_section_header`. Tiap section punya fragment cache sendiri (5 menit), kunci memuat `Opini::Config.cache_token`. Tanpa data per-pengguna; HTML sama untuk semua pengunjung.
+- `Opini::Home::Queries`: `channel_block_ids`, `popular_grid_ids`, `picks_ids`, `tags_by_slugs`, `topic_tags` (hanya ID kecil di Rails.cache; ID hero/Diangkat Kembali tidak diulang).
+- `Admin::OpiniHomeController` + `app/views/admin/opini_home/show.html.erb`, rute `/admin/customization/opini_home`, entri menu "Beranda Opini".
+- Spec: `spec/requests/opini/home_sections_spec.rb`, `spec/requests/admin/opini_home_spec.rb`, tambahan di `spec/services/opini/{config,home/queries}_spec.rb` dan `spec/tasks/opini_config_spec.rb`.
+
+### Urutan beranda
+Stories, Topik Tren, hero, Diangkat Kembali, banner Topik Pilihan (F10), body (feed + sidebar), lalu: Artikel Pilihan, blok per kanal utama, Liputan Khusus, Konten Populer, [slot Fase 2: polling dan video, lihat komentar di `_sections.html.erb`], Simak Topik Pilihan.
+
+### Berkas inti Forem yang disentuh (komentar "Fork Opini Portal (OD-19)")
+- `config/routes/admin.rb`: satu baris rute `resource :opini_home`. Dampak merge: kecil (satu baris di scope customization).
+- `app/models/admin_menu.rb`: satu `item` di scope customization. Label menu = nama item di-titleize (menu admin Forem tidak memakai i18n), jadi "Beranda Opini".
+- `config/locales/controllers/admin/{id,en,fr,pt}.yml`: kunci `opini_home_controller.saved|invalid` untuk flash.
+- `app/models/settings/opini.rb`, `app/services/opini/config.rb`: bagian fork, bukan inti upstream.
+- Teks halaman admin berbahasa Indonesia langsung di view (pola halaman admin lain, mis. Billboard Placement Area Configs).
+
+### Cara admin mengatur (tanpa deploy)
+Admin > Customization > Beranda Opini. Kolom: kanal utama (6 slug), ambang widget peringkat, `story_tags` (maks 12), `liputan_tags` (maks 3), `topic_tags` (maks 12). Slug huruf kecil/angka, dipisah baris/koma/spasi; duplikat dibuang; `#` awal diabaikan. Semua divalidasi dulu, baru disimpan lewat `Opini::Config.set` (purge edge ikut). Tag yang belum ada hanya diberi peringatan dan dilewati saat render. Rake: `opini:config:status` dan `opini:config:set[story_tags,a,b]`.
+Fallback bila kosong: story = 6 kanal utama; topik = tag `supported` non-kanal menurut `hotness_score`; Liputan Khusus dan Artikel Pilihan tersembunyi tanpa data. Catatan: Liputan Khusus dikurasi lewat halaman admin ini; deskripsi singkat tag dipakai sebagai ringkasan.
+
+### Keputusan dan risiko
+- Section hanya di halaman 1 supaya "Muat lagi" tidak terkubur. Artikel Pilihan memakai flag `featured` bawaan, satu per kanal resmi, tanpa tulisan hero; di situs kecil (featured <= 5, semua sudah tampil di hero) section ini tersembunyi.
+- Blok kanal dan Liputan tidak mengulang hero, jadi kanal yang semua tulisannya sudah di hero ikut tersembunyi.
+- Hasil query per kanal di-cache 5 menit; perubahan pengaturan langsung berlaku lewat kunci fragmen (token konfigurasi), bukan menunggu TTL.
+- Tidak ada migrasi. Tidak bisa diverifikasi visual (tanpa browser): hanya spec HTML dan build aset.

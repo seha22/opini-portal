@@ -11,6 +11,18 @@ fr:
       trending:
         label: "Sujets tendance"
         aria_label: "Sujets du moment"
+      stories:
+        aria_label: "Rubriques et sujets à la une"
+      sections:
+        view_all: "Tout voir"
+      picks:
+        title: "Articles choisis"
+      liputan:
+        title: "Dossiers spéciaux"
+      popular_grid:
+        title: "Contenus populaires"
+      topics:
+        title: "Découvrez les sujets à la une"
       hero:
         aria_label: "À la une"
         label_featured: "Choix de la rédaction"

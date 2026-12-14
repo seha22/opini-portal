@@ -11,6 +11,18 @@ pt:
       trending:
         label: "Tópicos em alta"
         aria_label: "Tópicos do momento"
+      stories:
+        aria_label: "Canais e tópicos em destaque"
+      sections:
+        view_all: "Ver tudo"
+      picks:
+        title: "Artigos selecionados"
+      liputan:
+        title: "Cobertura especial"
+      popular_grid:
+        title: "Conteúdo popular"
+      topics:
+        title: "Conheça os tópicos em destaque"
       hero:
         aria_label: "Destaques"
         label_featured: "Escolha da redação"

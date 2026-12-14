@@ -28,6 +28,43 @@ RSpec.describe Opini::Config do
     end
   end
 
+  describe "tag list settings (OD-19)" do
+    it "defaults to empty lists" do
+      expect(Settings::Opini.story_tags).to eq([])
+      expect(Settings::Opini.liputan_tags).to eq([])
+      expect(Settings::Opini.topic_tags).to eq([])
+    end
+
+    it "normalizes case, hash prefix, separators and duplicates, and changes the cache token" do
+      token = described_class.cache_token
+      described_class.set("story_tags", "#Pemilu, banjir\nPEMILU  gizi")
+      expect(Settings::Opini.story_tags).to eq(%w[pemilu banjir gizi])
+      expect(described_class.cache_token).not_to eq(token)
+    end
+
+    it "accepts the maximum and rejects one more" do
+      described_class.set("story_tags", (1..12).map { |i| "t#{i}" }.join(" "))
+      described_class.set("liputan_tags", "a b c")
+      described_class.set("topic_tags", (1..12).map { |i| "t#{i}" }.join(","))
+      expect { described_class.set("story_tags", (1..13).map { |i| "t#{i}" }.join(" ")) }
+        .to raise_error(ArgumentError, /maksimal 12/)
+      expect { described_class.set("liputan_tags", "a b c d") }.to raise_error(ArgumentError, /maksimal 3/)
+    end
+
+    it "rejects malformed slugs without saving" do
+      ["bad_slug", "a-b", "<b>x</b>", "x" * 31].each do |value|
+        expect { described_class.set("topic_tags", value) }.to raise_error(ArgumentError, /tidak valid/)
+      end
+      expect(Settings::Opini.topic_tags).to eq([])
+    end
+
+    it "can be cleared with an empty value" do
+      described_class.set("story_tags", "abc")
+      expect(described_class.set("story_tags", "")).to be(true)
+      expect(Settings::Opini.story_tags).to eq([])
+    end
+  end
+
   it "retries an edge purge without updating an unchanged setting" do
     allow(Rails.env).to receive(:local?).and_return(false)
     allow(EdgeCache::PurgeByKey).to receive(:call)

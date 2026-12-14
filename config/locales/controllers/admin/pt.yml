@@ -134,6 +134,9 @@ pt:
         not_found: "Usuário(s) não encontrado(s): %{usernames}."
         failed: "Falha ao adicionar %{count} usuário(s): %{errors}."
         empty_input: "Por favor, forneça pelo menos um nome de usuário."
+    opini_home_controller:
+      saved: "Configurações da página inicial salvas."
+      invalid: "Configurações não salvas. Verifique os campos destacados."
     org_features_controller:
       invalid_feature: "Funcionalidade especificada inválida."
       global_enabled: "%{feature} foi habilitado para todas as organizações."

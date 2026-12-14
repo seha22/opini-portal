@@ -1,0 +1,8 @@
+<%# Fork Opini Portal (OD-19): header section bersama. Locals: id (untuk aria-labelledby), title, link (opsional: [teks, path]),
+    accent (opsional, hex aman untuk garis aksen). Tanpa data per-pengguna. %>
+<div class="opini-section__header">
+  <h2 class="opini-section__title" id="<%= id %>"<% if local_assigns[:accent].present? %> style="--opini-section-accent: <%= accent %>"<% end %>><%= title %></h2>
+  <% if local_assigns[:link].present? %>
+    <%= link_to link[0], link[1], class: "opini-section__more" %>
+  <% end %>
+</div>

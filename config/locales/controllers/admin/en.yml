@@ -169,6 +169,9 @@ en:
         not_found: "User(s) not found: %{usernames}."
         failed: "Failed to add %{count} user(s): %{errors}."
         empty_input: "Please provide at least one username."
+    opini_home_controller:
+      saved: "Opini home settings saved."
+      invalid: "Settings were not saved. Check the highlighted fields."
     org_features_controller:
       invalid_feature: "Invalid feature specified."
       global_enabled: "%{feature} has been enabled for all organizations."

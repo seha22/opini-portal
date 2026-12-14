@@ -11,6 +11,18 @@ id:
       trending:
         label: "Topik Tren"
         aria_label: "Topik yang sedang ramai"
+      stories:
+        aria_label: "Kanal dan topik pilihan"
+      sections:
+        view_all: "Lihat semua"
+      picks:
+        title: "Artikel Pilihan"
+      liputan:
+        title: "Liputan Khusus"
+      popular_grid:
+        title: "Konten Populer"
+      topics:
+        title: "Simak Topik Pilihan"
       hero:
         aria_label: "Sorotan utama"
         label_featured: "Pilihan Redaksi"

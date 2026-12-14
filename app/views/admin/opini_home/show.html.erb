@@ -1,0 +1,54 @@
+<%# Fork Opini Portal (OD-19): pengaturan beranda editorial. Teks admin berbahasa Indonesia (pola halaman admin lain: tanpa i18n). %>
+<header class="mb-6">
+  <h1 class="crayons-title">Pengaturan Beranda Opini</h1>
+  <p class="color-base-70">Atur kanal utama dan kurasi section di beranda tanpa deploy. Perubahan langsung berlaku (cache beranda dibersihkan).</p>
+</header>
+
+<% if @missing_tags.present? %>
+  <div class="crayons-notice crayons-notice--warning mb-4" role="status">
+    Tag berikut belum ada dan akan dilewati di beranda sampai dibuat: <strong><%= @missing_tags.join(", ") %></strong>
+  </div>
+<% end %>
+
+<div class="crayons-card p-6">
+  <%= form_with scope: :opini_home, url: admin_opini_home_path, method: :patch, local: true do |f| %>
+    <div class="grid gap-6">
+      <div class="crayons-field">
+        <%= f.label :primary_channels, "Kanal utama (6 slug)", class: "crayons-field__label" %>
+        <%= f.text_area :primary_channels, value: @values["primary_channels"], rows: 2, class: "crayons-textfield", "aria-describedby": "d-primary" %>
+        <p class="crayons-field__description" id="d-primary">Tepat enam slug kanal resmi yang berbeda (pisahkan koma atau spasi). Urutan = urutan blok per kanal di beranda. Pilihan: <%= Opini::Channels.slugs.join(", ") %>.</p>
+        <% if @errors["primary_channels"] %><p class="crayons-field__description color-accent-danger" role="alert"><%= @errors["primary_channels"] %></p><% end %>
+      </div>
+
+      <div class="crayons-field">
+        <%= f.label :ranking_widgets_min_articles, "Ambang widget peringkat (jumlah tulisan)", class: "crayons-field__label" %>
+        <%= f.text_field :ranking_widgets_min_articles, value: @values["ranking_widgets_min_articles"], inputmode: "numeric", class: "crayons-textfield", "aria-describedby": "d-min" %>
+        <p class="crayons-field__description" id="d-min">Widget peringkat di sidebar tampil setelah portal punya setidaknya sebanyak ini tulisan terbit. 0 = selalu tampil.</p>
+        <% if @errors["ranking_widgets_min_articles"] %><p class="crayons-field__description color-accent-danger" role="alert"><%= @errors["ranking_widgets_min_articles"] %></p><% end %>
+      </div>
+
+      <div class="crayons-field">
+        <%= f.label :story_tags, "Lingkaran story (maks 12 tag)", class: "crayons-field__label" %>
+        <%= f.text_area :story_tags, value: @values["story_tags"], rows: 4, class: "crayons-textfield", "aria-describedby": "d-story" %>
+        <p class="crayons-field__description" id="d-story">Satu slug tag per baris (atau pisahkan koma). Kosong = memakai enam kanal utama.</p>
+        <% if @errors["story_tags"] %><p class="crayons-field__description color-accent-danger" role="alert"><%= @errors["story_tags"] %></p><% end %>
+      </div>
+
+      <div class="crayons-field">
+        <%= f.label :liputan_tags, "Liputan Khusus (maks 3 tag)", class: "crayons-field__label" %>
+        <%= f.text_area :liputan_tags, value: @values["liputan_tags"], rows: 3, class: "crayons-textfield", "aria-describedby": "d-liputan" %>
+        <p class="crayons-field__description" id="d-liputan">Tag yang diangkat sebagai liputan khusus; ringkasan diambil dari deskripsi singkat tag. Kosong = section disembunyikan.</p>
+        <% if @errors["liputan_tags"] %><p class="crayons-field__description color-accent-danger" role="alert"><%= @errors["liputan_tags"] %></p><% end %>
+      </div>
+
+      <div class="crayons-field">
+        <%= f.label :topic_tags, "Simak Topik Pilihan (maks 12 tag)", class: "crayons-field__label" %>
+        <%= f.text_area :topic_tags, value: @values["topic_tags"], rows: 4, class: "crayons-textfield", "aria-describedby": "d-topic" %>
+        <p class="crayons-field__description" id="d-topic">Kosong = memakai tag bertanda "supported" yang bukan kanal resmi, urut popularitas.</p>
+        <% if @errors["topic_tags"] %><p class="crayons-field__description color-accent-danger" role="alert"><%= @errors["topic_tags"] %></p><% end %>
+      </div>
+
+      <div><%= f.submit "Simpan", class: "crayons-btn" %></div>
+    </div>
+  <% end %>
+</div>

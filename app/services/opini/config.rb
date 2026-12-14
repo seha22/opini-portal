@@ -29,7 +29,13 @@ module Opini
     end
     private_class_method :refresh_edge_cache
 
+    # Fork Opini Portal (OD-19): batas dan format kunci daftar tag kurasi beranda.
+    TAG_LIST_LIMITS = { "story_tags" => 12, "liputan_tags" => 3, "topic_tags" => 12 }.freeze
+    TAG_SLUG = /\A[a-z0-9]{1,30}\z/
+
     def self.parse(key, input)
+      return parse_tag_list(key, input) if TAG_LIST_LIMITS.key?(key)
+
       case key
       when "primary_channels"
         slugs = input.to_s.split(/[\s,]+/).compact_blank
@@ -49,6 +55,22 @@ module Opini
         raise ArgumentError, "Pengaturan tidak dikenal. Pilih #{Settings::Opini.keys.join(', ')}"
       end
     end
-    private_class_method :parse
+
+    # Slug tag dipisah spasi/koma/baris baru; huruf kecil, tanpa "#", duplikat dibuang. Keberadaan tag di DB
+    # tidak diperiksa di sini (tag yang tidak ada di-skip saat render; admin diberi peringatan).
+    def self.parse_tag_list(key, input)
+      limit = TAG_LIST_LIMITS.fetch(key)
+      slugs = input.to_s.split(/[\s,]+/).map { |slug| slug.delete_prefix("#").downcase }.compact_blank.uniq
+      raise ArgumentError, "#{key} berisi maksimal #{limit} tag (diberikan #{slugs.size})" if slugs.size > limit
+
+      invalid = slugs.grep_v(TAG_SLUG)
+      if invalid.any?
+        raise ArgumentError, "#{key}: slug tag hanya boleh huruf kecil dan angka (maks 30 karakter), " \
+                             "tidak valid: #{invalid.join(', ')}"
+      end
+
+      slugs
+    end
+    private_class_method :parse_tag_list
   end
 end

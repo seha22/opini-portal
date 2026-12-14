@@ -150,6 +150,78 @@ module Opini
         (ids - hero).first(limit)
       end
 
+      SECTION_TTL = 5.minutes
+      CHANNEL_BLOCK_LIMIT = 5
+      POPULAR_GRID_LIMIT = 6
+      POPULAR_GRID_MIN = 3
+      PICKS_LIMIT = 6
+      PICKS_CANDIDATES = 60
+      TOPICS_LIMIT = 12
+
+      # Fork Opini Portal (OD-19): ID tulisan satu blok kanal/Liputan Khusus: terbaru dengan tag `slug`,
+      # tanpa ID yang sudah tampil di hero/Diangkat Kembali. Hanya ID kecil di Rails.cache.
+      def self.channel_block_ids(slug, limit: CHANNEL_BLOCK_LIMIT)
+        shown = displayed_ids.values.flatten
+        ids = Rails.cache.fetch(Opini::Home.cache_key("channel-block", slug, limit + shown.size),
+                                expires_in: SECTION_TTL) do
+          base.cached_tagged_with(slug).order(published_at: :desc, id: :desc).limit(limit + shown.size).ids
+        end
+        (ids - shown).first(limit)
+      end
+
+      # Fork Opini Portal (OD-19): 6 tulisan terpopuler untuk grid Konten Populer. 7 hari; bila kurang dari
+      # POPULAR_GRID_MIN dilengkapi 30 hari berskor tertinggi.
+      def self.popular_grid_ids(limit: POPULAR_GRID_LIMIT)
+        Rails.cache.fetch(Opini::Home.cache_key("popular-grid", limit), expires_in: SECTION_TTL) do
+          ids = weekly_popular_scope(limit: limit).ids
+          if ids.size < POPULAR_GRID_MIN
+            month = Articles::Feeds::Timeframe.call("month", number_of_articles: limit * 2)
+              .reorder(score: :desc, published_at: :desc, id: :desc).ids
+            ids = (ids + month).uniq.first(limit)
+          end
+          ids
+        end
+      end
+
+      # Fork Opini Portal (OD-19): Artikel Pilihan lintas kanal: featured terbaru per kanal resmi (satu per kanal),
+      # maks PICKS_LIMIT, terbaru dulu, tanpa tulisan hero. Tidak ada featured => [].
+      def self.picks_ids(limit: PICKS_LIMIT)
+        shown = displayed_ids.values.flatten
+        rows = Rails.cache.fetch(Opini::Home.cache_key("picks", limit + shown.size, Opini::Curation.cache_token),
+                                 expires_in: SECTION_TTL) do
+          candidates = base.featured.where.not(id: shown).order(published_at: :desc, id: :desc)
+            .limit(PICKS_CANDIDATES).pluck(:id, :cached_tag_list)
+          seen = []
+          candidates.filter_map do |id, tag_list|
+            slug = (Opini::Channels.slugs & tag_list.to_s.split(/\s*,\s*/)).first
+            next if slug.nil? || seen.include?(slug)
+
+            seen << slug
+            id
+          end.first(limit)
+        end
+        rows - shown
+      end
+
+      # Fork Opini Portal (OD-19): tag kurasi (story/liputan/topik) sesuai urutan `slugs`; tag yang tidak ada dilewati.
+      def self.tags_by_slugs(slugs)
+        slugs = Array(slugs)
+        return [] if slugs.empty?
+
+        by_name = Tag.where(name: slugs).index_by(&:name)
+        slugs.filter_map { |slug| by_name[slug] }
+      end
+
+      # Fork Opini Portal (OD-19): tag untuk "Simak Topik Pilihan": topic_tags, atau fallback tag `supported`
+      # bukan kanal resmi menurut hotness_score.
+      def self.topic_tags(slugs: Settings::Opini.topic_tags, limit: TOPICS_LIMIT)
+        configured = tags_by_slugs(slugs)
+        return configured.first(limit) if configured.any?
+
+        Tag.supported.where.not(id: Opini::Channels.tag_ids)
+          .order(hotness_score: :desc, id: :asc).limit(limit).to_a
+      end
+
       SIDE_FALLBACK_LIMIT = 4
 
       # Fork Opini Portal (OD-18): isi cadangan kolom kanan hero saat tidak ada picks.

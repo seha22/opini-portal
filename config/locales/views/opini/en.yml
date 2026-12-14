@@ -11,6 +11,18 @@ en:
       trending:
         label: "Trending Topics"
         aria_label: "Trending topics"
+      stories:
+        aria_label: "Featured channels and topics"
+      sections:
+        view_all: "View all"
+      picks:
+        title: "Editor's Picks"
+      liputan:
+        title: "Special Coverage"
+      popular_grid:
+        title: "Popular Content"
+      topics:
+        title: "Explore Featured Topics"
       hero:
         aria_label: "Top stories"
         label_featured: "Editors' Pick"

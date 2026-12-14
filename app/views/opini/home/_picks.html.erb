@@ -1,0 +1,10 @@
+<%# Fork Opini Portal (OD-19): Artikel Pilihan lintas kanal (featured terbaru per kanal). Tanpa featured => disembunyikan. %>
+<% cache(opini_curation_cache_key("picks", RequestStore.store[:subforem_id]), expires_in: Opini::Home::Queries::SECTION_TTL) do %>
+  <% ids = Opini::Home::Queries.picks_ids %>
+  <% if ids.any? %>
+    <section class="opini-section opini-picks" aria-labelledby="opini-picks-title">
+      <%= render "opini/home/section_header", id: "opini-picks-title", title: t("views.opini.picks.title") %>
+      <div class="opini-picks__grid"><%= opini_render_cards(opini_load_stories(ids), variant: "list", heading: 3) %></div>
+    </section>
+  <% end %>
+<% end %>

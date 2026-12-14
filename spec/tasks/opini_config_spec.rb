@@ -29,6 +29,13 @@ RSpec.describe "Opini config tasks", type: :task do
     expect(Settings::Opini.primary_channels).to eq(%w[opini nasional ekonomi teknologi humaniora budaya])
   end
 
+  it "sets and reports tag lists (OD-19), and rejects bad slugs" do
+    expect { run(:set, "story_tags", "Pemilu", "banjir") }.to output(/story_tags disimpan: pemilu, banjir/).to_stdout
+    expect(Settings::Opini.story_tags).to eq(%w[pemilu banjir])
+    expect { run(:status) }.to output(/story_tags = pemilu, banjir.*liputan_tags = \n.*topic_tags = /m).to_stdout
+    expect { run(:set, "liputan_tags", "bad_slug") }.to raise_error(SystemExit).and output(/tidak valid/).to_stderr
+  end
+
   it "accepts a list of slugs passed as separate rake arguments" do
     channels = %w[hiburan nasional ekonomi teknologi humaniora budaya]
 

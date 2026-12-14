@@ -1,0 +1,21 @@
+<%# Fork Opini Portal (OD-19): satu blok per kanal utama (urutan setting): 1 kartu besar + sampai 4 kompak. Kanal tanpa tulisan disembunyikan. %>
+<% cache(opini_cache_key("channels", RequestStore.store[:subforem_id], Opini::Config.cache_token), expires_in: Opini::Home::Queries::SECTION_TTL) do %>
+  <% tags = Opini::Home::Queries.tags_by_slugs(Settings::Opini.primary_channels) %>
+  <% tags.each do |tag| %>
+    <% ids = Opini::Home::Queries.channel_block_ids(tag.name) %>
+    <% next if ids.empty? %>
+    <% stories = opini_load_stories(ids) %>
+    <% next if stories.empty? %>
+    <% label = tag.pretty_name.presence || tag.name %>
+    <section class="opini-section opini-channel" aria-labelledby="opini-channel-<%= tag.name %>">
+      <%= render "opini/home/section_header", id: "opini-channel-#{tag.name}", title: label, accent: opini_safe_hex(tag.bg_color_hex),
+                                              link: [t("views.opini.sections.view_all"), tag_path(tag.name)] %>
+      <div class="opini-channel__grid">
+        <div class="opini-channel__lead"><%= opini_render_cards([stories.first], variant: "large", heading: 3) %></div>
+        <% if stories.size > 1 %>
+          <div class="opini-channel__more"><%= opini_render_cards(stories.drop(1), variant: "compact", heading: 3) %></div>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+<% end %>

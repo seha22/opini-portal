@@ -169,6 +169,9 @@ fr:
         not_found: "Utilisateur(s) non trouvé(s) : %{usernames}."
         failed: "Échec de l'ajout de %{count} utilisateur(s) : %{errors}."
         empty_input: "Veuillez fournir au moins un nom d'utilisateur."
+    opini_home_controller:
+      saved: "Paramètres de l'accueil enregistrés."
+      invalid: "Paramètres non enregistrés. Vérifiez les champs signalés."
     org_features_controller:
       invalid_feature: "Fonctionnalité spécifiée invalide."
       global_enabled: "%{feature} a été activé pour toutes les organisations."

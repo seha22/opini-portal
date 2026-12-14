@@ -33,6 +33,7 @@ class AdminMenu
     scope :customization, "tools-line", [
       item(name: "config"),
       item(name: "billboards"),
+      item(name: "beranda opini", controller: "opini_home"), # Fork Opini Portal (OD-19)
       item(name: "navigation links"),
       item(name: "pages"),
       item(name: "profile fields"),
