@@ -1382,3 +1382,18 @@ Dua section baru di bawah Konten Populer (hanya halaman 1): **Ikuti Polling Ini*
 - Thumbnail memanggil `img.youtube.com` (pihak ketiga) saat gambar terlihat; iframe baru dimuat saat klik.
 - Rake memecah argumen di koma: untuk `video_urls` argumen yang tidak diawali `http(s)://` disambung kembali ke judul; judul berkoma lebih aman diisi lewat halaman admin.
 - ESLint tidak dijalankan di sesi ini (perintah butuh persetujuan); Jest dan `yarn build` lulus.
+
+### OD-19 Deploy staging (14 Des 2026)
+- Commit yang di-deploy: `43ca26b2b` (berisi `a1cef06f5` fase 1 dan `1df2b8984` fase 2). App Coolify staging `tvgcjwg8vq3bvynybd8ee63n` saja.
+- Deployment `swalc3jkghiitivkiif0ykfe`: selesai (status finished) pukul 15:37 WIB. Build sukses, tanpa perbaikan.
+- Smoke test (curl --resolve ke 168.110.210.173):
+  - `/` 200, `/latest` 200.
+  - Lingkaran story tampil: 6 lingkaran (fallback kanal utama: opini, nasional, ekonomi, teknologi, humaniora, budaya), semua `/t/<kanal>` 200.
+  - Blok kanal tampil untuk Ekonomi & Bisnis, Teknologi & Digital, Humaniora & Sosial (Opini, Nasional & Publik, Budaya & Gaya Hidup belum punya artikel di luar hero sehingga disembunyikan).
+  - Konten Populer tampil (3 artikel, sesuai jumlah data).
+  - Belum tampil: Artikel Pilihan, Liputan Khusus, Ikuti Polling Ini (belum ada artikel ber-poll), Tonton Video Populer (`video_urls` kosong), Simak Topik Pilihan (`topic_tags` kosong dan tidak ada tag supported non-kanal yang lolos).
+  - Slot billboard OD-18 lengkap: `sidebar_right`, `feed_first`, `sidebar_right_second`, `sidebar_right_third`; `/bb/feed_first` 200.
+  - Atribusi footer "Dibangun di atas Forem" utuh; LICENSE tidak berubah.
+  - `/admin/customization/opini_home`: 404 untuk anonim (perilaku admin Forem). Lewat runner dengan sesi admin: 200 dan form tampil; route GET/PATCH terdaftar.
+- Log Rails web tidak tersedia lewat API Coolify (hanya log Sidekiq; `log/production.log` kosong). Log Sidekiq tanpa error. Tidak ada respons 5xx pada smoke test.
+- Tidak ada konfigurasi atau konten yang diisi/diubah.
