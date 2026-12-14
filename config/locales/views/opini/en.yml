@@ -21,6 +21,15 @@ en:
         title: "Special Coverage"
       popular_grid:
         title: "Popular Content"
+      poll:
+        title: "Join This Poll"
+        cta: "Join the poll"
+        more_options:
+          one: "and %{count} more option"
+          other: "and %{count} more options"
+      videos:
+        title: "Watch Popular Videos"
+        default_title: "Watch video"
       topics:
         title: "Explore Featured Topics"
       hero:

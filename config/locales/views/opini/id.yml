@@ -21,6 +21,15 @@ id:
         title: "Liputan Khusus"
       popular_grid:
         title: "Konten Populer"
+      poll:
+        title: "Ikuti Polling Ini"
+        cta: "Ikut polling"
+        more_options:
+          one: "dan %{count} opsi lain"
+          other: "dan %{count} opsi lain"
+      videos:
+        title: "Tonton Video Populer"
+        default_title: "Tonton video"
       topics:
         title: "Simak Topik Pilihan"
       hero:

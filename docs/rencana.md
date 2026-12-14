@@ -25,6 +25,8 @@ Dicatat 6 Des 2026 (keputusan user):
 | F10 Topik Pilihan + Kegiatan | Di-commit di `staging` (fd335731d), flag `opini_programs` mati, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f10--topik-pilihan-campaign-dan-kegiatan-ringan) |
 | F9 Reaksi bermakna + Nilai Tertinggi | Di-commit di `staging` (19443508b), flag `opini_reactions` mati, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f9--reaksi-bermakna-berbahasa-indonesia--widget-nilai-tertinggi) |
 | F8 Kurasi terlihat | Di-commit di `staging` (ef3dca66a), flag `opini_curation` mati, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f8--kurasi-terlihat-pilihan-artikel-utama-diangkat-kembali) dan [kriteria-kurasi.md](kriteria-kurasi.md) |
+| OD-18 Slot billboard beranda editorial | Di-commit di `staging` (3472b8a8a); lihat [HANDOFF](HANDOFF.md) |
+| OD-19 Beranda ala kumparan | Fase 1 di-commit di `staging` (a1cef06f5): story, kanal, Liputan Khusus, Artikel Pilihan, Konten Populer, Topik Pilihan, halaman admin Beranda Opini. Fase 2 (Ikuti Polling Ini, Tonton Video Populer via `Settings::Opini.video_urls`) selesai di working tree, belum di-commit/deploy. Lihat [HANDOFF](HANDOFF.md#od-19-fase-2---polling-dan-video) |
 
 ## F0 — Setup repo & dev env (selesai)
 Fork `seha22/opini-portal`, branch `staging`, lingkungan dev (Ruby 3.3.14, Node 22.23.4, PostgreSQL 17 + pgvector, Redis), `db:prepare` + seed, smoke test RSpec, `AGENTS.md`/`CLAUDE.md`, dokumen proyek.

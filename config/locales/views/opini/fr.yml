@@ -21,6 +21,15 @@ fr:
         title: "Dossiers spéciaux"
       popular_grid:
         title: "Contenus populaires"
+      poll:
+        title: "Participez à ce sondage"
+        cta: "Participer au sondage"
+        more_options:
+          one: "et %{count} autre option"
+          other: "et %{count} autres options"
+      videos:
+        title: "Regardez les vidéos populaires"
+        default_title: "Regarder la vidéo"
       topics:
         title: "Découvrez les sujets à la une"
       hero:

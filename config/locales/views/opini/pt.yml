@@ -21,6 +21,15 @@ pt:
         title: "Cobertura especial"
       popular_grid:
         title: "Conteúdo popular"
+      poll:
+        title: "Participe desta enquete"
+        cta: "Participar da enquete"
+        more_options:
+          one: "e mais %{count} opção"
+          other: "e mais %{count} opções"
+      videos:
+        title: "Assista aos vídeos populares"
+        default_title: "Assistir ao vídeo"
       topics:
         title: "Conheça os tópicos em destaque"
       hero:

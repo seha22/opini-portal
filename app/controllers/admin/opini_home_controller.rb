@@ -5,7 +5,7 @@ module Admin
     layout "admin"
 
     TAG_KEYS = %w[story_tags liputan_tags topic_tags].freeze
-    KEYS = (%w[primary_channels ranking_widgets_min_articles] + TAG_KEYS).freeze
+    KEYS = (%w[primary_channels ranking_widgets_min_articles] + TAG_KEYS + %w[video_urls]).freeze
 
     def show
       @values = current_values
@@ -34,7 +34,9 @@ module Admin
     end
 
     def current_values
-      KEYS.index_with { |key| Array(::Settings::Opini.public_send(key)).join(key.in?(TAG_KEYS) ? "\n" : ", ") }
+      KEYS.index_with do |key|
+        Array(::Settings::Opini.public_send(key)).join(key.in?(TAG_KEYS + %w[video_urls]) ? "\n" : ", ")
+      end
     end
 
     def submitted_values

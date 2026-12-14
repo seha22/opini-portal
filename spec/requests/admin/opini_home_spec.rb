@@ -75,5 +75,26 @@ RSpec.describe "/admin/customization/opini_home" do
       doc = Nokogiri::HTML(response.body)
       expect(doc.at_css(".crayons-notice--warning strong").text).to eq("tidakada")
     end
+
+    it "shows, saves and validates the video textarea" do
+      get admin_opini_home_path
+      doc = Nokogiri::HTML(response.body)
+      expect(doc.at_css("textarea[name='opini_home[video_urls]']")).to be_present
+      valid = { primary_channels: channels, ranking_widgets_min_articles: "30", story_tags: "", liputan_tags: "",
+                topic_tags: "" }
+      patch admin_opini_home_path, params: { opini_home: valid.merge(
+        video_urls: "https://youtu.be/dQw4w9WgXcQ | Satu\nhttps://www.youtube.com/shorts/abcdefghijk",
+      ) }
+      expect(response).to redirect_to(admin_opini_home_path)
+      expect(Settings::Opini.video_urls.size).to eq(2)
+      get admin_opini_home_path
+      expect(Nokogiri::HTML(response.body).at_css("textarea[name='opini_home[video_urls]']").text)
+        .to include("https://www.youtube.com/watch?v=dQw4w9WgXcQ | Satu")
+
+      patch admin_opini_home_path, params: { opini_home: valid.merge(video_urls: "https://evil.com/x") }
+      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response.body).to include("video_urls")
+      expect(Settings::Opini.video_urls.size).to eq(2)
+    end
   end
 end

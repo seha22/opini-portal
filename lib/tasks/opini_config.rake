@@ -9,7 +9,7 @@ namespace :opini do
 
     desc "Ubah pengaturan opini. Pisahkan slug kanal dengan spasi atau koma."
     task :set, %i[key value] => :environment do |_task, args|
-      input = [args[:value], *args.extras].compact.join(",")
+      input = Opini::Config.join_rake_args(args[:key], [args[:value], *args.extras].compact)
       if Opini::Config.set(args[:key], input)
         value = Settings::Opini.public_send(args[:key])
         puts "[opini:config] #{args[:key]} disimpan: #{Array(value).join(', ')}"

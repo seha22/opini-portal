@@ -48,6 +48,13 @@
         <% if @errors["topic_tags"] %><p class="crayons-field__description color-accent-danger" role="alert"><%= @errors["topic_tags"] %></p><% end %>
       </div>
 
+      <div class="crayons-field">
+        <%= f.label :video_urls, "Video populer (maks 8)", class: "crayons-field__label" %>
+        <%= f.text_area :video_urls, value: @values["video_urls"], rows: 6, class: "crayons-textfield", "aria-describedby": "d-video" %>
+        <p class="crayons-field__description" id="d-video">Satu video per baris: <code>URL</code> atau <code>URL | Judul</code>. Hanya YouTube (watch?v=, youtu.be/, shorts/, embed/). Link Shorts tampil vertikal. Judul maks 100 karakter; kosong = label umum. Kosong semua = section disembunyikan.</p>
+        <% if @errors["video_urls"] %><p class="crayons-field__description color-accent-danger" role="alert"><%= @errors["video_urls"] %></p><% end %>
+      </div>
+
       <div><%= f.submit "Simpan", class: "crayons-btn" %></div>
     </div>
   <% end %>

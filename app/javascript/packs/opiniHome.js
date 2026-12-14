@@ -3,6 +3,8 @@
 // kartu + tautan berikutnya disisipkan. Satu listener terdelegasi pada document (idempoten:
 // pack ini dieksekusi ulang pada tiap transisi InstantClick, tetapi hanya mengikat sekali).
 
+import { handleVideoClick } from './opiniVideos'; // Fork Opini Portal (OD-19)
+
 const SELECTOR = '[data-opini-load-more]';
 
 export async function loadMore(link, fetchFn = window.fetch.bind(window)) {
@@ -143,6 +145,7 @@ export function handleClick(event) {
   }
   const target = event.target.closest ? event.target : null;
   if (!target) return;
+  if (handleVideoClick(event)) return; // Fork Opini Portal (OD-19): klik-untuk-memutar video
   const tab = target.closest(TAB_SELECTOR);
   if (tab) {
     event.preventDefault();

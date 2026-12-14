@@ -222,6 +222,21 @@ module Opini
           .order(hotness_score: :desc, id: :asc).limit(limit).to_a
       end
 
+      POLL_TTL = 10.minutes
+
+      # Fork Opini Portal (OD-19 Fase 2): [article_id, poll_id] poll pilihan (single/multiple choice, >= 2 opsi)
+      # milik tulisan terbit terbaru; nil bila tidak ada. Poll survei (tanpa article) dan scale/text_input diabaikan.
+      # Hanya tuple kecil di Rails.cache.
+      def self.poll_article_id
+        row = Rails.cache.fetch(Opini::Home.cache_key("poll-article"), expires_in: POLL_TTL) do
+          Poll.where(type_of: %i[single_choice multiple_choice])
+            .where("(SELECT COUNT(*) FROM poll_options WHERE poll_options.poll_id = polls.id) >= 2")
+            .joins(:article).merge(base)
+            .order("articles.published_at DESC, polls.id DESC").pick("articles.id", "polls.id") || []
+        end
+        row.presence
+      end
+
       SIDE_FALLBACK_LIMIT = 4
 
       # Fork Opini Portal (OD-18): isi cadangan kolom kanan hero saat tidak ada picks.

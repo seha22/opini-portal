@@ -76,4 +76,23 @@ RSpec.describe Opini::Config do
     expect(EdgeCache::PurgeByKey).to have_received(:call)
       .with(include("opini-channel-bar"), fallback_paths: include("/", "/t/opini")).twice
   end
+
+  describe "video_urls (OD-19 Fase 2)" do
+    let(:url) { "https://youtu.be/dQw4w9WgXcQ | Judul, satu" }
+
+    it "stores the canonical form and keeps commas in titles" do
+      expect(described_class.set("video_urls", "#{url}\nhttps://www.youtube.com/shorts/abcdefghijk")).to be(true)
+      expect(Settings::Opini.video_urls).to eq(
+        ["https://www.youtube.com/watch?v=dQw4w9WgXcQ | Judul, satu", "https://www.youtube.com/shorts/abcdefghijk"],
+      )
+    end
+
+    it "rejects invalid input without saving, and can be cleared" do
+      expect { described_class.set("video_urls", "https://evil.com/x") }.to raise_error(ArgumentError, /video_urls/)
+      expect(Settings::Opini.video_urls).to eq([])
+      described_class.set("video_urls", url)
+      expect(described_class.set("video_urls", "")).to be(true)
+      expect(Settings::Opini.video_urls).to eq([])
+    end
+  end
 end

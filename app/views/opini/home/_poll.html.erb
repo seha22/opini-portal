@@ -1,0 +1,31 @@
+<%# Fork Opini Portal (OD-19 Fase 2): Ikuti Polling Ini. PRATINJAU saja: tanpa form/input, tanpa jumlah suara atau
+    status per-pengguna (aman untuk fragment cache bersama). Teks poll memakai teks polos (prompt_markdown/markdown)
+    yang di-escape ERB, bukan prompt_html. Tidak ada poll yang memenuhi syarat => disembunyikan. %>
+<% cache(opini_cache_key("poll", RequestStore.store[:subforem_id], Opini::Config.cache_token), expires_in: Opini::Home::Queries::SECTION_TTL) do %>
+  <% article_id, poll_id = Opini::Home::Queries.poll_article_id %>
+  <% poll = Poll.includes(:poll_options).find_by(id: poll_id) if poll_id %>
+  <% article = Article.published.includes(:user).find_by(id: article_id) if poll && article_id %>
+  <% if poll && article && poll.poll_options.size >= 2 %>
+    <% options = poll.poll_options.first(6) %>
+    <% extra = poll.poll_options.size - options.size %>
+    <section class="opini-section opini-poll" aria-labelledby="opini-poll-title">
+      <%= render "opini/home/section_header", id: "opini-poll-title", title: t("views.opini.poll.title") %>
+      <div class="opini-poll__card">
+        <p class="opini-poll__prompt"><%= truncate(poll.prompt_markdown.to_s, length: 200) %></p>
+        <ul class="opini-poll__options">
+          <% options.each do |option| %>
+            <li class="opini-poll__option"><%= truncate(option.markdown.to_s, length: 80) %></li>
+          <% end %>
+        </ul>
+        <% if extra.positive? %>
+          <p class="opini-poll__more"><%= t("views.opini.poll.more_options", count: extra) %></p>
+        <% end %>
+        <p class="opini-poll__source">
+          <%= link_to article.title, article.path, class: "opini-poll__article" %>
+          <span class="opini-poll__author"><%= t("views.opini.hero.by", name: opini_author_name(article.user)) %></span>
+        </p>
+        <%= link_to t("views.opini.poll.cta"), "#{article.path}#poll_#{poll.id}", class: "opini-poll__cta" %>
+      </div>
+    </section>
+  <% end %>
+<% end %>

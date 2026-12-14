@@ -1310,7 +1310,7 @@ Keputusan user: jantung diganti kategori nilai ala Kompasiana (Aktual, Inspirati
 
 ## OD-19 Fase 1 - section beranda dan pengaturan admin
 
-Lingkaran story di atas beranda dan section kurasi di bawah feed (hanya halaman 1). Polling dan video menyusul di Fase 2 (slot sudah disiapkan).
+Lingkaran story di atas beranda dan section kurasi di bawah feed (hanya halaman 1). Polling dan video dikerjakan di Fase 2 (bagian "OD-19 Fase 2" di bawah).
 
 ### Berkas baru (namespace opini / admin baru)
 - Partial `app/views/opini/home/`: `_stories`, `_sections` (pembungkus urutan), `_picks`, `_channels`, `_liputan`, `_popular_grid`, `_topics`, `_section_header`. Tiap section punya fragment cache sendiri (5 menit), kunci memuat `Opini::Config.cache_token`. Tanpa data per-pengguna; HTML sama untuk semua pengunjung.
@@ -1319,7 +1319,7 @@ Lingkaran story di atas beranda dan section kurasi di bawah feed (hanya halaman 
 - Spec: `spec/requests/opini/home_sections_spec.rb`, `spec/requests/admin/opini_home_spec.rb`, tambahan di `spec/services/opini/{config,home/queries}_spec.rb` dan `spec/tasks/opini_config_spec.rb`.
 
 ### Urutan beranda
-Stories, Topik Tren, hero, Diangkat Kembali, banner Topik Pilihan (F10), body (feed + sidebar), lalu: Artikel Pilihan, blok per kanal utama, Liputan Khusus, Konten Populer, [slot Fase 2: polling dan video, lihat komentar di `_sections.html.erb`], Simak Topik Pilihan.
+Stories, Topik Tren, hero, Diangkat Kembali, banner Topik Pilihan (F10), body (feed + sidebar), lalu: Artikel Pilihan, blok per kanal utama, Liputan Khusus, Konten Populer, Ikuti Polling Ini, Tonton Video Populer (Fase 2), Simak Topik Pilihan.
 
 ### Berkas inti Forem yang disentuh (komentar "Fork Opini Portal (OD-19)")
 - `config/routes/admin.rb`: satu baris rute `resource :opini_home`. Dampak merge: kecil (satu baris di scope customization).
@@ -1337,3 +1337,48 @@ Fallback bila kosong: story = 6 kanal utama; topik = tag `supported` non-kanal m
 - Blok kanal dan Liputan tidak mengulang hero, jadi kanal yang semua tulisannya sudah di hero ikut tersembunyi.
 - Hasil query per kanal di-cache 5 menit; perubahan pengaturan langsung berlaku lewat kunci fragmen (token konfigurasi), bukan menunggu TTL.
 - Tidak ada migrasi. Tidak bisa diverifikasi visual (tanpa browser): hanya spec HTML dan build aset.
+
+## OD-19 Fase 2 - polling dan video
+
+Dua section baru di bawah Konten Populer (hanya halaman 1): **Ikuti Polling Ini** dan **Tonton Video Populer**. Urutan akhir di bawah body: Artikel Pilihan, per kanal, Liputan Khusus, Konten Populer, Ikuti Polling Ini, Tonton Video Populer, Simak Topik Pilihan.
+
+### Cara admin mengatur (ringkasan OD-19)
+| Section | Menu / setting | Fallback bila kosong |
+| :--- | :--- | :--- |
+| Story (lingkaran) | Admin > Customization > Beranda Opini > `story_tags` (maks 12) | 6 kanal utama |
+| Blok per kanal | Beranda Opini > `primary_channels` (6 slug) | 6 kanal resmi pertama |
+| Artikel Pilihan | Tandai tulisan "featured" (bawaan Forem / panel kurasi) | Tersembunyi |
+| Liputan Khusus | Beranda Opini > `liputan_tags` (maks 3); ringkasan = deskripsi singkat tag | Tersembunyi |
+| Konten Populer | Otomatis (skor 7 hari, lengkapi 30 hari) | Tersembunyi bila < 3 |
+| Ikuti Polling Ini | Otomatis: tulisan terbit terbaru yang punya poll (liquid `{% poll %}` di editor) bertipe pilihan tunggal/ganda dengan >= 2 opsi. Tidak ada pengaturan | Tersembunyi |
+| Tonton Video Populer | Beranda Opini > "Video populer" (`video_urls`, maks 8): satu baris `URL` atau `URL \| Judul`. Rake: `opini:config:set[video_urls,"https://youtu.be/ID | Judul"]` | Tersembunyi |
+| Simak Topik Pilihan | Beranda Opini > `topic_tags` (maks 12) | Tag `supported` non-kanal menurut hotness |
+
+### Berkas baru (namespace opini; bukan inti Forem)
+- `app/views/opini/home/_poll.html.erb`, `_videos.html.erb` (fragment cache 5 menit, kunci memuat `Opini::Config.cache_token`; tanpa data per-pengguna).
+- `app/services/opini/videos.rb`: parsing ketat + `Entry` (id, vertical, title; `watch_url` dan `thumbnail_url` dibangun dari ID).
+- `app/javascript/packs/opiniVideos.js` (klik-untuk-memutar), diimpor `opiniHome.js`. Catatan: karena berada di `packs/`, esbuild ikut membuatnya sebagai entry sendiri (`opiniVideos.js`, tidak dimuat siapa pun; tidak berbahaya).
+- Spec: `spec/services/opini/videos_spec.rb`, `spec/requests/opini/home_polls_videos_spec.rb`, `app/javascript/packs/__tests__/opiniVideos.test.js`; tambahan di `spec/services/opini/{config,home/queries}_spec.rb`, `spec/requests/admin/opini_home_spec.rb`, `spec/tasks/opini_config_spec.rb`.
+
+### Berkas fork yang diubah
+`Settings::Opini` (key `video_urls`, pemisah baris), `Opini::Config` (`parse("video_urls")`, `join_rake_args`), `Opini::Home::Queries.poll_article_id`, `Admin::OpiniHomeController` + view (textarea video), `opiniHome.js` (delegasi klik video), `_home.scss`, `lib/tasks/opini_config.rake`, `_sections.html.erb`, locale `views/opini/{id,en,fr,pt}.yml`. Tidak ada berkas inti Forem baru yang disentuh, tidak ada migrasi.
+
+### Ikuti Polling Ini
+- `Queries.poll_article_id` memakai `Poll` bawaan (`single_choice`/`multiple_choice`, >= 2 baris `poll_options` dihitung langsung, tulisan lewat `base` = terbit, skor di atas ambang feed). Poll survei (tanpa `article_id`), `scale`, `text_input` diabaikan. Hasil `[article_id, poll_id]` di Rails.cache 10 menit.
+- Pratinjau saja: pertanyaan dari `prompt_markdown` (teks polos, di-escape ERB; `prompt_html` TIDAK dipakai), maks 6 opsi lalu "dan N opsi lain", judul tulisan + penulis, tautan `ARTIKEL#poll_<id>` (id yang dibuat liquid tag poll). Tanpa `<form>`/`<input>`, tanpa status memilih, dan jumlah suara sengaja TIDAK ditampilkan (fragmen ter-cache dan angka bisa basi; nilai tambahnya kecil).
+
+### Tonton Video Populer
+- **Keputusan sumber (orkestrator):** daftar URL YouTube isian admin di `Settings::Opini.video_urls`. Alasan: nol perubahan inti, tanpa model/migrasi, admin mengatur tanpa deploy, tanpa panggilan jaringan ke YouTube saat render (judul diisi admin, kosong = label umum i18n), tidak bergantung parsing isi artikel.
+- **Alternatif ditolak:** (1) artikel bertag berisi liquid tag youtube: butuh parsing `processed_html` (mahal, rapuh) atau kolom baru; (2) upload video vertikal: Forem tidak punya fitur itu.
+- Validasi (`Opini::Videos.parse`): host `youtube.com`, `www.`, `m.`, `youtu.be`, `youtube-nocookie.com` (www opsional); bentuk `watch?v=ID`, `youtu.be/ID`, `shorts/ID`, `embed/ID` (nocookie hanya embed); ID `\A[A-Za-z0-9_-]{11}\z`; https/http tanpa userinfo dan tanpa port khusus; judul maks 100 karakter tanpa karakter kontrol; maks 8 video unik; duplikat ID dibuang (yang pertama menang); pesan galat menyebut nomor baris. Disimpan kanonik: `https://www.youtube.com/watch?v=ID | Judul` atau `.../shorts/ID | Judul` (Shorts = rasio 9:16).
+- Render dari nilai tersimpan diparse ulang (`Opini::Videos.entries`), baris tidak valid dilewati; URL tautan/thumbnail selalu dari ID tervalidasi. Kartu: `<a target=_blank rel="noopener noreferrer" data-opini-video data-opini-video-vertical>` + thumbnail `img.youtube.com/vi/ID/hqdefault.jpg` (lazy, aspect-ratio) + ikon putar SVG inline + judul. Mobile: scroll-snap horizontal; desktop: grid 4 kolom.
+- JS: klik biasa mengganti kartu dengan `<iframe src=youtube-nocookie.com/embed/ID?autoplay=1&rel=0&playsinline=1>` (ID divalidasi ulang di klien). Ctrl/Cmd/Shift/Alt-klik dan tombol non-utama membuka tab seperti biasa. Satu video aktif; memutar yang lain mengembalikan yang sebelumnya ke thumbnail. Tidak ada iframe/skrip pihak ketiga sebelum klik. Pemutar punya tombol tutup (×) dan Escape yang mengembalikan kartu dan fokus ke tautan asli.
+- Thumbnail dimuat dari `img.youtube.com` saat halaman dilihat (pihak ketiga, IP pengunjung terlihat oleh Google); dipasang `referrerpolicy="no-referrer"` dan `alt=""` (dekoratif, judul sudah ada di teks kartu).
+- Tinjauan kode independen: tidak ada temuan Critical; Important (tombol tutup, referrer thumbnail) dan Minor (typo spasi JS, karakter format Unicode di judul, `Article.published` di poll) sudah diperbaiki.
+- **CSP:** aplikasi tidak menetapkan CSP global (`config/initializers/content_security_policy.rb` seluruhnya dikomentari). CSP yang ada hanya `frame-ancestors` (SetSubforem, auth pass) dan untuk embed halaman/organisasi, bukan beranda. Jadi iframe youtube-nocookie dan gambar img.youtube.com tidak diblokir dan tidak ada perubahan CSP; ada spec yang menjaga beranda tanpa `default-src/frame-src/img-src`. Bila nanti edge/CDN menambah CSP, izinkan `frame-src https://www.youtube-nocookie.com` dan `img-src https://img.youtube.com`.
+
+### Risiko / catatan
+- Tidak bisa diverifikasi visual (tanpa browser): hanya spec HTML, Jest, dan build aset. Cek tampilan 9:16 dan scroll-snap di perangkat nyata sebelum rilis.
+- Thumbnail memanggil `img.youtube.com` (pihak ketiga) saat gambar terlihat; iframe baru dimuat saat klik.
+- Rake memecah argumen di koma: untuk `video_urls` argumen yang tidak diawali `http(s)://` disambung kembali ke judul; judul berkoma lebih aman diisi lewat halaman admin.
+- ESLint tidak dijalankan di sesi ini (perintah butuh persetujuan); Jest dan `yarn build` lulus.

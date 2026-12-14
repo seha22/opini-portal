@@ -29,6 +29,17 @@ module Opini
     end
     private_class_method :refresh_edge_cache
 
+    # Fork Opini Portal (OD-19 Fase 2): rake memecah argumen di koma. Untuk video_urls, argumen yang diawali
+    # http(s):// dianggap video baru (baris baru); sisanya disambung lagi dengan koma sebagai bagian judul.
+    def self.join_rake_args(key, parts)
+      return parts.join(",") unless key == "video_urls"
+
+      parts.each_with_object(+"") do |part, text|
+        text << (part.match?(%r{\Ahttps?://}i) ? "\n" : ",") unless text.empty?
+        text << part
+      end
+    end
+
     # Fork Opini Portal (OD-19): batas dan format kunci daftar tag kurasi beranda.
     TAG_LIST_LIMITS = { "story_tags" => 12, "liputan_tags" => 3, "topic_tags" => 12 }.freeze
     TAG_SLUG = /\A[a-z0-9]{1,30}\z/
@@ -37,6 +48,8 @@ module Opini
       return parse_tag_list(key, input) if TAG_LIST_LIMITS.key?(key)
 
       case key
+      when "video_urls"
+        Videos.parse(input) # Fork Opini Portal (OD-19 Fase 2)
       when "primary_channels"
         slugs = input.to_s.split(/[\s,]+/).compact_blank
         if slugs.size != 6 || slugs.uniq.size != 6 || (slugs - Channels.slugs).any?

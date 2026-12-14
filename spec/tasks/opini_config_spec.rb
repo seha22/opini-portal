@@ -42,4 +42,10 @@ RSpec.describe "Opini config tasks", type: :task do
     expect { run(:set, "primary_channels", *channels) }.to output(/primary_channels disimpan: hiburan/).to_stdout
     expect(Settings::Opini.primary_channels).to eq(channels)
   end
+
+  it "stores video_urls with one URL per line (titles may contain commas)" do
+    expect { run(:set, "video_urls", "https://youtu.be/dQw4w9WgXcQ | A, B") }
+      .to output(/video_urls disimpan/).to_stdout
+    expect(Settings::Opini.video_urls).to eq(["https://www.youtube.com/watch?v=dQw4w9WgXcQ | A, B"])
+  end
 end

@@ -512,5 +512,42 @@ RSpec.describe Opini::Home::Queries do
         expect(described_class.topic_tags(slugs: %w[tersembunyi]).map(&:name)).to eq(%w[tersembunyi])
       end
     end
+
+    describe ".poll_article_id (OD-19 Fase 2)" do
+      def poll_for(article, type: :single_choice, options: %w[Ya Tidak])
+        create(:poll, article: article, type_of: type, poll_options_input_array: options)
+      end
+
+      def published(ago: 1.day, score: 5)
+        create(:article, :past, past_published_at: ago.ago, score: score)
+      end
+
+      it "returns [article_id, poll_id] of the newest published article with a choice poll" do
+        old = published(ago: 3.days)
+        newer = published(ago: 1.day)
+        poll_for(old)
+        poll = poll_for(newer, type: :multiple_choice, options: %w[A B C])
+        expect(described_class.poll_article_id).to eq([newer.id, poll.id])
+      end
+
+      it "ignores scale, text_input, one-option, low score, unpublished and survey polls" do
+        poll_for(published, type: :scale)
+        create(:poll, article: published, type_of: :text_input, poll_options_input_array: nil)
+        poll_for(published).poll_options.last.delete # tersisa satu opsi
+        poll_for(published(score: -100))
+        poll_for(create(:article, published: false, published_at: nil))
+        poll_for(published).update_columns(article_id: nil, survey_id: create(:survey).id)
+        expect(described_class.poll_article_id).to be_nil
+      end
+
+      it "caches only a small tuple" do
+        article = published
+        poll = poll_for(article)
+        store = ActiveSupport::Cache::MemoryStore.new
+        allow(Rails).to receive(:cache).and_return(store)
+        expect(described_class.poll_article_id).to eq([article.id, poll.id])
+        expect(described_class.poll_article_id).to eq([article.id, poll.id])
+      end
+    end
   end
 end

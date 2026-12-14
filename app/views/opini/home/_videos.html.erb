@@ -1,0 +1,26 @@
+<%# Fork Opini Portal (OD-19 Fase 2): Tonton Video Populer dari Settings::Opini.video_urls (diisi admin).
+    URL thumbnail/tautan SELALU dibangun dari ID tervalidasi (Opini::Videos::Entry), tidak pernah dari input mentah.
+    Tanpa JS kartu = tautan ke YouTube (tab baru); iframe hanya dibuat browser saat klik (opiniVideos.js).
+    Tanpa video valid => disembunyikan. Tanpa data per-pengguna. %>
+<% cache(opini_cache_key("videos", RequestStore.store[:subforem_id], Opini::Config.cache_token), expires_in: Opini::Home::Queries::SECTION_TTL) do %>
+  <% entries = Opini::Videos.entries(Settings::Opini.video_urls) %>
+  <% if entries.any? %>
+    <section class="opini-section opini-videos" aria-labelledby="opini-videos-title">
+      <%= render "opini/home/section_header", id: "opini-videos-title", title: t("views.opini.videos.title") %>
+      <div class="opini-videos__list">
+        <% entries.each do |video| %>
+          <% label = video.title || t("views.opini.videos.default_title") %>
+          <a class="opini-videos__card<%= " opini-videos__card--vertical" if video.vertical %>"
+             href="<%= video.watch_url %>" target="_blank" rel="noopener noreferrer"
+             data-opini-video="<%= video.id %>" data-opini-video-vertical="<%= video.vertical %>">
+            <span class="opini-videos__thumb">
+              <img src="<%= video.thumbnail_url %>" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <svg class="opini-videos__play" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="22" fill="rgba(0,0,0,.6)" /><path d="M19 15l16 9-16 9z" fill="#fff" /></svg>
+            </span>
+            <span class="opini-videos__title"><%= label %></span>
+          </a>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+<% end %>
