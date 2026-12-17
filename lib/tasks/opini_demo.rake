@@ -72,7 +72,7 @@ namespace :opini do
       front = ["---", "title: #{title}", "published: true", ("description: #{description}" if description),
                "tags: #{channel}, #{index.even? ? 'komunitas' : 'analisis'}", ("cover_image: #{cover_url}" if cover_url),
                "---", "", body].compact.join("\n")
-      article = Article.create!(user: author, body_markdown: front)
+      article = Article.create!(user: author, body_markdown: front, opini_kind: "opini")
       article.update_columns(
         score: 50 - (index * 3), public_reactions_count: (index * 7) % 23, comments_count: (index * 3) % 9,
         published_at: (index * 5).hours.ago, main_image: cover_url
