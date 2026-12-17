@@ -7,6 +7,7 @@ en:
     programs:
       topic:
         kicker: Featured Topic
+        write: Write about this topic
         view_all: See all posts
         about: About the topic
         latest: Latest posts on this topic
@@ -23,3 +24,4 @@ en:
       editor:
         aria_label: This week's Featured Topic
         hint: "This week's Featured Topic: %{title} — add the tag #%{tag}"
+        prefilled_hint: "This week's Featured Topic: %{title}. The #%{tag} tag has been prefilled."

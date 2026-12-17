@@ -19,6 +19,7 @@ RSpec.describe "Opini programs" do
   after { Settings::Campaign.clear_cache } # rollback transaksi tidak membersihkan cache Settings
 
   def configure_topic
+    create(:tag, name: "lingkungan", supported: true)
     Settings::Campaign.featured_tags = %w[lingkungan]
     Settings::Campaign.sidebar_enabled = true
     Settings::Campaign.display_name = "Banjir Kota"
@@ -36,7 +37,7 @@ RSpec.describe "Opini programs" do
   context "when the opini_programs flag is on" do
     before { flag(Opini::Programs::FLAG, true) }
 
-    it "shows the topic banner with a title, a link to read more, and the latest posts" do
+    it "invites readers to write about the featured topic and lists the latest posts" do
       configure_topic
       create(:article, :past, past_published_at: 1.day.ago, tags: "lingkungan", score: 5,
                               title: "Air Naik di Gang Kami")
@@ -44,25 +45,44 @@ RSpec.describe "Opini programs" do
       banner = doc.at_css("[data-opini-topic]")
       expect(banner).to be_present
       expect(banner.text).to include("Topik Pilihan", "Banjir Kota", "Air Naik di Gang Kami")
-      hrefs = banner.css("a").pluck("href")
-      expect(hrefs).to include("/t/lingkungan")
-      expect(hrefs).not_to include("/new/lingkungan")
-      expect(banner.text).not_to include("Ceritakan banjir di lingkunganmu")
+      expect(banner.at_css(".opini-topic__prompt").text).to eq("Ceritakan banjir di lingkunganmu")
+      expect(banner.css("a").pluck("href")).to include("/t/lingkungan")
+      expect(banner.at_css('a[href="/new/lingkungan"]').text).to eq("Tulis tentang topik ini")
     end
 
-    it "escapes the title" do
+    it "escapes the title and the invitation" do
       configure_topic
       Settings::Campaign.display_name = "<script>alert(1)</script>"
+      Settings::Campaign.call_to_action = "<script>alert(2)</script>"
       get "/"
       expect(response.body).not_to include("<script>alert(1)</script>")
+      expect(response.body).not_to include("<script>alert(2)</script>")
     end
 
-    it "refreshes when the campaign changes" do
+    it "refreshes the campaign and keeps the write link when the invitation is blank" do
       configure_topic
       get "/"
       Settings::Campaign.display_name = "Judul Berganti"
+      Settings::Campaign.call_to_action = ""
       get "/"
-      expect(doc.at_css("[data-opini-topic]").text).to include("Judul Berganti")
+      banner = doc.at_css("[data-opini-topic]")
+      expect(banner.text).to include("Judul Berganti")
+      expect(banner.at_css(".opini-topic__prompt")).to be_nil
+      expect(banner.at_css('a[href="/new/lingkungan"]')).to be_present
+    end
+
+    it "omits the write link when the campaign tag no longer exists" do
+      configure_topic
+      Settings::Campaign.featured_tags = %w[taghilang]
+      get "/"
+      expect(doc.at_css('[data-opini-topic] a[href^="/new/"]')).to be_nil
+    end
+
+    it "keeps the themed editor URL for guests to return to after signing in" do
+      configure_topic
+      get "/new/lingkungan"
+      expect(request.session["user_return_to"]).to eq("/new/lingkungan")
+      expect(doc.at_css("[data-article]")).to be_nil
     end
 
     it "shows no banner when no topic is active" do
@@ -99,13 +119,18 @@ RSpec.describe "Opini programs" do
         .to include("Topik Pilihan pekan ini: Banjir Kota", "#lingkungan")
     end
 
-    it "prefills the topic tag via /new/<tag>" do
+    it "prefills the topic tag in the Opini editor for a user whose preference is v1" do
       configure_topic
-      create(:tag, name: "lingkungan", supported: true) unless Tag.exists?(name: "lingkungan")
-      sign_in create(:user)
+      flag(:opini_editor, true)
+      flag(:opini_article_kinds, false)
+      user = create(:user)
+      user.setting.update!(editor_version: "v1")
+      sign_in user
       get "/new/lingkungan"
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("lingkungan")
+      editor = doc.at_css('[data-version="v2"][data-article]')
+      expect(JSON.parse(editor["data-article"])).to include("cached_tag_list" => "lingkungan")
+      expect(doc.at_css("[data-opini-topic-hint]").text).to include("Tag #lingkungan sudah diisi")
     end
 
     it "keeps the stock event pages working in Indonesian" do

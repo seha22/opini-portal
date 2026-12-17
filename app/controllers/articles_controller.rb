@@ -94,9 +94,8 @@ class ArticlesController < ApplicationController
   def new
     base_editor_assignments
 
-    # Fork Opini Portal (F12): samakan prefill dengan editor v2 saat flag jenis tulisan aktif.
-    version_override = @version if Opini::ArticleKinds.enabled?
-    @article, needs_authorization = Articles::Builder.call(@user, @tag, @prefill, editor_version: version_override)
+    # Fork Opini Portal: format prefill mengikuti editor yang dibuka, termasuk saat v2 dipaksa.
+    @article, needs_authorization = Articles::Builder.call(@user, @tag, @prefill, editor_version: @version)
 
     if needs_authorization
       authorize(Article)

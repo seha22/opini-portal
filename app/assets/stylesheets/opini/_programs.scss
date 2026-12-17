@@ -36,6 +36,12 @@
     overflow-wrap: anywhere;
   }
 
+  &__prompt {
+    margin: var(--su-2) 0 0;
+    color: var(--body-color);
+    overflow-wrap: anywhere;
+  }
+
   &__actions {
     display: flex;
     flex-wrap: wrap;

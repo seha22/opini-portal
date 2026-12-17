@@ -7,6 +7,7 @@ fr:
     programs:
       topic:
         kicker: Sujet à l'honneur
+        write: Écrire sur ce sujet
         view_all: Voir tous les articles
         about: À propos du sujet
         latest: Derniers articles sur ce sujet
@@ -23,3 +24,4 @@ fr:
       editor:
         aria_label: Sujet à l'honneur de la semaine
         hint: "Sujet à l'honneur de la semaine : %{title} — ajoutez le tag #%{tag}"
+        prefilled_hint: "Sujet à l'honneur de la semaine : %{title}. Le tag #%{tag} est prérempli."

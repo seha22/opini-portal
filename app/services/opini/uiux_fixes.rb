@@ -35,11 +35,13 @@ module Opini
     # UX5: heading "# Pedoman Komunitas & Komentar <nama situs>" di body Page code-of-conduct (hanya baris heading).
     PEDOMAN_HEADING_PATTERN = /^# #{Regexp.escape(PEDOMAN_OLD_TITLE)}(?=[ \t]|\r?$)/
 
-    # Fork Opini Portal (Sprint 2D): cocokkan hanya butir kanonik tepat di bawah heading bantuan.
-    PROGRAM_TOPIC_OLD_LINE = "- Buka tombol **Tulis tentang topik ini** di beranda; " \
-                             "editor akan terisi tag topik.".freeze
+    # Cocokkan hanya butir kanonik terdahulu tepat di bawah heading bantuan.
+    PROGRAM_TOPIC_OLD_LINES = Regexp.union(
+      "- Buka tombol **Tulis tentang topik ini** di beranda; editor akan terisi tag topik.",
+      "- Buka **Tulis** di header dan tambahkan tag topik di editor.",
+    )
     PROGRAM_TOPIC_OLD_INSTRUCTIONS =
-      /^## Cara Ikut Topik Pilihan\r?\n\K#{Regexp.escape(PROGRAM_TOPIC_OLD_LINE)}(?=\r?$)/
+      /^## Cara Ikut Topik Pilihan\r?\n\K#{PROGRAM_TOPIC_OLD_LINES}(?=\r?$)/
 
     STEPS = %i[
       strip_draft_banners strip_seha_internal_note rename_pedoman rename_pedoman_heading

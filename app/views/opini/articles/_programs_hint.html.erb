@@ -1,7 +1,8 @@
 <%# Fork Opini Portal (F10): ajakan kecil Topik Pilihan di editor tulis baru. Server-rendered, tanpa JS; tag tidak dipaksakan. %>
 <% topic = Opini::Programs.topic %>
 <% if topic %>
+  <% message = prefilled_tag == topic.tag ? "opini.programs.editor.prefilled_hint" : "opini.programs.editor.hint" %>
   <aside class="opini-topic-hint" aria-label="<%= t("opini.programs.editor.aria_label") %>" data-opini-topic-hint>
-    <%= t("opini.programs.editor.hint", title: topic.title, tag: topic.tag) %>
+    <%= t(message, title: topic.title, tag: topic.tag) %>
   </aside>
 <% end %>

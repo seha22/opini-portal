@@ -7,6 +7,7 @@ pt:
     programs:
       topic:
         kicker: Tema em destaque
+        write: Escrever sobre este tema
         view_all: Ver todas as publicações
         about: Sobre o tema
         latest: Últimas publicações sobre este tema
@@ -23,3 +24,4 @@ pt:
       editor:
         aria_label: Tema em destaque da semana
         hint: "Tema em destaque da semana: %{title} — adicione a tag #%{tag}"
+        prefilled_hint: "Tema em destaque da semana: %{title}. A tag #%{tag} já foi preenchida."

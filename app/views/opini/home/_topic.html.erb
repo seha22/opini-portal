@@ -9,8 +9,13 @@
         <div class="opini-topic__lead">
           <p class="opini-topic__kicker"><%= t("opini.programs.topic.kicker") %></p>
           <h2 class="opini-topic__title" id="opini-topic-heading"><%= topic.title %></h2>
-          <%# Fork Opini Portal (Sprint 2D): tautan di beranda mengarah ke bacaan. %>
+          <% if topic.call_to_action.present? %>
+            <p class="opini-topic__prompt"><%= topic.call_to_action %></p>
+          <% end %>
           <div class="opini-topic__actions">
+            <% if Tag.exists?(name: topic.tag) %>
+              <%= link_to t("opini.programs.topic.write"), topic.write_path, class: "crayons-btn", data: { no_instant: "" } %>
+            <% end %>
             <%= link_to t("opini.programs.topic.view_all"), topic.tag_path, class: "crayons-btn crayons-btn--secondary" %>
             <% if topic.url.present? %>
               <%= link_to t("opini.programs.topic.about"), topic.url, class: "crayons-btn crayons-btn--ghost", rel: "noopener" %>

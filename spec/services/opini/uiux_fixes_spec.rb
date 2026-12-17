@@ -37,7 +37,8 @@ RSpec.describe Opini::UiuxFixes, type: :service do
 
     expect(run).to eq(1)
     expect(page.reload.body_markdown).to eq(
-      "## Cara Ikut Topik Pilihan\n- Buka **Tulis** di header dan tambahkan tag topik di editor.\n- Catatan redaksi.\n",
+      "## Cara Ikut Topik Pilihan\n- Buka **Tulis tentang topik ini** pada Topik Pilihan di beranda. " \
+      "Tag topik sudah terisi di editor.\n- Catatan redaksi.\n",
     )
     expect(run).to eq(0)
   end

@@ -140,8 +140,8 @@ module Opini
       [ARTICLE_KINDS_HEADING, "", *kinds].join("\n")
     end
 
-    # Fork Opini Portal (Sprint 2D): tombol Tulis berada di header.
-    PROGRAM_TOPIC_WRITE_INSTRUCTIONS = "- Buka **Tulis** di header dan tambahkan tag topik di editor.".freeze
+    PROGRAM_TOPIC_WRITE_INSTRUCTIONS = "- Buka **Tulis tentang topik ini** pada Topik Pilihan di beranda. " \
+                                       "Tag topik sudah terisi di editor.".freeze
 
     # Fork Opini Portal (F10): bantuan Topik Pilihan & Kegiatan. Tanpa hadiah uang atau pendaftaran berbayar.
     def program_topik(name)
