@@ -1,6 +1,7 @@
 <%# Fork Opini Portal (Sprint 2D): tandai respons edge yang memuat navigasi saat pertama dirender. %>
 <% if RequestStore.store[:edge_caching_in_place] %>
-  <% response.headers["Surrogate-Key"] = [response.headers["Surrogate-Key"], Opini::Config::SURROGATE_KEY].compact.join(" ") %>
+  <% navigation_keys = [Opini::Config::SURROGATE_KEY, Opini::ArticleKinds::SURROGATE_KEY] %>
+  <% response.headers["Surrogate-Key"] = (response.headers["Surrogate-Key"].to_s.split | navigation_keys).join(" ") %>
 <% end %>
 <% cache(opini_cache_key("channel-bar", RequestStore.store[:subforem_id]), expires_in: 1.hour) do %>
   <nav class="opini-primary-nav print-hidden" id="opini-primary-nav" aria-label="<%= t("views.opini.discovery.nav_label") %>">

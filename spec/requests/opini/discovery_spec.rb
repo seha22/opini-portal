@@ -26,6 +26,19 @@ RSpec.describe "Opini discovery" do
     expect(doc.at_css("#tulisan")).to be_present
   end
 
+  it "tags cached public pages for invalidation when article kinds are toggled" do
+    create(:page, slug: "navigationpreview")
+
+    get "/page/navigationpreview"
+    expect(response.headers.fetch("Surrogate-Key").split).to include(Opini::ArticleKinds::SURROGATE_KEY)
+    expect(doc.at_css("#opini-primary-nav a[href='/opini-cerita']")).to be_present
+
+    FeatureFlag.disable(:opini_article_kinds)
+    get "/page/navigationpreview"
+    expect(response.headers.fetch("Surrogate-Key").split).to include(Opini::ArticleKinds::SURROGATE_KEY)
+    expect(doc.at_css("#opini-primary-nav a[href='/opini-cerita']")).to be_nil
+  end
+
   it "lists types across channels and applies the kind and editorial selection filters together" do
     opinion = publish("Opini dari kanal teknologi", kind: "opini", tags: "teknologi", featured: true)
     experience = publish("Pengalaman dari kanal budaya", kind: "pengalaman", tags: "budaya", featured: true)
