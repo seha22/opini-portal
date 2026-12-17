@@ -1397,3 +1397,13 @@ Dua section baru di bawah Konten Populer (hanya halaman 1): **Ikuti Polling Ini*
   - `/admin/customization/opini_home`: 404 untuk anonim (perilaku admin Forem). Lewat runner dengan sesi admin: 200 dan form tampil; route GET/PATCH terdaftar.
 - Log Rails web tidak tersedia lewat API Coolify (hanya log Sidekiq; `log/production.log` kosong). Log Sidekiq tanpa error. Tidak ada respons 5xx pada smoke test.
 - Tidak ada konfigurasi atau konten yang diisi/diubah.
+
+## Sesi lokal 17 Des 2026 - menjalankan aplikasi
+
+- Membaca bagian OD-19 pada akhir `docs/HANDOFF.md`, `docs/rencana.md`, dan `docs/spesifikasi-modifikasi.md`. Tidak ada perubahan kode atau konfigurasi staging.
+- Repo utama di `D:\SEHA\RumahKetan\Opini\opini-portal`, branch `staging` pada `83064a6` sebelum catatan ini. Clone awal penuh gagal karena koneksi reset; clone ulang `--branch staging --single-branch --depth 1` berhasil.
+- Runtime lokal dijalankan dari salinan sementara WSL Ubuntu di `/home/seha/opini-portal-run` karena Rails yang membaca repo pada `/mnt/d` tertahan oleh I/O lintas filesystem. Salinan ini bukan sumber commit; catatan ini di-commit dari repo utama.
+- WSL: Ruby 3.3.14 dipasang lewat RVM, Node 22.24.0 lewat nvm, Bundler 2.4.17 memasang 411 gem, dan Yarn 4.1.0 memasang paket frontend. PostgreSQL 16 lokal dengan ekstensi `vector` dan Redis sudah aktif. `.env` lokal (diabaikan Git) menggunakan Unix socket PostgreSQL; tidak ada kredensial yang di-commit.
+- `bundle exec rails db:prepare` membuat database, tetapi seed awal berhenti karena `node_modules/ahoy.js` belum ada. Sesudah `yarn install`, `bundle exec rails db:seed` selesai. `yarn build` lulus.
+- `bundle exec rails server -p 3000 -b 0.0.0.0` dan `bundle exec sidekiq` berjalan di WSL. `curl http://localhost:3000/` dari Windows mendapat HTTP 200. Server tersedia di `http://localhost:3000/` selama proses WSL tetap hidup.
+- Untuk menyalakan ulang dari salinan WSL: jalankan `bundle exec rails server -p 3000 -b 0.0.0.0` dan `bundle exec sidekiq` dengan RVM Ruby 3.3.14 aktif. Data dan aset lokal berada di salinan WSL, bukan repo utama. Belum ada pemeriksaan visual desktop/mobile pada sesi ini.
