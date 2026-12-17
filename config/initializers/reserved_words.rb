@@ -141,6 +141,7 @@ class ReservedWords
     megabyte
     members
     membership
+    mengikuti
     merch
     merchandise
     meta

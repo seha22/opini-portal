@@ -3,6 +3,11 @@ id:
   views:
     opini:
       discovery:
+        following: "Mengikuti"
+        following_intro: "Tulisan terbaru dari penulis, kanal, dan topik yang Anda ikuti."
+        following_manage: "Kelola ikutan"
+        following_empty: "Belum ada tulisan di sini. Ikuti penulis, kanal, atau topik agar tulisan baru muncul di halaman ini."
+        following_explore: "Jelajahi tulisan"
         nav_label: "Menu utama"
         stories: "Opini & Cerita"
         stories_intro: "Opini, pengalaman, dan fiksi dari penulis lintas kanal."

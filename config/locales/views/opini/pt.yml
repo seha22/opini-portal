@@ -3,6 +3,11 @@ pt:
   views:
     opini:
       discovery:
+        following: "Seguindo"
+        following_intro: "Artigos recentes dos autores, editorias e temas que você segue."
+        following_manage: "Gerenciar quem você segue"
+        following_empty: "Ainda não há artigos aqui. Siga autores, editorias ou temas para ver as novidades."
+        following_explore: "Explorar artigos"
         nav_label: "Navegação principal"
         stories: "Opiniões e histórias"
         stories_intro: "Opiniões, experiências e ficção de todas as editorias."

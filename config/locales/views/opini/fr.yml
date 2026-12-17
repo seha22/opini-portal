@@ -3,6 +3,11 @@ fr:
   views:
     opini:
       discovery:
+        following: "Abonnements"
+        following_intro: "Les derniers articles des auteurs, rubriques et sujets que vous suivez."
+        following_manage: "Gérer les abonnements"
+        following_empty: "Il n’y a pas encore d’articles ici. Suivez des auteurs, des rubriques ou des sujets pour voir leurs nouveautés."
+        following_explore: "Découvrir les articles"
         nav_label: "Navigation principale"
         stories: "Opinions et récits"
         stories_intro: "Opinions, expériences et fictions de toutes les rubriques."

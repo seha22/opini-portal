@@ -37,6 +37,12 @@
         <a href="<%= header_link(new_path) %>" class="c-link c-link--block"><%= t("views.main.create_post") %></a>
       <% end %>
     <% end %>
+    <% if Opini::Home.enabled? %><%# Fork Opini Portal: feed pribadi memakai sesi aktif dan selalu dimuat penuh. %>
+      <li>
+        <%= link_to t("views.opini.discovery.following"), header_link(opini_following_path), class: "c-link c-link--block",
+                                                         data: { no_instant: true } %>
+      </li>
+    <% end %>
     <li>
       <a href="<%= header_link(readinglist_path) %>" class="c-link c-link--block"><%= t("views.main.nav.list") %></a>
     </li>

@@ -1,0 +1,24 @@
+<% title = t("views.opini.discovery.following") %>
+<% content_for :title, title %>
+
+<main id="main-content" class="opini-home opini-discovery">
+  <header class="opini-discovery__header">
+    <div>
+      <h1><%= title %></h1>
+      <p><%= t("views.opini.discovery.following_intro") %></p>
+    </div>
+    <%= link_to t("views.opini.discovery.following_manage"), dashboard_following_tags_path, class: "c-cta c-cta--secondary" %>
+  </header>
+
+  <%= render "results", empty: t("views.opini.discovery.following_empty"), fresh: true,
+                        previous_path: (opini_following_path(page: (@page - 1 if @page > 2)) if @page > 1),
+                        next_path: (opini_following_path(page: @page + 1) if @has_next) %>
+
+  <% if @page == 1 && @story_ids.empty? %>
+    <div class="opini-discovery__pages">
+      <%= link_to t("views.opini.discovery.following_explore"), root_path(anchor: "tulisan"), class: "c-cta c-cta--secondary",
+                                                                                              data: { no_instant: true } %>
+      <%= link_to t("views.opini.discovery.topics"), opini_topics_path, class: "c-cta c-cta--secondary" %>
+    </div>
+  <% end %>
+</main>

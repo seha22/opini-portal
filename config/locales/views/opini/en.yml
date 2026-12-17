@@ -3,6 +3,11 @@ en:
   views:
     opini:
       discovery:
+        following: "Following"
+        following_intro: "Latest articles from the authors, channels, and topics you follow."
+        following_manage: "Manage follows"
+        following_empty: "There are no articles here yet. Follow authors, channels, or topics to see new articles here."
+        following_explore: "Explore articles"
         nav_label: "Main navigation"
         stories: "Opinions & Stories"
         stories_intro: "Opinions, personal experiences, and fiction from across the site."

@@ -8,12 +8,14 @@
     <p class="opini-feed__empty"><%= empty %></p>
   <% end %>
   <% if previous_path || next_path %>
+    <% page_link_options = { class: "c-cta c-cta--secondary" } %>
+    <% page_link_options[:data] = { no_instant: true } if local_assigns[:fresh] %>
     <nav class="opini-discovery__pages" aria-label="<%= t("views.opini.discovery.pages_label") %>">
       <% if previous_path %>
-        <%= link_to t("views.opini.discovery.previous"), previous_path, rel: "prev", class: "c-cta c-cta--secondary" %>
+        <%= link_to t("views.opini.discovery.previous"), previous_path, rel: "prev", **page_link_options %>
       <% end %>
       <% if next_path %>
-        <%= link_to t("views.opini.discovery.next"), next_path, rel: "next", class: "c-cta c-cta--secondary" %>
+        <%= link_to t("views.opini.discovery.next"), next_path, rel: "next", **page_link_options %>
       <% end %>
     </nav>
   <% end %>

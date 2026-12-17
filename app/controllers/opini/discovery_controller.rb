@@ -3,7 +3,13 @@ module Opini
     KINDS = (ArticleKinds::KINDS - ["fakta"]).freeze
     ORDERS = %w[terbaru pilihan].freeze
 
+    before_action :set_following_cache_control, only: :following
     before_action :require_editorial_home
+    before_action :authenticate_user!, only: :following
+
+    def following
+      load_page(FollowingFeed.articles_for(current_user, scope: public_articles))
+    end
 
     def stories
       return not_found unless ArticleKinds.enabled?
@@ -34,6 +40,11 @@ module Opini
     end
 
     private
+
+    def set_following_cache_control
+      unset_cache_control_headers
+      no_store
+    end
 
     def require_editorial_home
       not_found unless Home.enabled?
