@@ -33,12 +33,14 @@ en:
       topics:
         title: "Explore Featured Topics"
       hero:
+        more_stories: "More highlights"
         aria_label: "Top stories"
         label_featured: "Editors' Pick"
         label_fallback: "This Week's Highlights"
         latest_title: "Latest Articles"
         by: "by %{name}"
       feed:
+        title: "Article Feed"
         load_more: "Load more"
         loading: "Loading…"
         loaded:

@@ -33,12 +33,14 @@ id:
       topics:
         title: "Simak Topik Pilihan"
       hero:
+        more_stories: "Sorotan lainnya"
         aria_label: "Sorotan utama"
         label_featured: "Pilihan Redaksi"
         label_fallback: "Sorotan Pekan Ini"
         latest_title: "Tulisan Terbaru"
         by: "oleh %{name}"
       feed:
+        title: "Arus Tulisan"
         load_more: "Muat lagi"
         loading: "Memuat…"
         loaded:

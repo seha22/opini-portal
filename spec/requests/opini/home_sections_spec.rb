@@ -65,6 +65,9 @@ RSpec.describe "Opini home sections" do
       end
       expect(order.compact).to eq(order.compact.sort)
       expect(order.first).to be_present
+      home_sections = doc.at_css("main.opini-home").element_children
+      expect(home_sections.index { |node| node.matches?(".opini-picks") })
+        .to be < home_sections.index { |node| node.matches?(".opini-home__body") }
       expect(doc.css(".opini-liputan .opini-card").size).to be >= 1
       expect(doc.at_css(".opini-liputan__summary").text).to eq("Ringkasan pilkada")
       expect(doc.css(".opini-popular-grid .opini-card--compact").size).to be_between(1, 6)
@@ -72,7 +75,7 @@ RSpec.describe "Opini home sections" do
       expect(doc.css(".opini-home__feed-bb").size).to eq(1)
     end
 
-    it "places sections after the feed body and only on page 1" do
+    it "places discovery sections after the feed body and only on page 1" do
       article(tags: slugs[0], score: 12)
       get root_path
       main = doc.at_css("main.opini-home")

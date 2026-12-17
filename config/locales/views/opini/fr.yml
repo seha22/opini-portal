@@ -33,12 +33,14 @@ fr:
       topics:
         title: "Découvrez les sujets à la une"
       hero:
+        more_stories: "Autres articles à la une"
         aria_label: "À la une"
         label_featured: "Choix de la rédaction"
         label_fallback: "Les temps forts de la semaine"
         latest_title: "Derniers articles"
         by: "par %{name}"
       feed:
+        title: "Fil des articles"
         load_more: "Voir plus"
         loading: "Chargement…"
         loaded:

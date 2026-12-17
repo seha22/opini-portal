@@ -33,12 +33,14 @@ pt:
       topics:
         title: "Conheça os tópicos em destaque"
       hero:
+        more_stories: "Mais destaques"
         aria_label: "Destaques"
         label_featured: "Escolha da redação"
         label_fallback: "Destaques da semana"
         latest_title: "Artigos recentes"
         by: "por %{name}"
       feed:
+        title: "Lista de artigos"
         load_more: "Carregar mais"
         loading: "Carregando…"
         loaded:

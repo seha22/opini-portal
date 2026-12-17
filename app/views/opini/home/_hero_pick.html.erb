@@ -1,8 +1,8 @@
 <article class="opini-pick">
   <% if story.main_image.present? %>
-    <a class="opini-pick__media" href="<%= story.path %>" tabindex="-1" aria-hidden="true">
-      <img src="<%= cloud_cover_url(story.main_image) %>" width="240" height="135" alt="<%= story.title %>" class="opini-pick__image" loading="lazy" decoding="async">
-    </a>
+    <div class="opini-pick__media">
+      <img src="<%= cloud_cover_url(story.main_image) %>" width="240" height="135" alt="" class="opini-pick__image" loading="lazy" decoding="async">
+    </div>
   <% end %>
   <div class="opini-pick__body">
     <%= render "opini/articles/curation_labels", labels: local_assigns[:labels] %><%# Fork Opini Portal (F8) %>

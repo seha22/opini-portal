@@ -25,10 +25,12 @@
   <%= render "opini/home/hero" if @opini_page == 1 %>
   <%= render "opini/home/resurfaced" if @opini_page == 1 %><%# Fork Opini Portal (F8) %>
   <%= render "opini/home/topic" if @opini_page == 1 %><%# Fork Opini Portal (F10) %>
+  <%= render "opini/home/picks" if @opini_page == 1 %>
 
   <% sidebar = render("opini/home/sidebar") %>
   <div class="<%= class_names("opini-home__body", "opini-home__body--with-sidebar": sidebar.present?) %>">
     <div class="opini-home__main">
+      <h2 class="opini-home__feed-title"><%= t("views.opini.feed.title") %></h2>
       <%= render "opini/home/feed_tabs" %>
       <%# Fork Opini Portal (OD-18): di luar [data-opini-feed] agar tidak ikut diganti pengalih tab; sama untuk semua pengunjung. %>
       <% if @opini_page == 1 %>

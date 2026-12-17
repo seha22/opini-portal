@@ -70,6 +70,7 @@
     > h1 {
       order: 1;
       font-family: var(--opini-content-font, var(--opini-serif)); // Sprint 2A: Source Serif 4
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
       font-weight: var(--fw-bold);
       line-height: 1.15;
       overflow-wrap: anywhere;
@@ -78,6 +79,8 @@
     > .crayons-article__header__top {
       order: 2;
       margin-bottom: var(--su-3);
+      padding-block: var(--su-3);
+      border-block: 1px solid var(--opini-line);
     }
   }
 

@@ -1,5 +1,27 @@
 @import 'config/import';
 
+.tag-header-wrapper.opini-channel-header {
+  .tag-header-cover {
+    height: 4px;
+  }
+
+  .tag-header-main {
+    padding: clamp(1rem, 3vw, 2rem);
+  }
+
+  .tag-header-text {
+    .crayons-title {
+      font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+      font-size: clamp(1.875rem, 4vw, 2.75rem);
+      line-height: 1.15;
+    }
+
+    p {
+      max-width: 64ch;
+    }
+  }
+}
+
 // Fork Opini Portal (UX3): empty state halaman kanal (/t/<kanal>).
 // Memakai token tema Forem (tanpa warna baru) supaya dark theme ikut.
 .opini-channel-empty {

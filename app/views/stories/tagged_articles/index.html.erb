@@ -6,7 +6,7 @@
   <div data-tag-id="<%= @tag.id %>"
        data-tag-name="<%= @tag.name %>"
        id="tag-<%= @tag.id %>"
-       class="js-tag-card tag-header-wrapper"
+       class="<%= class_names("js-tag-card tag-header-wrapper", "opini-channel-header": opini_channel_cards?(@tag)) %>"
        style="--tag-bg-color: <%= @tag.bg_color_hex %>; --tag-text-color: <%= @tag.text_color_hex %>;">
     <div class="tag-header-cover"></div>
     <header class="tag-header-main spec__tag-header">

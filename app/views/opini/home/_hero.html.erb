@@ -25,11 +25,14 @@
                                             labels: curation_labels[headline.id] %>
         </div>
         <% if stories.size > 1 %>
-          <ul class="opini-hero__picks">
-            <% stories.drop(1).each do |story| %>
-              <li class="opini-hero__pick"><%= render "opini/home/hero_pick", story: story, badge: opini_channel_badge(story, tags_by_name), labels: curation_labels[story.id] %></li>
-            <% end %>
-          </ul>
+          <section class="opini-hero__related" aria-labelledby="opini-hero-related-title">
+            <h2 id="opini-hero-related-title"><%= t("views.opini.hero.more_stories") %></h2>
+            <ul class="opini-hero__picks">
+              <% stories.drop(1).each do |story| %>
+                <li class="opini-hero__pick"><%= render "opini/home/hero_pick", story: story, badge: opini_channel_badge(story, tags_by_name), labels: curation_labels[story.id] %></li>
+              <% end %>
+            </ul>
+          </section>
         <% else %>
           <aside class="opini-hero__side">
             <div class="sidebar-bb" data-async-url="<%= billboard_path(placement_area: :sidebar_right) %>"></div>
