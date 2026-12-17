@@ -109,7 +109,10 @@ export async function switchTab(
         tab.removeAttribute('aria-current');
       }
     });
-    if (push) window.history.pushState({ opiniFeed: true }, '', url);
+    if (push) {
+      window.history.pushState({ opiniFeed: true }, '', url);
+      window.dispatchEvent(new Event('opini:feed-change'));
+    }
     const status = document.querySelector('[data-opini-tabs-status]');
     const list = document.querySelector('[data-opini-feed-list]');
     if (status) {

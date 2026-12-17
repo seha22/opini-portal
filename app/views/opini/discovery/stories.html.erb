@@ -1,0 +1,31 @@
+<% title = t("views.opini.discovery.stories") %>
+<% content_for :title, title %>
+<% order = @order == "pilihan" ? @order : nil %>
+
+<main id="main-content" class="opini-home opini-discovery">
+  <header class="opini-discovery__header">
+    <div>
+      <h1><%= title %></h1>
+      <p><%= t("views.opini.discovery.stories_intro") %></p>
+    </div>
+    <%= link_to t("views.main.create_post"), header_link(new_path), class: "c-cta c-cta--branded" %>
+  </header>
+
+  <nav class="opini-discovery__kinds" aria-label="<%= t("views.opini.discovery.kinds_label") %>">
+    <% ([nil] + @kinds).each do |kind| %>
+      <% label = kind ? t("opini.kinds.options.#{kind}") : t("views.opini.discovery.all_kinds") %>
+      <%= link_to label, opini_stories_path(kind: kind, filter: order), aria: { current: ("page" if @kind == kind) } %>
+    <% end %>
+  </nav>
+
+  <nav class="opini-feed-tabs" aria-label="<%= t("views.opini.feed.tabs.aria_label") %>">
+    <% @orders.each do |filter| %>
+      <% path = opini_stories_path(kind: @kind, filter: (filter if filter == "pilihan")) %>
+      <%= link_to t("views.opini.feed.tabs.#{filter}"), path, aria: { current: ("page" if @order == filter) } %>
+    <% end %>
+  </nav>
+
+  <%= render "results", empty: t("views.opini.discovery.stories_empty"),
+                        previous_path: (opini_stories_path(kind: @kind, filter: order, page: (@page - 1 if @page > 2)) if @page > 1),
+                        next_path: (opini_stories_path(kind: @kind, filter: order, page: @page + 1) if @has_next) %>
+</main>

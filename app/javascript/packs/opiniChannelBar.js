@@ -6,6 +6,7 @@ if (channelBar && !window.__opiniChannelBarBound) {
   const more = channelBar.querySelector('[data-opini-channel-more]');
   const toggle = more?.querySelector('[data-opini-channel-toggle]');
   const panel = toggle && document.getElementById(toggle.getAttribute('aria-controls'));
+  const primaryLinks = document.querySelectorAll('#opini-primary-nav a');
 
   const setExpanded = (expanded) => {
     toggle.setAttribute('aria-expanded', String(expanded));
@@ -14,6 +15,13 @@ if (channelBar && !window.__opiniChannelBarBound) {
 
   const syncNavigation = () => {
     const path = window.location.pathname.replace(/\/+$/, '') || '/';
+    const hash = window.location.hash === '#tulisan' ? '#tulisan' : '';
+    primaryLinks.forEach((link) => {
+      const exact = link.pathname === path && (path !== '/' || link.hash === hash);
+      const nested = link.hasAttribute('data-nav-branch') && path.startsWith(`${link.pathname}/`);
+      if (exact || nested) link.setAttribute('aria-current', link.hash || nested ? 'location' : 'page');
+      else link.removeAttribute('aria-current');
+    });
     let activeLink;
     channelBar.querySelectorAll('.opini-channel-bar__link[href]').forEach((link) => {
       const href = link.pathname.replace(/\/+$/, '') || '/';
@@ -64,4 +72,6 @@ if (channelBar && !window.__opiniChannelBarBound) {
   syncNavigation();
   window.InstantClick?.on('change', syncNavigation);
   window.addEventListener('popstate', syncNavigation);
+  window.addEventListener('hashchange', syncNavigation);
+  window.addEventListener('opini:feed-change', syncNavigation);
 }

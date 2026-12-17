@@ -1,0 +1,19 @@
+<% title = @tag.pretty_name.presence || @tag.name %>
+<% content_for :title, title %>
+
+<main id="main-content" class="opini-home opini-discovery">
+  <%= link_to t("views.opini.discovery.topics"), opini_topics_path, class: "opini-discovery__back" %>
+  <header class="opini-discovery__header" data-follow-button-container>
+    <div>
+      <h1><%= title %></h1>
+      <% if @tag.short_summary.present? %><p><%= @tag.short_summary %></p><% end %>
+      <%= render "updated", timestamp: @latest if @latest %>
+    </div>
+    <%= follow_button(@tag) %>
+  </header>
+
+  <h2 class="opini-home__feed-title"><%= t("views.opini.discovery.latest") %></h2>
+  <%= render "results", heading: 3, empty: t("views.opini.discovery.topic_empty"),
+                        previous_path: (opini_topic_path(@tag.name, page: (@page - 1 if @page > 2)) if @page > 1),
+                        next_path: (opini_topic_path(@tag.name, page: @page + 1) if @has_next) %>
+</main>

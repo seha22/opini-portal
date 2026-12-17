@@ -1,0 +1,28 @@
+<% title = t("views.opini.discovery.topics") %>
+<% content_for :title, title %>
+
+<main id="main-content" class="opini-home opini-discovery">
+  <header class="opini-discovery__header">
+    <div>
+      <h1><%= title %></h1>
+      <p><%= t("views.opini.discovery.topics_intro") %></p>
+    </div>
+  </header>
+
+  <% if @topics.any? %>
+    <ul class="opini-discovery__topics">
+      <% @topics.each do |tag, latest| %>
+        <li>
+          <h2><%= link_to tag.pretty_name.presence || tag.name, opini_topic_path(tag.name) %></h2>
+          <% if tag.short_summary.present? %><p><%= tag.short_summary %></p><% end %>
+          <%= render "updated", timestamp: latest %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="opini-discovery__empty">
+      <p><%= t("views.opini.discovery.topics_empty") %></p>
+      <%= link_to t("views.opini.discovery.latest"), root_path(anchor: "tulisan"), data: { no_instant: true }, class: "c-cta c-cta--secondary" %>
+    </div>
+  <% end %>
+</main>

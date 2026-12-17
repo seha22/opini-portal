@@ -2,6 +2,22 @@
 en:
   views:
     opini:
+      discovery:
+        nav_label: "Main navigation"
+        stories: "Opinions & Stories"
+        stories_intro: "Opinions, personal experiences, and fiction from across the site."
+        kinds_label: "Article types"
+        all_kinds: "All types"
+        stories_empty: "There are no articles for this selection yet."
+        topics: "Topics"
+        topics_intro: "Follow special coverage and read different perspectives on the same issue."
+        topics_empty: "There is no published special coverage yet."
+        topic_empty: "There are no articles in this coverage yet."
+        latest: "Latest articles"
+        updated_html: "Latest article on %{date}"
+        pages_label: "Article pages"
+        previous: "Previous"
+        next: "Next"
       home:
         heading: "%{community} home"
       channel_bar:

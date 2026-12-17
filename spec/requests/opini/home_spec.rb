@@ -90,7 +90,7 @@ RSpec.describe "Opini home" do
         get root_path
         doc = Nokogiri::HTML(response.body)
         hrefs = doc.css("#opini-channel-bar a.opini-channel-bar__link").pluck("href")
-        expect(hrefs).to eq(["/"] + channel_slugs.map { |slug| "/t/#{slug}" })
+        expect(hrefs).to eq(channel_slugs.map { |slug| "/t/#{slug}" })
         expect(doc.at_css("#opini-channel-bar")["aria-label"]).to eq(I18n.t("views.opini.channel_bar.aria_label"))
         # Sprint 1A: tombol Tulis hanya di header; baris kanal tidak memilikinya (anonim maupun login).
         expect(doc.at_css("#opini-channel-bar a[href='/new']")).to be_nil

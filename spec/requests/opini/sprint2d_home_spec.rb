@@ -31,7 +31,7 @@ RSpec.describe "Opini Sprint 2D home" do
     get root_path
     primary = %w[opini nasional ekonomi teknologi humaniora budaya].map { |slug| "/t/#{slug}" }
     more = %w[kesehatan perjalanan hiburan].map { |slug| "/t/#{slug}" }
-    expect(doc.css("#opini-channel-bar .opini-channel-bar__list a").pluck("href")).to eq(["/"] + primary)
+    expect(doc.css("#opini-channel-bar .opini-channel-bar__list a").pluck("href")).to eq(primary)
     toggle = doc.at_css("#opini-channel-bar button[data-opini-channel-toggle]")
     expect(toggle["aria-expanded"]).to eq("false")
     expect(doc.css("##{toggle['aria-controls']}[hidden] a").pluck("href")).to eq(more)

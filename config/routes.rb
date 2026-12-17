@@ -688,6 +688,11 @@ Rails.application.routes.draw do
     get "/feed/:username", to: "articles#feed", as: "user_feed", defaults: { format: "rss" }
     get "/rss", to: "articles#feed", defaults: { format: "rss" }
 
+    # Fork Opini Portal: tujuan navigasi editorial.
+    get "/opini-cerita", to: "opini/discovery#stories", as: :opini_stories
+    get "/topik", to: "opini/discovery#topics", as: :opini_topics
+    get "/topik/:slug", to: "opini/discovery#topic", as: :opini_topic, constraints: { slug: /[a-z0-9]+/ }
+
     get "/tag/:tag", to: "stories/tagged_articles#index"
     get "/t/:tag", to: "stories/tagged_articles#index", as: :tag
     get "/t/:tag/top/:timeframe", to: "stories/tagged_articles#index"

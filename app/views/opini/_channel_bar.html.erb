@@ -3,13 +3,22 @@
   <% response.headers["Surrogate-Key"] = [response.headers["Surrogate-Key"], Opini::Config::SURROGATE_KEY].compact.join(" ") %>
 <% end %>
 <% cache(opini_cache_key("channel-bar", RequestStore.store[:subforem_id]), expires_in: 1.hour) do %>
+  <nav class="opini-primary-nav print-hidden" id="opini-primary-nav" aria-label="<%= t("views.opini.discovery.nav_label") %>">
+    <ul class="opini-primary-nav__list">
+      <li><%= link_to t("views.opini.channel_bar.home"), root_path, data: { no_instant: true } %></li>
+      <li><%= link_to t("views.opini.feed.tabs.terbaru"), root_path(anchor: "tulisan"), data: { no_instant: true } %></li>
+      <% if Opini::ArticleKinds.enabled? %>
+        <li><%= link_to t("views.opini.discovery.stories"), opini_stories_path %></li>
+      <% end %>
+      <li><%= link_to t("views.opini.discovery.topics"), opini_topics_path, data: { nav_branch: true } %></li>
+    </ul>
+  </nav>
   <% tags = Opini::Channels.tags.index_by(&:name) %>
   <% primary_slugs = Settings::Opini.primary_channels %>
   <% other_tags = tags.except(*primary_slugs).values %>
   <nav class="opini-channel-bar print-hidden" id="opini-channel-bar" aria-label="<%= t("views.opini.channel_bar.aria_label") %>">
     <div class="opini-channel-bar__inner">
       <ul class="opini-channel-bar__list">
-        <li><a class="opini-channel-bar__link" href="<%= root_path %>"><%= t("views.opini.channel_bar.home") %></a></li>
         <% tags.values_at(*primary_slugs).compact.each do |tag| %>
           <li><a class="opini-channel-bar__link" href="<%= tag_path(tag.name) %>"><%= tag.pretty_name.presence || tag.name %></a></li>
         <% end %>

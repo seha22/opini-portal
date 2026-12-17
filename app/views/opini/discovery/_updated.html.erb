@@ -1,0 +1,4 @@
+<% date = l(timestamp.to_date, format: t("views.opini.card.date_format")) %>
+<span class="opini-discovery__updated">
+  <%= t("views.opini.discovery.updated_html", date: tag.time(date, datetime: timestamp.utc.iso8601)) %>
+</span>

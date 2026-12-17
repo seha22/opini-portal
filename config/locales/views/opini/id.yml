@@ -2,6 +2,22 @@
 id:
   views:
     opini:
+      discovery:
+        nav_label: "Menu utama"
+        stories: "Opini & Cerita"
+        stories_intro: "Opini, pengalaman, dan fiksi dari penulis lintas kanal."
+        kinds_label: "Jenis tulisan"
+        all_kinds: "Semua jenis"
+        stories_empty: "Belum ada tulisan untuk pilihan ini."
+        topics: "Topik"
+        topics_intro: "Ikuti liputan khusus dan baca berbagai sudut pandang tentang satu isu."
+        topics_empty: "Belum ada liputan khusus yang terbit."
+        topic_empty: "Belum ada tulisan dalam liputan ini."
+        latest: "Tulisan terbaru"
+        updated_html: "Tulisan terakhir pada %{date}"
+        pages_label: "Halaman tulisan"
+        previous: "Sebelumnya"
+        next: "Berikutnya"
       home:
         heading: "Beranda %{community}"
       channel_bar:

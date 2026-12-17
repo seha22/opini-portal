@@ -2,6 +2,22 @@
 fr:
   views:
     opini:
+      discovery:
+        nav_label: "Navigation principale"
+        stories: "Opinions et récits"
+        stories_intro: "Opinions, expériences et fictions de toutes les rubriques."
+        kinds_label: "Types d’articles"
+        all_kinds: "Tous les types"
+        stories_empty: "Aucun article pour cette sélection pour le moment."
+        topics: "Sujets"
+        topics_intro: "Suivez les dossiers et découvrez différents points de vue sur un même sujet."
+        topics_empty: "Aucun dossier publié pour le moment."
+        topic_empty: "Aucun article dans ce dossier pour le moment."
+        latest: "Derniers articles"
+        updated_html: "Dernier article le %{date}"
+        pages_label: "Pages d’articles"
+        previous: "Précédente"
+        next: "Suivante"
       home:
         heading: "Accueil de %{community}"
       channel_bar:

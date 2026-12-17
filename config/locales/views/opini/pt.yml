@@ -2,6 +2,22 @@
 pt:
   views:
     opini:
+      discovery:
+        nav_label: "Navegação principal"
+        stories: "Opiniões e histórias"
+        stories_intro: "Opiniões, experiências e ficção de todas as editorias."
+        kinds_label: "Tipos de artigo"
+        all_kinds: "Todos os tipos"
+        stories_empty: "Ainda não há artigos para esta seleção."
+        topics: "Temas"
+        topics_intro: "Acompanhe coberturas especiais e leia diferentes perspectivas sobre um tema."
+        topics_empty: "Ainda não há coberturas especiais publicadas."
+        topic_empty: "Ainda não há artigos nesta cobertura."
+        latest: "Artigos recentes"
+        updated_html: "Último artigo em %{date}"
+        pages_label: "Páginas de artigos"
+        previous: "Anterior"
+        next: "Próxima"
       home:
         heading: "Início de %{community}"
       channel_bar:

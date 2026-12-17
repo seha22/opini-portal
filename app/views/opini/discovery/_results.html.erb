@@ -1,0 +1,20 @@
+<% stories = opini_load_stories(@story_ids) %>
+<section class="opini-feed">
+  <% if stories.any? %>
+    <div class="opini-feed__list">
+      <%= opini_render_cards(stories, heading: local_assigns.fetch(:heading, 2), eager_first: true) %>
+    </div>
+  <% else %>
+    <p class="opini-feed__empty"><%= empty %></p>
+  <% end %>
+  <% if previous_path || next_path %>
+    <nav class="opini-discovery__pages" aria-label="<%= t("views.opini.discovery.pages_label") %>">
+      <% if previous_path %>
+        <%= link_to t("views.opini.discovery.previous"), previous_path, rel: "prev", class: "c-cta c-cta--secondary" %>
+      <% end %>
+      <% if next_path %>
+        <%= link_to t("views.opini.discovery.next"), next_path, rel: "next", class: "c-cta c-cta--secondary" %>
+      <% end %>
+    </nav>
+  <% end %>
+</section>
