@@ -1424,3 +1424,9 @@ Dua section baru di bawah Konten Populer (hanya halaman 1): **Ikuti Polling Ini*
 - Pemeriksaan browser lokal memakai tampilan desktop dan viewport ponsel 390 px. Beranda, kanal Opini, dan satu halaman baca tidak melampaui lebar layar pada ukuran ponsel. Menu Lainnya membuka tiga kanal tambahan. Tautan kanal dan artikel, tombol Escape pada menu, serta filter Terpopuler diperiksa. Visual memakai gambar artikel dari database development yang sudah tersedia.
 - RSpec untuk section beranda, kurasi, halaman baca Sprint 2A, dan i18n lulus dengan 33 contoh di database uji tanpa seed. Lint pada empat template beranda yang berubah lulus.
 - Rilis memerlukan build aset standar untuk CSS dan template. Tidak ada perubahan database atau kebutuhan task konfigurasi tambahan.
+
+## Analisis adopsi fitur Kumparan
+
+- Perbandingan menu dan fitur Kumparan dengan implementasi Opini Portal dicatat di [analisis-kumparan.md](analisis-kumparan.md). Analisis membedakan fitur yang sudah ada di kode, penyesuaian kecil, dan pengembangan baru.
+- Prioritas usulan adalah Opini & Cerita lintas kanal, halaman Topik dan Liputan Khusus, serta akses langsung ke tulisan terbaru. Fitur Mengikuti dapat dilanjutkan setelah ada cukup penulis dan topik aktif. Pembaruan langsung, audio rutin, dan premium memiliki prasyarat operasional redaksi.
+- Sesi ini menghasilkan usulan dan dokumentasi. Belum ada implementasi fitur baru.
