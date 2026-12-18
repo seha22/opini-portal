@@ -21,7 +21,9 @@ module Notifications
                               .or(Mention.where(mentionable_type: "Article", mentionable_id: user.article_ids))
                               .select(:id),
       ).delete_all
-      Notification.where(notifiable_type: "Article", action: "Published", notifiable_id: user.article_ids).delete_all
+      article_actions = ["Published", Opini::ResponseNotifier::ACTION]
+      Notification.where(notifiable_type: "Article", action: article_actions, notifiable_id: user.article_ids)
+        .delete_all
     end
 
     private

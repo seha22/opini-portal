@@ -16,6 +16,7 @@ RSpec.describe Notifications::RemoveBySpammer, type: :service do
     create(:notification, user: recipient, organization: nil, notifiable: comment_mention)
     create(:notification, user: recipient, organization: nil, notifiable: article_mention)
     create(:notification, user: recipient, organization: nil, notifiable: article, action: "Published")
+    create(:notification, user: recipient, organization: nil, notifiable: article, action: "OpiniResponse")
     create(:notification, user: recipient, organization: nil, notifiable: other_comment)
     create(:notification, user: recipient, organization: nil, notifiable: other_mention)
   end
@@ -26,7 +27,7 @@ RSpec.describe Notifications::RemoveBySpammer, type: :service do
     expect(Notification.where(notifiable: comment)).not_to exist
     expect(Notification.where(notifiable: comment_mention)).not_to exist
     expect(Notification.where(notifiable: article_mention)).not_to exist
-    expect(Notification.where(notifiable: article, action: "Published")).not_to exist
+    expect(Notification.where(notifiable: article)).not_to exist
     expect(Notification.where(notifiable: other_comment)).to exist
     expect(Notification.where(notifiable: other_mention)).to exist
   end

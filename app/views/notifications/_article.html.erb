@@ -20,6 +20,8 @@
       </header>
 
       <%= render "notifications/shared/article_preview", notification: notification, context: "default" %>
+    <% elsif notification.action == Opini::ResponseNotifier::ACTION %>
+      <%= render "opini/articles/response_notification", notification: notification %>
     <% elsif notification.action == "CoAuthor" %>
       <header class="mb-4">
         <h2 class="fs-base fw-normal">

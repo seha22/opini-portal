@@ -34,6 +34,8 @@ pt:
         unverified_with_sources: "Remova as fontes para indicar que o artigo não foi verificado."
         invalid_origin: "Escolha outro artigo publicado e público."
         source_invalid_character: "Remova os caracteres nulos inválidos das fontes."
+      notification:
+        verb_html: "%{user} respondeu à sua publicação."
       reading:
         sources: "Fontes"
         warning: "As afirmações deste artigo não foram verificadas"

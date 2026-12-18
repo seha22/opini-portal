@@ -34,6 +34,8 @@ en:
         unverified_with_sources: "Clear the sources to declare this article unverified."
         invalid_origin: "Choose another published, public article to respond to."
         source_invalid_character: "Remove invalid null characters from the sources."
+      notification:
+        verb_html: "%{user} responded to your post."
       reading:
         sources: "Sources"
         warning: "Claims in this article are unverified"

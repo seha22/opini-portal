@@ -34,6 +34,8 @@ id:
         unverified_with_sources: "Kosongkan sumber untuk menandai tulisan sebagai belum terverifikasi."
         invalid_origin: "Pilih tulisan asal lain yang sudah terbit dan dapat dibaca publik."
         source_invalid_character: "Hapus karakter kosong yang tidak valid dari daftar sumber."
+      notification:
+        verb_html: "%{user} menanggapi tulisan Anda."
       reading:
         sources: "Sumber"
         warning: "Klaim dalam tulisan ini belum terverifikasi"

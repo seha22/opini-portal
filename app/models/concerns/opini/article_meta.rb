@@ -4,9 +4,18 @@ module Opini
 
     included do
       validate :validate_opini_article_meta, if: :opini_article_meta_applicable?
+      after_save :notify_opini_response, if: :opini_response_publication_changed?
     end
 
     private
+
+    def opini_response_publication_changed?
+      full_post? && saved_changes.keys.intersect?(%w[published published_at opini_responds_to_id])
+    end
+
+    def notify_opini_response
+      Opini::ResponseNotifier.after_save(self)
+    end
 
     def opini_article_meta_applicable?
       full_post? && Opini::ArticleKinds.enabled?

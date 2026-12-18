@@ -34,6 +34,8 @@ fr:
         unverified_with_sources: "Effacez les sources pour signaler cet article comme non vérifié."
         invalid_origin: "Choisissez un autre article publié et public."
         source_invalid_character: "Retirez les caractères nuls non valides des sources."
+      notification:
+        verb_html: "%{user} a répondu à votre article."
       reading:
         sources: "Sources"
         warning: "Les affirmations de cet article ne sont pas vérifiées"

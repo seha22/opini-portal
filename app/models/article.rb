@@ -1759,7 +1759,7 @@ class Article < ApplicationRecord
   end
 
   def update_notifications
-    Notification.update_notifications(self, %w[Published CoAuthor])
+    Notification.update_notifications(self, ["Published", "CoAuthor", Opini::ResponseNotifier::ACTION])
   end
 
   def update_notification_subscriptions

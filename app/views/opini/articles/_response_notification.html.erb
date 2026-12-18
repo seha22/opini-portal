@@ -1,0 +1,6 @@
+<header class="mb-4" data-opini-response-notification>
+  <h2 class="fs-base fw-normal">
+    <%= message_user_acted_maybe_org(notification.json_data, "opini.kinds.notification.verb_html") %>
+  </h2>
+  <p><%= link_to notification.article_title, notification.article_path, class: "crayons-link fw-bold" %></p>
+</header>

@@ -14,6 +14,12 @@ namespace :opini do
       puts "[opini:kinds] #{Opini::ArticleKinds.flag_line}"
     end
 
+    desc "Antrekan notifikasi Tanggapan untuk tulisan yang sudah dijadwalkan sebelum deploy"
+    task schedule_response_notifications: :environment do
+      count = Opini::ResponseNotifier.schedule_pending
+      puts "[opini:kinds] #{count} tanggapan terjadwal diperiksa"
+    end
+
     desc "Tampilkan status fitur jenis tulisan"
     task status: :environment do
       puts "[opini:kinds] #{Opini::ArticleKinds.flag_line}"
