@@ -54,6 +54,10 @@ en:
       poll:
         title: "Join This Poll"
         cta: "Join the poll"
+        survey_cta: "Take the survey"
+        questions:
+          one: "%{count} question"
+          other: "%{count} questions"
         more_options:
           one: "and %{count} more option"
           other: "and %{count} more options"

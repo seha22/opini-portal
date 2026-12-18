@@ -1574,3 +1574,30 @@ Penulis dan admin sudah dialihkan dengan benar (dibuktikan spec), jadi laporan p
 - `bundle exec rspec spec/requests/opini spec/services/opini spec/requests/stories spec/requests/articles* spec/requests/dashboard* spec/policies/article_policy_spec.rb spec/i18n_spec.rb`: 1359 contoh, 1 gagal: `spec/requests/dashboard_spec.rb:438` ("Delete" terdeteksi dari payload i18n komentar `comment_delete` di layout, bukan tombol hapus dasbor; tidak terkait OD-21 dan tidak menyentuh berkas yang diubah).
 - RuboCop: berkas baru bersih; temuan di `stories_controller.rb` adalah baseline lama. erb_lint bersih pada banner.
 - Verifikasi orkestrator: `spec/requests/dashboard_spec.rb:438` juga gagal pada HEAD bersih `ac0b4069e` (tanpa perubahan OD-21), jadi kegagalan lama yang tidak terkait.
+
+## OD-22 - survei aktif di Ikuti Polling Ini
+
+**Tujuan.** Survei aktif dari Admin > Kelola Survei (Survey bawaan Forem) tampil otomatis di section "Ikuti Polling Ini" beranda Opini.
+
+**Perilaku (prioritas).**
+1. Ada Survei aktif: kartu pratinjau berisi judul survei (tautan ke `/survey/:slug`), jumlah pertanyaan ("4 pertanyaan", pluralisasi i18n), prompt dan hingga 6 opsi dari poll pilihan pertama (single/multiple choice dengan >= 2 opsi, urut `position`) plus "dan N opsi lain". Bila semua poll berupa scale/text_input, hanya prompt poll pertama yang tampil (tanpa opsi). Tombol "Ikuti survei" menuju `/survey/:slug`.
+2. Tanpa Survei aktif: perilaku lama (poll milik tulisan terbit terbaru; `Queries.poll_article_id` tidak berubah).
+3. Keduanya tidak ada: section disembunyikan.
+
+Syarat Survei: `active: true`, `slug` tidak nil/kosong, minimal satu poll. Bila ada beberapa, dipilih `created_at` terbaru lalu `id` terbesar (deterministik; mengedit survei lama tidak memindahkannya ke atas). Tetap pratinjau: tanpa form/input, tanpa jumlah suara/status per-pengguna, semua teks di-escape ERB, tanpa `current_user`.
+
+**Cache.** `Queries.active_survey_id` menyimpan satu integer (atau `false` bila kosong) di Rails.cache dengan `SURVEY_TTL` 1 menit; fragment `_poll` tetap `SECTION_TTL` 5 menit dengan kunci lama. Perubahan aktif/nonaktif, judul, slug, atau poll terlihat paling lama sekitar 6 menit. Token `updated_at` tidak dipakai karena perubahan poll tidak menyentuh `surveys.updated_at`; TTL pendek lebih sederhana dan tanpa kueri tambahan. Partial memeriksa ulang `active?`, slug, dan poll setelah memuat survei, jadi ID basi tidak menampilkan survei yang sudah nonaktif di luar jendela fragment.
+
+**Cara admin.** Admin > Kelola Survei: buat survei dengan minimal satu poll dan pastikan "active" aktif. Survei aktif terbaru muncul sendiri di beranda; nonaktifkan untuk kembali ke poll tulisan. Catatan: `SurveysController#show` tidak memeriksa `active`, jadi tautan langsung ke survei nonaktif tetap terbuka (perilaku bawaan Forem, tidak diubah).
+
+**Berkas.** `app/services/opini/home/queries.rb` (`active_survey_id`, `SURVEY_TTL`), `app/views/opini/home/_poll.html.erb`, `app/assets/stylesheets/opini/_home.scss` (`.opini-poll__survey*`, `__count`), `config/locales/views/opini/{id,en,fr,pt}.yml` (`poll.survey_cta`, `poll.questions`), `spec/requests/opini/home_polls_videos_spec.rb`, `spec/services/opini/home/queries_spec.rb`. Tanpa migrasi, tanpa perubahan kode inti Forem (tidak ada dampak merge upstream).
+
+**Hasil tes (lokal).**
+- `bundle exec rspec spec/requests/opini spec/services/opini spec/i18n_spec.rb`: 1005 contoh, 0 gagal (sebelum implementasi: 12 spec baru gagal).
+- RuboCop dan erb_lint bersih pada berkas baru/berubah; `yarn build` dan `RAILS_ENV=test bin/rails assets:precompile` ok (`public/assets` dan `.sass-cache` dihapus).
+- Tidak ada uji visual di browser.
+
+**Risiko/sisa (hasil review kode terpisah: tanpa Critical; satu Important sudah diperbaiki dengan tes ID basi dan penanda `false`).**
+- Pemilihan hanya memakai `active`, slug, dan poll; `target_completion_date`/`target_response_count` tidak diperiksa, jadi survei yang targetnya sudah tercapai tetap tampil sampai admin menonaktifkannya. Admin tidak bisa memilih survei tertentu (aturan selalu "terbaru").
+- Survei tidak dibatasi subforem (poll tulisan dibatasi); aman bila Opini satu subforem. Cache key memuat `subforem_id`.
+- `includes(polls: :poll_options)` memuat semua opsi survei saat fragment kosong; dampak kecil.

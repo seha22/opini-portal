@@ -549,5 +549,52 @@ RSpec.describe Opini::Home::Queries do
         expect(described_class.poll_article_id).to eq([article.id, poll.id])
       end
     end
+
+    describe ".active_survey_id (OD-22)" do
+      def survey_with_poll(**attrs)
+        survey = create(:survey, **attrs)
+        create(:poll, article: nil, survey: survey)
+        survey
+      end
+
+      it "returns the id of the newest active survey with a slug and at least one poll" do
+        survey_with_poll.update_columns(created_at: 2.days.ago)
+        newest = survey_with_poll
+        expect(described_class.active_survey_id).to eq(newest.id)
+      end
+
+      it "breaks created_at ties by id" do
+        time = 1.day.ago
+        survey_with_poll.update_columns(created_at: time)
+        later = survey_with_poll
+        later.update_columns(created_at: time)
+        expect(described_class.active_survey_id).to eq(later.id)
+      end
+
+      it "ignores inactive, slugless and poll-less surveys" do
+        survey_with_poll(active: false)
+        survey_with_poll.update_columns(slug: nil)
+        survey_with_poll.update_columns(slug: "")
+        create(:survey)
+        expect(described_class.active_survey_id).to be_nil
+      end
+
+      it "caches the empty result as false and still returns nil" do
+        store = ActiveSupport::Cache::MemoryStore.new
+        allow(Rails).to receive(:cache).and_return(store)
+        expect(described_class.active_survey_id).to be_nil
+        expect(store.read(Opini::Home.cache_key("active-survey"))).to be(false)
+        survey_with_poll # tidak terlihat sampai TTL habis
+        expect(described_class.active_survey_id).to be_nil
+      end
+
+      it "caches only the small id" do
+        survey = survey_with_poll
+        store = ActiveSupport::Cache::MemoryStore.new
+        allow(Rails).to receive(:cache).and_return(store)
+        expect(described_class.active_survey_id).to eq(survey.id)
+        expect(store.read(Opini::Home.cache_key("active-survey"))).to eq(survey.id)
+      end
+    end
   end
 end

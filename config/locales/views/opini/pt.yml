@@ -54,6 +54,10 @@ pt:
       poll:
         title: "Participe desta enquete"
         cta: "Participar da enquete"
+        survey_cta: "Responder à pesquisa"
+        questions:
+          one: "%{count} pergunta"
+          other: "%{count} perguntas"
         more_options:
           one: "e mais %{count} opção"
           other: "e mais %{count} opções"

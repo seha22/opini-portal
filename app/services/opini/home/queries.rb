@@ -237,6 +237,22 @@ module Opini
         row.presence
       end
 
+      SURVEY_TTL = 1.minute
+
+      # Fork Opini Portal (OD-22): ID Survey aktif terbaru (Admin > Kelola Survei) untuk section "Ikuti Polling Ini";
+      # nil bila tidak ada. Syarat: active, slug terisi (URL /survey/:slug), minimal satu poll. "Terbaru" =
+      # created_at menurun, lalu id menurun (deterministik; mengedit survei lama tidak memindahkannya ke atas).
+      # Hanya satu integer di Rails.cache. TTL pendek (1 menit) karena fragment _poll masih menambah SECTION_TTL,
+      # sehingga perubahan admin terlihat paling lama sekitar 6 menit. false disimpan sebagai penanda "tidak ada".
+      def self.active_survey_id
+        id = Rails.cache.fetch(Opini::Home.cache_key("active-survey"), expires_in: SURVEY_TTL) do
+          Survey.where(active: true).where.not(slug: [nil, ""])
+            .where("EXISTS (SELECT 1 FROM polls WHERE polls.survey_id = surveys.id)")
+            .order(created_at: :desc, id: :desc).pick(:id) || false
+        end
+        id || nil
+      end
+
       SIDE_FALLBACK_LIMIT = 4
 
       # Fork Opini Portal (OD-18): isi cadangan kolom kanan hero saat tidak ada picks.

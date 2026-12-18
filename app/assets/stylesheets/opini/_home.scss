@@ -858,6 +858,27 @@ body:has(.opini-channel-bar) .crayons-footer #footer-container > div.fs-s {
     overflow-wrap: anywhere;
   }
 
+  // OD-22: judul survei + jumlah pertanyaan; baris dibungkus di layar sempit.
+  &__survey {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--su-1) var(--su-3);
+    margin: 0;
+  }
+
+  &__survey-title {
+    color: var(--opini-ink);
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
+    overflow-wrap: anywhere;
+
+    &:hover { text-decoration: underline; }
+    &:focus-visible { outline: 2px solid var(--opini-accent); outline-offset: 2px; }
+  }
+
+  &__count { color: var(--opini-ink-soft); font-size: var(--fs-s); }
+
   &__more,
   &__source { margin: 0; color: var(--opini-ink-soft); font-size: var(--fs-s); }
 

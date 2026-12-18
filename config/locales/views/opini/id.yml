@@ -54,6 +54,10 @@ id:
       poll:
         title: "Ikuti Polling Ini"
         cta: "Ikut polling"
+        survey_cta: "Ikuti survei"
+        questions:
+          one: "%{count} pertanyaan"
+          other: "%{count} pertanyaan"
         more_options:
           one: "dan %{count} opsi lain"
           other: "dan %{count} opsi lain"

@@ -1,31 +1,64 @@
-<%# Fork Opini Portal (OD-19 Fase 2): Ikuti Polling Ini. PRATINJAU saja: tanpa form/input, tanpa jumlah suara atau
-    status per-pengguna (aman untuk fragment cache bersama). Teks poll memakai teks polos (prompt_markdown/markdown)
-    yang di-escape ERB, bukan prompt_html. Tidak ada poll yang memenuhi syarat => disembunyikan. %>
+<%# Fork Opini Portal (OD-19 Fase 2, OD-22): Ikuti Polling Ini. PRATINJAU saja: tanpa form/input, tanpa jumlah suara atau
+    status per-pengguna (aman untuk fragment cache bersama). Teks poll memakai teks polos (prompt_markdown/markdown/title)
+    yang di-escape ERB, bukan prompt_html. Prioritas: (1) Survei aktif terbaru (Admin > Kelola Survei),
+    (2) poll milik tulisan terbit terbaru, (3) tidak ada => disembunyikan. Fragment ini hidup SECTION_TTL (5 menit);
+    query survei ber-cache 1 menit, jadi perubahan admin terlihat paling lama sekitar 6 menit. %>
 <% cache(opini_cache_key("poll", RequestStore.store[:subforem_id], Opini::Config.cache_token), expires_in: Opini::Home::Queries::SECTION_TTL) do %>
-  <% article_id, poll_id = Opini::Home::Queries.poll_article_id %>
-  <% poll = Poll.includes(:poll_options).find_by(id: poll_id) if poll_id %>
-  <% article = Article.published.includes(:user).find_by(id: article_id) if poll && article_id %>
-  <% if poll && article && poll.poll_options.size >= 2 %>
-    <% options = poll.poll_options.first(6) %>
-    <% extra = poll.poll_options.size - options.size %>
+  <% survey_id = Opini::Home::Queries.active_survey_id %>
+  <% survey = Survey.includes(polls: :poll_options).find_by(id: survey_id) if survey_id %>
+  <% survey = nil unless survey&.active? && survey.slug.present? && survey.polls.any? %>
+  <% if survey %>
+    <% preview = survey.polls.detect { |p| (p.single_choice? || p.multiple_choice?) && p.poll_options.size >= 2 } %>
+    <% shown = preview || survey.polls.first %>
+    <% options = preview ? preview.poll_options.first(6) : [] %>
+    <% extra = preview ? preview.poll_options.size - options.size : 0 %>
     <section class="opini-section opini-poll" aria-labelledby="opini-poll-title">
       <%= render "opini/home/section_header", id: "opini-poll-title", title: t("views.opini.poll.title") %>
       <div class="opini-poll__card">
-        <p class="opini-poll__prompt"><%= truncate(poll.prompt_markdown.to_s, length: 200) %></p>
-        <ul class="opini-poll__options">
-          <% options.each do |option| %>
-            <li class="opini-poll__option"><%= truncate(option.markdown.to_s, length: 80) %></li>
-          <% end %>
-        </ul>
+        <p class="opini-poll__survey">
+          <%= link_to truncate(survey.title.to_s, length: 120), survey_path(slug: survey.slug), class: "opini-poll__survey-title" %>
+          <span class="opini-poll__count"><%= t("views.opini.poll.questions", count: survey.polls.size) %></span>
+        </p>
+        <p class="opini-poll__prompt"><%= truncate(shown.prompt_markdown.to_s, length: 200) %></p>
+        <% if options.any? %>
+          <ul class="opini-poll__options">
+            <% options.each do |option| %>
+              <li class="opini-poll__option"><%= truncate(option.markdown.to_s, length: 80) %></li>
+            <% end %>
+          </ul>
+        <% end %>
         <% if extra.positive? %>
           <p class="opini-poll__more"><%= t("views.opini.poll.more_options", count: extra) %></p>
         <% end %>
-        <p class="opini-poll__source">
-          <%= link_to article.title, article.path, class: "opini-poll__article" %>
-          <span class="opini-poll__author"><%= t("views.opini.hero.by", name: opini_author_name(article.user)) %></span>
-        </p>
-        <%= link_to t("views.opini.poll.cta"), "#{article.path}#poll_#{poll.id}", class: "opini-poll__cta" %>
+        <%= link_to t("views.opini.poll.survey_cta"), survey_path(slug: survey.slug), class: "opini-poll__cta" %>
       </div>
     </section>
+  <% else %>
+    <% article_id, poll_id = Opini::Home::Queries.poll_article_id %>
+    <% poll = Poll.includes(:poll_options).find_by(id: poll_id) if poll_id %>
+    <% article = Article.published.includes(:user).find_by(id: article_id) if poll && article_id %>
+    <% if poll && article && poll.poll_options.size >= 2 %>
+      <% options = poll.poll_options.first(6) %>
+      <% extra = poll.poll_options.size - options.size %>
+      <section class="opini-section opini-poll" aria-labelledby="opini-poll-title">
+        <%= render "opini/home/section_header", id: "opini-poll-title", title: t("views.opini.poll.title") %>
+        <div class="opini-poll__card">
+          <p class="opini-poll__prompt"><%= truncate(poll.prompt_markdown.to_s, length: 200) %></p>
+          <ul class="opini-poll__options">
+            <% options.each do |option| %>
+              <li class="opini-poll__option"><%= truncate(option.markdown.to_s, length: 80) %></li>
+            <% end %>
+          </ul>
+          <% if extra.positive? %>
+            <p class="opini-poll__more"><%= t("views.opini.poll.more_options", count: extra) %></p>
+          <% end %>
+          <p class="opini-poll__source">
+            <%= link_to article.title, article.path, class: "opini-poll__article" %>
+            <span class="opini-poll__author"><%= t("views.opini.hero.by", name: opini_author_name(article.user)) %></span>
+          </p>
+          <%= link_to t("views.opini.poll.cta"), "#{article.path}#poll_#{poll.id}", class: "opini-poll__cta" %>
+        </div>
+      </section>
+    <% end %>
   <% end %>
 <% end %>

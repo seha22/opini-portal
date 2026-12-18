@@ -54,6 +54,10 @@ fr:
       poll:
         title: "Participez à ce sondage"
         cta: "Participer au sondage"
+        survey_cta: "Répondre à l'enquête"
+        questions:
+          one: "%{count} question"
+          other: "%{count} questions"
         more_options:
           one: "et %{count} autre option"
           other: "et %{count} autres options"

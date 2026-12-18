@@ -72,6 +72,133 @@ RSpec.describe "Opini home poll and videos" do
     end
   end
 
+  # Fork Opini Portal (OD-22): survei aktif (Admin > Kelola Survei) menggantikan poll artikel di section yang sama.
+  describe "active survey in the poll section" do
+    def make_survey(title: "Survei Warga", active: true, polls: [{}], **attrs)
+      survey = create(:survey, title: title, active: active, **attrs)
+      polls.each_with_index do |poll_attrs, i|
+        create(:poll, { article: nil, survey: survey, position: i, prompt_markdown: "Pertanyaan #{i + 1}?",
+                        poll_options_input_array: %w[Ya Tidak] }.merge(poll_attrs))
+      end
+      survey
+    end
+
+    it "shows a survey preview with options, question count and a link to /survey/:slug" do
+      survey = make_survey(polls: [{ poll_options_input_array: %w[A B C] }, {}, {}, {}])
+      get root_path
+      section = doc.at_css(".opini-poll")
+      expect(section).to be_present
+      title = section.at_css("a.opini-poll__survey-title")
+      expect(title["href"]).to eq("/survey/#{survey.slug}")
+      expect(title.text).to eq("Survei Warga")
+      expect(section.at_css(".opini-poll__count").text).to eq(I18n.t("views.opini.poll.questions", count: 4))
+      expect(section.at_css(".opini-poll__prompt").text).to eq("Pertanyaan 1?")
+      expect(section.css(".opini-poll__option").map { |n| n.text.strip }).to eq(%w[A B C])
+      cta = section.at_css("a.opini-poll__cta")
+      expect(cta["href"]).to eq("/survey/#{survey.slug}")
+      expect(cta.text).to eq(I18n.t("views.opini.poll.survey_cta"))
+    end
+
+    it "limits survey options to 6 and says how many more" do
+      make_survey(polls: [{ poll_options_input_array: %w[1 2 3 4 5 6 7 8] }])
+      get root_path
+      expect(doc.css(".opini-poll__option").size).to eq(6)
+      expect(doc.at_css(".opini-poll__more").text).to include("2")
+    end
+
+    it "previews the first choice poll by position, skipping a leading scale poll" do
+      make_survey(polls: [{ type_of: :scale, prompt_markdown: "Skala?", poll_options_input_array: %w[1 2 3] },
+                          { type_of: :multiple_choice, prompt_markdown: "Pilih dua?",
+                            poll_options_input_array: %w[X Y] }])
+      get root_path
+      expect(doc.at_css(".opini-poll__prompt").text).to eq("Pilih dua?")
+      expect(doc.css(".opini-poll__option").map { |n| n.text.strip }).to eq(%w[X Y])
+    end
+
+    it "still shows a survey with only scale and text_input polls, prompt only" do
+      survey = make_survey(polls: [{ type_of: :text_input, prompt_markdown: "Ceritakan?",
+                                     poll_options_input_array: nil },
+                                   { type_of: :scale, prompt_markdown: "Skala?",
+                                     poll_options_input_array: %w[1 2 3] }])
+      get root_path
+      section = doc.at_css(".opini-poll")
+      expect(section.at_css(".opini-poll__prompt").text).to eq("Ceritakan?")
+      expect(section.css(".opini-poll__option, .opini-poll__more")).to be_empty
+      expect(section.at_css("a.opini-poll__cta")["href"]).to eq("/survey/#{survey.slug}")
+    end
+
+    it "hides inactive surveys, surveys without slug and surveys without polls" do
+      make_survey(title: "Nonaktif", active: false)
+      make_survey(title: "Tanpa slug").update_columns(slug: nil)
+      make_survey(title: "Tanpa poll", polls: [])
+      get root_path
+      expect(doc.css(".opini-poll")).to be_empty
+    end
+
+    it "shows the newest active survey when there are several" do
+      make_survey(title: "Survei Lama").update_columns(created_at: 3.days.ago)
+      make_survey(title: "Survei Baru")
+      get root_path
+      expect(doc.css(".opini-poll__survey-title").map(&:text)).to eq(["Survei Baru"])
+    end
+
+    it "wins over an article poll" do
+      poll_article(title: "Tulisan Berpoll")
+      survey = make_survey
+      get root_path
+      section = doc.at_css(".opini-poll")
+      expect(section.at_css("a.opini-poll__cta")["href"]).to eq("/survey/#{survey.slug}")
+      expect(section.text).not_to include("Tulisan Berpoll")
+    end
+
+    it "falls back to the article poll when no active survey exists" do
+      make_survey(active: false)
+      article, poll = poll_article
+      get root_path
+      expect(doc.at_css("a.opini-poll__cta")["href"]).to eq("#{article.path}#poll_#{poll.id}")
+    end
+
+    it "is hidden when there is neither an active survey nor an article poll" do
+      get root_path
+      expect(doc.css(".opini-poll")).to be_empty
+    end
+
+    it "is a preview only: no form or input controls, escaped text, no vote counts" do
+      make_survey(title: "<b>Judul</b>", polls: [{ prompt_markdown: "<script>alert(1)</script>",
+                                                   poll_options_input_array: ["<img src=x onerror=alert(2)>", "ok"] }])
+      Poll.update_all(poll_votes_count: 321)
+      get root_path
+      section = doc.at_css(".opini-poll")
+      expect(section.css("form, input, button, select, textarea")).to be_empty
+      expect(response.body).not_to include("<script>alert(1)</script>")
+      expect(response.body).not_to include("<img src=x onerror=alert(2)>")
+      expect(section.at_css(".opini-poll__survey-title").text).to eq("<b>Judul</b>")
+      expect(section.text).not_to include("321")
+    end
+
+    it "disappears once the survey is deactivated and caches are cleared" do
+      survey = make_survey
+      get root_path
+      expect(doc.css(".opini-poll")).to be_present
+      survey.update!(active: false)
+      Rails.cache.clear
+      get root_path
+      expect(doc.css(".opini-poll")).to be_empty
+    end
+
+    it "falls back to the article poll when a stale cached survey id is inactive or deleted" do
+      article, poll = poll_article
+      inactive = make_survey(active: false)
+      allow(Opini::Home::Queries).to receive(:active_survey_id).and_return(inactive.id)
+      get root_path
+      expect(doc.at_css("a.opini-poll__cta")["href"]).to eq("#{article.path}#poll_#{poll.id}")
+      allow(Opini::Home::Queries).to receive(:active_survey_id).and_return(0)
+      Rails.cache.clear
+      get root_path
+      expect(doc.at_css("a.opini-poll__cta")["href"]).to eq("#{article.path}#poll_#{poll.id}")
+    end
+  end
+
   describe "videos" do
     def set_videos(text)
       Opini::Config.set("video_urls", text)
