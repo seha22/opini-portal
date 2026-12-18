@@ -27,20 +27,25 @@
 
 <% if discussion[:can_respond] %>
   <% recent = discussion[:replies] %>
-  <% if recent.any? || user_signed_in? %>
-    <section class="opini-kind-block opini-kind-replies" aria-labelledby="opini-kind-replies-title">
-      <h2 id="opini-kind-replies-title"><%= t("opini.kinds.reading.replies", count: discussion[:total]) %></h2>
-      <% if recent.any? %>
-        <ul>
-          <% recent.each do |reply| %>
-            <li><%= link_to reply.title, reply.path %></li>
-          <% end %>
-        </ul>
-      <% end %>
-      <% if user_signed_in? %>
-        <%= link_to t("opini.kinds.reading.respond"), new_path(source_id: article.id),
-                    class: "crayons-btn crayons-btn--outlined opini-kind-respond", data: { no_instant: true } %>
-      <% end %>
-    </section>
-  <% end %>
+  <% heading = recent.any? ? t("opini.kinds.reading.replies", count: discussion[:total]) : t("opini.kinds.reading.replies_title") %>
+  <section class="opini-kind-block opini-kind-replies" aria-labelledby="opini-kind-replies-title">
+    <header class="opini-kind-replies__header">
+      <h2 id="opini-kind-replies-title"><%= heading %></h2>
+      <%= link_to t("opini.kinds.reading.respond"), new_path(source_id: article.id),
+                  class: "crayons-btn crayons-btn--outlined opini-kind-respond", data: { no_instant: true } %>
+    </header>
+    <% if recent.any? %>
+      <ul role="list">
+        <% recent.each do |reply| %>
+          <li>
+            <%= link_to reply.title, reply.path, class: "opini-kind-reply-title" %>
+            <div class="opini-kind-reply-meta">
+              <span><%= t("opini.kinds.reading.by", name: reply.user.name.presence || reply.user.username) %></span>
+              <%= tag.time(l(reply.published_at.to_date, format: t("views.opini.card.date_format")), datetime: reply.published_at.utc.iso8601) %>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  </section>
 <% end %>

@@ -40,4 +40,5 @@ fr:
         origin: "En réponse à :"
         by: "par %{name}"
         replies: "Réponses (%{count})"
-        respond: "Répondre par un article"
+        replies_title: "Réponses"
+        respond: "Écrire une réponse"

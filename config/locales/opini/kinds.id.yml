@@ -40,4 +40,5 @@ id:
         origin: "Menanggapi:"
         by: "oleh %{name}"
         replies: "Tanggapan (%{count})"
-        respond: "Tanggapi dengan tulisan"
+        replies_title: "Tanggapan"
+        respond: "Tulis tanggapan"

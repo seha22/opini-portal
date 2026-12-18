@@ -82,8 +82,12 @@ RSpec.describe "Opini article kinds" do
     allow(Settings::UserExperience).to receive(:default_locale).and_return("id")
     origin.update!(opini_kind: "opini")
     sources = "https://example.com/data\n<script>rujukan</script>\njavascript:alert(1)"
-    replies = create_list(:published_article, 6, opini_kind: "fakta", opini_responds_to_id: origin.id,
-                                                 opini_sources: sources)
+    published_at = 1.day.ago
+    replies = Array.new(6) do |index|
+      create(:published_article, :past, user: user, title: "Tanggapan #{index + 1}", body_markdown: "Isi tanggapan.",
+                                        past_published_at: published_at + index.hours, opini_kind: "fakta",
+                                        opini_responds_to_id: origin.id, opini_sources: sources)
+    end
     create(:unpublished_article, opini_responds_to_id: origin.id)
     create(:published_article, opini_responds_to_id: replies.last.id)
     FeatureFlag.enable(flag)
@@ -97,7 +101,7 @@ RSpec.describe "Opini article kinds" do
       .to eq([["https://example.com/data", "nofollow ugc noopener"]])
     expect(document.at_css(".opini-kind-sources").text).to include("<script>rujukan</script>")
     expect(document.at_css(".opini-kind-origin a")["href"]).to eq(origin.path)
-    expect(document.at_css(".opini-kind-respond")).to be_nil
+    expect(document.at_css(".opini-kind-respond")["href"]).to eq("/new?source_id=#{replies.last.id}")
 
     sign_in user
     get origin.path
@@ -108,7 +112,24 @@ RSpec.describe "Opini article kinds" do
     expect(document.at_css(".opini-kind-replies h2").text).to include("6")
   end
 
-  it "hides the origin after it is unpublished and lists no nonpublic replies" do
+  it "invites guests to write the first response and remembers the origin for sign-in" do
+    allow(Settings::UserExperience).to receive(:default_locale).and_return("id")
+    origin
+    FeatureFlag.enable(flag)
+
+    get origin.path
+    discussion = Nokogiri::HTML(response.body).at_css(".opini-kind-replies")
+    expect(discussion.at_css("h2").text).to eq("Tanggapan")
+    write_link = discussion.at_css(".opini-kind-respond")
+    expect(write_link.text).to eq("Tulis tanggapan")
+    expect(write_link["href"]).to eq("/new?source_id=#{origin.id}")
+
+    get write_link["href"]
+    expect(request.session["user_return_to"]).to eq(write_link["href"])
+    expect(editor_kinds).to be_nil
+  end
+
+  it "shows only public replies with author metadata and hides the origin after unpublishing" do
     origin
     reply = create(:published_article, opini_responds_to_id: origin.id)
     create(:published_article, opini_responds_to_id: origin.id, archived: true)
@@ -117,6 +138,10 @@ RSpec.describe "Opini article kinds" do
     get origin.path
     document = Nokogiri::HTML(response.body)
     expect(document.css(".opini-kind-replies li a").pluck("href")).to eq([reply.path])
+    metadata = document.at_css(".opini-kind-reply-meta")
+    expect(metadata.text).to include(reply.user.name)
+    expect(metadata.at_css("time")["datetime"]).to eq(reply.published_at.utc.iso8601)
+    expect(response.headers["Surrogate-Key"].split).to include(reply.user.profile_identity_record_key)
 
     get reply.path
     keys = response.headers["Surrogate-Key"].split

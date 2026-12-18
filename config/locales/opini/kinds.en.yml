@@ -40,4 +40,5 @@ en:
         origin: "Responding to:"
         by: "by %{name}"
         replies: "Responses (%{count})"
-        respond: "Respond with an article"
+        replies_title: "Responses"
+        respond: "Write a response"

@@ -60,8 +60,42 @@
   padding-inline-start: var(--su-3);
 }
 
-.opini-kind-replies ul {
-  margin-bottom: var(--su-3);
+.opini-kind-replies {
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--su-2) var(--su-4);
+
+    h2 {
+      margin: 0;
+    }
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: var(--su-3) 0 0;
+  }
+
+  li {
+    padding-block: var(--su-3);
+    border-top: 1px solid var(--divider);
+  }
+}
+
+.opini-kind-reply-title {
+  font-weight: var(--fw-bold);
+}
+
+.opini-kind-reply-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--su-3);
+  margin-top: var(--su-1);
+  color: var(--base-70);
+  font-size: var(--fs-s);
 }
 
 .opini-kind-editor {

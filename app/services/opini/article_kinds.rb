@@ -57,7 +57,8 @@ module Opini
       return { origin: origin, can_respond: false, replies: [], total: 0 } unless public_article?(article, user)
 
       scope = public_articles.where(opini_responds_to_id: article.id)
-      recent = scope.order(published_at: :desc, id: :desc).limit(REPLY_LIMIT).select(:id, :title, :path).to_a
+      recent = scope.order(published_at: :desc, id: :desc).limit(REPLY_LIMIT)
+        .select(:id, :title, :path, :user_id, :published_at).preload(:user).to_a
       total = recent.size < REPLY_LIMIT ? recent.size : scope.count
       { origin: origin, can_respond: true, replies: recent, total: total }
     end
@@ -65,8 +66,8 @@ module Opini
     def discussion_cache_keys(discussion)
       origin = discussion[:origin]
       author = origin&.user
-      [origin&.record_key, author&.record_key, author&.profile_identity_record_key,
-       *discussion[:replies].map(&:record_key)]
+      reply_keys = discussion[:replies].flat_map { |reply| [reply.record_key, reply.user.profile_identity_record_key] }
+      [origin&.record_key, author&.record_key, author&.profile_identity_record_key, *reply_keys]
     end
 
     def purge_edges
