@@ -1601,3 +1601,12 @@ Syarat Survei: `active: true`, `slug` tidak nil/kosong, minimal satu poll. Bila 
 - Pemilihan hanya memakai `active`, slug, dan poll; `target_completion_date`/`target_response_count` tidak diperiksa, jadi survei yang targetnya sudah tercapai tetap tampil sampai admin menonaktifkannya. Admin tidak bisa memilih survei tertentu (aturan selalu "terbaru").
 - Survei tidak dibatasi subforem (poll tulisan dibatasi); aman bila Opini satu subforem. Cache key memuat `subforem_id`.
 - `includes(polls: :poll_options)` memuat semua opsi survei saat fragment kosong; dampak kecil.
+
+## Deploy staging OD-20 s.d. OD-22 (18 Des 2026)
+- Commit terdeploy: `f162a12ff` (berisi OD-20 `ac0b4069e`, OD-21 `5c1cc7f51`, OD-22 `f162a12ff`). App Coolify staging `tvgcjwg8vq3bvynybd8ee63n` saja.
+- Deployment `nr2ssv0wirbq5tmw2yxbmp4l`: status finished pukul 15:32 WIB. Build sukses.
+- Verifikasi HTTP (curl --resolve ke 168.110.210.173):
+  - `/up` 200; `/` 200; `/events` 200; `/latest` 200; halaman artikel laporan OD-21 200.
+  - Beranda: section "Ikuti Polling Ini" menampilkan survei aktif "Ekspektasi & Opini Komunitas: Avengers: Doomsday" (4 pertanyaan, pratinjau opsi, tombol "Ikuti survei"); `/survey/ekspektasi-opini-komunitas-avengers-doomsday-867f9228` 200. Widget "Kegiatan" dengan "DikabarinAja Live" tetap muncul. Slot billboard OD-18 lengkap. Lingkaran story 6. Atribusi footer Forem utuh. Tidak ada teks error.
+  - `/header-banner` 200 dengan body kosong (belum ada billboard placement `header_banner` aktif), sehingga slot banner OD-20 belum muncul di halaman. Admin perlu membuat billboard dengan placement "Header Banner (Semua Halaman / Slideshow)" untuk mencobanya.
+- Tidak ada cache yang dibersihkan dan tidak ada data/konfigurasi yang diubah.
