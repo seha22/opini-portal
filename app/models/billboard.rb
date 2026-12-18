@@ -33,7 +33,8 @@ class Billboard < ApplicationRecord
                                digest_second
                                external_feed
                                agent_post
-                               agent_page].freeze
+                               agent_page
+                               header_banner].freeze
   ALLOWED_PLACEMENT_AREAS_HUMAN_READABLE = ["Sidebar Left (First Position)",
                                             "Sidebar Left (Second Position)",
                                             "Sidebar Right (Home first position)",
@@ -57,7 +58,9 @@ class Billboard < ApplicationRecord
                                             "Digest Email Second",
                                             "External Feed",
                                             "Agent Page (Individual Post)",
-                                            "Agent Page (Home, Tag, Profile & General Pages)"].freeze
+                                            "Agent Page (Home, Tag, Profile & General Pages)",
+                                            # Fork Opini Portal (OD-20): tetap di AKHIR, sejajar dengan daftar area.
+                                            "Header Banner (Semua Halaman / Slideshow)"].freeze
 
   # Placement areas shown on other sites, which load /bb/:placement_area from one of
   # Billboard.embed_origins and render the billboard in their own markup and styles.

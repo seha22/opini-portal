@@ -2537,7 +2537,8 @@
                       "digest_second",
                       "external_feed",
                       "agent_post",
-                      "agent_page"
+                      "agent_page",
+                      "header_banner"
                     ],
                     "nullable": true
                   },
@@ -9048,7 +9049,8 @@
               "digest_second",
               "external_feed",
               "agent_post",
-              "agent_page"
+              "agent_page",
+              "header_banner"
             ],
             "description": "Identifies which area of site layout the ad can appear in"
           },

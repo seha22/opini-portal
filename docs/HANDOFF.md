@@ -1493,3 +1493,46 @@ Dua section baru di bawah Konten Populer (hanya halaman 1): **Ikuti Polling Ini*
 - Fitur memakai flag `opini_article_kinds`, tanpa migrasi. Setelah deploy, jalankan `bin/rails opini:kinds:schedule_response_notifications` untuk mengantrekan tanggapan masa depan yang sudah dijadwalkan sebelum fitur ini dipasang, bila ada. Mengulangi task tidak menggandakan notifikasi. Titik merge Forem meliputi model Article, Notification, ContextNotification, partial notifikasi artikel, dan layanan pembersihan spam. Terjemahan tersedia dalam id, en, fr, dan pt.
 - Pemeriksaan browser lokal memakai akun penulis tanggapan `opini_preview_reader` dan penulis pemantik `opini_notif_pemantik`. Simpan draf menghasilkan nol notifikasi. Setelah terbit, penerima mendapat satu notifikasi dan tautannya membuka tanggapan yang tepat. Akun penulis tanggapan tetap tidak mendapat notifikasi Tanggapan untuk tulisan itu. Data QA hanya ada di database development WSL.
 - RSpec notifikasi Tanggapan, F12, daftar notifikasi, job publikasi, dan pembersihan spam lulus. Tes mencakup persetujuan redaksi, jadwal, pembatalan jadwal sebelum terbit manual, terbit ulang, dan tanggapan sendiri. RuboCop pada berkas terkait yang bebas temuan baseline serta lint ERB lulus.
+
+## OD-20 - banner slideshow bawah navbar
+
+**Ringkasan.** Banner bergaya kumparan tepat di bawah baris kanal (di bawah `#active-broadcast`) pada semua halaman publik. Isinya Billboard bawaan Forem dengan placement baru `header_banner` (label "Header Banner (Semua Halaman / Slideshow)"). 0 billboard cocok: tidak ada wrapper sama sekali. 1 billboard: banner bersih tanpa panah/dot. 2+ billboard: slideshow (maks 8) autoplay 5 detik, jeda saat hover/fokus/tab tersembunyi/tombol jeda, panah, dot, swipe sentuh, ArrowLeft/ArrowRight, `prefers-reduced-motion` mematikan autoplay. Belum diverifikasi visual di browser; BELUM di-commit dan BELUM di-deploy.
+
+**Cara admin mengatur.** Admin > Customization > Billboards > buat Billboard. Pilih placement "Header Banner (Semua Halaman / Slideshow)", isi konten (gambar bertaut disarankan), centang approved dan published. Beberapa billboard header banner aktif = slideshow. Tipe in house, community, maupun external semuanya valid. "Tampilkan ke" (semua / login / anonim) dihormati. Urutan slide: prioritas, lalu paling baru diubah. Placement ini juga tampil di daftar filter dan di konfigurasi area (tingkat tayang, kedaluwarsa cache) lewat mekanisme bawaan.
+
+**Berkas baru (namespace opini, bukan inti).**
+- `app/services/opini/header_banner.rb`: `any?` (cek murah, di-cache Rails 2 menit, sama untuk semua pengunjung) dan `billboards(user_signed_in:)` (approved and published, hormati kedaluwarsa, display_to, maks 8, urut priority DESC, updated_at DESC, id DESC; kosong bila `DISABLE_BILLBOARDS=yes`).
+- `app/controllers/opini/header_banners_controller.rb`: `GET /header-banner`, turunan `BillboardsController` (hanya `show` diganti).
+- `app/views/opini/_header_banner.html.erb`: markup carousel.
+- `app/javascript/packs/opiniHeaderBanner.js` (+ `__tests__/opiniHeaderBanner.test.js`, 15 tes).
+- `app/assets/stylesheets/opini/_header_banner.scss` (token tema Forem dan `--opini-*`, tanpa warna baru).
+- Spec: `spec/models/billboard_header_banner_spec.rb`, `spec/services/opini/header_banner_spec.rb`, `spec/requests/opini/header_banner_spec.rb`.
+
+**Berkas inti Forem yang disentuh (semua bertanda "Fork Opini Portal (OD-20)").**
+- `app/models/billboard.rb`: `header_banner` ditambahkan di AKHIR `ALLOWED_PLACEMENT_AREAS` dan `ALLOWED_PLACEMENT_AREAS_HUMAN_READABLE` (indeks tetap sejajar; helper dropdown, filter admin, dan config per area otomatis ikut). Tidak memakai `home_hero` karena validasinya mewajibkan in_house. Dampak merge: konflik kecil bila upstream menambah area baru di akhir daftar.
+- `app/views/layouts/application.html.erb`: 7 baris setelah `#active-broadcast`, hanya bila `!embedded_view? && Opini::Home.enabled? && Opini::HeaderBanner.any?`. Layout admin terpisah, jadi tidak ikut (dibuktikan spec).
+- `config/routes.rb`: satu rute `/header-banner`.
+- `app/assets/stylesheets/views.scss`: satu `@import`.
+- `config/locales/views/opini/{id,en,fr,pt}.yml`: `views.opini.header_banner.*` (label aksesibilitas).
+- `swagger/v1/api_v1.json`: enum `placement_area` bertambah `header_banner` (diedit manual, setara hasil `rswag:specs:swaggerize` untuk perubahan konstanta ini).
+- `BillboardsController`, `billboard.js`, dan `billboardAfterRenderActions.js` TIDAK diubah.
+
+**Keputusan cache dan async.** Layout hanya mengeluarkan placeholder `<div class="opini-hb-slot js-bb-c" data-opini-header-banner data-async-url="/header-banner">`. HTML-nya identik untuk semua pengunjung (tidak memakai `user_signed_in?`), jadi aman di cache edge dan fragment. Daftar slide diambil `billboard.js` (kelas `js-bb-c`, mekanisme bawaan) dari `/header-banner`: anonim mendapat respons edge-cached (`Surrogate-Control`, surrogate key `record_key` tiap billboard dan key respons billboard, TTL dari `BillboardPlacementAreaConfig.cache_expiry_seconds_for`, default 180 detik); pengguna login mendapat respons tanpa header cache publik (display_to berbeda). Status login dihitung dengan `viewer_signed_in?` bawaan `BillboardsController` (tanpa `current_user`). Pack `billboard` dan `opiniHeaderBanner` dimuat layout hanya bila banner ada. Bila halaman juga memuat pack `billboard` sendiri, guard `window._billboardChangeRegistered` mencegah pendaftaran ganda `InstantClick.on('change')`. Placeholder berada di shell di luar `#page-content`; pada tiap navigasi InstantClick `billboard.js` mengambil ulang slide dan `opiniHeaderBanner.js` (MutationObserver) menginisialisasi ulang.
+
+**Pelacakan.** Setiap slide memakai unit `[data-display-unit].js-billboard` dengan `data-id`, `data-category-click`, `data-category-impression`, `data-context-type="home"`, `data-placement-area`, jadi `observeBillboards` mencatat impresi dan klik lewat `POST /bb_tabulations` seperti billboard lain. Slide non-aktif dibungkus elemen dengan atribut `hidden` (bukan pada unit, karena guard atribut di `billboard.js` menghapus atribut asing pada `.js-billboard`), sehingga tidak berpotongan dengan viewport dan impresinya baru tercatat saat slide tampil (setelah 200 ms terlihat, aturan bawaan). Impresi dicatat sekali per slide per muat halaman. Slide yang disembunyikan oleh preferensi "tampilkan sponsor" anggota dibuang dari putaran.
+
+**Keterbatasan dan risiko.**
+- Hanya `display_to` yang dihormati. Audience segment, tag, geo, kuota impresi per pengguna, browser context, dan special behavior (delayed/persistent/dismissal) TIDAK dipakai, karena respons dibagi lewat cache edge. Billboard dengan pengaturan itu tetap tampil sebagai slide biasa. Form admin billboard masih menampilkan kolom targeting itu untuk area ini (belum disembunyikan/divalidasi; ditunda agar tidak mengubah JS admin inti). Admin jangan mengisinya untuk `header_banner`.
+- Konteks impresi dicatat sebagai `home` di semua halaman (nilai valid bawaan); statistik per halaman tidak dibedakan. Admin yang menyunting billboard tidak mem-purge edge selain lewat TTL.
+- Perubahan di admin baru terlihat setelah TTL: cek `any?` 2 menit, respons edge sekitar 3 menit, dan HTML halaman yang di-cache edge (placeholder muncul/hilang) menunggu cache halaman habis atau di-purge. Billboard yang di-takedown mem-purge `record_key` lewat callback bawaan.
+- Pergeseran tata letak: placeholder tanpa tinggi, jadi halaman bergeser satu kali saat banner tiba pada muat pertama. Gambar dibatasi tinggi 14rem (9rem di mobile). Tidak ada tinggi cadangan, agar tidak menyisakan ruang kosong untuk pengunjung yang tidak cocok dengan banner mana pun.
+- Pada tiap navigasi InstantClick slideshow dimulai ulang dari slide 1 dan impresi baru dihitung (per tampilan halaman).
+- Tanpa JS sama sekali tidak ada banner (HTML diisi async); bila hanya `opiniHeaderBanner.js` gagal, slide pertama tetap tampil dan slide lain tersembunyi.
+- Isi billboard `raw`/HTML dirender seperti billboard bawaan (sanitasi dan shadow DOM isolation bawaan `billboard_body_html`). Label kustom di-escape ERB.
+- Belum ada uji visual di browser (hanya spec Nokogiri dan Jest). Disarankan QA responsif di staging sebelum produksi.
+
+**Hasil tes (lokal).**
+- `bundle exec rspec spec/requests/opini spec/services/opini spec/requests/billboards_spec.rb spec/requests/admin spec/models/billboard_spec.rb spec/models/billboard_header_banner_spec.rb spec/i18n_spec.rb spec/helpers spec/controllers/admin/billboard_placement_area_configs_controller_spec.rb`: 2467 contoh, 0 gagal, 2 pending bawaan.
+- `bundle exec rspec spec/requests/api/v1/docs/billboards_spec.rb spec/requests/api/v1/billboards_spec.rb`: 42 contoh, 0 gagal.
+- `npx jest app/javascript/packs/__tests__`: 14 suite, 85 tes lulus (15 baru).
+- RuboCop bersih pada berkas Ruby baru; temuan di `billboard.rb`/`routes.rb` adalah baseline lama. erb_lint bersih pada partial baru (temuan di `application.html.erb` adalah baseline). `yarn build` dan `RAILS_ENV=test bin/rails assets:precompile` ok (hasil `public/assets` dan `.sass-cache` dihapus).

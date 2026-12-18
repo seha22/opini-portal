@@ -1,0 +1,83 @@
+<%# Fork Opini Portal (OD-20): isi banner slideshow di bawah navbar (diambil async dari /header-banner). %>
+<%# Setiap slide membawa atribut pelacakan billboard bawaan (data-display-unit, data-id, data-category-*, %>
+<%# data-context-type, data-placement-area) sehingga observeBillboards() mencatat impresi/klik. Slide yang %>
+<%# tersembunyi (atribut hidden pada pembungkus slide, bukan pada unit) tidak berpotongan dengan viewport, %>
+<%# jadi impresinya baru tercatat ketika slide tampil. Kontrol disembunyikan sampai opiniHeaderBanner.js aktif. %>
+<% if billboards.any? %>
+  <% total = billboards.size %>
+  <% multi = total > 1 %>
+  <section class="opini-hb<%= " opini-hb--multi" if multi %>"
+           data-opini-header-banner-root
+           data-interval="5000"
+           data-count="<%= total %>"
+           <% if multi %>
+             data-slide-label="<%= t("views.opini.header_banner.slide_label", current: "{current}", total: "{total}") %>"
+             data-dot-label="<%= t("views.opini.header_banner.go_to_slide", number: "{number}") %>"
+           <% end %>
+           aria-label="<%= t("views.opini.header_banner.region_label") %>"
+           <% if multi %>
+             role="region" aria-roledescription="carousel"
+           <% end %>>
+    <div class="opini-hb__viewport" id="opini-hb-viewport" aria-live="off">
+      <% billboards.each_with_index do |billboard, index| %>
+        <div class="opini-hb__slide"
+             data-opini-hb-slide
+             <% if multi %>
+               role="group" aria-roledescription="slide"
+               aria-label="<%= t("views.opini.header_banner.slide_label", current: index + 1, total: total) %>"
+             <% end %>
+             <%= "hidden" if index.positive? %>>
+          <div class="opini-hb__unit js-billboard"
+               style="<%= billboard.style_string %>"
+               data-display-unit data-id="<%= billboard.id %>"
+               data-placement-area="<%= billboard.placement_area %>"
+               data-category-click="<%= BillboardEvent::CATEGORY_CLICK %>"
+               data-category-impression="<%= BillboardEvent::CATEGORY_IMPRESSION %>"
+               data-context-type="<%= BillboardEvent::CONTEXT_TYPE_HOME %>"
+               data-special="nothing"
+               data-type-of="<%= billboard.type_of_display %>">
+            <% if billboard.type_of == "external" || billboard.custom_display_label.present? %>
+              <p class="opini-hb__label">
+                <% if billboard.custom_display_label.present? %>
+                  <span><%= billboard.custom_display_label %></span>
+                <% end %>
+                <% if billboard.type_of == "external" %>
+                  <span class="opini-hb__promoted"><%= t("billboard.promoted") %></span>
+                <% end %>
+              </p>
+            <% end %>
+            <div class="opini-hb__body text-styles text-styles--billboard">
+              <%= billboard_body_html(billboard) %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+    <% if multi %>
+      <button type="button" class="opini-hb__nav opini-hb__nav--prev" data-opini-hb-prev hidden
+              aria-controls="opini-hb-viewport" aria-label="<%= t("views.opini.header_banner.previous") %>">
+        <%= crayons_icon_tag("chevron-left", aria_hidden: true) %>
+      </button>
+      <button type="button" class="opini-hb__nav opini-hb__nav--next" data-opini-hb-next hidden
+              aria-controls="opini-hb-viewport" aria-label="<%= t("views.opini.header_banner.next") %>">
+        <%= crayons_icon_tag("chevron-right", aria_hidden: true) %>
+      </button>
+      <div class="opini-hb__controls" data-opini-hb-controls hidden>
+        <button type="button" class="opini-hb__toggle" data-opini-hb-toggle
+                data-label-pause="<%= t("views.opini.header_banner.pause") %>"
+                data-label-play="<%= t("views.opini.header_banner.play") %>"
+                aria-label="<%= t("views.opini.header_banner.pause") %>">
+          <span class="opini-hb__icon opini-hb__icon--pause"><%= crayons_icon_tag("pause", aria_hidden: true) %></span>
+          <span class="opini-hb__icon opini-hb__icon--play"><%= crayons_icon_tag("play", aria_hidden: true) %></span>
+        </button>
+        <div class="opini-hb__dots" role="group" aria-label="<%= t("views.opini.header_banner.indicators_label") %>">
+          <% total.times do |index| %>
+            <button type="button" class="opini-hb__dot" data-opini-hb-dot
+                    aria-label="<%= t("views.opini.header_banner.go_to_slide", number: index + 1) %>"
+                    aria-current="<%= index.zero? %>"></button>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </section>
+<% end %>

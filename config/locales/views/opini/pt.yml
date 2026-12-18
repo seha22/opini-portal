@@ -29,6 +29,15 @@ pt:
         aria_label: "Canais"
         home: "Início"
         more: "Mais"
+      header_banner:
+        region_label: "Banner em destaque"
+        slide_label: "Slide %{current} de %{total}"
+        previous: "Slide anterior"
+        next: "Próximo slide"
+        indicators_label: "Escolher um slide"
+        go_to_slide: "Ir para o slide %{number}"
+        pause: "Pausar apresentação"
+        play: "Iniciar apresentação"
       trending:
         label: "Tópicos em alta"
         aria_label: "Tópicos do momento"

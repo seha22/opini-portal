@@ -29,6 +29,15 @@ id:
         aria_label: "Kanal"
         home: "Beranda"
         more: "Lainnya"
+      header_banner:
+        region_label: "Banner sorotan"
+        slide_label: "Slide %{current} dari %{total}"
+        previous: "Slide sebelumnya"
+        next: "Slide berikutnya"
+        indicators_label: "Pilih slide"
+        go_to_slide: "Ke slide %{number}"
+        pause: "Jeda slideshow"
+        play: "Putar slideshow"
       trending:
         label: "Topik Tren"
         aria_label: "Topik yang sedang ramai"

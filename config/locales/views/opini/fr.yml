@@ -29,6 +29,15 @@ fr:
         aria_label: "Rubriques"
         home: "Accueil"
         more: "Autres"
+      header_banner:
+        region_label: "Bannière à la une"
+        slide_label: "Diapositive %{current} sur %{total}"
+        previous: "Diapositive précédente"
+        next: "Diapositive suivante"
+        indicators_label: "Choisir une diapositive"
+        go_to_slide: "Aller à la diapositive %{number}"
+        pause: "Mettre le diaporama en pause"
+        play: "Lancer le diaporama"
       trending:
         label: "Sujets tendance"
         aria_label: "Sujets du moment"

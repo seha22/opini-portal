@@ -29,6 +29,15 @@ en:
         aria_label: "Channels"
         home: "Home"
         more: "More"
+      header_banner:
+        region_label: "Featured banner"
+        slide_label: "Slide %{current} of %{total}"
+        previous: "Previous slide"
+        next: "Next slide"
+        indicators_label: "Choose a slide"
+        go_to_slide: "Go to slide %{number}"
+        pause: "Pause slideshow"
+        play: "Play slideshow"
       trending:
         label: "Trending Topics"
         aria_label: "Trending topics"

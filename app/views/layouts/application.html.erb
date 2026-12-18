@@ -176,6 +176,13 @@
         <%= render "layouts/top_bar" %>
         <%= render "opini/channel_bar" if Opini::Home.enabled? %>
         <div id="active-broadcast" class="broadcast-wrapper"></div>
+        <%# Fork Opini Portal (OD-20): banner slideshow di bawah navbar, semua halaman publik. %>
+        <%# Placeholder async: HTML sama untuk semua pengunjung (aman di cache edge); daftar slide %>
+        <%# diambil dari /header-banner, yang berbeda untuk anonim vs login. Tanpa billboard aktif = tanpa output. %>
+        <% if Opini::Home.enabled? && Opini::HeaderBanner.any? %>
+          <div class="opini-hb-slot js-bb-c" data-opini-header-banner data-async-url="<%= opini_header_banner_path %>"></div>
+          <%= javascript_include_tag "billboard", "opiniHeaderBanner", defer: true, onerror: "this.remove()" %>
+        <% end %>
       <% end %>
   <% end %>
 <div id="page-content" class="wrapper <%= view_class %>" data-current-page="<%= current_page %>" data-preact-runtime-src="<%= asset_path("preactRuntime.js") %>">

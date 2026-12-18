@@ -1,0 +1,266 @@
+@import 'config/import';
+
+// Fork Opini Portal (OD-20): banner slideshow di bawah navbar/baris kanal, semua halaman publik.
+// Token memakai variabel tema Forem dan token Opini yang sudah ada (tanpa warna baru), jadi dark theme ikut.
+// Slot tanpa isi tidak punya tinggi (tidak ada pergeseran bila tidak ada banner untuk pengunjung ini).
+.opini-hb-slot {
+  --opini-page-width: 76rem;
+  --opini-page-gutter: clamp(1rem, 3vw, 2rem);
+
+  // billboard.js selalu membungkus respons dengan div, jadi :empty saja tidak cukup:
+  // sembunyikan slot sampai ada banner sungguhan (tanpa margin/padding sisa).
+  &:not(:has(.opini-hb)) {
+    display: none;
+  }
+
+  max-width: var(--opini-page-width);
+  margin: var(--su-3) auto 0;
+  padding: 0 var(--opini-page-gutter);
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.opini-hb {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-auto, 8px);
+  background: var(--card-bg);
+
+  &__viewport {
+    min-width: 0;
+  }
+
+  &__slide {
+    min-width: 0;
+
+    &[hidden] {
+      display: none !important;
+    }
+
+    &.is-entering {
+      animation: opini-hb-enter 360ms ease-out;
+    }
+  }
+
+  &__unit {
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    border-radius: inherit;
+  }
+
+  &__label {
+    position: absolute;
+    top: var(--su-2);
+    left: var(--su-2);
+    z-index: 1;
+    display: flex;
+    gap: var(--su-1);
+    margin: 0;
+    padding: 2px var(--su-2);
+    border-radius: var(--radius-auto, 8px);
+    background: var(--card-bg);
+    color: var(--base-60);
+    font-size: var(--fs-xs);
+    line-height: 1.4;
+    pointer-events: none;
+  }
+
+  &__body {
+    min-width: 0;
+    max-width: 100%;
+    padding: 0;
+
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      display: block;
+      color: inherit;
+    }
+
+    img,
+    video,
+    iframe {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      max-height: 14rem;
+      height: auto;
+      object-fit: cover;
+      margin: 0 auto;
+
+      @media (max-width: 640px) {
+        max-height: 9rem;
+      }
+    }
+  }
+
+  // Panah: hanya muncul bila ada 2+ slide dan JS aktif (atribut hidden dicabut modul).
+  &__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 1px solid var(--divider);
+    border-radius: 50%;
+    background: var(--card-bg);
+    color: var(--body-color);
+    cursor: pointer;
+    opacity: 0.9;
+
+    &[hidden] {
+      display: none;
+    }
+
+    &:hover,
+    &:focus-visible {
+      opacity: 1;
+      border-color: var(--accent-brand);
+    }
+
+    &--prev {
+      left: var(--su-2);
+    }
+
+    &--next {
+      right: var(--su-2);
+    }
+
+    svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      fill: currentcolor;
+    }
+
+    @media (max-width: 640px) {
+      width: 1.875rem;
+      height: 1.875rem;
+    }
+  }
+
+  &__controls {
+    position: absolute;
+    right: var(--su-2);
+    bottom: var(--su-2);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: var(--su-2);
+    padding: 2px var(--su-2);
+    border-radius: 999px;
+    background: var(--card-bg);
+    border: 1px solid var(--divider);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--body-color);
+    cursor: pointer;
+
+    &[hidden] {
+      display: none;
+    }
+
+    svg {
+      width: 1rem;
+      height: 1rem;
+      fill: currentcolor;
+    }
+
+    .opini-hb__icon {
+      display: flex;
+    }
+
+    .opini-hb__icon--play,
+    &.is-paused .opini-hb__icon--pause {
+      display: none;
+    }
+
+    &.is-paused .opini-hb__icon--play {
+      display: flex;
+    }
+  }
+
+  &__dots {
+    display: flex;
+    align-items: center;
+    gap: var(--su-1);
+  }
+
+  // Area sentuh 24px lewat padding; titik terlihat 8px.
+  &__dot {
+    box-sizing: content-box;
+    width: 0.5rem;
+    height: 0.5rem;
+    padding: 0.5rem 0.25rem;
+    border: 0;
+    background: var(--base-30) content-box;
+    border-radius: 50%;
+    cursor: pointer;
+
+    &[aria-current='true'] {
+      background: var(--accent-brand) content-box;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent-brand);
+      outline-offset: 0;
+    }
+  }
+}
+
+@keyframes opini-hb-enter {
+  from {
+    opacity: 0;
+    transform: translateX(1.5%);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opini-hb__slide.is-entering {
+    animation: none;
+  }
+}
+
+@media print {
+  .opini-hb-slot {
+    display: none;
+  }
+}

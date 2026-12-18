@@ -692,6 +692,8 @@ Rails.application.routes.draw do
     get "/mengikuti", to: "opini/discovery#following", as: :opini_following
     get "/opini-cerita", to: "opini/discovery#stories", as: :opini_stories
     get "/topik", to: "opini/discovery#topics", as: :opini_topics
+    # Fork Opini Portal (OD-20): daftar slide banner header (async, dipakai layout).
+    get "/header-banner", to: "opini/header_banners#show", as: :opini_header_banner
     get "/topik/:slug", to: "opini/discovery#topic", as: :opini_topic, constraints: { slug: /[a-z0-9]+/ }
 
     get "/tag/:tag", to: "stories/tagged_articles#index"
