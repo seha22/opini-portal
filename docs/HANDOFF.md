@@ -1479,3 +1479,9 @@ Dua section baru di bawah Konten Populer (hanya halaman 1): **Ikuti Polling Ini*
 - Perubahan ada di partial halaman baca, layanan F12, gaya, dan terjemahan id, en, fr, serta pt. Fitur memakai flag `opini_article_kinds` dan build aset standar. Tidak ada migrasi.
 - Preview WSL memakai tulisan **Merawat Ruang Bersama**. Pada desktop 1280 px dan ponsel 390 px, daftar menampilkan satu tanggapan terbit tanpa draf dan tanpa luapan horizontal. Tautan balik serta editor dengan pemantik terisi diperiksa di browser. Tanggapan yang diterbitkan lewat tombol di editor muncul di posisi pertama dan jumlahnya berubah dari satu ke dua. Data contoh hanya ada di database development lokal.
 - RSpec jenis tulisan, program, editor, dan helper lulus dengan 50 contoh. RuboCop dan lint ERB pada berkas terkait lulus.
+
+### Deploy dan uji Tanggapan di staging, 18 Des 2026
+
+- Coolify menyelesaikan deployment `akyxlp8oedtsc1fsgkxrkino` dari commit `83f88f6` dalam 6 menit 36 detik. Status **Finished** dan kontainer `web` **Healthy**.
+- Pada [tulisan pemantik uji](https://opini-staging.168.110.210.173.sslip.io/seha/uji-staging-ruang-komunitas-dan-catatan-warga-2de5), blok **Tanggapan** awalnya kosong. Klik **Tulis tanggapan** membuka `/new?source_id=15`, dan editor menampilkan judul pemantik. Sesi akun staging yang tersedia menerbitkan [tanggapan uji](https://opini-staging.168.110.210.173.sslip.io/seha/uji-staging-tanggapan-untuk-ruang-komunitas-4den) lewat tombol **Terbitkan**, dengan jenis Opini dan kanal Humaniora & Sosial.
+- Di browser desktop 1280 px dan simulasi ponsel 390 px, pemantik menampilkan **Tanggapan (1)** dengan satu tautan, judul, nama penulis, dan tanggal. Tautan **Menanggapi** pada tanggapan membawa kembali ke pemantik pada kedua ukuran. Daftar dan halaman tanggapan tidak meluap secara horizontal. Tulisan uji tetap terbit di staging untuk verifikasi ulang.
