@@ -1456,3 +1456,10 @@ Dua section baru di bawah Konten Populer (hanya halaman 1): **Ikuti Polling Ini*
 - Topik memakai flag `opini_programs` dan konfigurasi Campaign yang sudah ada. Tidak ada migrasi. Setelah deploy aset standar, `bin/rails 'opini:uiux:apply[dry_run]'` dan `bin/rails opini:uiux:apply` dapat menyegarkan satu butir standar di `/program-topik` sambil mempertahankan teks redaksi lain.
 - Preview development WSL memakai contoh **Ruang Komunitas** dengan tag `komunitas`. Klik dari beranda membuka editor akun preview dengan chip tag `#komunitas`. Panduan `/program-topik` mengembalikan HTTP 200 dengan petunjuk baru setelah task diterapkan secara lokal.
 - RSpec Program Topik, editor, jenis tulisan, dan task UI/UX lulus dengan 141 contoh. Lint ERB dan RuboCop pada berkas fork serta spec lulus. RuboCop masih melaporkan tiga temuan lama di metode `ArticlesController#feed`, yang juga muncul pada versi sebelum perubahan ini.
+
+## Uji staging Topik Pilihan, 18 Des 2026
+
+- Beranda staging DikabarinAja terbuka pada desktop 1280 px dan ponsel 390 px. Banner Topik Pilihan dan tombol **Tulis tentang topik ini** tidak tampil pada kedua ukuran. Indeks `/topik` menampilkan "Belum ada liputan khusus yang terbit."
+- Admin Feature Flags menunjukkan `opini_programs` aktif untuk semua pengguna. Form Campaign tidak tampil di halaman Config admin. Bundel `views` yang dilayani staging memuat gaya banner lama tetapi belum memuat aturan `.opini-topic__prompt` dari commit `519be3e`. Cocokkan versi aktif di Coolify dan deploy commit tersebut atau versi lebih baru dari `staging` bila diperlukan.
+- Rute `/mengikuti` mengarahkan tamu ke autentikasi. Pada sesi yang masuk, judul, tautan **Kelola ikutan**, dan kondisi kosong tampil pada kedua viewport tanpa luapan horizontal.
+- Alur klik Tulis, simpan draf, terbit, dan verifikasi artikel di halaman topik serta Mengikuti masih tertunda. Sesudah versi deploy dikonfirmasi, periksa Campaign dari container `web` dengan `bin/rails opini:programs:status` dan aktifkan tema uji bila belum ada. Pemeriksaan ini tidak membuat draf atau artikel maupun mengubah konfigurasi staging.
