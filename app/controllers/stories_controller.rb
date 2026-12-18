@@ -604,7 +604,7 @@ class StoriesController < ApplicationController
     if permission_denied?
       if user_signed_in?
         unset_cache_control_headers
-        if can_edit_article?
+        if can_edit_article_or_review_preview? # Fork Opini Portal (OD-21)
           redirect_to_preview
           return
         end
@@ -665,6 +665,24 @@ class StoriesController < ApplicationController
     policy(record).edit?
   rescue Pundit::NotAuthorizedError, Pundit::NotDefinedError
     false
+  end
+
+  # Fork Opini Portal (OD-21): penulis, co-author, dan peninjau berwenang (Opini::Review.can_review?) dialihkan
+  # ke pratinjau untuk tulisan yang sedang dalam tinjauan (menunggu_tinjauan / perlu_revisi / ditolak).
+  # Pengguna lain tetap 404. Hanya dipanggil di jalur login setelah unset_cache_control_headers.
+  def can_edit_article_or_review_preview?
+    can_edit_article? || opini_review_preview_viewer?
+  end
+
+  def opini_review_preview_viewer?
+    return false unless Opini::Review.enabled? && user_signed_in?
+
+    review = Opini::Review.review_for(@article.object)
+    return false unless review && Opini::Review::OPEN_STATES.include?(review.state)
+    return false if Opini::Review.role_names(current_user).intersect?(Opini::Review::BLOCKED_ROLES)
+
+    @article.user_id == current_user.id || Array(@article.co_author_ids).include?(current_user.id) ||
+      Opini::Review.can_review?(current_user, @article.object)
   end
 
   def permission_denied?

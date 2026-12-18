@@ -64,6 +64,15 @@ pt:
         ditolak: A equipe editorial recusou este texto. Somente você vê esta página.
         edit: Abrir editor
         see_note: Veja a nota da equipe editorial no editor.
+        review_detail: Abrir detalhes da revisão
+        co_author:
+          menunggu_tinjauan: Este texto aguarda revisão da equipe editorial desde %{date}. Somente o autor, coautores e revisores podem ver esta página.
+          perlu_revisi: A equipe editorial pediu uma revisão deste texto. Somente o autor, coautores e revisores podem ver esta página.
+          ditolak: A equipe editorial rejeitou este texto. Somente o autor, coautores e revisores podem ver esta página.
+        reviewer:
+          menunggu_tinjauan: Prévia do revisor. Este texto aguarda revisão desde %{date} e não está publicado; esta página não é pública.
+          perlu_revisi: Prévia do revisor. Foi pedida uma revisão e o texto não está publicado; esta página não é pública.
+          ditolak: Prévia do revisor. Este texto foi rejeitado e não está publicado; esta página não é pública.
       notification:
         from: Equipe editorial
         edit: Abrir editor

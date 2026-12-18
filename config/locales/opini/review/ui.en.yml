@@ -64,6 +64,15 @@ en:
         ditolak: The curation team rejected this post. Only you can see this page.
         edit: Open editor
         see_note: See the curation team's note in the editor.
+        review_detail: Open review details
+        co_author:
+          menunggu_tinjauan: This post has been awaiting review by the curation team since %{date}. Only the author, co-authors and reviewers can see this page.
+          perlu_revisi: The curation team asked for a revision of this post. Only the author, co-authors and reviewers can see this page.
+          ditolak: The curation team rejected this post. Only the author, co-authors and reviewers can see this page.
+        reviewer:
+          menunggu_tinjauan: Reviewer preview. This post has been awaiting review since %{date} and is not published; this page is not public.
+          perlu_revisi: Reviewer preview. A revision was requested and the post is not published; this page is not public.
+          ditolak: Reviewer preview. This post was rejected and is not published; this page is not public.
       notification:
         from: Curation team
         edit: Open editor

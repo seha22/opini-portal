@@ -64,6 +64,15 @@ id:
         ditolak: Tulisan ini ditolak tim kurasi. Hanya kamu yang dapat melihat halaman ini.
         edit: Buka editor
         see_note: Lihat catatan tim kurasi di editor.
+        review_detail: Buka detail tinjauan
+        co_author:
+          menunggu_tinjauan: Tulisan ini menunggu tinjauan tim kurasi sejak %{date}. Hanya penulis, co-penulis, dan peninjau yang dapat melihat halaman ini.
+          perlu_revisi: Tim kurasi meminta revisi untuk tulisan ini. Hanya penulis, co-penulis, dan peninjau yang dapat melihat halaman ini.
+          ditolak: Tulisan ini ditolak tim kurasi. Hanya penulis, co-penulis, dan peninjau yang dapat melihat halaman ini.
+        reviewer:
+          menunggu_tinjauan: Pratinjau untuk peninjau. Tulisan ini menunggu tinjauan sejak %{date} dan belum terbit; halaman ini tidak terlihat publik.
+          perlu_revisi: Pratinjau untuk peninjau. Tulisan ini sudah diminta revisi dan belum terbit; halaman ini tidak terlihat publik.
+          ditolak: Pratinjau untuk peninjau. Tulisan ini ditolak dan tidak terbit; halaman ini tidak terlihat publik.
       notification:
         from: Tim kurasi
         edit: Buka editor

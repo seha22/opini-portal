@@ -1536,3 +1536,41 @@ Dua section baru di bawah Konten Populer (hanya halaman 1): **Ikuti Polling Ini*
 - `bundle exec rspec spec/requests/api/v1/docs/billboards_spec.rb spec/requests/api/v1/billboards_spec.rb`: 42 contoh, 0 gagal.
 - `npx jest app/javascript/packs/__tests__`: 14 suite, 85 tes lulus (15 baru).
 - RuboCop bersih pada berkas Ruby baru; temuan di `billboard.rb`/`routes.rb` adalah baseline lama. erb_lint bersih pada partial baru (temuan di `application.html.erb` adalah baseline). `yarn build` dan `RAILS_ENV=test bin/rails assets:precompile` ok (hasil `public/assets` dan `.sass-cache` dihapus).
+
+## OD-21 - 404 pada tulisan menunggu tinjauan
+
+**Laporan.** Saat tulisan menunggu tinjauan admin, halaman tulisan menampilkan "404 / PAGE NOT FOUND".
+
+**Akar masalah (dibuktikan dengan spec yang gagal dulu).** `StoriesController#assign_article_show_variables` memberi 404 untuk artikel belum terbit kecuali `params[:preview] == article.password`. Pengguna login hanya dialihkan ke `?preview=` bila `ArticlePolicy#edit?` benar (penulis, admin/super admin, org admin). Tulisan yang ada di antrean tinjauan (`menunggu_tinjauan`/`perlu_revisi`/`ditolak`) berstatus belum terbit, sehingga setiap orang yang berhak melihatnya tetapi tidak lolos `edit?` kena 404:
+- moderator kanal / super moderator yang bukan admin (peninjau resmi, `Opini::Review.can_review?`) membuka tulisan tanpa `?preview=`;
+- co-author (kebijakan `edit?` hanya memeriksa `user_id`).
+Penulis dan admin sudah dialihkan dengan benar (dibuktikan spec), jadi laporan paling mungkin dari peninjau/co-author, atau dari penulis yang membuka URL tanpa sesi login (anonim tetap 404 dan itu disengaja). Banner status tinjauan juga hanya ada untuk pemilik, sehingga admin yang dialihkan tidak melihat status apa pun.
+
+**Titik masuk.**
+| Titik masuk | Hasil sebelum | Sekarang |
+| --- | --- | --- |
+| Editor setelah simpan/ajukan (`current_state_path`, `articles#create/update`) | OK (sudah memakai `?preview=`) | tetap OK (spec) |
+| Dasbor penulis (`article.current_state_path`) | OK | tetap OK (spec) |
+| Notifikasi penulis (`edit_path`) | OK (membuka editor) | tetap OK (spec) |
+| Notifikasi/antrean/detail tinjauan peninjau | OK (tidak menaut ke halaman tulisan) | tetap OK |
+| `/<username>/<slug>` oleh penulis, admin | alih ke `?preview=` | sama, plus banner status untuk admin |
+| `/<username>/<slug>` oleh moderator kanal / super moderator peninjau | **404** | alih ke pratinjau + banner peninjau |
+| `/<username>/<slug>` oleh co-author | **404** | alih ke pratinjau + banner co-author |
+| Anonim, pengguna lain, moderator kanal lain, user suspended/spam | 404 | tetap 404 (tanpa redirect, password tidak bocor) |
+
+**Perbaikan.**
+- `stories_controller.rb`: `opini_review_preview_viewer?` (flag `:opini_review` nyala, baris tinjauan berstatus terbuka, bukan peran spam/suspended; pemilik, co-author, atau `Opini::Review.can_review?`) dipakai bersama `can_edit_article?` lewat `can_edit_article_or_review_preview?`. Hanya dijalankan di jalur login setelah `unset_cache_control_headers`; respons redirect dan pratinjau `private, no-store`. Draf biasa (tanpa baris tinjauan) tidak berubah: moderator tetap 404, admin/penulis tetap dialihkan. Flag mati = perilaku upstream.
+- `opini/review/_preview_banner.html.erb`: tiga varian (`data-review-viewer` = author/co_author/reviewer). Tautan "Buka editor" hanya untuk pemilik; peninjau mendapat "Buka detail tinjauan" (`/mod/tinjauan/:id`); co-author tanpa tautan (tidak berhak edit). Catatan internal tidak pernah ditampilkan.
+- i18n `opini.review.preview.{co_author,reviewer}.*` dan `review_detail` di id/en/fr/pt.
+
+**Berkas.** `app/controllers/stories_controller.rb` (inti Forem, 2 titik, bertanda "Fork Opini Portal (OD-21)"; dampak merge kecil: satu pemanggilan di `assign_article_show_variables` + dua method privat), `app/views/opini/review/_preview_banner.html.erb`, `config/locales/opini/review/ui.{id,en,fr,pt}.yml`, `spec/requests/opini/review_article_access_spec.rb`. Tanpa migrasi, tanpa perubahan JS.
+
+**Privasi.** Password pratinjau hanya dikirim lewat redirect/URL ke pengguna login yang berhak; pengguna tak berhak mendapat 404 tanpa redirect. Banner hanya muncul untuk pemilik, co-author, dan peninjau berwenang (reviewer tidak boleh penulis/co-author).
+
+**Risiko/sisa.** Reviewer yang membuka URL tulisan harus login; sesi kedaluwarsa tetap 404 (disengaja). Tidak ada uji visual di browser.
+
+**Hasil tes (lokal).**
+- `bundle exec rspec spec/requests/opini/review_article_access_spec.rb`: 35 contoh, 0 gagal (sebelum perbaikan: 15 gagal; dua tes ditambah setelah review kode). Review kode terpisah: tidak ada temuan Critical/Important. Sisa minor yang diterima: beberapa kueri kecil ekstra per tampilan pratinjau, password `?preview=` terlihat di URL peninjau (sama dengan perilaku upstream untuk penulis/admin), dan hak komentar/reaksi peninjau pada draf belum diverifikasi terpisah.
+- `bundle exec rspec spec/requests/opini spec/services/opini spec/requests/stories spec/requests/articles* spec/requests/dashboard* spec/policies/article_policy_spec.rb spec/i18n_spec.rb`: 1359 contoh, 1 gagal: `spec/requests/dashboard_spec.rb:438` ("Delete" terdeteksi dari payload i18n komentar `comment_delete` di layout, bukan tombol hapus dasbor; tidak terkait OD-21 dan tidak menyentuh berkas yang diubah).
+- RuboCop: berkas baru bersih; temuan di `stories_controller.rb` adalah baseline lama. erb_lint bersih pada banner.
+- Verifikasi orkestrator: `spec/requests/dashboard_spec.rb:438` juga gagal pada HEAD bersih `ac0b4069e` (tanpa perubahan OD-21), jadi kegagalan lama yang tidak terkait.

@@ -27,6 +27,7 @@ Dicatat 6 Des 2026 (keputusan user):
 | F8 Kurasi terlihat | Di-commit di `staging` (ef3dca66a), flag `opini_curation` mati, belum di-deploy. Lihat [HANDOFF](HANDOFF.md#f8--kurasi-terlihat-pilihan-artikel-utama-diangkat-kembali) dan [kriteria-kurasi.md](kriteria-kurasi.md) |
 | OD-18 Slot billboard beranda editorial | Di-commit di `staging` (3472b8a8a); lihat [HANDOFF](HANDOFF.md) |
 | OD-19 Beranda ala kumparan | Fase 1 di-commit di `staging` (a1cef06f5): story, kanal, Liputan Khusus, Artikel Pilihan, Konten Populer, Topik Pilihan, halaman admin Beranda Opini. Fase 2 (Ikuti Polling Ini, Tonton Video Populer via `Settings::Opini.video_urls`) di-commit di `staging` (1df2b8984), belum di-deploy. Lihat [HANDOFF](HANDOFF.md#od-19-fase-2---polling-dan-video) |
+| OD-21 404 pada tulisan menunggu tinjauan | Diperbaiki dan di-commit di `staging`, belum di-deploy: co-author dan peninjau berwenang (moderator kanal/super moderator) kini dialihkan ke pratinjau dengan banner status, bukan 404; anonim/pengguna lain tetap 404. Lihat [HANDOFF](HANDOFF.md#od-21---404-pada-tulisan-menunggu-tinjauan) |
 | OD-20 Banner slideshow bawah navbar | Di-commit di `staging`, belum di-deploy: placement billboard `header_banner`, slideshow di semua halaman publik. Lihat [HANDOFF](HANDOFF.md#od-20---banner-slideshow-bawah-navbar) |
 
 ## F0 — Setup repo & dev env (selesai)
